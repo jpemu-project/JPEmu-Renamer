@@ -277,8 +277,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private string SramPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".srm");
     public string StatePath(int slot) => System.IO.Path.Combine(StateDir, RomBaseName + (slot == 0 ? ".state" : ".state" + slot));
 
-    string IRetroHost.SystemDirectory => req.BiosDir;
-    string IRetroHost.SaveDirectory => SaveDir;
+    // 日本語などを含むパスを開けないコアがあるので、コアには英数字だけのパスを渡す（AsciiPaths）
+    private string? coreSystemDir, coreSaveDir;
+    string IRetroHost.SystemDirectory => coreSystemDir ?? req.BiosDir;
+    string IRetroHost.SaveDirectory => coreSaveDir ?? SaveDir;
 
     // ---------- 開始・終了 ----------
 
@@ -354,6 +356,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             return false;
         }
 
+        coreSystemDir = AsciiPaths.Dir(req.BiosDir, "system");
+        coreSaveDir = AsciiPaths.Dir(SaveDir, "saves");
         core = new LibretroCore(dll, this);
         core.Init();
         CoreDisplayName = string.IsNullOrEmpty(core.LibraryName) ? req.CoreName : core.LibraryName;
@@ -378,10 +382,12 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             loadPath = TempContentPath(System.IO.Path.GetExtension(entry.Name));
             entry.ExtractToFile(loadPath, true);
         }
-        else if (core.NeedFullpath && req.RomPath.Any(c => c > 0x7E))
+        else if (!AsciiPaths.IsAscii(req.RomPath))
         {
-            loadPath = TempContentPath(System.IO.Path.GetExtension(req.RomPath));
-            File.Copy(req.RomPath, loadPath, true);
+            // CD のシートは、中のトラックのファイルもいっしょに英数字の名前で並べる。
+            // ファイルの名前はゲームごとに変える（ROMの名前からセーブを作るコアで、別のゲームのセーブが混ざらないように）
+            var work = TempDir();
+            loadPath = AsciiPaths.Sheet(req.RomPath, work, ContentName) ?? AsciiPaths.File(req.RomPath, work, ContentName);
         }
 
         byte[]? data = core.NeedFullpath ? null : File.ReadAllBytes(loadPath);
@@ -435,28 +441,52 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     {
         try
         {
-            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JPEmuRenamer");
-            if (!Directory.Exists(root)) return;
-            foreach (var dir in Directory.GetDirectories(root))
+            // 一時フォルダの中は、ハードリンクとコピーだけ（元のファイルは消えない）。ジャンクションは別の場所（links）に作る
+            foreach (var root in new[] { System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JPEmuRenamer"), TempRoot }.Distinct(StringComparer.OrdinalIgnoreCase))
             {
-                try
+                if (!Directory.Exists(root)) continue;
+                foreach (var dir in Directory.GetDirectories(root))
                 {
-                    if (Directory.GetLastWriteTimeUtc(dir) < DateTime.UtcNow.AddHours(-1)) Directory.Delete(dir, true);
+                    try
+                    {
+                        if (new DirectoryInfo(dir).LinkTarget != null) continue;
+                        if (Directory.GetLastWriteTimeUtc(dir) < DateTime.UtcNow.AddHours(-1)) Directory.Delete(dir, true);
+                    }
+                    catch { }
                 }
-                catch { }
             }
         }
         catch { }
     }
 
-    /// <summary>一時フォルダ内の、英数字だけのパス（拡張子は元のまま）</summary>
-    private string TempContentPath(string ext)
+    /// <summary>
+    /// 一時フォルダ（英数字だけの場所）。Windows のユーザー名が日本語だと %TEMP% にも日本語が入るので、
+    /// まず AsciiPaths の作業場所、だめなら %TEMP% の短い名前、最後に %TEMP% を使う
+    /// </summary>
+    private static string TempRoot
     {
-        tempDir ??= System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JPEmuRenamer", Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(tempDir);
-        var safeExt = new string(ext.Where(c => c < 0x7F && (char.IsLetterOrDigit(c) || c == '.')).ToArray());
-        return System.IO.Path.Combine(tempDir, "content" + safeExt.ToLowerInvariant());
+        get
+        {
+            if (AsciiPaths.Root is string root) return System.IO.Path.Combine(root, "temp");
+            var t = System.IO.Path.GetTempPath();
+            if (!AsciiPaths.IsAscii(t) && AsciiPaths.ShortPath(t) is string s && AsciiPaths.IsAscii(s)) t = s;
+            return System.IO.Path.Combine(t, "JPEmuRenamer");
+        }
     }
+
+    private string TempDir()
+    {
+        tempDir ??= System.IO.Path.Combine(TempRoot, Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        return tempDir;
+    }
+
+    /// <summary>一時ファイルの名前（ゲームごとに違う英数字。CRC を使う）</summary>
+    private string ContentName => "game_" + new string(req.GameKey.Where(c => c < 0x7F && char.IsLetterOrDigit(c)).ToArray());
+
+    /// <summary>一時フォルダ内の、英数字だけのパス（拡張子は元のまま）</summary>
+    private string TempContentPath(string ext) =>
+        System.IO.Path.Combine(TempDir(), ContentName + AsciiPaths.SafeExt(ext));
 
     private void Unload()
     {
