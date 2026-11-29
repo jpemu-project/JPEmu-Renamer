@@ -32,8 +32,22 @@ Chọn hệ máy bên trái rồi mở "Cài đặt hệ máy" ở góc trên b�
 | Lõi tích hợp | Lõi dùng cho hệ máy này. Lấy bằng "Tải xuống" / "Cập nhật" |
 | Trình giả lập / tham số | Dùng khi chơi bằng trình giả lập bên ngoài |
 
+## Trò chơi RPG Maker 2000 / 2003
+Đặt thư mục của từng trò chơi (thư mục có `RPG_RT.ldb`) vào trong thư mục ROM và bật "Cài đặt" → "Đọc cả thư mục con". Danh sách sẽ hiện tên thư mục. Trò chơi nén thành ZIP cũng dùng được.
+Với trò chơi dùng RTP (gói chạy), hãy đặt nội dung của nó vào `rtp\2000` hoặc `rtp\2003` trong thư mục BIOS. `RPG_RT.ldb` không bao giờ bị đổi tên hay bị di chuyển như tệp không có trong DAT.
+
+## MSX2+ và MSX turbo R
+Hai hệ này dùng lõi openMSX. MSX2+ chạy bằng C-BIOS miễn phí nên không cần BIOS. Với turbo R, hãy đặt ROM hệ thống thật (FS-A1GT) vào `openmsx\share\systemroms` trong thư mục BIOS (tên tệp tùy ý). Nếu không có, MSX2+ bằng C-BIOS sẽ khởi động thay thế.
+
+## Kết nối Internet (DS, Dreamcast, PSP)
+Bật "Kết nối Internet (chơi trực tuyến)" trong "Cài đặt hệ máy" để dùng các tính năng trực tuyến cũ qua máy chủ do cộng đồng vận hành.
+- Nintendo DS: kết nối tới máy chủ thay cho Nintendo Wi-Fi Connection. Dùng lõi melonDS DS.
+- Dreamcast: dùng DCNet, dịch vụ Internet cho Dreamcast.
+- PSP: chơi ad hoc qua máy chủ trực tuyến (socom.cc). Người chơi khác cũng cần cài đặt giống vậy.
+Chơi được hay không tùy trò chơi và máy chủ. Địa chỉ IP của bạn được chia sẻ với người chơi khác và máy chủ. Nếu Tường lửa Windows hỏi, hãy chọn "Cho phép".
+
 ## Hệ máy cần BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo và một số hệ khác cần tệp BIOS. Tên tệp hiển thị bên dưới lõi tích hợp trong "Cài đặt hệ máy". Hãy đặt chúng vào "Cài đặt chơi" → "Nâng cao" → "Thư mục BIOS" (mặc định: `bios` cạnh ứng dụng).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo và một số hệ khác cần tệp BIOS. Tên tệp và việc đã có tệp hay chưa hiển thị bên dưới lõi tích hợp trong "Cài đặt hệ máy". Hãy đặt chúng, giữ nguyên tên, trực tiếp vào "Cài đặt chơi" → "Nâng cao" → "Thư mục BIOS" (mặc định: `bios` cạnh ứng dụng; được tạo khi ứng dụng khởi động và mở bằng "Mở thư mục BIOS" trong "Cài đặt hệ máy"). Tệp mà lõi tìm trong thư mục con (như `Mupen64plus`) sẽ được ứng dụng sao chép đến đó khi khởi động, nên chỉ cần một thư mục.
 
 # Chạy game
 ## Cách chạy
@@ -90,7 +104,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 - Dùng menu cho các phím tắt khác, như lưu trạng thái. Tay cầm vẫn dùng như cần điều khiển.
 - Trên Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh và MS-DOS, nhấp vào màn hình trò chơi để dùng chuột trong trò chơi. Mở menu bằng F12 hoặc chuyển sang cửa sổ khác để trả lại chuột.
 - Với trò chơi có hai đĩa trở lên, hãy tạo tệp `.m3u` ghi mỗi dòng một tên tệp đĩa rồi mở tệp đó; "Đổi đĩa" trong menu sẽ đổi đĩa.
-- Đặt tệp BIOS (ROM) vào thư mục BIOS, hoặc thư mục của lõi bên trong đó, như hướng dẫn trong cài đặt hệ máy.
+- Đặt tệp BIOS (ROM) trực tiếp vào thư mục BIOS với đúng tên hiển thị trong cài đặt hệ máy. Không cần thư mục con.
 # Menu trong game
 `F1` (hoặc nút Guide trên tay cầm) mở menu và tạm dừng game. Dùng `↑` `↓` để chọn, `Enter` (A) để xác nhận và `Esc` (B) để đóng.
 
@@ -153,6 +167,10 @@ Cài đặt chồng lên nhau theo thứ tự "Tất cả → Hệ máy → Game
 | Âm thanh / điều khiển | Không có (không ảnh hưởng dữ liệu lưu) |
 
 Đổi các giá trị này, hoặc tắt xem trước, trong "Cài đặt" → "Xem trước tự động".
+
+## Bìa hộp, màn hình tiêu đề và trong game
+Các nút dưới TV chọn thứ được hiển thị: "Xem trước", "Bìa hộp", "Tiêu đề" hoặc "Trong game". Lựa chọn được giữ lại khi đổi hệ máy hoặc khởi động lại ứng dụng.
+Hình được lấy từ bộ sưu tập hình thu nhỏ của libretro (libretro-thumbnails, bộ RetroArch cũng dùng) và được tìm theo CRC của ROM. Ứng dụng kết nối Internet khi hiển thị hình lần đầu (lần đầu của mỗi hệ máy sẽ lâu hơn một chút) và lưu hình vào `thumbnails` trong thư mục cài đặt. Trò chơi không có trong bộ sưu tập sẽ hiện "Không tìm thấy hình".
 
 ## Ảnh chụp
 - Khi đang xem trước, "Lưu màn hình này" ở góc dưới bên phải lưu khoảnh khắc đó thành ảnh chụp

@@ -48,7 +48,7 @@ public sealed partial class Loc
         ["PreviewLoading"] = "Vorschau wird vorbereitet…",
         ["PreviewFailed"] = "Für diesen Titel ist keine Vorschau möglich",
         ["BiosMissing"] = "Keine Vorschau: BIOS ({0}) nicht gefunden",
-        ["BiosMissingLaunch"] = "Dieses Spiel benötigt das BIOS ({0}).\nLege ein von deiner eigenen Konsole ausgelesenes BIOS in diesen Ordner:\n{1}",
+        ["BiosMissingLaunch"] = "Dieses Spiel benötigt das BIOS ({0}).\nLege ein von deiner eigenen Konsole ausgelesenes BIOS mit genau diesem Namen direkt in diesen Ordner (den BIOS-Ordner). Unterordner sind nicht nötig:\n{1}",
         ["PreviewSection"] = "Automatische Vorschau",
         ["PreviewEnabled"] = "Beim Auswählen eines Titels oben rechts Spielszenen abspielen",
         ["PreviewSpeed"] = "Wiedergabetempo",

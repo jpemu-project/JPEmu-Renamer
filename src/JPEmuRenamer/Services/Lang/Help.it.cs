@@ -32,8 +32,22 @@ Scegli un sistema a sinistra e apri "Impostazioni sistema" in alto a destra. Agg
 | Core integrato | Core usato per questo sistema. Ottienilo con "Scarica" / "Aggiorna" |
 | Emulatore / argomenti | Usati per giocare con un emulatore esterno |
 
+## Giochi di RPG Maker 2000 / 2003
+Metti la cartella di ogni gioco (quella con `RPG_RT.ldb`) dentro una cartella delle ROM e attiva "Impostazioni" → "Leggi anche le sottocartelle". L'elenco mostra i nomi delle cartelle. Funzionano anche i giochi compressi in ZIP.
+Per i giochi che usano l'RTP (pacchetto di runtime), metti il suo contenuto in `rtp\2000` o `rtp\2003` nella cartella BIOS. `RPG_RT.ldb` non viene mai rinominato né spostato come file non presente nel DAT.
+
+## MSX2+ e MSX turbo R
+Usano il core openMSX. L'MSX2+ funziona con il C-BIOS gratuito, quindi non serve un BIOS. Per il turbo R, metti le ROM di sistema vere (FS-A1GT) in `openmsx\share\systemroms` nella cartella BIOS (nomi file liberi). Senza, si avvia l'MSX2+ con C-BIOS.
+
+## Connettersi a internet (DS, Dreamcast, PSP)
+Attiva "Connetti a internet (gioco online)" in "Impostazioni sistema" per usare vecchie funzioni online tramite server gestiti dalla community.
+- Nintendo DS: si connette a un server che sostituisce la Nintendo Wi-Fi Connection. Usa il core melonDS DS.
+- Dreamcast: usa DCNet, un servizio internet per Dreamcast.
+- PSP: il gioco ad hoc passa da un server online (socom.cc). Gli altri giocatori devono avere la stessa impostazione.
+Il funzionamento dipende dal gioco e dal server. Il tuo indirizzo IP viene condiviso con gli altri giocatori e il server. Se Windows Firewall lo chiede, scegli "Consenti".
+
 ## Sistemi che richiedono un BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e altri richiedono file BIOS. I nomi dei file sono indicati sotto il core integrato in "Impostazioni sistema". Mettili in "Impostazioni di gioco" → "Avanzate" → "Cartella BIOS" (predefinita: `bios` accanto all'app).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e altri richiedono file BIOS. I nomi dei file, e se ognuno è stato trovato, sono indicati sotto il core integrato in "Impostazioni sistema". Mettili, con quei nomi, direttamente in "Impostazioni di gioco" → "Avanzate" → "Cartella BIOS" (predefinita: `bios` accanto all'app; viene creata all'avvio e si apre con "Apri cartella BIOS" in "Impostazioni sistema"). I file che un core cerca in una sottocartella (come `Mupen64plus`) vengono copiati lì dall'app all'avvio, quindi basta una sola cartella.
 
 # Avviare un gioco
 ## Come avviare
@@ -90,7 +104,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 - Usa il menu per le altre scorciatoie, come i salvataggi di stato. Il controller funziona ancora come joystick.
 - Su Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh e MS-DOS, fai clic sullo schermo di gioco per usare il mouse nel gioco. Apri il menu con F12 o passa a un'altra finestra per rilasciarlo.
 - Per i giochi con più dischi, crea un file `.m3u` con un nome di file disco per riga e avvialo; "Cambia disco" nel menu cambia disco.
-- Metti i file BIOS (ROM) nella cartella BIOS, o nella cartella del core al suo interno, come indicato nelle impostazioni del sistema.
+- Metti i file BIOS (ROM) direttamente nella cartella BIOS con i nomi indicati nelle impostazioni del sistema. Non servono sottocartelle.
 # Menu di gioco
 `F1` (o il tasto Guide del controller) apre il menu e mette in pausa il gioco. Usa `↑` `↓` per scegliere, `Invio` (A) per confermare ed `Esc` (B) per chiudere.
 
@@ -153,6 +167,10 @@ Nella scheda "Gioca", seleziona un gioco e aspetta un attimo: in alto a destra p
 | Audio / comandi | Nessuno (i salvataggi non vengono toccati) |
 
 Cambia questi valori, o disattiva l'anteprima, in "Impostazioni" → "Anteprima automatica".
+
+## Copertina, schermata del titolo e di gioco
+I pulsanti sotto la TV scelgono cosa mostra: "Anteprima", "Copertina", "Titolo" o "In gioco". La scelta resta quando cambi sistema o riavvii l'app.
+Le immagini provengono dalla raccolta di miniature di libretro (libretro-thumbnails, la stessa usata da RetroArch) e vengono cercate in base al CRC della ROM. L'app si connette la prima volta che mostra un'immagine (la prima volta per un sistema richiede un po' di più) e salva le immagini in `thumbnails` nella cartella delle impostazioni. I giochi assenti dalla raccolta mostrano "Nessuna immagine trovata".
 
 ## Istantanee
 - Durante un'anteprima, "Salva questa schermata" in basso a destra salva quell'istante come istantanea

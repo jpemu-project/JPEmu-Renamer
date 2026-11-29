@@ -48,7 +48,7 @@ public sealed partial class Loc
         ["PreviewLoading"] = "Preparazione dell'anteprima…",
         ["PreviewFailed"] = "Impossibile mostrare l'anteprima di questo gioco",
         ["BiosMissing"] = "Anteprima non disponibile: BIOS ({0}) non trovato",
-        ["BiosMissingLaunch"] = "Questo gioco richiede il BIOS ({0}).\nMetti un BIOS estratto dalla tua console in questa cartella:\n{1}",
+        ["BiosMissingLaunch"] = "Questo gioco richiede il BIOS ({0}).\nMetti un BIOS estratto dalla tua console direttamente in questa cartella (la cartella BIOS), senza rinominarlo. Non servono sottocartelle:\n{1}",
         ["PreviewSection"] = "Anteprima automatica",
         ["PreviewEnabled"] = "Mostra filmati del gioco in alto a destra quando selezioni un gioco",
         ["PreviewSpeed"] = "Velocità di riproduzione",

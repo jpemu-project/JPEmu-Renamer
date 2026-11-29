@@ -32,8 +32,22 @@ Choisissez un système à gauche et ouvrez « Paramètres du système » en haut
 | Cœur intégré | Cœur utilisé pour ce système. Obtenez-le avec « Télécharger » / « Mettre à jour » |
 | Émulateur / arguments | Utilisés pour jouer avec un émulateur externe |
 
+## Jeux RPG Maker 2000 / 2003
+Placez le dossier de chaque jeu (celui qui contient `RPG_RT.ldb`) dans un dossier de ROM et activez « Paramètres » → « Lire aussi les sous-dossiers ». La liste affiche les noms des dossiers. Les jeux compressés en ZIP fonctionnent aussi.
+Pour les jeux qui utilisent le RTP (paquet d'exécution), placez son contenu dans `rtp\2000` ou `rtp\2003` dans le dossier BIOS. `RPG_RT.ldb` n'est jamais renommé ni déplacé comme fichier absent du DAT.
+
+## MSX2+ et MSX turbo R
+Ces systèmes utilisent le cœur openMSX. Le MSX2+ fonctionne avec le C-BIOS gratuit, aucun BIOS n'est donc nécessaire. Pour le turbo R, placez les vraies ROM système (FS-A1GT) dans `openmsx\share\systemroms` dans le dossier BIOS (noms de fichiers libres). Sans elles, c'est le MSX2+ avec C-BIOS qui démarre.
+
+## Se connecter à internet (DS, Dreamcast, PSP)
+Activez « Se connecter à internet (jeu en ligne) » dans « Paramètres du système » pour utiliser d'anciennes fonctions en ligne grâce à des serveurs communautaires.
+- Nintendo DS : se connecte à un serveur qui remplace la Nintendo Wi-Fi Connection. Utilise le cœur melonDS DS.
+- Dreamcast : utilise DCNet, un service internet pour la Dreamcast.
+- PSP : le mode ad hoc passe par un serveur en ligne (socom.cc). Les autres joueurs doivent avoir le même réglage.
+Le fonctionnement dépend du jeu et du serveur. Votre adresse IP est communiquée aux autres joueurs et au serveur. Si le pare-feu Windows le demande, choisissez « Autoriser ».
+
 ## Systèmes nécessitant un BIOS
-Le Famicom Disk System, le Mega-CD, la PC Engine CD-ROM², la Saturn, la Neo Geo et d'autres nécessitent des fichiers BIOS. Leurs noms sont indiqués sous le cœur intégré dans « Paramètres du système ». Placez-les dans « Paramètres de jeu » → « Avancé » → « Dossier BIOS » (par défaut : `bios` à côté de l'application).
+Le Famicom Disk System, le Mega-CD, la PC Engine CD-ROM², la Saturn, la Neo Geo et d'autres nécessitent des fichiers BIOS. Leurs noms, et si chacun a été trouvé, sont indiqués sous le cœur intégré dans « Paramètres du système ». Placez-les directement, sans les renommer, dans « Paramètres de jeu » → « Avancé » → « Dossier BIOS » (par défaut : `bios` à côté de l'application ; il est créé au démarrage et s'ouvre avec « Ouvrir le dossier BIOS » dans « Paramètres du système »). Les fichiers qu'un cœur cherche dans un sous-dossier (comme `Mupen64plus`) y sont copiés par l'application au lancement : un seul dossier suffit.
 
 # Lancer un jeu
 ## Comment lancer
@@ -90,7 +104,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 - Utilisez le menu pour les autres raccourcis, comme les sauvegardes d'état. La manette fonctionne toujours comme joystick.
 - Sur Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh et MS-DOS, cliquez sur l'écran du jeu pour utiliser la souris dans le jeu. Ouvrez le menu avec F12 ou passez à une autre fenêtre pour la libérer.
 - Pour les jeux à plusieurs disques, créez un fichier `.m3u` listant un nom de fichier de disque par ligne et lancez-le ; « Changer de disque » dans le menu change de disque.
-- Placez les fichiers BIOS (ROM) dans le dossier BIOS, ou dans le dossier du cœur à l'intérieur, comme indiqué dans les paramètres du système.
+- Placez les fichiers BIOS (ROM) directement dans le dossier BIOS, avec les noms indiqués dans les paramètres du système. Aucun sous-dossier n'est nécessaire.
 # Menu en jeu
 `F1` (ou le bouton Guide de la manette) ouvre le menu et met le jeu en pause. Utilisez `↑` `↓` pour choisir, `Entrée` (A) pour valider et `Échap` (B) pour fermer.
 
@@ -153,6 +167,10 @@ Dans l'onglet « Jouer », sélectionnez un jeu et attendez un instant : des ima
 | Son / commandes | Aucun (les sauvegardes ne sont pas touchées) |
 
 Modifiez ces valeurs, ou désactivez l'aperçu, dans « Paramètres » → « Aperçu automatique ».
+
+## Jaquette, écran titre et images de jeu
+Les boutons sous la télévision choisissent ce qu'elle affiche : « Aperçu », « Jaquette », « Titre » ou « En jeu ». Votre choix est conservé quand vous changez de système ou relancez l'application.
+Les images proviennent de la collection de vignettes libretro (libretro-thumbnails, la même que celle de RetroArch) et sont recherchées d'après le CRC de la ROM. L'application se connecte la première fois qu'une image est affichée (la première fois pour un système prend un peu plus de temps) et enregistre les images dans `thumbnails` dans le dossier des paramètres. Les jeux absents de la collection affichent « Aucune image trouvée ».
 
 ## Captures
 - Pendant un aperçu, « Enregistrer cet écran » en bas à droite enregistre l'instant comme capture

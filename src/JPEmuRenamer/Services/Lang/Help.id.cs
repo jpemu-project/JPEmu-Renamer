@@ -32,8 +32,22 @@ Pilih sistem di kiri lalu buka "Pengaturan sistem" di kanan atas. Tambahkan sist
 | Core bawaan | Core untuk sistem ini. Dapatkan dengan "Unduh" / "Perbarui" |
 | Emulator / argumen | Dipakai saat bermain dengan emulator eksternal |
 
+## Game RPG Maker 2000 / 2003
+Taruh folder tiap game (yang berisi `RPG_RT.ldb`) di dalam folder ROM dan nyalakan "Pengaturan" → "Baca juga subfolder". Daftar menampilkan nama foldernya. Game yang dijadikan ZIP juga bisa.
+Untuk game yang memakai RTP (paket runtime), taruh isinya di `rtp\2000` atau `rtp\2003` di folder BIOS. `RPG_RT.ldb` tidak pernah diganti namanya atau dipindahkan sebagai file yang tidak ada di DAT.
+
+## MSX2+ dan MSX turbo R
+Keduanya memakai core openMSX. MSX2+ berjalan dengan C-BIOS gratis, jadi tidak perlu BIOS. Untuk turbo R, taruh ROM sistem asli (FS-A1GT) di `openmsx\share\systemroms` di folder BIOS (nama file bebas). Tanpanya, MSX2+ dengan C-BIOS yang berjalan.
+
+## Menyambung ke internet (DS, Dreamcast, PSP)
+Nyalakan "Sambungkan ke internet (main online)" di "Pengaturan sistem" untuk memakai fitur online lama lewat server yang dikelola komunitas.
+- Nintendo DS: menyambung ke server pengganti Nintendo Wi-Fi Connection. Memakai core melonDS DS.
+- Dreamcast: memakai DCNet, layanan internet untuk Dreamcast.
+- PSP: mode ad hoc lewat server online (socom.cc). Pemain lain perlu pengaturan yang sama.
+Bisa tidaknya tergantung game dan server. Alamat IP Anda diketahui pemain lain dan server. Jika Windows Firewall bertanya, pilih "Izinkan".
+
 ## Sistem yang butuh BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo, dan lainnya membutuhkan file BIOS. Nama file ditampilkan di bawah core bawaan pada "Pengaturan sistem". Taruh file itu di "Pengaturan permainan" → "Lanjutan" → "Folder BIOS" (bawaan: `bios` di samping aplikasi).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo, dan lainnya membutuhkan file BIOS. Nama file dan apakah file sudah ditemukan ditampilkan di bawah core bawaan pada "Pengaturan sistem". Taruh file itu dengan nama yang sama langsung di "Pengaturan permainan" → "Lanjutan" → "Folder BIOS" (bawaan: `bios` di samping aplikasi; dibuat saat aplikasi dimulai dan bisa dibuka dengan "Buka folder BIOS" di "Pengaturan sistem"). File yang dicari core di subfolder (seperti `Mupen64plus`) disalin aplikasi ke sana saat dijalankan, jadi semuanya cukup di satu folder.
 
 # Menjalankan game
 ## Cara menjalankan
@@ -90,7 +104,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 - Gunakan menu untuk hotkey lain, seperti save state. Gamepad tetap berfungsi sebagai joystick.
 - Pada Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh, dan MS-DOS, klik layar game untuk memakai mouse di game. Buka menu dengan F12 atau pindah ke jendela lain untuk melepasnya.
 - Untuk game dengan dua disk atau lebih, buat file `.m3u` yang berisi satu nama file disk per baris lalu jalankan; "Ganti disk" di menu mengganti disk.
-- Letakkan file BIOS (ROM) di folder BIOS, atau di folder core di dalamnya, sesuai petunjuk di pengaturan sistem.
+- Letakkan file BIOS (ROM) langsung di folder BIOS dengan nama yang ditampilkan di pengaturan sistem. Tidak perlu subfolder.
 # Menu dalam game
 `F1` (atau tombol Guide di kontroler) membuka menu dan menjeda game. Gunakan `↑` `↓` untuk memilih, `Enter` (A) untuk konfirmasi, dan `Esc` (B) untuk menutup.
 
@@ -153,6 +167,10 @@ Di tab "Main", pilih game lalu tunggu sebentar – cuplikan game mulai diputar d
 | Suara / input | Tidak ada (data simpanan tidak diubah) |
 
 Ubah nilai ini, atau matikan pratinjau, di "Pengaturan" → "Pratinjau otomatis".
+
+## Sampul, layar judul, dan layar game
+Tombol di bawah TV memilih apa yang ditampilkan: "Pratinjau", "Sampul", "Judul", atau "Dalam game". Pilihan Anda tetap tersimpan saat berganti sistem atau memulai ulang aplikasi.
+Gambar diambil dari koleksi gambar libretro (libretro-thumbnails, yang juga dipakai RetroArch) dan dicari berdasarkan CRC ROM. Aplikasi tersambung ke internet saat gambar pertama kali ditampilkan (pertama kali untuk tiap sistem sedikit lebih lama) dan menyimpan gambar di `thumbnails` di folder pengaturan. Game yang tidak ada di koleksi menampilkan "Gambar tidak ditemukan".
 
 ## Cuplikan
 - Saat pratinjau, "Simpan layar ini" di kanan bawah menyimpan saat itu sebagai cuplikan

@@ -48,7 +48,7 @@ public sealed partial class Loc
         ["PreviewLoading"] = "正在准备预览…",
         ["PreviewFailed"] = "无法预览此游戏",
         ["BiosMissing"] = "找不到 BIOS（{0}），无法预览",
-        ["BiosMissingLaunch"] = "此游戏需要 BIOS（{0}）。\n请将从自己主机提取的 BIOS 放到以下文件夹：\n{1}",
+        ["BiosMissingLaunch"] = "此游戏需要 BIOS（{0}）。\n请将从自己主机提取的 BIOS 按原名直接放到以下文件夹（BIOS 文件夹）。无需子文件夹：\n{1}",
         ["PreviewSection"] = "自动预览",
         ["PreviewEnabled"] = "选中游戏时，在右上角自动播放游戏画面",
         ["PreviewSpeed"] = "播放速度",

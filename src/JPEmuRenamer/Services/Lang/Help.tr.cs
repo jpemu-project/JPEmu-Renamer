@@ -32,8 +32,22 @@ Soldan bir sistem seçin ve sağ üstteki "Sistem ayarları"nı açın. "+ Siste
 | Yerleşik çekirdek | Bu sistemin çekirdeği. "İndir" / "Güncelle" ile edinin |
 | Emülatör / argümanlar | Harici bir emülatörle oynarken kullanılır |
 
+## RPG Maker 2000 / 2003 oyunları
+Her oyunun klasörünü (`RPG_RT.ldb` bulunan klasör) bir ROM klasörüne koyun ve "Ayarlar" → "Alt klasörleri de oku"yu açın. Listede klasör adları gösterilir. ZIP'e sıkıştırılmış oyunlar da çalışır.
+RTP (çalışma zamanı paketi) kullanan oyunlar için içeriğini BIOS klasöründeki `rtp\2000` veya `rtp\2003` içine koyun. `RPG_RT.ldb` asla yeniden adlandırılmaz ve DAT'ta olmayan dosya olarak taşınmaz.
+
+## MSX2+ ve MSX turbo R
+Bunlar openMSX çekirdeğini kullanır. MSX2+ ücretsiz C-BIOS ile çalışır, bu yüzden BIOS gerekmez. turbo R için gerçek sistem ROM'larını (FS-A1GT) BIOS klasöründeki `openmsx\share\systemroms` içine koyun (dosya adı serbest). Bunlar yoksa C-BIOS ile MSX2+ başlar.
+
+## İnternete bağlanma (DS, Dreamcast, PSP)
+Topluluk tarafından işletilen sunucular üzerinden eski çevrim içi özellikleri kullanmak için "Sistem ayarları"nda "İnternete bağlan (çevrim içi oyun)" seçeneğini açın.
+- Nintendo DS: Nintendo Wi-Fi Connection'ın yerini alan bir sunucuya bağlanır. melonDS DS çekirdeğini kullanır.
+- Dreamcast: Dreamcast için bir internet hizmeti olan DCNet'i kullanır.
+- PSP: ad hoc oyunu çevrim içi bir sunucu (socom.cc) üzerinden yürütür. Diğer oyuncuların da aynı ayara ihtiyacı vardır.
+Çalışıp çalışmayacağı oyuna ve sunucuya bağlıdır. IP adresiniz diğer oyuncular ve sunucuyla paylaşılır. Windows Güvenlik Duvarı sorarsa "İzin ver"i seçin.
+
 ## BIOS gerektiren sistemler
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo ve diğerleri BIOS dosyaları gerektirir. Dosya adları "Sistem ayarları"nda yerleşik çekirdeğin altında gösterilir. Bunları "Oyun ayarları" → "Gelişmiş" → "BIOS klasörü"ne koyun (varsayılan: uygulamanın yanındaki `bios`).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo ve diğerleri BIOS dosyaları gerektirir. Dosya adları ve her birinin bulunup bulunmadığı "Sistem ayarları"nda yerleşik çekirdeğin altında gösterilir. Bunları adlarını değiştirmeden doğrudan "Oyun ayarları" → "Gelişmiş" → "BIOS klasörü"ne koyun (varsayılan: uygulamanın yanındaki `bios`; uygulama başlarken oluşturulur ve "Sistem ayarları"ndaki "BIOS klasörünü aç" ile açılır). Bir çekirdeğin alt klasörde (örneğin `Mupen64plus`) aradığı dosyaları uygulama başlatırken oraya kopyalar; böylece tek klasör yeterlidir.
 
 # Oyun başlatma
 ## Nasıl başlatılır
@@ -90,7 +104,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 - Durum kaydı gibi diğer kısayollar için menüyü kullanın. Oyun kolu yine joystick olarak çalışır.
 - Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh ve MS-DOS sistemlerinde fareyi oyunda kullanmak için oyun ekranına tıklayın. F12 ile menüyü açınca veya başka bir pencereye geçince serbest kalır.
 - İki veya daha fazla diskli oyunlar için her satıra bir disk dosyası adı yazılmış bir `.m3u` dosyası oluşturup başlatın; menüdeki "Diski değiştir" diski değiştirir.
-- BIOS (ROM) dosyalarını sistem ayarlarında gösterildiği gibi BIOS klasörüne veya içindeki çekirdek klasörüne koyun.
+- BIOS (ROM) dosyalarını sistem ayarlarında gösterilen adlarla doğrudan BIOS klasörüne koyun. Alt klasör gerekmez.
 # Oyun içi menü
 `F1` (veya kumandanın Guide düğmesi) menüyü açar ve oyunu duraklatır. `↑` `↓` ile seçin, `Enter` (A) ile onaylayın, `Esc` (B) ile kapatın.
 
@@ -153,6 +167,10 @@ Ayarlar "Tümü → Sistem → Oyun" sırasıyla üst üste biner. Üstten düze
 | Ses / girdi | Yok (oyun kayıtlarına dokunulmaz) |
 
 Bu değerleri değiştirmek veya önizlemeyi kapatmak için "Ayarlar" → "Otomatik önizleme"yi kullanın.
+
+## Kapak, başlık ve oyun içi görseller
+TV'nin altındaki düğmeler ne gösterileceğini seçer: "Önizleme", "Kapak", "Başlık" veya "Oyun içi". Seçiminiz sistemi değiştirdiğinizde veya uygulamayı yeniden başlattığınızda korunur.
+Görseller libretro küçük resim koleksiyonundan (libretro-thumbnails, RetroArch'ın kullandığıyla aynı) ROM'un CRC'siyle aranır. Uygulama bir görseli ilk gösterdiğinde internete bağlanır (bir sistem için ilk sefer biraz daha uzun sürer) ve görselleri ayarlar klasöründeki `thumbnails` içine kaydeder. Koleksiyonda olmayan oyunlarda "Görsel bulunamadı" gösterilir.
 
 ## Anlık görüntüler
 - Önizleme sırasında sağ alttaki "Bu ekranı kaydet", o anı anlık görüntü olarak kaydeder

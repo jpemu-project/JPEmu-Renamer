@@ -32,8 +32,22 @@ Escolha um sistema à esquerda e abra "Configurações do sistema" no canto supe
 | Núcleo integrado | Núcleo usado neste sistema. Obtenha com "Baixar" / "Atualizar" |
 | Emulador / argumentos | Usados ao jogar com um emulador externo |
 
+## Jogos de RPG Maker 2000 / 2003
+Coloque a pasta de cada jogo (a que tem `RPG_RT.ldb`) dentro de uma pasta de ROMs e ative "Configurações" → "Ler também as subpastas". A lista mostra os nomes das pastas. Jogos compactados em ZIP também funcionam.
+Para jogos que usam o RTP (pacote de execução), coloque o conteúdo dele em `rtp\2000` ou `rtp\2003` na pasta BIOS. `RPG_RT.ldb` nunca é renomeado nem movido como arquivo que não está no DAT.
+
+## MSX2+ e MSX turbo R
+Usam o núcleo openMSX. O MSX2+ funciona com o C-BIOS gratuito, então não precisa de BIOS. Para o turbo R, coloque as ROMs de sistema reais (FS-A1GT) em `openmsx\share\systemroms` na pasta BIOS (qualquer nome serve). Sem elas, inicia o MSX2+ com C-BIOS.
+
+## Conectar à internet (DS, Dreamcast, PSP)
+Ative "Conectar à internet (jogo online)" em "Configurações do sistema" para usar recursos online antigos por meio de servidores mantidos pela comunidade.
+- Nintendo DS: conecta a um servidor que substitui a Nintendo Wi-Fi Connection. Usa o núcleo melonDS DS.
+- Dreamcast: usa o DCNet, um serviço de internet para Dreamcast.
+- PSP: o modo ad hoc passa por um servidor online (socom.cc). Os outros jogadores precisam da mesma configuração.
+Funcionar depende do jogo e do servidor. Seu endereço IP é compartilhado com os outros jogadores e o servidor. Se o Firewall do Windows perguntar, escolha "Permitir".
+
 ## Sistemas que precisam de BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e outros precisam de arquivos BIOS. Os nomes dos arquivos aparecem abaixo do núcleo integrado em "Configurações do sistema". Coloque-os em "Configurações de jogo" → "Avançado" → "Pasta BIOS" (padrão: `bios` ao lado do aplicativo).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e outros precisam de arquivos BIOS. Os nomes dos arquivos, e se cada um foi encontrado, aparecem abaixo do núcleo integrado em "Configurações do sistema". Coloque-os, com esses nomes, diretamente em "Configurações de jogo" → "Avançado" → "Pasta BIOS" (padrão: `bios` ao lado do aplicativo; é criada ao iniciar o app e abre em "Abrir pasta BIOS" nas "Configurações do sistema"). Arquivos que um núcleo procura numa subpasta (como `Mupen64plus`) são copiados para lá pelo app ao iniciar, então uma única pasta basta.
 
 # Iniciar um jogo
 ## Como iniciar
@@ -90,7 +104,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 - Use o menu para os outros atalhos, como save states. O controle continua funcionando como joystick.
 - No Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh e MS-DOS, clique na tela do jogo para usar o mouse no jogo. Abra o menu com F12 ou mude para outra janela para liberá-lo.
 - Para jogos com dois ou mais discos, crie um arquivo `.m3u` com um nome de arquivo de disco por linha e abra-o; "Trocar disco" no menu troca o disco.
-- Coloque os arquivos de BIOS (ROM) na pasta BIOS, ou na pasta do núcleo dentro dela, conforme indicado nas configurações do sistema.
+- Coloque os arquivos de BIOS (ROM) diretamente na pasta BIOS, com os nomes mostrados nas configurações do sistema. Não são necessárias subpastas.
 # Menu do jogo
 `F1` (ou o botão Guide do controle) abre o menu e pausa o jogo. Use `↑` `↓` para escolher, `Enter` (A) para confirmar e `Esc` (B) para fechar.
 
@@ -153,6 +167,10 @@ Na aba "Jogar", selecione um jogo e espere um pouco: imagens do jogo começam a 
 | Som / controles | Nenhum (os jogos salvos não são alterados) |
 
 Altere esses valores, ou desative a prévia, em "Configurações" → "Prévia automática".
+
+## Capa, tela de título e de jogo
+Os botões abaixo da TV escolhem o que ela mostra: "Prévia", "Capa", "Título" ou "Jogo". Sua escolha é mantida ao trocar de sistema ou reiniciar o app.
+As imagens vêm da coleção de miniaturas do libretro (libretro-thumbnails, a mesma usada pelo RetroArch) e são procuradas pelo CRC da ROM. O app se conecta à internet na primeira vez que mostra uma imagem (a primeira vez de cada sistema demora um pouco mais) e salva as imagens em `thumbnails` na pasta de configurações. Jogos que não estão na coleção mostram "Nenhuma imagem encontrada".
 
 ## Capturas
 - Durante uma prévia, "Salvar esta tela" no canto inferior direito salva aquele instante como captura

@@ -48,7 +48,7 @@ public sealed partial class Loc
         ["PreviewLoading"] = "Préparation de l'aperçu…",
         ["PreviewFailed"] = "Impossible d'afficher l'aperçu de ce jeu",
         ["BiosMissing"] = "Aperçu impossible : BIOS ({0}) introuvable",
-        ["BiosMissingLaunch"] = "Ce jeu nécessite le BIOS ({0}).\nPlacez un BIOS extrait de votre propre console dans ce dossier :\n{1}",
+        ["BiosMissingLaunch"] = "Ce jeu nécessite le BIOS ({0}).\nPlacez un BIOS extrait de votre propre console directement dans ce dossier (le dossier BIOS), sans le renommer. Aucun sous-dossier n'est nécessaire :\n{1}",
         ["PreviewSection"] = "Aperçu automatique",
         ["PreviewEnabled"] = "Lire des images du jeu en haut à droite quand un jeu est sélectionné",
         ["PreviewSpeed"] = "Vitesse de lecture",

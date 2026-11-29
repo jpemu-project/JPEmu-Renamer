@@ -32,8 +32,22 @@ Wybierz system po lewej i otwórz „Ustawienia systemu” w prawym górnym rogu
 | Wbudowany rdzeń | Rdzeń dla tego systemu. Pobierz go przyciskiem „Pobierz” / „Aktualizuj” |
 | Emulator / argumenty | Używane przy grze w zewnętrznym emulatorze |
 
+## Gry RPG Maker 2000 / 2003
+Umieść folder każdej gry (ten z `RPG_RT.ldb`) w folderze z ROM-ami i włącz „Ustawienia” → „Odczytuj też podfoldery”. Lista pokazuje nazwy folderów. Gry spakowane do ZIP też działają.
+W grach korzystających z RTP (pakietu uruchomieniowego) umieść jego zawartość w `rtp\2000` lub `rtp\2003` w folderze BIOS. `RPG_RT.ldb` nigdy nie jest przemianowywany ani przenoszony jako plik spoza DAT.
+
+## MSX2+ i MSX turbo R
+Używają rdzenia openMSX. MSX2+ działa z darmowym C-BIOS, więc BIOS nie jest potrzebny. Dla turbo R umieść prawdziwe ROM-y systemowe (FS-A1GT) w `openmsx\share\systemroms` w folderze BIOS (dowolne nazwy plików). Bez nich uruchomi się MSX2+ z C-BIOS.
+
+## Połączenie z internetem (DS, Dreamcast, PSP)
+Włącz „Połącz z internetem (gra online)” w „Ustawieniach systemu”, aby korzystać ze starych funkcji online przez serwery prowadzone przez społeczność.
+- Nintendo DS: łączy z serwerem zastępującym Nintendo Wi-Fi Connection. Używa rdzenia melonDS DS.
+- Dreamcast: używa DCNet, usługi internetowej dla Dreamcasta.
+- PSP: tryb ad hoc działa przez serwer online (socom.cc). Inni gracze potrzebują tego samego ustawienia.
+Działanie zależy od gry i serwera. Twój adres IP trafia do innych graczy i serwera. Gdy Zapora Windows zapyta, wybierz „Zezwól”.
+
 ## Systemy wymagające BIOS-u
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo i inne wymagają plików BIOS. Nazwy plików są podane pod wbudowanym rdzeniem w „Ustawieniach systemu”. Umieść je w „Ustawienia gry” → „Zaawansowane” → „Folder BIOS” (domyślnie `bios` obok aplikacji).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo i inne wymagają plików BIOS. Nazwy plików – i to, czy każdy został znaleziony – są podane pod wbudowanym rdzeniem w „Ustawieniach systemu”. Umieść je pod tymi nazwami bezpośrednio w „Ustawienia gry” → „Zaawansowane” → „Folder BIOS” (domyślnie `bios` obok aplikacji; jest tworzony przy starcie i otwiera się przyciskiem „Otwórz folder BIOS” w „Ustawieniach systemu”). Pliki, których rdzeń szuka w podfolderze (np. `Mupen64plus`), aplikacja kopiuje tam przy uruchomieniu, więc wszystko mieści się w jednym folderze.
 
 # Uruchamianie gier
 ## Jak uruchomić
@@ -90,7 +104,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 - Inne skróty, np. stany gry, są dostępne w menu. Pad nadal działa jako joystick.
 - W Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh i MS-DOS kliknij ekran gry, aby używać myszy w grze. Otwórz menu klawiszem F12 lub przełącz się na inne okno, aby ją zwolnić.
 - Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
-- Umieść pliki BIOS (ROM) w folderze BIOS lub w folderze rdzenia wewnątrz niego, zgodnie z ustawieniami systemu.
+- Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
 # Menu w grze
 `F1` (lub przycisk Guide) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.
 
@@ -153,6 +167,10 @@ Na karcie „Graj” wybierz grę i chwilę poczekaj – w prawym górnym rogu z
 | Dźwięk / sterowanie | Brak (zapisy gry nie są zmieniane) |
 
 Te wartości zmienisz – albo wyłączysz podgląd – w „Ustawienia” → „Automatyczny podgląd”.
+
+## Okładka, ekran tytułowy i z gry
+Przyciski pod telewizorem wybierają, co pokazuje: „Podgląd”, „Okładka”, „Tytuł” lub „Rozgrywka”. Wybór zostaje po zmianie systemu i ponownym uruchomieniu aplikacji.
+Obrazy pochodzą z kolekcji miniatur libretro (libretro-thumbnails, tej samej, której używa RetroArch) i są wyszukiwane po CRC ROM-u. Aplikacja łączy się z internetem przy pierwszym wyświetleniu obrazu (pierwszy raz dla systemu trwa trochę dłużej) i zapisuje obrazy w `thumbnails` w folderze ustawień. Gry spoza kolekcji pokazują „Nie znaleziono obrazu”.
 
 ## Zrzuty
 - Podczas podglądu przycisk „Zapisz ten ekran” w prawym dolnym rogu zapisuje ten moment jako zrzut

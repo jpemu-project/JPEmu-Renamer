@@ -32,8 +32,22 @@ Wähle links ein System und öffne oben rechts die „Systemeinstellungen“. Mi
 | Integrierter Core | Core für dieses System. Mit „Herunterladen“ / „Aktualisieren“ holen |
 | Emulator / Argumente | Für das Spielen mit einem externen Emulator |
 
+## Spiele für RPG Maker 2000 / 2003
+Lege den Ordner jedes Spiels (den mit `RPG_RT.ldb`) in einen ROM-Ordner und schalte „Einstellungen“ → „Auch Unterordner lesen“ ein. Die Liste zeigt die Ordnernamen. Gezippte Spiele gehen auch.
+Für Spiele, die das RTP (Laufzeitpaket) nutzen, lege dessen Inhalt in `rtp\2000` oder `rtp\2003` im BIOS-Ordner. `RPG_RT.ldb` wird nie umbenannt oder als Datei, die nicht im DAT steht, verschoben.
+
+## MSX2+ und MSX turbo R
+Diese Systeme nutzen den Core openMSX. MSX2+ läuft mit dem freien C-BIOS, ein BIOS ist also nicht nötig. Für turbo R lege die echten System-ROMs (FS-A1GT) in `openmsx\share\systemroms` im BIOS-Ordner (Dateinamen beliebig). Ohne sie startet stattdessen das C-BIOS-MSX2+.
+
+## Mit dem Internet verbinden (DS, Dreamcast, PSP)
+Schalte in den „Systemeinstellungen“ „Mit dem Internet verbinden (Online-Spiel)“ ein, um alte Online-Funktionen über von der Community betriebene Server zu nutzen.
+- Nintendo DS: verbindet mit einem Server, der die Nintendo Wi-Fi Connection ersetzt. Nutzt den Core melonDS DS.
+- Dreamcast: nutzt DCNet, einen Internetdienst für Dreamcast.
+- PSP: Ad-hoc-Spiel läuft über einen Online-Server (socom.cc). Mitspieler brauchen dieselbe Einstellung.
+Ob es klappt, hängt von Spiel und Server ab. Deine IP-Adresse wird Mitspielern und dem Server mitgeteilt. Wenn die Windows-Firewall fragt, wähle „Zulassen“.
+
 ## Systeme, die ein BIOS brauchen
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo und andere brauchen BIOS-Dateien. Die Dateinamen stehen unter dem integrierten Core in den „Systemeinstellungen“. Lege sie in „Spieleinstellungen“ → „Erweitert“ → „BIOS-Ordner“ ab (Standard: `bios` neben der App).
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo und andere brauchen BIOS-Dateien. Die Dateinamen – und ob jede Datei gefunden wurde – stehen unter dem integrierten Core in den „Systemeinstellungen“. Lege sie mit genau diesen Namen direkt in „Spieleinstellungen“ → „Erweitert“ → „BIOS-Ordner“ (Standard: `bios` neben der App; wird beim Start angelegt und lässt sich in den „Systemeinstellungen“ über „BIOS-Ordner öffnen“ öffnen). Dateien, die ein Core in einem Unterordner (z. B. `Mupen64plus`) sucht, kopiert die App beim Start dorthin, sodass ein Ordner für alles reicht.
 
 # Spiele starten
 ## So startest du
@@ -90,7 +104,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 - Andere Tastenkürzel wie Spielstände findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
 - Bei Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh und MS-DOS klickst du auf das Spielbild, um die Maus im Spiel zu verwenden. Mit F12 (Menü) oder beim Wechsel zu einem anderen Fenster wird sie freigegeben.
 - Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Diskette wechseln“ im Menü wechselst du die Diskette.
-- Lege BIOS-Dateien (ROM) wie in den Systemeinstellungen angegeben in den BIOS-Ordner oder in den Ordner des Cores darin.
+- Lege BIOS-Dateien (ROM) mit den in den Systemeinstellungen angezeigten Namen direkt in den BIOS-Ordner. Unterordner sind nicht nötig.
 # Spielmenü
 `F1` (oder die Guide-Taste) öffnet das Menü und pausiert das Spiel. Mit `↑` `↓` wählen, mit `Enter` (A) bestätigen, mit `Esc` (B) schließen.
 
@@ -153,6 +167,10 @@ Wähle auf dem Reiter „Spielen“ ein Spiel und warte kurz – oben rechts beg
 | Ton / Eingabe | Keine (Spielstände werden nicht verändert) |
 
 Diese Werte änderst du – oder schaltest die Vorschau aus – unter „Einstellungen“ → „Automatische Vorschau“.
+
+## Cover, Titel- und Spielbilder
+Die Tasten unter dem Fernseher legen fest, was er zeigt: „Vorschau“, „Cover“, „Titel“ oder „Spielszene“. Die Wahl bleibt erhalten, wenn du das System wechselst oder die App neu startest.
+Die Bilder stammen aus der libretro-Bildersammlung (libretro-thumbnails, dieselbe wie bei RetroArch) und werden über die CRC des ROMs gesucht. Beim ersten Anzeigen eines Bildes geht die App online (beim ersten Mal für ein System dauert es etwas länger) und speichert die Bilder in `thumbnails` im Einstellungsordner. Spiele, die nicht in der Sammlung sind, zeigen „Kein Bild gefunden“.
 
 ## Schnappschüsse
 - Während einer Vorschau speichert „Bild speichern“ unten rechts diesen Moment als Schnappschuss

@@ -48,7 +48,7 @@ public sealed partial class Loc
         ["PreviewLoading"] = "Preparando la vista previa…",
         ["PreviewFailed"] = "No se pudo mostrar la vista previa de este juego",
         ["BiosMissing"] = "No se puede previsualizar: no se encontró la BIOS ({0})",
-        ["BiosMissingLaunch"] = "Este juego necesita la BIOS ({0}).\nColoca una BIOS extraída de tu propia consola en esta carpeta:\n{1}",
+        ["BiosMissingLaunch"] = "Este juego necesita la BIOS ({0}).\nColoca una BIOS extraída de tu propia consola directamente en esta carpeta (la carpeta BIOS), con ese mismo nombre. No hacen falta subcarpetas:\n{1}",
         ["PreviewSection"] = "Vista previa automática",
         ["PreviewEnabled"] = "Reproducir imágenes del juego arriba a la derecha al seleccionar un juego",
         ["PreviewSpeed"] = "Velocidad de reproducción",
