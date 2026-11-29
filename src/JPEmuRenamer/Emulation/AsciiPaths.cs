@@ -110,8 +110,7 @@ public static class AsciiPaths
     /// </summary>
     public static string File(string src, string workDir, string name)
     {
-        if (IsAscii(src)) return src;
-        if (ShortPath(src) is string s && IsAscii(s)) return s;
+        // 短い名前（8.3）は使わない：コアが ROM の名前でセーブを作るので、名前はいつも name（game_CRC）にそろえる
         Directory.CreateDirectory(workDir);
         var dst = Path.Combine(workDir, name + SafeExt(Path.GetExtension(src)));
         LinkOrCopy(src, dst);
