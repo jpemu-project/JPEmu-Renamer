@@ -125,13 +125,13 @@ Les sauvegardes faites dans le jeu sont enregistrées automatiquement (environ t
 ## Sauvegardes d'état
 Enregistrent l'instant exact du jeu. `F2` sauvegarde, `F4` charge, `F6` / `F7` changent d'emplacement (10 emplacements, de 0 à 9, par défaut).
 
-## Emplacements
+## Dossiers
 | Type | Emplacement par défaut |
 | Sauvegardes | `saves\<système>` dans le dossier des paramètres |
 | Sauvegardes d'état | `states\<système>` dans le dossier des paramètres |
 | Captures d'écran | `screenshots\<système>` dans le dossier des paramètres |
 
-Le dossier des paramètres est `data` à côté de l'exe : vous pouvez emporter tout le dossier sur une clé USB (`%APPDATA%\JPEmuRenamer` seulement si le dossier de l'exe n'est pas accessible en écriture). Les emplacements se modifient dans « Paramètres de jeu ».
+Le dossier des paramètres est `data` à côté de l'exe : vous pouvez emporter tout le dossier sur une clé USB (`%APPDATA%\JPEmuRenamer` seulement si le dossier de l'exe n'est pas accessible en écriture). Les dossiers se modifient dans « Paramètres de jeu ».
 
 # Paramètres de jeu
 Ouvrez-les avec le bouton « Paramètres de jeu » de l'onglet Jouer, le clic droit sur un jeu, le menu en jeu ou les « Paramètres » de l'application.
@@ -264,7 +264,7 @@ Avec « Paramètres » → « Renommer aussi la ROM dans les fichiers ZIP » act
 | Fonction | Utilisation |
 | Possédés / Tous / Manquants | Filtre la liste. « Manquants » montre les jeux que vous n'avez pas encore |
 | Recherche | Tapez dans le champ de recherche pour filtrer par titre ou nom de fichier |
-| Recomparer | À utiliser après avoir ajouté ou retiré des ROM |
+| Réanalyser | À utiliser après avoir ajouté ou retiré des ROM |
 | Masquer les extensions | « Paramètres » → « Masquer les extensions dans la liste » |
 | Lire les sous-dossiers | « Paramètres » → « Lire aussi les sous-dossiers » |
 | Afficher seulement les noms du DAT | Pour l'arcade, où renommer les fichiers empêche les émulateurs de fonctionner. Activez-le dans « Paramètres du système » pour garder les noms de fichier et afficher les noms du DAT dans la liste |

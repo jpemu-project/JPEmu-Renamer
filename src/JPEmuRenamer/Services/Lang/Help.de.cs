@@ -101,7 +101,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 | Menü | `F12` (Guide-Taste am Gamepad) |
 | Vollbild umschalten | `F11` |
 
-- Andere Tastenkürzel wie Spielstände findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
+- Andere Tastenkürzel wie Speicherstände findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
 - Bei Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh und MS-DOS klickst du auf das Spielbild, um die Maus im Spiel zu verwenden. Mit F12 (Menü) oder beim Wechsel zu einem anderen Fenster wird sie freigegeben.
 - Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Diskette wechseln“ im Menü wechselst du die Diskette.
 - Lege BIOS-Dateien (ROM) mit den in den Systemeinstellungen angezeigten Namen direkt in den BIOS-Ordner. Unterordner sind nicht nötig.
@@ -131,7 +131,7 @@ Sichern genau den aktuellen Moment. `F2` sichert, `F4` lädt, `F6` / `F7` wechse
 | Speicherstände | `states\<System>` im Einstellungsordner |
 | Screenshots | `screenshots\<System>` im Einstellungsordner |
 
-Der Einstellungsordner ist `data` neben der exe, sodass Sie den ganzen Ordner auf einem USB-Stick mitnehmen können (`%APPDATA%\JPEmuRenamer` nur, wenn der Ordner der exe nicht beschreibbar ist). Die Orte lassen sich in den „Spieleinstellungen“ ändern.
+Der Einstellungsordner ist `data` neben der exe, sodass du den ganzen Ordner auf einem USB-Stick mitnehmen kannst (`%APPDATA%\JPEmuRenamer` nur, wenn der Ordner der exe nicht beschreibbar ist). Die Orte lassen sich in den „Spieleinstellungen“ ändern.
 
 # Spieleinstellungen
 Öffne sie über den Knopf „Spieleinstellungen“ auf dem Reiter Spielen, per Rechtsklick auf ein Spiel, über das Spielmenü oder über die „Einstellungen“ der App.

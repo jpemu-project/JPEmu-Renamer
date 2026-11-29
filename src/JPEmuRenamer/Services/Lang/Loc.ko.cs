@@ -420,7 +420,7 @@ public sealed partial class Loc
         ["WasapiShared"] = "WASAPI 공유",
         ["WasapiExclusive"] = "WASAPI 독점",
         ["Latency"] = "지연(버퍼)",
-        ["RateControl"] = "음성 싱크 보정",
+        ["RateControl"] = "오디오 싱크 보정",
         ["SecCore"] = "코어 전용",
         ["CoreOptionsFor"] = "{0}의 설정 항목입니다.",
         ["CoreOptionsUnknown"] = "이 코어로 게임을 한 번 실행하면 설정 항목이 여기에 표시됩니다.",

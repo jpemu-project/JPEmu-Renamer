@@ -137,7 +137,7 @@ Thư mục cài đặt là `data` cạnh tệp exe, nên bạn có thể mang c�
 Mở bằng nút "Cài đặt chơi" ở thẻ Chơi, nhấp chuột phải vào game, từ menu trong game hoặc từ "Cài đặt" của ứng dụng.
 
 ## Tất cả, hệ máy và game
-Cài đặt chồng lên nhau theo thứ tự "Tất cả → Hệ máy → Game". Chọn cấp muốn sửa ở phía trên. Cấp cao hơn có thể thay thế giá trị của cấp thấp hơn. Mục bị thay thế có dấu ●, và ↺ để hủy thay thế. Ví dụ: cửa sổ cho mọi thứ, toàn màn hình chỉ cho một game.
+Cài đặt chồng lên nhau theo thứ tự "Tất cả → Hệ máy → Game". Chọn cấp muốn sửa ở phía trên. Cấp cao hơn có thể ghi đè giá trị của cấp thấp hơn. Mục bị ghi đè có dấu ●, và ↺ để hủy ghi đè. Ví dụ: cửa sổ cho mọi thứ, toàn màn hình chỉ cho một game.
 
 ## Thẻ "Cơ bản"
 | Nhóm | Mô tả |

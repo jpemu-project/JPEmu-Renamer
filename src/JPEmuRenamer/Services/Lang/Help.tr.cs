@@ -218,7 +218,7 @@ Soldan sistemi seçin ve "Sistem ayarları"nda şunları ayarlayın.
 | DAT dosyası | DAT dosyası |
 | ROM klasörleri | ROM'ların bulunduğu klasörler (`;` ile ayırın) |
 | Uzantılar | Okunacak uzantılar (ör. `.nes;.zip`) |
-| Başlık işleme | iNES/FDS başlıklarının CRC32'ye dahil edilip edilmeyeceği (genellikle "Otomatik") |
+| Üst bilgi (header) işleme | iNES/FDS başlıklarının CRC32'ye dahil edilip edilmeyeceği (genellikle "Otomatik") |
 
 Okuma ve karşılaştırma otomatik başlar. İkinci seferden itibaren değişmeyen dosyalar atlandığı için hızlıdır.
 
@@ -234,7 +234,7 @@ Tabloyu görmek için üstteki "Yeniden adlandır" sekmesine geçin.
 
 ## Durumlar
 | Durum | Anlamı | Yeniden adlandırılır |
-| Doğru | CRC32 eşleşiyor, ad zaten doğru | Gerekmez |
+| Eşleşiyor | CRC32 eşleşiyor, ad zaten doğru | Gerekmez |
 | Adlandırılacak | CRC32 eşleşiyor ama ad farklı | Evet |
 | Yinelenen | Aynı başlık için zaten bir dosya var | Hayır |
 | DAT'ta yok | Bu CRC32 DAT'ta yok | Hayır |
@@ -271,7 +271,7 @@ Tabloyu görmek için üstteki "Yeniden adlandır" sekmesine geçin.
 
 # Sorun giderme
 | Sorun | Kontrol edilecekler |
-| Hiçbiri eşleşmiyor | DAT'ın doğru sisteme ait olduğunu kontrol edin. "Başlık işleme"yi "Başlıkla" veya "Başlıksız" yapmak yardımcı olabilir |
+| Hiçbiri eşleşmiyor | DAT'ın doğru sisteme ait olduğunu kontrol edin. "Üst bilgi (header) işleme" ayarını "Üst bilgi dahil" veya "Üst bilgi hariç" yapmak yardımcı olabilir |
 | "DAT dosyası okunamadı" | OfflineList / No-Intro DAT'ı olduğundan emin olun |
 | "Yinelenen" | Aynı başlıktan iki veya daha fazla ROM'unuz var. Birini başka bir klasöre taşıyın |
 | "(zaten var)" ile atlandı | Yeni addaki dosya zaten var. Hangisini tutacağınıza karar verip elle düzenleyin |

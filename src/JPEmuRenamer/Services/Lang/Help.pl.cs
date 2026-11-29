@@ -102,7 +102,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 | Pełny ekran | `F11` |
 
 - Inne skróty, np. stany gry, są dostępne w menu. Pad nadal działa jako joystick.
-- W Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh i MS-DOS kliknij ekran gry, aby używać myszy w grze. Otwórz menu klawiszem F12 lub przełącz się na inne okno, aby ją zwolnić.
+- W systemach Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh i MS-DOS kliknij ekran gry, aby używać myszy w grze. Otwórz menu klawiszem F12 lub przełącz się na inne okno, aby ją zwolnić.
 - Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
 - Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
 # Menu w grze

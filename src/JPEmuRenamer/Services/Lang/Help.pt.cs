@@ -12,7 +12,7 @@ O JPEmu Renamer organiza as ROMs que você mesmo extraiu e permite jogá-las na 
 - No início não há sistemas. Use "+ Adicionar sistema" no canto inferior esquerdo para criar um com o nome que quiser (ex.: Famicom, NES)
 - Selecione-o e defina a pasta de ROMs em "Configurações do sistema"
 - Na aba "Jogar", escolha um jogo
-- Clique em "▶ Iniciar". Se o núcleo ainda não estiver instalado, você será perguntado se quer baixá-lo
+- Clique em "▶ Iniciar". Se o núcleo ainda não estiver instalado, o app perguntará se você quer baixá-lo
 - Pressione `Esc` para voltar ao iniciador
 
 > Use ROMs extraídas de software que você possui.

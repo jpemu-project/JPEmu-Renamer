@@ -87,7 +87,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 | Carica stato | `F4` | |
 | Slot − / + | `F6` / `F7` | |
 | Screenshot | `F12` | |
-| Schermo intero sì/no | `F11` o `Alt+Invio` | |
+| Attiva/disattiva schermo intero | `F11` o `Alt+Invio` | |
 | Pausa | `P` | |
 | Reset | `F10` | |
 | Esci | `Esc` | |
@@ -134,7 +134,7 @@ Salvano l'istante esatto del gioco. `F2` salva, `F4` carica, `F6` / `F7` cambian
 La cartella delle impostazioni è `data` accanto all'exe, così puoi portare l'intera cartella su una chiavetta USB (`%APPDATA%\JPEmuRenamer` solo se la cartella dell'exe non è scrivibile). I percorsi si cambiano in "Impostazioni di gioco".
 
 # Impostazioni di gioco
-Aprile dal pulsante "Impostazioni di gioco" della scheda Gioca, dal clic destro su un gioco, dal menu di gioco o dalle "Impostazioni" dell'app.
+Puoi aprirle dal pulsante "Impostazioni di gioco" della scheda Gioca, dal clic destro su un gioco, dal menu di gioco o dalle "Impostazioni" dell'app.
 
 ## Tutti, sistema e gioco
 Le impostazioni si sovrappongono nell'ordine "Tutti → Sistema → Gioco". Scegli in alto il livello da modificare. Un livello superiore può sostituire il valore di quello inferiore. Le voci sostituite mostrano ●, e ↺ annulla la sostituzione. Ad esempio: finestra per tutto, schermo intero per un solo gioco.
@@ -264,7 +264,7 @@ Con "Impostazioni" → "Rinomina anche la ROM nei file ZIP" attivo, la ROM dentr
 | Funzione | Come si usa |
 | Posseduti / Tutti / Mancanti | Filtra l'elenco. "Mancanti" mostra i giochi che non hai ancora |
 | Cerca | Scrivi nella casella di ricerca per filtrare per titolo o nome file |
-| Riconfronta | Da usare dopo aver aggiunto o rimosso ROM |
+| Ripeti scansione | Da usare dopo aver aggiunto o rimosso ROM |
 | Nascondi estensioni | "Impostazioni" → "Nascondi le estensioni nell'elenco" |
 | Leggi sottocartelle | "Impostazioni" → "Leggi anche le sottocartelle" |
 | Mostra solo i nomi del DAT | Per l'arcade, dove rinominare i file impedisce agli emulatori di funzionare. Attivalo in "Impostazioni sistema" per mantenere i nomi file e mostrare i nomi del DAT nell'elenco |
