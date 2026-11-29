@@ -47,7 +47,7 @@ Nyalakan "Sambungkan ke internet (main online)" di "Pengaturan sistem" untuk mem
 Bisa tidaknya tergantung game dan server. Alamat IP Anda diketahui pemain lain dan server. Jika Windows Firewall bertanya, pilih "Izinkan".
 
 ## Sistem yang butuh BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo, dan lainnya membutuhkan file BIOS. Nama file dan apakah file sudah ditemukan ditampilkan di bawah core bawaan pada "Pengaturan sistem". Taruh file itu dengan nama yang sama langsung di "Pengaturan permainan" → "Lanjutan" → "Folder BIOS" (bawaan: `bios` di samping aplikasi; dibuat saat aplikasi dimulai dan bisa dibuka dengan "Buka folder BIOS" di "Pengaturan sistem"). File yang dicari core di subfolder (seperti `Mupen64plus`) disalin aplikasi ke sana saat dijalankan, jadi semuanya cukup di satu folder.
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo, dan lainnya membutuhkan file BIOS. Nama file dan apakah file sudah ditemukan ditampilkan di bawah core bawaan pada "Pengaturan sistem". Taruh file itu dengan nama yang sama langsung di "Pengaturan permainan" → "Lanjutan" → "Folder BIOS" (bawaan: `bios` di samping aplikasi; dibuat saat aplikasi dimulai dan bisa dibuka dengan "Buka folder BIOS" di "Pengaturan sistem"). File yang dicari core di subfolder (seperti `Mupen64plus`) disalin aplikasi ke sana saat game dijalankan, jadi semuanya cukup di satu folder.
 
 # Menjalankan game
 ## Cara menjalankan

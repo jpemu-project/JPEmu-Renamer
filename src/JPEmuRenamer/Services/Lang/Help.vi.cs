@@ -47,7 +47,7 @@ Bật "Kết nối Internet (chơi trực tuyến)" trong "Cài đặt hệ máy
 Chơi được hay không tùy trò chơi và máy chủ. Địa chỉ IP của bạn được chia sẻ với người chơi khác và máy chủ. Nếu Tường lửa Windows hỏi, hãy chọn "Cho phép".
 
 ## Hệ máy cần BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo và một số hệ khác cần tệp BIOS. Tên tệp và việc đã có tệp hay chưa hiển thị bên dưới lõi tích hợp trong "Cài đặt hệ máy". Hãy đặt chúng, giữ nguyên tên, trực tiếp vào "Cài đặt chơi" → "Nâng cao" → "Thư mục BIOS" (mặc định: `bios` cạnh ứng dụng; được tạo khi ứng dụng khởi động và mở bằng "Mở thư mục BIOS" trong "Cài đặt hệ máy"). Tệp mà lõi tìm trong thư mục con (như `Mupen64plus`) sẽ được ứng dụng sao chép đến đó khi khởi động, nên chỉ cần một thư mục.
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo và một số hệ khác cần tệp BIOS. Tên tệp và việc đã có tệp hay chưa hiển thị bên dưới lõi tích hợp trong "Cài đặt hệ máy". Hãy đặt chúng, giữ nguyên tên, trực tiếp vào "Cài đặt chơi" → "Nâng cao" → "Thư mục BIOS" (mặc định: `bios` cạnh ứng dụng; được tạo khi ứng dụng khởi động và mở bằng "Mở thư mục BIOS" trong "Cài đặt hệ máy"). Tệp mà lõi tìm trong thư mục con (như `Mupen64plus`) sẽ được ứng dụng sao chép đến đó khi chạy game, nên chỉ cần một thư mục.
 
 # Chạy game
 ## Cách chạy

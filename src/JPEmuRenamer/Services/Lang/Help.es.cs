@@ -47,7 +47,7 @@ Activa "Conectar a internet (juego en línea)" en "Ajustes del sistema" para usa
 Que funcione depende del juego y del servidor. Tu dirección IP se comparte con los demás jugadores y el servidor. Si el Firewall de Windows pregunta, elige "Permitir".
 
 ## Sistemas que necesitan BIOS
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo y otros necesitan archivos BIOS. Los nombres de archivo, y si se encontró cada uno, aparecen bajo el núcleo integrado en "Ajustes del sistema". Colócalos, con esos nombres, directamente en "Ajustes de juego" → "Avanzado" → "Carpeta BIOS" (por defecto: `bios` junto a la aplicación; se crea al iniciar la app y se abre con "Abrir carpeta BIOS" en "Ajustes del sistema"). Los archivos que un núcleo busca en una subcarpeta (como `Mupen64plus`) los copia la app allí al iniciar, así que basta con una carpeta.
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo y otros necesitan archivos BIOS. Bajo el núcleo integrado, en "Ajustes del sistema", aparecen los nombres de archivo y si se ha encontrado cada uno. Colócalos, con esos nombres, directamente en "Ajustes de juego" → "Avanzado" → "Carpeta BIOS" (por defecto: `bios` junto a la aplicación; se crea al iniciar la app y se abre con "Abrir carpeta BIOS" en "Ajustes del sistema"). Los archivos que un núcleo busca en una subcarpeta (como `Mupen64plus`) los copia la app allí al iniciar, así que basta con una carpeta.
 
 # Iniciar un juego
 ## Cómo iniciar

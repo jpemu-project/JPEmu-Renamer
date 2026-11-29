@@ -47,7 +47,7 @@ Activez « Se connecter à internet (jeu en ligne) » dans « Paramètres du sys
 Le fonctionnement dépend du jeu et du serveur. Votre adresse IP est communiquée aux autres joueurs et au serveur. Si le pare-feu Windows le demande, choisissez « Autoriser ».
 
 ## Systèmes nécessitant un BIOS
-Le Famicom Disk System, le Mega-CD, la PC Engine CD-ROM², la Saturn, la Neo Geo et d'autres nécessitent des fichiers BIOS. Leurs noms, et si chacun a été trouvé, sont indiqués sous le cœur intégré dans « Paramètres du système ». Placez-les directement, sans les renommer, dans « Paramètres de jeu » → « Avancé » → « Dossier BIOS » (par défaut : `bios` à côté de l'application ; il est créé au démarrage et s'ouvre avec « Ouvrir le dossier BIOS » dans « Paramètres du système »). Les fichiers qu'un cœur cherche dans un sous-dossier (comme `Mupen64plus`) y sont copiés par l'application au lancement : un seul dossier suffit.
+Le Famicom Disk System, le Mega-CD, la PC Engine CD-ROM², la Saturn, la Neo Geo et d'autres nécessitent des fichiers BIOS. Leurs noms, ainsi que la présence ou non de chacun, sont indiqués sous le cœur intégré dans « Paramètres du système ». Placez-les directement, sans les renommer, dans « Paramètres de jeu » → « Avancé » → « Dossier BIOS » (par défaut : `bios` à côté de l'application ; il est créé au démarrage et s'ouvre avec « Ouvrir le dossier BIOS » dans « Paramètres du système »). Les fichiers qu'un cœur cherche dans un sous-dossier (comme `Mupen64plus`) y sont copiés par l'application au lancement : un seul dossier suffit.
 
 # Lancer un jeu
 ## Comment lancer

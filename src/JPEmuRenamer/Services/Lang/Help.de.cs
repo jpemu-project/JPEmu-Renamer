@@ -41,7 +41,7 @@ Diese Systeme nutzen den Core openMSX. MSX2+ läuft mit dem freien C-BIOS, ein B
 
 ## Mit dem Internet verbinden (DS, Dreamcast, PSP)
 Schalte in den „Systemeinstellungen“ „Mit dem Internet verbinden (Online-Spiel)“ ein, um alte Online-Funktionen über von der Community betriebene Server zu nutzen.
-- Nintendo DS: verbindet mit einem Server, der die Nintendo Wi-Fi Connection ersetzt. Nutzt den Core melonDS DS.
+- Nintendo DS: verbindet sich mit einem Server, der die Nintendo Wi-Fi Connection ersetzt. Nutzt den Core melonDS DS.
 - Dreamcast: nutzt DCNet, einen Internetdienst für Dreamcast.
 - PSP: Ad-hoc-Spiel läuft über einen Online-Server (socom.cc). Mitspieler brauchen dieselbe Einstellung.
 Ob es klappt, hängt von Spiel und Server ab. Deine IP-Adresse wird Mitspielern und dem Server mitgeteilt. Wenn die Windows-Firewall fragt, wähle „Zulassen“.

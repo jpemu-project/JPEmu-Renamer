@@ -305,7 +305,7 @@ public sealed partial class Loc
         ["ThumbBatchDone"] = "Pobrane obrazy: {0}, już były: {1}, nie znaleziono: {2}.",
         ["ThumbBatchStopped"] = "Zatrzymano.",
         ["OnlineCheck"] = "Połącz z internetem (gra online)",
-        ["OnlineHowDs"] = "Łączy z serwerem społeczności zastępującym Nintendo Wi-Fi Connection. Używa rdzenia melonDS DS.",
+        ["OnlineHowDs"] = "Łączy się z serwerem społeczności zastępującym Nintendo Wi-Fi Connection. Używa rdzenia melonDS DS.",
         ["OnlineHowDc"] = "Używa DCNet, usługi internetowej dla Dreamcasta prowadzonej przez społeczność.",
         ["OnlineHowPsp"] = "Tryb ad hoc działa przez serwer online (socom.cc). Inni gracze potrzebują tego samego ustawienia.",
         ["OnlineNote"] = "Działanie zależy od gry i serwera. Twój adres IP trafia do innych graczy i serwera. Gdy Zapora Windows zapyta, wybierz „Zezwól”.",

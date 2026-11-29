@@ -41,13 +41,13 @@ Używają rdzenia openMSX. MSX2+ działa z darmowym C-BIOS, więc BIOS nie jest 
 
 ## Połączenie z internetem (DS, Dreamcast, PSP)
 Włącz „Połącz z internetem (gra online)” w „Ustawieniach systemu”, aby korzystać ze starych funkcji online przez serwery prowadzone przez społeczność.
-- Nintendo DS: łączy z serwerem zastępującym Nintendo Wi-Fi Connection. Używa rdzenia melonDS DS.
+- Nintendo DS: łączy się z serwerem zastępującym Nintendo Wi-Fi Connection. Używa rdzenia melonDS DS.
 - Dreamcast: używa DCNet, usługi internetowej dla Dreamcasta.
 - PSP: tryb ad hoc działa przez serwer online (socom.cc). Inni gracze potrzebują tego samego ustawienia.
 Działanie zależy od gry i serwera. Twój adres IP trafia do innych graczy i serwera. Gdy Zapora Windows zapyta, wybierz „Zezwól”.
 
 ## Systemy wymagające BIOS-u
-Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo i inne wymagają plików BIOS. Nazwy plików – i to, czy każdy został znaleziony – są podane pod wbudowanym rdzeniem w „Ustawieniach systemu”. Umieść je pod tymi nazwami bezpośrednio w „Ustawienia gry” → „Zaawansowane” → „Folder BIOS” (domyślnie `bios` obok aplikacji; jest tworzony przy starcie i otwiera się przyciskiem „Otwórz folder BIOS” w „Ustawieniach systemu”). Pliki, których rdzeń szuka w podfolderze (np. `Mupen64plus`), aplikacja kopiuje tam przy uruchomieniu, więc wszystko mieści się w jednym folderze.
+Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo i inne wymagają plików BIOS. Nazwy plików – i to, czy każdy został znaleziony – są podane pod wbudowanym rdzeniem w „Ustawieniach systemu”. Umieść je pod tymi nazwami bezpośrednio w „Ustawienia gry” → „Zaawansowane” → „Folder BIOS” (domyślnie `bios` obok aplikacji; jest tworzony przy starcie aplikacji i otwiera się przyciskiem „Otwórz folder BIOS” w „Ustawieniach systemu”). Pliki, których rdzeń szuka w podfolderze (np. `Mupen64plus`), aplikacja kopiuje tam przy uruchomieniu gry, więc wszystko mieści się w jednym folderze.
 
 # Uruchamianie gier
 ## Jak uruchomić

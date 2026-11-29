@@ -170,7 +170,7 @@ Bu değerleri değiştirmek veya önizlemeyi kapatmak için "Ayarlar" → "Otoma
 
 ## Kapak, başlık ve oyun içi görseller
 TV'nin altındaki düğmeler ne gösterileceğini seçer: "Önizleme", "Kapak", "Başlık" veya "Oyun içi". Seçiminiz sistemi değiştirdiğinizde veya uygulamayı yeniden başlattığınızda korunur.
-Görseller libretro küçük resim koleksiyonundan (libretro-thumbnails, RetroArch'ın kullandığıyla aynı) ROM'un CRC'siyle aranır. Uygulama bir görseli ilk gösterdiğinde internete bağlanır (bir sistem için ilk sefer biraz daha uzun sürer) ve görselleri ayarlar klasöründeki `thumbnails` içine kaydeder. Koleksiyonda olmayan oyunlarda "Görsel bulunamadı" gösterilir.
+Görseller libretro küçük resim koleksiyonundan (libretro-thumbnails, RetroArch'ın kullandığıyla aynı) alınır ve ROM'un CRC'sine göre aranır. Uygulama bir görseli ilk gösterdiğinde internete bağlanır (bir sistem için ilk sefer biraz daha uzun sürer) ve görselleri ayarlar klasöründeki `thumbnails` içine kaydeder. Koleksiyonda olmayan oyunlarda "Görsel bulunamadı" gösterilir.
 
 ## Anlık görüntüler
 - Önizleme sırasında sağ alttaki "Bu ekranı kaydet", o anı anlık görüntü olarak kaydeder
