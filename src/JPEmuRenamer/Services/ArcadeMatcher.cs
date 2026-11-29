@@ -19,6 +19,7 @@ public static class ArcadeMatcher
         ["CPS1"] = new(@"(^|/)(d_)?cps1\.cpp$", RegexOptions.IgnoreCase),
         ["CPS2"] = new(@"(^|/)(d_)?cps2(_custom)?\.cpp$", RegexOptions.IgnoreCase),
         ["CPS3"] = new(@"(^|/)(d_)?cps3\.cpp$", RegexOptions.IgnoreCase),
+        ["セガ ST-V"] = new(@"(^|/)stv\.cpp$", RegexOptions.IgnoreCase),
         ["ネオジオ"] = new(@"(^|/)(d_)?neogeo\.cpp$", RegexOptions.IgnoreCase),
     };
 

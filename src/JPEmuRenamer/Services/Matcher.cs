@@ -6,6 +6,10 @@ namespace JPEmuRenamer.Services;
 /// <summary>ROMのCRC32をDATと照合して一覧の行を作る</summary>
 public static class Matcher
 {
+    /// <summary>RPGツクールのゲームのデータ（ゲームのフォルダにある RPG_RT.ldb）か。名前を変えたり動かしたりすると遊べなくなる</summary>
+    public static bool IsRpgMakerData(string path) =>
+        string.Equals(System.IO.Path.GetFileName(path), "RPG_RT.ldb", StringComparison.OrdinalIgnoreCase);
+
     public static List<GameItem> Match(List<DatEntry> dat, List<RomFile> roms, SystemConfig sys)
     {
         // アーケード（ファイル名を変えない機種）は、ZIPの名前とDATのセット名で照合する
@@ -30,7 +34,11 @@ public static class Matcher
         {
             if (d == null)
             {
-                items.Add(new GameItem(MatchStatus.NotInDat, System.IO.Path.GetFileName(rom.Path), null, rom, ""));
+                // RPGツクールのゲームはフォルダごとに RPG_RT.ldb があるので、フォルダの名前を出す
+                var shown = IsRpgMakerData(rom.Path)
+                    ? System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(rom.Path)) ?? System.IO.Path.GetFileName(rom.Path)
+                    : System.IO.Path.GetFileName(rom.Path);
+                items.Add(new GameItem(MatchStatus.NotInDat, shown, null, rom, ""));
                 continue;
             }
 

@@ -285,6 +285,8 @@ public sealed partial class Loc
         ["BiosNoteTos"] = "bu makineye uygun TOS'u tos.img olarak adlandırın",
         ["BiosNoteArcadeBoard"] = "yalnızca o kartın oyunları için gerekir",
         ["BiosNotePs2"] = "bu klasörün içine koyun; dosya adı serbest",
+        ["BiosNoteTurboR"] = "MSX turbo R (FS-A1GT) sistem ROM'larını bu klasöre koyun; dosya adı serbest. Yoksa ücretsiz C-BIOS ile MSX2+ başlar",
+        ["BiosNoteRtp"] = "RTP (çalışma zamanı paketi). Yalnızca onu kullanan oyunlar için gerekir; içeriğini olduğu gibi koyun",
         ["BiosNoteIpl"] = "ad, uzantı (.n64 / .z64 / .v64 / .bin) ve bayt sırası fark etmez; uygulama tanıyıp düzeltir",
         ["BiosByContent"] = "({0} aynı içeriğe sahip; uygulama başlatırken bu adla kopyalar)",
         ["BiosLooksWrong"] = "(içerik bilinen hiçbir sürümle eşleşmiyor; yine de çalışabilir, çalışmazsa yeniden döküm alın)",

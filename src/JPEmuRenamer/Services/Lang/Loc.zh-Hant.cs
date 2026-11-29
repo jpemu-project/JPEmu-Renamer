@@ -286,6 +286,8 @@ public sealed partial class Loc
         ["BiosNoteTos"] = "請將適合此機型的 TOS 命名為 tos.img",
         ["BiosNoteArcadeBoard"] = "僅在遊玩該基板的遊戲時需要",
         ["BiosNotePs2"] = "請放入此資料夾內，檔名不限",
+        ["BiosNoteTurboR"] = "請將 MSX turbo R（FS-A1GT）的主機 ROM 放入此資料夾，檔名不限。沒有時會以免費 BIOS（C-BIOS）的 MSX2+ 啟動",
+        ["BiosNoteRtp"] = "RTP（執行階段套件）。只有使用它的遊戲才需要，請原樣放入其內容",
         ["BiosNoteIpl"] = "檔名、副檔名（.n64 / .z64 / .v64 / .bin）或位元組順序不同也可以，應用程式會依內容辨識並修正",
         ["BiosByContent"] = "（{0} 的內容相同，啟動時會以此名稱複製）",
         ["BiosLooksWrong"] = "（內容與所有已知版本都不同。其他版本也可能可用，若無法執行請重新提取）",

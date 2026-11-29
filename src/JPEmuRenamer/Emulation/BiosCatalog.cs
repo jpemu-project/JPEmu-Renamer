@@ -114,6 +114,10 @@ public static class BiosCatalog
         ["ハイパースキャン"] = new[] { F("spg290.bin"), F("hyperscan.bin") },
         ["Commander X16"] = new[] { F("x16/rom.bin") },
         ["TI-83"] = new[] { F("ti83se.rom", "ti83plus.rom", "ti83.rom") },
+        // turbo R は本物の本体ROMが要る（無いと C-BIOS の MSX2+ で起動する）。openMSX は中身で見分けるので名前は自由
+        ["MSX turboR"] = new[] { On("openmsx", Dir("openmsx/share/systemroms", "BiosNoteTurboR", anyFile: true)) },
+        ["セガ ST-V"] = new[] { F("kronos/stvbios.zip") },
+        ["RPGツクール 2000・2003"] = new[] { new Entry(null, new BiosFile("rtp/2000", false, Array.Empty<string>(), "BiosNoteRtp", Folder: true)), new Entry(null, new BiosFile("rtp/2003", false, Array.Empty<string>(), "BiosNoteRtp", Folder: true)) },
         ["TV-Computer"] = new[] { Opt("ep128emu/roms/tvc22_sys.rom"), Opt("ep128emu/roms/tvc22_ext.rom") },
         ["Galaksija"] = new[] { Opt("galaksija/ROM1.BIN"), Opt("galaksija/ROM2.BIN"), Opt("galaksija/CHRGEN.BIN") },
         ["プレイステーション2"] = new[] { On("pcsx2", Dir("pcsx2/bios", "BiosNotePs2", anyFile: true)) },

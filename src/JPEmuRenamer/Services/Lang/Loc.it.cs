@@ -284,6 +284,8 @@ public sealed partial class Loc
         ["BiosNoteTos"] = "rinomina in tos.img la versione TOS adatta a questa macchina",
         ["BiosNoteArcadeBoard"] = "serve solo per i giochi di quella scheda",
         ["BiosNotePs2"] = "mettilo in questa cartella; nome file libero",
+        ["BiosNoteTurboR"] = "Metti le ROM di sistema dell'MSX turbo R (FS-A1GT) in questa cartella; nomi file liberi. Senza, si avvia l'MSX2+ con il C-BIOS gratuito",
+        ["BiosNoteRtp"] = "RTP (pacchetto di runtime). Serve solo ai giochi che lo usano; metti il contenuto così com'è",
         ["BiosNoteIpl"] = "va bene qualsiasi nome, estensione (.n64 / .z64 / .v64 / .bin) e ordine dei byte; l'app lo riconosce e lo corregge",
         ["BiosByContent"] = "({0} ha lo stesso contenuto; l'app lo copia con questo nome all'avvio)",
         ["BiosLooksWrong"] = "(il contenuto non corrisponde a nessuna versione nota; potrebbe funzionare comunque, altrimenti estrailo di nuovo)",

@@ -50,6 +50,13 @@ JPEmu Renamer は、自分で吸い出したROMを管理し、そのまま遊べ
 | 内蔵コア | この機種で使うコア。「ダウンロード」「更新」で取得します |
 | 外部exe・引数 | 外部のエミュレーターで遊ぶときに指定します |
 
+## RPGツクール 2000・2003 のゲーム
+ゲームのフォルダ（`RPG_RT.ldb` があるフォルダ）を、ゲームごとに ROM フォルダの中へ置き、「設定」→「サブフォルダの中のROMも読み込む」をオンにしてください。一覧にはフォルダの名前が出ます。ゲームを ZIP に固めて置くこともできます。
+RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダの `rtp\2000` か `rtp\2003` に RTP の中身を入れてください。`RPG_RT.ldb` は、名前を変えたり、DATに無いファイルとして移動したりしません。
+
+## MSX2+・MSX turbo R
+コアは openMSX を使います。MSX2+ は、無料の BIOS（C-BIOS）で動くので、BIOS は要りません。turbo R は、本物の本体ROM（FS-A1GT）を BIOSフォルダの `openmsx\share\systemroms` に入れてください（ファイル名は自由）。無いと、C-BIOS の MSX2+ で起動します。
+
 ## インターネットにつなぐ（DS・ドリームキャスト・PSP）
 「機種の設定」の「インターネットにつなぐ（オンライン対応）」をオンにすると、有志が運営するサーバーを使って、昔のネット機能で遊べることがあります。
 - ニンテンドーDS：ニンテンドーWi-Fiコネクションの代わりのサーバーにつなぎます。コアは melonDS DS を使います。
@@ -316,6 +323,13 @@ Choose a system on the left and open "System settings" at the top right. Add sys
 | Default launch method | Built-in core or emulator exe |
 | Built-in core | Core used for this system. Get it with "Download" / "Update" |
 | Emulator exe / arguments | Used when playing with an external emulator |
+
+## RPG Maker 2000 / 2003 games
+Put each game's folder (the one with `RPG_RT.ldb`) inside a ROM folder and turn on "Settings" → "Scan subfolders". The list shows the folder names. Zipped games also work.
+For games that use the RTP (run-time package), put its contents in `rtp\2000` or `rtp\2003` in the BIOS folder. `RPG_RT.ldb` is never renamed or moved as a file that is not in the DAT.
+
+## MSX2+ and MSX turbo R
+These use the openMSX core. MSX2+ runs on the free C-BIOS, so no BIOS is needed. For turbo R, put the real system ROMs (FS-A1GT) in `openmsx\share\systemroms` in the BIOS folder (any file names). Without them, the C-BIOS MSX2+ starts instead.
 
 ## Connecting to the internet (DS, Dreamcast, PSP)
 Turn on "Connect to the internet (online play)" in "System settings" to use old online features through community-run servers.

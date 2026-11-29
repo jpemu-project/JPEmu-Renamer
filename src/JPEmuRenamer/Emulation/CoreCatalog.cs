@@ -70,6 +70,7 @@ public static class CoreCatalog
         new("potator", "Potator"),
         // パソコン系（キーボードをそのままゲームに送る）
         new("fmsx", "fMSX"),
+        new("openmsx", "openMSX"),
         new("bluemsx", "blueMSX"),
         new("quasi88", "QUASI88"),
         new("np2kai", "Neko Project II kai"),
@@ -112,6 +113,7 @@ public static class CoreCatalog
         new("hyperscanemu", "HyperScanEmu"),
         new("nuance", "Nuance", true),
         new("retro8", "Retro8"),
+        new("easyrpg", "EasyRPG Player"),
         new("ardens", "Ardens"),
         new("arduous", "Arduous"),
         new("jaxe", "JAXE"),
@@ -125,6 +127,7 @@ public static class CoreCatalog
         new("pcsx2", "LRPS2", true),
         new("play", "Play!", true),
         new("supermodel", "Supermodel", true),
+        new("kronos", "Kronos", true),
         new("numero", "Numero"),
         new("vice_xcbm5x0", "VICE xcbm5x0"),
         new("gametank", "GameTank"),
@@ -203,8 +206,11 @@ public static class CoreCatalog
         ["メガダック"] = (new[] { "sameduck" }, ""),
         ["スーパービジョン"] = (new[] { "potator" }, ""),
         // ---- パソコン系（キーボードで操作する。BIOSはコアごとのフォルダに置くものがある） ----
-        ["MSX"] = (new[] { "fmsx", "bluemsx" }, "MSX.ROM（fMSX） / Machines・Databases フォルダ（blueMSX）"),
-        ["MSX2"] = (new[] { "fmsx", "bluemsx" }, "MSX2.ROM / MSX2EXT.ROM（fMSX） / Machines・Databases フォルダ（blueMSX）"),
+        ["MSX"] = (new[] { "fmsx", "bluemsx", "openmsx" }, "MSX.ROM（fMSX） / Machines・Databases フォルダ（blueMSX）"),
+        // openMSX は、無料の BIOS（C-BIOS）で動き、本体の部品（share フォルダ）は初めて起動したときに自分で作る
+        ["MSX2+"] = (new[] { "openmsx" }, ""),
+        ["MSX turboR"] = (new[] { "openmsx" }, "openmsx\\share\\systemroms\\（FS-A1GT の本体ROM。ファイル名は自由）"),
+        ["MSX2"] = (new[] { "fmsx", "bluemsx", "openmsx" }, "MSX2.ROM / MSX2EXT.ROM（fMSX） / Machines・Databases フォルダ（blueMSX）"),
         ["PC-8801"] = (new[] { "quasi88" }, "quasi88\\N88.ROM / N88SUB.ROM / N88_0.ROM〜N88_3.ROM"),
         ["PC-9801"] = (new[] { "np2kai" }, "np2kai\\bios.rom / font.bmp / itf.rom / sound.rom"),
         ["X68000"] = (new[] { "px68k" }, "keropi\\iplrom.dat / cgrom.dat"),
@@ -256,6 +262,8 @@ public static class CoreCatalog
         ["ハイパースキャン"] = (new[] { "hyperscanemu" }, ""),
         ["NUON"] = (new[] { "nuance" }, ""),
         ["PICO-8"] = (new[] { "retro8" }, ""),
+        // RPGツクール 2000/2003 のゲーム（フォルダの RPG_RT.ldb か、ゲームを固めた ZIP）。RTP は、それを使うゲームだけ要る
+        ["RPGツクール 2000・2003"] = (new[] { "easyrpg" }, "rtp\\2000・rtp\\2003 フォルダ（RTP。それを使うゲームだけ）?"),
         ["Arduboy"] = (new[] { "ardens", "arduous" }, ""),
         ["CHIP-8"] = (new[] { "jaxe" }, ""),
         ["BBC Micro"] = (new[] { "b2" }, ""),
@@ -278,6 +286,8 @@ public static class CoreCatalog
         ["NAOMI 2"] = (new[] { "flycast" }, "dc\\naomi2.zip"),
         ["アトミスウェイブ"] = (new[] { "flycast" }, "dc\\awbios.zip"),
         ["Model 3"] = (new[] { "supermodel" }, ""),
+        // ST-V はサターンと同じ仕組み。Kronos は OpenGL 4.3 が要る
+        ["セガ ST-V"] = (new[] { "kronos" }, "kronos\\stvbios.zip"),
         // ---- 同じコアで、初期設定（SystemCoreOptions）を替えて動かす機種 ----
         ["ビデオパック+"] = (new[] { "o2em" }, "g7400.bin"),
         ["CDTV"] = (new[] { "puae" }, "kick34005.CDTV"),
@@ -322,7 +332,7 @@ public static class CoreCatalog
         (".mx1", "MSX"), (".mx2", "MSX2"), (".d98", "PC-9801"), (".fdi", "PC-9801"), (".hdi", "PC-9801"), (".dim", "X68000"), (".xdf", "X68000"),
         (".2d", "X1"), (".tzx", "ZX Spectrum"), (".z80", "ZX Spectrum"), (".d64", "コモドール64"), (".t64", "コモドール64"),
         (".adf", "Amiga"), (".cdt", "Amstrad CPC"),
-        (".ndd", "64DD"), (".atr", "Atari 800"), (".xex", "Atari 800"), (".xfd", "Atari 800"), (".sc", "SC-3000"),
+        (".ndd", "64DD"), (".ldb", "RPGツクール 2000・2003"), (".easyrpg", "RPGツクール 2000・2003"), (".atr", "Atari 800"), (".xex", "Atari 800"), (".xfd", "Atari 800"), (".sc", "SC-3000"),
         (".gdi", "ドリームキャスト"), (".cdi", "ドリームキャスト"), (".cso", "PSP"),
         (".msa", "Atari ST"), (".stx", "Atari ST"), (".d71", "コモドール128"), (".d81", "コモドール128"), (".t81", "ZX81"),
         (".sap", "Thomson MO/TO"), (".k7", "Thomson MO/TO"), (".uze", "Uzebox"), (".mgw", "ゲーム&ウオッチ"), (".vms", "ビジュアルメモリ"),
@@ -436,6 +446,11 @@ public static class CoreCatalog
         ["Atari STE"] = ("hatari", new() { ["hatari_machinetype"] = "ste" }),
         ["Atari TT"] = ("hatari", new() { ["hatari_machinetype"] = "tt" }),
         ["Atari Falcon"] = ("hatari", new() { ["hatari_machinetype"] = "falcon" }),
+        ["MSX"] = ("openmsx", new() { ["openmsx_machine"] = "C-BIOS_MSX1_JP" }),
+        ["MSX2"] = ("openmsx", new() { ["openmsx_machine"] = "C-BIOS_MSX2_JP" }),
+        ["MSX2+"] = ("openmsx", new() { ["openmsx_machine"] = "C-BIOS_MSX2+_JP" }),
+        ["MSX turboR"] = ("openmsx", new() { ["openmsx_machine"] = "Panasonic_FS-A1GT" }),
+        ["セガ ST-V"] = ("kronos", new() { ["kronos_stv_favorite_region"] = "JP" }),
         ["スーパーゲームボーイ"] = ("mgba", new() { ["mgba_gb_model"] = "Super Game Boy", ["mgba_sgb_borders"] = "ON" }),
     };
 

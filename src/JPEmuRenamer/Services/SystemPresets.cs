@@ -54,6 +54,7 @@ public static class SystemPresets
         new("NAOMI", "Sega NAOMI", ".zip;.7z", "arcade", "#B8C2D1", true),
         new("NAOMI 2", "Sega NAOMI 2", ".zip;.7z", "arcade", "#8B9CFF", true),
         new("Model 3", "Sega Model 3", ".zip", "arcade", "#7CC96A", true),
+        new("セガ ST-V", "Sega ST-V (Titan)", ".zip", "arcade", "#B8C2D1", true),
         // NEC・ハドソン
         new("PCエンジン", "PC Engine / TurboGrafx-16", ".pce;.zip", "cart", "#FF8A5B"),
         new("PCエンジン スーパーグラフィックス", "PC Engine SuperGrafx", ".sgx;.pce;.zip", "cart", "#B8C2D1"),
@@ -132,6 +133,8 @@ public static class SystemPresets
         // 日本のパソコン
         new("MSX", "MSX", ".rom;.mx1;.dsk;.cas;.m3u;.zip", "pc", "#5B9BFF"),
         new("MSX2", "MSX2", ".rom;.mx2;.dsk;.m3u;.zip", "pc", "#A78BFA"),
+        new("MSX2+", "MSX2+", ".rom;.mx2;.dsk;.cas;.m3u;.zip", "pc", "#E86AA8"),
+        new("MSX turboR", "MSX turbo R", ".rom;.mx2;.dsk;.m3u;.zip", "pc", "#D8343C"),
         new("スペクトラビデオ", "Spectravideo", ".cas;.rom;.dsk;.zip", "pc", "#F06B70"),
         new("PC-8801", "PC-8801", ".d88;.88d;.t88;.cmt;.m3u;.zip", "pc", "#7CC96A"),
         new("PC-9801", "PC-9801", ".d98;.98d;.fdi;.hdi;.hdm;.fdd;.nhd;.d88;.m3u;.zip", "pc", "#B8C2D1"),
@@ -164,6 +167,7 @@ public static class SystemPresets
         new("Commander X16", "Commander X16", ".prg;.img;.bas;.crt;.zip", "pc", "#8B9CFF"),
         // ゲームを作る仕組み
         new("PICO-8", "PICO-8", ".p8;.png", "pad", "#F06B70"),
+        new("RPGツクール 2000・2003", "RPG Maker 2000 and 2003", ".ldb;.zip;.lzh;.easyrpg", "pc", "#F5A524"),
         new("CHIP-8", "CHIP-8", ".ch8;.sc8;.xo8;.zip", "pc", "#7CC96A"),
         new("Z-Machine", "Z-Machine / Infocom", ".z1;.z3;.z5;.z8;.dat", "pc", "#E8D35C"),
         new("その他", "Other", ".zip", "pad", "#E8D35C"),
