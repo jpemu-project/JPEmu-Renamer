@@ -66,6 +66,7 @@ public partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(SelectedCountText));
             OnPropertyChanged(nameof(LaunchButtonText));
             OnPropertyChanged(nameof(SortButtonText));
+            OnPropertyChanged(nameof(StatusColumnWidth));
             _ = ReloadAsync();
         };
     }
@@ -95,6 +96,30 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private string filter;
+
+    /// <summary>
+    /// 遊ぶ画面の一覧の「状態」の列の幅。言語によって状態の言葉の長さが違うので、いちばん長い言葉が収まる幅にする（最低 88）
+    /// </summary>
+    public System.Windows.GridLength StatusColumnWidth
+    {
+        get
+        {
+            double widest = 0;
+            try
+            {
+                var face = new System.Windows.Media.Typeface("Yu Gothic UI");
+                foreach (var key in new[] { "StMatch", "StNameDiff", "StDuplicate", "StNotInDat", "StMissing" })
+                {
+                    var ft = new System.Windows.Media.FormattedText(Loc.T(key), System.Globalization.CultureInfo.CurrentUICulture,
+                        System.Windows.FlowDirection.LeftToRight, face, 12, System.Windows.Media.Brushes.Black, 1.0);
+                    widest = Math.Max(widest, ft.WidthIncludingTrailingWhitespace);
+                }
+            }
+            catch { }
+            // バッジの左右の余白（10 ずつ）と、列の間のすき間
+            return new System.Windows.GridLength(Math.Max(88, Math.Ceiling(widest + 28)));
+        }
+    }
 
     /// <summary>TV に出すもの（Preview / Boxart / Title / Snap）。設定への保存はプレビューの側で行う</summary>
     [ObservableProperty]

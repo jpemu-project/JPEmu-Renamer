@@ -406,7 +406,7 @@
                                         <ColumnDefinition Width="22" />
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="0.45*" MinWidth="130" MaxWidth="200" />
-                                        <ColumnDefinition Width="88" />
+                                        <ColumnDefinition Width="{Binding StatusColumnWidth}" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="1" Text="{Binding [ColTitle], Source={x:Static s:Loc.Instance}}" />
                                     <TextBlock Grid.Column="2" Text="{Binding [ColPublisher], Source={x:Static s:Loc.Instance}}" />
@@ -427,7 +427,7 @@
                                                 <ColumnDefinition Width="22" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="0.45*" MinWidth="130" MaxWidth="200" />
-                                                <ColumnDefinition Width="88" />
+                                                <ColumnDefinition Width="{Binding DataContext.StatusColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                             </Grid.ColumnDefinitions>
                                             <Border Style="{StaticResource StatusDot}" HorizontalAlignment="Left" />
                                             <!-- 発売地域の国旗（設定で消せる）とタイトル -->
