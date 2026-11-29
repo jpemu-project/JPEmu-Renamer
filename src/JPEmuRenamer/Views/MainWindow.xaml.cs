@@ -54,8 +54,10 @@ public partial class MainWindow : Window
                 preview.Select(vm.SelectedSystem?.Config, vm.SelectedItem, !vm.IsManageMode);
             if (e.PropertyName == nameof(MainViewModel.IsManageMode)) UpdateDetailWidth();
             if (e.PropertyName == nameof(MainViewModel.PreviewDisplay)) preview.SetDisplay(vm.PreviewDisplay);
+            if (e.PropertyName == nameof(MainViewModel.StatusColumnWidth)) UpdateRenameStatusWidth();
         };
         UpdateDetailWidth();
+        UpdateRenameStatusWidth();
         Activated += (_, _) => preview.SetActive(true);
         Deactivated += (_, _) => preview.SetActive(false);
 
@@ -72,6 +74,13 @@ public partial class MainWindow : Window
     private PlayWindow? playWindow;
     private HelpWindow? helpWindow;
     private readonly PreviewController preview;
+
+    /// <summary>
+    /// リネーム画面の表の「状態」の列も、遊ぶ画面と同じく、いちばん長い状態の言葉が収まる幅にする（最低 100）。
+    /// 表の列は画面の木の外にあってバインドが効かないので、ここで直接変える
+    /// </summary>
+    private void UpdateRenameStatusWidth() =>
+        RenameStatusColumn.Width = new System.Windows.Controls.DataGridLength(Math.Max(100, vm.StatusColumnWidth.Value + 12));
 
     /// <summary>
     /// 自動プレビューを止めてから処理する（同時に動かせるコアは1つで、コアの更新中はファイルも使えないため）

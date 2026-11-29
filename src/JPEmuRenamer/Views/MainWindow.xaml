@@ -467,7 +467,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Width="100" Header="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}">
+                            <DataGridTemplateColumn x:Name="RenameStatusColumn" Width="100" Header="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource StatusBadge}">
