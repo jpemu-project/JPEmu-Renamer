@@ -85,13 +85,16 @@ public static class DolphinCheats
         foreach (var sec in new[] { "ActionReplay_Enabled", "Gecko_Enabled" })
             Section(sec).RemoveAll(l => l.TrimStart().StartsWith("$" + Prefix));
 
+        var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
             var codeLines = CheatSupport.Lines(e.Code).Select(CheatSupport.DolphinLine).ToList();
             if (codeLines.Count == 0) continue;
             string kind = e.Format == CheatSupport.ActionReplay ? "ActionReplay" : "Gecko";
+            // 同じ名前が2つあると Dolphin で ON/OFF が混ざるので、2つ目からは番号を付ける
             var name = NameOf(e, i);
+            for (int n = 2; !used.Add(name); n++) name = NameOf(e, i) + " (" + n + ")";
             var body = Section(kind);
             body.Add("$" + name);
             body.AddRange(codeLines);

@@ -252,6 +252,7 @@ public class GameOverrides
     /// <summary>このゲームの改造コード（ユーザーが自分で入力したもの）</summary>
     public List<CheatEntry> Cheats { get; set; } = new();
 
+    [System.Text.Json.Serialization.JsonIgnore]
     public bool IsEmpty => Play.IsEmpty && Cheats.Count == 0;
 }
 
