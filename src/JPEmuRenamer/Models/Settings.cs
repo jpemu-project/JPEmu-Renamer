@@ -38,6 +38,12 @@ public class AppSettings
 
     /// <summary>BIOSなどを置くフォルダ（空ならデータフォルダの system）</summary>
     public string BiosDir { get; set; } = "";
+    /// <summary>
+    /// 持ち運びの基準フォルダ（exe のフォルダからの相対。例：..\..）。exe のフォルダを含むフォルダだけ。
+    /// この中にある ROM・BIOS などの場所は、exe のフォルダからの相対パスで保存する（USB メモリに丸ごとコピーしても使える）。
+    /// 空なら今までどおり（exe のフォルダの中だけ相対）
+    /// </summary>
+    public string PortableRoot { get; set; } = "";
     /// <summary>内蔵コアのプレイ設定（全体）</summary>
     public PlaySettings Play { get; set; } = new();
     /// <summary>自動プレビュー</summary>

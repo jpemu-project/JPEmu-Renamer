@@ -42,6 +42,7 @@ public partial class AppSettingsWindow : Window
         PreviewCheck.IsChecked = vm.Settings.Preview.Enabled;
         var p = vm.Settings.Preview;
         OwnShotFolderBox.Text = p.OwnShotFolder;
+        PortableRootBox.Text = Storage.PortableRootFull ?? "";
         PreferOwnShotCheck.IsChecked = p.PreferOwnShot;
         AddSlider(Loc.T("PreviewSpeed"), 1, 8, p.Speed, "{0}x", v => p.Speed = v);
         AddSlider(Loc.T("PreviewSkip"), 0, 30, p.SkipSeconds, Loc.T("SecondsFmt"), v => p.SkipSeconds = v);
@@ -132,6 +133,37 @@ public partial class AppSettingsWindow : Window
         vm.Settings.Preview.OwnShotFolder = "";
         OwnShotFolderBox.Text = "";
         vm.Save();
+    }
+
+    /// <summary>
+    /// 持ち運びの基準フォルダを選ぶ。exe のフォルダを含むフォルダだけ選べる。
+    /// 決めたら、設定と読み込みの記録などを、基準フォルダの中は exe からの相対パスの形で書き直す
+    /// </summary>
+    private void OnBrowsePortableRoot(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog
+        {
+            InitialDirectory = Storage.PortableRootFull ?? System.IO.Path.GetDirectoryName(Storage.AppDir) ?? Storage.AppDir
+        };
+        if (dlg.ShowDialog(this) != true) return;
+        var stored = Storage.PortableRootStoredForm(dlg.FolderName);
+        if (stored == null)
+        {
+            MessageBox.Show(this, Loc.F("PortableRootNotParent", Storage.AppDir), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        ApplyPortableRoot(stored);
+    }
+
+    private void OnClearPortableRoot(object sender, RoutedEventArgs e) => ApplyPortableRoot("");
+
+    private void ApplyPortableRoot(string stored)
+    {
+        vm.Settings.PortableRoot = stored;
+        Storage.SetPortableRoot(stored);
+        PortableRootBox.Text = Storage.PortableRootFull ?? "";
+        vm.Save();
+        Storage.ResaveForPortableRoot(vm.Settings);
     }
 
     private void OnPlaySettings(object sender, RoutedEventArgs e) => vm.OpenPlaySettingsCommand.Execute("Global");

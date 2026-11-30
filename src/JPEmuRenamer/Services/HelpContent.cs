@@ -150,6 +150,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 | スクリーンショット | 設定フォルダの `screenshots\機種名` |
 
 設定フォルダは、exeと同じフォルダの `data` です。フォルダごとUSBメモリなどに入れて持ち運べます（exeのフォルダに書き込めないときは `%APPDATA%\JPEmuRenamer`）。保存先は「プレイ設定」で変えられます。
+exeのフォルダの外にある ROM・DAT・BIOS も持ち運びたいときは、「設定」の「持ち運びの基準フォルダ」で、exeのフォルダを含む上のフォルダ（全部をまとめて入れているフォルダ）を選んでください。その中の場所は exe からの相対パスで保存されるので、USB メモリに丸ごとコピーしてもそのまま使え、読み込み済みの ROM も読み直しになりません。
 
 # プレイ設定
 「プレイ」タブの「プレイ設定」ボタン、タイトルの右クリック、プレイ中のメニュー、アプリの「設定」から開けます。
@@ -424,6 +425,7 @@ Save the exact moment of the game. `F2` saves, `F4` loads, `F6` / `F7` change th
 | Screenshots | `screenshots\<system>` in the settings folder |
 
 The settings folder is `data` next to the exe, so you can carry the whole folder on a USB drive (`%APPDATA%\JPEmuRenamer` is used only when the exe's folder is not writable). Locations can be changed in "Play settings".
+ROMs, DATs and BIOS kept outside the exe's folder can travel too: in "Settings", choose a "Portable base folder" that contains the exe's folder (for example the folder that holds everything). Locations inside it are then saved relative to the exe, so the whole folder still works after it is copied to a USB drive, and scanned ROMs are not read again.
 
 # Play settings
 Open them from the "Play settings" button on the Play tab, a title's right-click menu, the in-game menu or the app's "Settings".

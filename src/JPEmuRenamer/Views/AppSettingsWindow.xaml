@@ -74,6 +74,17 @@
         <CheckBox x:Name="ShowFlagsCheck" Margin="0,10,0,0" Checked="OnOptionChanged" Unchecked="OnOptionChanged"
                   Content="{Binding [ShowFlags], Source={x:Static s:Loc.Instance}}" />
 
+        <!-- 持ち運びの基準フォルダ（USB メモリに丸ごとコピーして使うとき） -->
+        <TextBlock Style="{StaticResource Label}" Margin="0,22,0,6" Text="{Binding [PortableRoot], Source={x:Static s:Loc.Instance}}" />
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4" MinHeight="34" Click="OnClearPortableRoot"
+                    Content="{Binding [ClearFolder], Source={x:Static s:Loc.Instance}}" />
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Padding="12,4" MinHeight="34" Click="OnBrowsePortableRoot"
+                    Content="{Binding [Browse], Source={x:Static s:Loc.Instance}}" />
+            <TextBox x:Name="PortableRootBox" IsReadOnly="True" />
+        </DockPanel>
+        <TextBlock Text="{Binding [PortableRootHint], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
+
         <TextBlock Style="{StaticResource Label}" Margin="0,22,0,6" Text="{Binding [PreviewSection], Source={x:Static s:Loc.Instance}}" />
         <CheckBox x:Name="PreviewCheck" Checked="OnOptionChanged" Unchecked="OnOptionChanged"
                   Content="{Binding [PreviewEnabled], Source={x:Static s:Loc.Instance}}" />

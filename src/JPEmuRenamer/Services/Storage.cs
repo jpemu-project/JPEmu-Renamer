@@ -80,7 +80,48 @@ public static class Storage
     private static readonly bool CanRemapDrive = AppDir.Length >= 2 && AppDir[1] == ':'
         && char.ToUpperInvariant(AppDir[0]) != char.ToUpperInvariant(Environment.SystemDirectory[0]);
 
-    /// <summary>保存用の形にする</summary>
+    /// <summary>持ち運びの基準フォルダ（絶対パス。決めていない・使えないなら null）</summary>
+    public static string? PortableRootFull { get; private set; }
+
+    /// <summary>
+    /// 持ち運びの基準フォルダを決める（設定の書き方のまま。空なら外す）。exe のフォルダを含むフォルダでなければ使わない。
+    /// 決めたフォルダの中は、exe のフォルダからの相対パス（..\ を含む）で保存する
+    /// </summary>
+    public static void SetPortableRoot(string? stored)
+    {
+        PortableRootFull = null;
+        if (string.IsNullOrWhiteSpace(stored)) return;
+        try
+        {
+            var full = System.IO.Path.TrimEndingDirectorySeparator(System.IO.Path.GetFullPath(FromInput(stored.Trim())));
+            if (IsInside(full, AppDir)) PortableRootFull = full;
+        }
+        catch { }
+    }
+
+    /// <summary>path が folder そのものか、その中にあるか</summary>
+    public static bool IsInside(string folder, string path)
+    {
+        try
+        {
+            var rel = System.IO.Path.GetRelativePath(folder, path);
+            return rel == "." || (!System.IO.Path.IsPathRooted(rel) && rel != ".." && !rel.StartsWith(@"..\", StringComparison.Ordinal));
+        }
+        catch { return false; }
+    }
+
+    /// <summary>基準フォルダとして書く形（exe のフォルダからの相対）。exe のフォルダを含まないフォルダなら null</summary>
+    public static string? PortableRootStoredForm(string folder)
+    {
+        try
+        {
+            var full = System.IO.Path.TrimEndingDirectorySeparator(System.IO.Path.GetFullPath(folder));
+            return IsInside(full, AppDir) ? System.IO.Path.GetRelativePath(AppDir, full) : null;
+        }
+        catch { return null; }
+    }
+
+    /// <summary>保存用の形にする（exe のフォルダの中と、持ち運びの基準フォルダの中は、exe のフォルダからの相対）</summary>
     public static string ToStoredPath(string path)
     {
         if (string.IsNullOrWhiteSpace(path) || !System.IO.Path.IsPathFullyQualified(path)) return path;
@@ -89,6 +130,7 @@ public static class Storage
             var rel = System.IO.Path.GetRelativePath(AppDir, path);
             if (rel == ".") return ".";
             if (!System.IO.Path.IsPathRooted(rel) && rel != ".." && !rel.StartsWith(@"..\", StringComparison.Ordinal)) return rel;
+            if (PortableRootFull != null && !System.IO.Path.IsPathRooted(rel) && IsInside(PortableRootFull, path)) return rel;
         }
         catch { }
         return path;
@@ -164,7 +206,11 @@ public static class Storage
         {
             // 読み込んだときから変わっていなければ、読み替える前の書き方で残す
             var original = loaded?.FirstOrDefault(x => x.resolved == p).stored;
-            return original != null && System.IO.Path.IsPathRooted(original) ? ToStoredPath(original) : ToStoredPath(p);
+            if (original == null) return ToStoredPath(p);
+            if (System.IO.Path.IsPathRooted(original)) return ToStoredPath(original);
+            // 相対で書いてあったものは、そのままの形で残す（..\ で始まるものは、基準フォルダの中に今もあるときだけ）
+            if (!original.StartsWith("..", StringComparison.Ordinal)) return original;
+            return System.IO.Path.IsPathRooted(ToStoredPath(p)) ? ToStoredPath(p) : original;
         }).ToList();
     }
 
@@ -327,6 +373,7 @@ public static class Storage
                 var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsPath), Json);
                 if (s != null)
                 {
+                    SetPortableRoot(s.PortableRoot);
                     MapPaths(s, MapLoaded);
                     return s;
                 }
@@ -405,6 +452,34 @@ public static class Storage
                 r.To = ToStoredPath(r.To);
             }
         }));
+    }
+
+    /// <summary>
+    /// 持ち運びの基準フォルダを変えたとき、読み込みの記録（キャッシュ）・リネームの記録・ゲームごとの設定を、新しい形で書き直す
+    /// （そうしないと、USB メモリに移したあとで読み込みのやり直しになる）
+    /// </summary>
+    public static void ResaveForPortableRoot(AppSettings settings)
+    {
+        foreach (var sys in settings.Systems)
+        {
+            try
+            {
+                var cache = LoadCache(sys.Id);
+                if (cache.Count > 0) SaveCache(sys.Id, cache.Values);
+            }
+            catch { }
+        }
+        try { var h = LoadHistory(); if (h.Count > 0) SaveHistory(h); } catch { }
+        try
+        {
+            if (Directory.Exists(GamesDir))
+                foreach (var f in Directory.GetFiles(GamesDir, "*.json"))
+                {
+                    var key = System.IO.Path.GetFileNameWithoutExtension(f);
+                    SaveGame(key, LoadGame(key));
+                }
+        }
+        catch { }
     }
 
     /// <summary>記録された「元の場所」と「いまの場所」を、現在の絶対パスにする</summary>
