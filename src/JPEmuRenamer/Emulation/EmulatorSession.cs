@@ -18,7 +18,8 @@ public record SessionRequest(
     string Title,
     PlaySettings Settings,
     string BiosDir,
-    PreviewOptions? Preview = null);
+    PreviewOptions? Preview = null,
+    IReadOnlyList<CheatEntry>? Cheats = null);
 
 /// <summary>
 /// 自動プレビュー（とスクショの一括作成）で動かすときの指定。音・入力・セーブは使わない。
@@ -40,6 +41,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private Thread? thread;
     private volatile bool running;
     private LibretroCore? core;
+    private List<CheatEntry> cheats = new();
     private AudioOutput? audio;
     private GlContext? gl;
     private RetroHwRenderCallback hwCallback;
@@ -240,6 +242,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         this.req = req;
         settings = req.Settings.Clone();
         RomBaseName = System.IO.Path.GetFileNameWithoutExtension(req.RomPath);
+        if (req.Preview == null && req.Cheats != null) cheats = req.Cheats.Select(Copy).ToList();
         ResolveDirectories();
     }
 
@@ -394,6 +397,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
         // 別の名前で渡すときは、コアが ROM の名前で作るセーブ（.sav・.dsv・メモリーカードなど）を、その名前に写しておく
         if (renamedContent && req.Preview == null) SyncCoreSaves(RomBaseName, ContentName, keepSource: true);
+        if (req.Preview == null) WriteDolphinCheats();
         byte[]? data = core.NeedFullpath ? null : File.ReadAllBytes(loadPath);
         if (!core.LoadGame(loadPath, data))
         {
@@ -429,8 +433,54 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             CreateAudio();
         }
         ApplyRuntimeSettings();
+        // 改造コードは、ゲームを読み込んだあとに渡す（エミュレーションのスレッド）
+        if (req.Preview == null) ApplyCheatsNow(false);
         return true;
     }
+
+    // ---------- 改造コード ----------
+
+    private static CheatEntry Copy(CheatEntry c) => new() { Enabled = c.Enabled, Name = c.Name, Format = c.Format, Code = c.Code };
+
+    private bool AnyCheatOn => cheats.Any(c => c.Enabled && CheatSupport.Lines(c.Code).Count > 0);
+
+    /// <summary>改造コードを変えたときに呼ぶ（遊んでいる最中でもその場で反映）</summary>
+    public void SetCheats(IEnumerable<CheatEntry> list)
+    {
+        var copy = list.Select(Copy).ToList();
+        Post(() =>
+        {
+            bool before = AnyCheatOn;
+            cheats = copy;
+            // PPSSPP などは、コアの設定を ON にしないと効かない
+            if (before != AnyCheatOn && CheatSupport.RequiredOption(req.CoreName, req.CoreName == "dolphin" ? "dolphin_cheats_enabled" : "ppsspp_cheats") != null)
+                optionsChanged = true;
+            WriteDolphinCheats();
+            ApplyCheatsNow(true);
+        });
+    }
+
+    private void ApplyCheatsNow(bool notify)
+    {
+        if (core == null || !CheatSupport.Supports(req.CoreName)) return;
+        var codes = cheats.Where(c => c.Enabled).SelectMany(c => CheatSupport.ForCore(req.CoreName, c)).ToList();
+        try { core.ApplyCheats(codes); }
+        catch (Exception ex) { Message?.Invoke(Loc.F("CheatApplyFailed", ex.Message)); return; }
+        if (notify || codes.Count > 0) Message?.Invoke(Loc.F("CheatApplied", cheats.Count(c => c.Enabled)));
+    }
+
+    /// <summary>Dolphin は、ゲームの INI に書いたコードしか ON にできないので、先に書いておく</summary>
+    private void WriteDolphinCheats()
+    {
+        if (!string.Equals(req.CoreName, "dolphin", StringComparison.OrdinalIgnoreCase)) return;
+        if (cheats.Count == 0 && !AnyDolphinIni()) return;
+        var id = DolphinCheats.GameId(req.RomPath);
+        if (id == null) return;
+        try { DolphinCheats.Write(System.IO.Path.Combine(coreSaveDir ?? SaveDir, "User"), id, cheats); }
+        catch { }
+    }
+
+    private bool AnyDolphinIni() => Directory.Exists(System.IO.Path.Combine(coreSaveDir ?? SaveDir, "User", "GameSettings"));
 
     private static readonly System.Text.Encoding ShiftJis = CreateShiftJis();
 
@@ -1114,6 +1164,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     /// <summary>プレイ設定で選んだ値。無ければ、機種ごとの初期値（ビデオパック+ なら G7400 など）</summary>
     public string? GetOptionValue(string key) =>
+        AnyCheatOn && CheatSupport.RequiredOption(req.CoreName, key) is string forced ? forced :
         settings.CoreOptions != null && settings.CoreOptions.TryGetValue(key, out var v) ? v
         : CoreCatalog.DefaultCoreOption(req.System, req.CoreName, key);
 

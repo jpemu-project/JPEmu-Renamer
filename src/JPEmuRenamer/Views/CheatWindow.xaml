@@ -1,0 +1,108 @@
+<Window x:Class="JPEmuRenamer.Views.CheatWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="clr-namespace:JPEmuRenamer.Services"
+        Width="760" Height="640" MinWidth="560" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True">
+    <Grid Margin="20,16,20,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock x:Name="CoreText" Foreground="{DynamicResource SubBrush}" TextWrapping="Wrap" />
+            <TextBlock x:Name="NoteText" Margin="0,4,0,0" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- 上：登録した改造コードの一覧 -->
+        <Border Grid.Row="1" Margin="0,12,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Margin="10,8,10,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="56" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="HeadUse" Foreground="{DynamicResource MutedBrush}" />
+                    <TextBlock x:Name="HeadName" Grid.Column="1" Foreground="{DynamicResource MutedBrush}" />
+                    <TextBlock x:Name="HeadCode" Grid.Column="2" Foreground="{DynamicResource MutedBrush}" />
+                    <TextBlock Grid.Column="3" Width="150" />
+                </Grid>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <Grid>
+                        <ItemsControl x:Name="CheatList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="10,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="56" />
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="3*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" Click="OnToggle" />
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Format}" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding CodePreview}" FontFamily="Consolas" VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" Margin="0,0,10,0" ToolTip="{Binding Code}" />
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="{Binding [CheatEdit], Source={x:Static s:Loc.Instance}}" MinWidth="70" Margin="0,0,6,0" Click="OnEdit" />
+                                                <Button Content="{Binding [CheatDelete], Source={x:Static s:Loc.Instance}}" MinWidth="70" Click="OnDelete" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="EmptyText" Margin="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- 下：追加・編集の欄 -->
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="LabelName" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <TextBox x:Name="NameBox" Grid.Column="1" />
+            <TextBlock x:Name="LabelFormat" Grid.Row="1" VerticalAlignment="Center" Margin="0,8,12,0" />
+            <ComboBox x:Name="FormatBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" HorizontalAlignment="Left" MinWidth="220"
+                      SelectionChanged="OnFormatPicked" />
+            <TextBlock x:Name="LabelCode" Grid.Row="2" VerticalAlignment="Top" Margin="0,12,12,0" />
+            <TextBox x:Name="CodeBox" Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" Height="92" AcceptsReturn="True" TextWrapping="NoWrap"
+                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" TextChanged="OnCodeChanged" />
+            <TextBlock x:Name="ExampleText" Grid.Row="3" Grid.Column="1" Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock x:Name="ErrorText" VerticalAlignment="Center" Foreground="{DynamicResource ErrFgBrush}" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelEditButton" MinWidth="90" Margin="0,0,10,0" Visibility="Collapsed" Click="OnCancelEdit" />
+                <Button x:Name="AddButton" Style="{StaticResource AccentButton}" MinWidth="110" Margin="0,0,10,0" Click="OnAdd" />
+                <Button x:Name="CloseButton" IsCancel="True" MinWidth="100" Click="OnCloseClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

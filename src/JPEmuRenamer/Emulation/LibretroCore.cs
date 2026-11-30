@@ -77,6 +77,8 @@ public sealed unsafe class LibretroCore : IDisposable
     private readonly delegate* unmanaged[Cdecl]<void> unloadGame;
     private readonly delegate* unmanaged[Cdecl]<uint, void*> getMemoryData;
     private readonly delegate* unmanaged[Cdecl]<uint, nuint> getMemorySize;
+    private readonly delegate* unmanaged[Cdecl]<void> cheatReset;
+    private readonly delegate* unmanaged[Cdecl]<uint, byte, byte*, void> cheatSet;
 
     public string CorePath { get; }
     public string LibraryName { get; private set; } = "";
@@ -115,6 +117,9 @@ public sealed unsafe class LibretroCore : IDisposable
             unloadGame = (delegate* unmanaged[Cdecl]<void>)Export("retro_unload_game");
             getMemoryData = (delegate* unmanaged[Cdecl]<uint, void*>)Export("retro_get_memory_data");
             getMemorySize = (delegate* unmanaged[Cdecl]<uint, nuint>)Export("retro_get_memory_size");
+            // 改造コード（無いコアがあっても読み込みは止めない）
+            if (NativeLibrary.TryGetExport(lib, "retro_cheat_reset", out var cr)) cheatReset = (delegate* unmanaged[Cdecl]<void>)cr;
+            if (NativeLibrary.TryGetExport(lib, "retro_cheat_set", out var cs)) cheatSet = (delegate* unmanaged[Cdecl]<uint, byte, byte*, void>)cs;
         }
         catch
         {
@@ -218,6 +223,18 @@ public sealed unsafe class LibretroCore : IDisposable
     }
     public void Run() => run();
     public void Reset() => reset();
+
+    /// <summary>改造コードを全部消してから、渡されたものだけを順に設定する（RetroArch と同じやり方）。エミュレーションのスレッドで呼ぶ</summary>
+    public void ApplyCheats(IReadOnlyList<string> codes)
+    {
+        if (cheatReset == null || cheatSet == null) return;
+        cheatReset();
+        for (int i = 0; i < codes.Count; i++)
+        {
+            var bytes = System.Text.Encoding.UTF8.GetBytes(codes[i] + "\0");
+            fixed (byte* p = bytes) cheatSet((uint)i, 1, p);
+        }
+    }
 
     public byte[]? SaveState()
     {

@@ -89,6 +89,8 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelection))]
+    [NotifyPropertyChangedFor(nameof(CheatMenuReason))]
+    [NotifyCanExecuteChangedFor(nameof(OpenCheatsCommand))]
     private GameItem? selectedItem;
 
     [ObservableProperty]
@@ -581,7 +583,7 @@ public partial class MainViewModel : ObservableObject
             return;
         }
         var request = new SessionRequest(coreName, item.Rom.Path, item.Rom.InnerName, sys, context.GameKey!, item.Title,
-            context.Resolve(), context.BiosDir);
+            context.Resolve(), context.BiosDir, Cheats: context.Game?.Cheats);
         if (OpenPlayWindow?.Invoke(context, request) == false)
             Info?.Invoke(Loc.T("AlreadyPlaying"));
     }
@@ -621,6 +623,37 @@ public partial class MainViewModel : ObservableObject
         var key = item?.Rom != null ? item.Rom.Crc.ToString("X8") : null;
         var context = new PlayContext(settings, scope == "Global" && sys == null ? null : sys, key, key != null ? item!.Title : null, Save);
         OpenPlaySettingsDialog?.Invoke(context, key != null ? "Game" : scope == "Global" ? "Global" : "System");
+    }
+
+    public Action<PlayContext, string>? OpenCheatsDialog { get; set; }
+
+    /// <summary>改造コードの画面を開けないときの理由（右クリックのメニューの説明に出す）。開けるなら空</summary>
+    public string CheatMenuReason
+    {
+        get
+        {
+            var sys = SelectedSystem?.Config;
+            if (sys == null || SelectedItem?.Rom == null) return Loc.T("CheatNeedRom");
+            if (UsesExternal(sys)) return Loc.T("CheatNeedCore");
+            var core = CoreCatalog.CoreNameFor(sys);
+            if (CheatSupport.Supports(core)) return "";
+            var text = Loc.F("CheatNoCore", CoreCatalog.Get(core)?.DisplayName ?? (core.Length > 0 ? core : "-"));
+            var others = CheatSupport.SupportedAlternatives(sys).Select(n => CoreCatalog.Get(n)?.DisplayName ?? n).ToList();
+            return others.Count > 0 ? text + " " + Loc.F("CheatOtherCores", string.Join(" / ", others)) : text;
+        }
+    }
+
+    private bool CanOpenCheats() => CheatMenuReason.Length == 0;
+
+    /// <summary>選んでいるゲームの改造コードの画面を開く</summary>
+    [RelayCommand(CanExecute = nameof(CanOpenCheats))]
+    private void OpenCheats()
+    {
+        var sys = SelectedSystem?.Config;
+        var item = SelectedItem;
+        if (sys == null || item?.Rom == null) return;
+        var context = new PlayContext(settings, sys, item.Rom.Crc.ToString("X8"), item.Title, Save);
+        OpenCheatsDialog?.Invoke(context, CoreCatalog.CoreNameFor(sys));
     }
 
     /// <summary>この機種の所有ROMのスナップショットを一括作成する</summary>

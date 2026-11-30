@@ -332,7 +332,7 @@ public static class Storage
     public static void SaveGame(string gameKey, GameOverrides game)
     {
         var p = System.IO.Path.Combine(GamesDir, gameKey + ".json");
-        if (game.Play.IsEmpty)
+        if (game.IsEmpty)
         {
             try { File.Delete(p); } catch { }
             return;

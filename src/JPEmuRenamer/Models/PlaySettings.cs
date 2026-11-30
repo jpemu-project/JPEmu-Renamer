@@ -249,4 +249,17 @@ public class InputProfile
 public class GameOverrides
 {
     public PlaySettings Play { get; set; } = new();
+    /// <summary>このゲームの改造コード（ユーザーが自分で入力したもの）</summary>
+    public List<CheatEntry> Cheats { get; set; } = new();
+
+    public bool IsEmpty => Play.IsEmpty && Cheats.Count == 0;
+}
+
+/// <summary>改造コード1つ。Code は1行に1つ（複数行のときはコアに "+" でつないで渡す）</summary>
+public class CheatEntry
+{
+    public bool Enabled { get; set; }
+    public string Name { get; set; } = "";
+    public string Format { get; set; } = "";
+    public string Code { get; set; } = "";
 }

@@ -1,0 +1,221 @@
+// JPEmu Renamer - SPDX-License-Identifier: GPL-3.0-or-later
+using System.Text.RegularExpressions;
+using JPEmuRenamer.Models;
+
+namespace JPEmuRenamer.Emulation;
+
+/// <summary>
+/// 改造コード（libretro の retro_cheat_set）に対応するコアと、使える形式の表。
+/// 2026-11 に各コアのソースで retro_cheat_set の中身を確かめた結果（JPEmu-notes の調査表）。
+/// 中身が空のコアは載せない（メニューを灰色にする）。
+/// </summary>
+public static class CheatSupport
+{
+    // 形式の名前（表示にもそのまま使う。製品名なので訳さない。Raw だけは訳す）
+    public const string GameGenie = "Game Genie";
+    public const string ProActionReplay = "Pro Action Replay";
+    public const string GameShark = "GameShark";
+    public const string ActionReplay = "Action Replay";
+    public const string CodeBreaker = "CodeBreaker";
+    public const string CWCheat = "CWCheat";
+    public const string Gecko = "Gecko";
+    public const string GoldFinger = "GoldFinger";
+    public const string Mcf = "blueMSX MCF";
+    public const string Pok = "POK";
+    public const string Raw = "Raw";
+
+    /// <param name="Formats">選べる形式（Raw は最後に必ず足す）</param>
+    /// <param name="SplitLines">true なら1行ずつ別のコードとして渡す（"+" でつないだ文字列を読めないコア）</param>
+    private sealed record Info(string[] Formats, bool SplitLines = false);
+
+    private static readonly Dictionary<string, Info> Cores = new(StringComparer.OrdinalIgnoreCase)
+    {
+        // 任天堂
+        ["mesen"] = new(new[] { GameGenie, ProActionReplay }),
+        ["fceumm"] = new(new[] { GameGenie, ProActionReplay }),
+        ["nestopia"] = new(new[] { GameGenie, ProActionReplay }),
+        ["snes9x"] = new(new[] { GameGenie, ProActionReplay, GoldFinger }),
+        ["bsnes"] = new(new[] { GameGenie, ProActionReplay }, SplitLines: true),
+        ["mesen-s"] = new(new[] { GameGenie, ProActionReplay }, SplitLines: true),
+        ["mupen64plus_next"] = new(new[] { GameShark }),
+        ["parallel_n64"] = new(new[] { GameShark }),
+        ["gambatte"] = new(new[] { GameGenie, GameShark }),
+        ["mgba"] = new(new[] { GameShark, ActionReplay, CodeBreaker, GameGenie }),
+        ["gpsp"] = new(new[] { GameShark, ProActionReplay, CodeBreaker }),
+        ["melonds"] = new(new[] { ActionReplay }),
+        ["desmume"] = new(new[] { ActionReplay }),
+        ["melondsds"] = new(new[] { ActionReplay }),
+        ["dolphin"] = new(new[] { Gecko, ActionReplay }),
+        // セガ
+        ["genesis_plus_gx"] = new(new[] { GameGenie, ProActionReplay }),
+        ["picodrive"] = new(new[] { GameGenie, ProActionReplay }),
+        ["mednafen_saturn"] = new(new[] { ProActionReplay }),
+        ["yabause"] = new(new[] { ActionReplay }, SplitLines: true),
+        ["kronos"] = new(new[] { ActionReplay }, SplitLines: true),
+        // NEC
+        ["mednafen_pce_fast"] = new(Array.Empty<string>()),
+        ["mednafen_supergrafx"] = new(Array.Empty<string>()),
+        // ソニー
+        ["pcsx_rearmed"] = new(new[] { GameShark, ProActionReplay }),
+        ["swanstation"] = new(new[] { GameShark }),
+        ["ppsspp"] = new(new[] { CWCheat }),
+        // その他
+        ["mednafen_wswan"] = new(Array.Empty<string>()),
+        ["virtualjaguar"] = new(new[] { ProActionReplay }),
+        ["bluemsx"] = new(new[] { Mcf }, SplitLines: true),
+        ["fuse"] = new(new[] { Pok }, SplitLines: true),
+    };
+
+    public static bool Supports(string coreName) => !string.IsNullOrEmpty(coreName) && Cores.ContainsKey(coreName);
+
+    /// <summary>そのコアで選べる形式（Raw を最後に含む）。非対応なら空</summary>
+    public static IReadOnlyList<string> FormatsFor(string coreName) =>
+        Cores.TryGetValue(coreName ?? "", out var i) ? i.Formats.Append(Raw).Distinct().ToList() : Array.Empty<string>();
+
+    /// <summary>同じ機種で、改造コードに対応しているほかのコア（非対応のときの案内に使う）</summary>
+    public static IReadOnlyList<string> SupportedAlternatives(SystemConfig sys) =>
+        CoreCatalog.CandidatesFor(sys).Select(c => c.Name).Where(Supports).ToList();
+
+    /// <summary>コアの設定を自動で ON にしないと効かないコア（改造コードが1つでも ON のときだけ上書きする）</summary>
+    public static string? RequiredOption(string coreName, string key) => (coreName.ToLowerInvariant(), key) switch
+    {
+        ("ppsspp", "ppsspp_cheats") => "enabled",
+        ("dolphin", "dolphin_cheats_enabled") => "enabled",
+        ("dolphin", "dolphin_cheats_import") => "enabled",
+        _ => null
+    };
+
+    // ---------- 入力されたコードの扱い ----------
+
+    /// <summary>入力欄の文字を、1行に1つのコードの並びにする（空行・前後の空白を除く）</summary>
+    public static List<string> Lines(string text) =>
+        (text ?? "").Replace("\r", "").Split('\n').Select(l => Regex.Replace(l.Trim(), @"\s+", " ")).Where(l => l.Length > 0).ToList();
+
+    /// <summary>コアに渡す文字列。ふつうは1つのコードの行を "+" でつなぐ（libretro の決まり）。読めないコアには1行ずつ渡す</summary>
+    public static IEnumerable<string> ForCore(string coreName, CheatEntry entry)
+    {
+        var lines = Lines(entry.Code);
+        if (lines.Count == 0) yield break;
+        // Dolphin は、ゲームの INI に書いたコードと文字が完全に同じものだけを ON にする
+        if (string.Equals(coreName, "dolphin", StringComparison.OrdinalIgnoreCase)) lines = lines.Select(DolphinLine).ToList();
+        if (Cores.TryGetValue(coreName, out var i) && i.SplitLines)
+            foreach (var l in lines) yield return l;
+        else
+            yield return string.Join("+", lines);
+    }
+
+    /// <summary>Dolphin の書き方（"XXXXXXXX YYYYYYYY" の大文字）にそろえる</summary>
+    public static string DolphinLine(string line)
+    {
+        var m = Regex.Match(line, @"^([0-9A-Fa-f]{8})[\s:]*([0-9A-Fa-f]{8})$");
+        return m.Success ? (m.Groups[1].Value + " " + m.Groups[2].Value).ToUpperInvariant() : line;
+    }
+
+    private const string GgNes = "APZLGITYEOXUKSVN";
+
+    /// <summary>コードの見た目から形式を当てる。そのコアに無い形式になったら Raw</summary>
+    public static string Detect(string coreName, string text)
+    {
+        var formats = FormatsFor(coreName);
+        var lines = Lines(text);
+        if (lines.Count == 0 || formats.Count == 0) return Raw;
+        var l = lines[0].ToUpperInvariant();
+        string guess = Guess(coreName.ToLowerInvariant(), l);
+        return formats.Contains(guess) ? guess : Raw;
+    }
+
+    private static string Guess(string core, string l)
+    {
+        bool Hex(string s) => s.Length > 0 && s.All(Uri.IsHexDigit);
+        var compact = l.Replace(" ", "").Replace("-", "").Replace(":", "");
+        switch (core)
+        {
+            case "mesen" or "fceumm" or "nestopia":
+                if ((compact.Length is 6 or 8) && compact.All(c => GgNes.Contains(c)) && !l.Contains(':')) return GameGenie;
+                if (compact.Length == 8 && Hex(compact) && !l.Contains(':')) return ProActionReplay;
+                return Raw;
+            case "snes9x" or "bsnes" or "mesen-s":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{4}-[0-9A-F]{4}$")) return GameGenie;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8}$")) return ProActionReplay;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{14}$")) return GoldFinger;
+                return Raw;
+            case "gambatte":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{3}-[0-9A-F]{3}(-[0-9A-F]{3})?$")) return GameGenie;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8}$")) return GameShark;
+                return Raw;
+            case "mgba" or "gpsp":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{3}-[0-9A-F]{3}(-[0-9A-F]{3})?$")) return GameGenie;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{4}$")) return CodeBreaker;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{8}$")) return GameShark;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8}$")) return GameShark;   // ゲームボーイの GameShark
+                return Raw;
+            case "mupen64plus_next" or "parallel_n64" or "pcsx_rearmed" or "swanstation":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{4}$")) return GameShark;
+                return Raw;
+            case "melonds" or "desmume" or "melondsds":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{8}$")) return ActionReplay;
+                return Raw;
+            case "dolphin":
+                if (Regex.IsMatch(l, @"^[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{5}$")) return ActionReplay;   // 暗号化された AR（そのままでは読めない）
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{8}$")) return Gecko;
+                return Raw;
+            case "genesis_plus_gx" or "picodrive":
+                // マスターシステム・ゲームギア・SG-1000：Game Genie は XXX-XXX、Action Replay は 00XX-XXXX
+                if (Regex.IsMatch(l, @"^[0-9A-F]{3}-[0-9A-F]{3}(-[0-9A-F]{3})?$")) return GameGenie;
+                if (Regex.IsMatch(l, @"^00[0-9A-F]{2}-[0-9A-F]{4}$")) return ProActionReplay;
+                if (Regex.IsMatch(l, @"^[0-9A-Z]{4}-[0-9A-Z]{4}$")) return GameGenie;
+                if (Regex.IsMatch(l, @"^[0-9A-F]{6}:[0-9A-F]{2,4}$")) return ProActionReplay;
+                return Raw;
+            case "mednafen_saturn":
+                if (Regex.IsMatch(l, @"^(14|16|18|34|36|38)[0-9A-F]{6} [0-9A-F]{4}$")) return ProActionReplay;
+                return Raw;
+            case "yabause" or "kronos":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{8} ?[0-9A-F]{4}$")) return ActionReplay;
+                return Raw;
+            case "ppsspp":
+                if (l.StartsWith("_L") || Regex.IsMatch(l, @"^0X[0-9A-F]{8} 0X[0-9A-F]{8}$")) return CWCheat;
+                return Raw;
+            case "virtualjaguar":
+                if (Regex.IsMatch(l, @"^[0-9A-F]{6} ?[0-9A-F]{4}$")) return ProActionReplay;
+                return Raw;
+            case "bluemsx":
+                if (Regex.IsMatch(l, @"^\d+,\d+,\d+")) return Mcf;
+                return Raw;
+            case "fuse":
+                if (Regex.IsMatch(l, @"^[MZ]\s")) return Pok;
+                return Raw;
+        }
+        return Raw;
+    }
+
+    /// <summary>形式ごとの書き方の例（入力欄の下に出す）</summary>
+    public static string Example(string coreName, string format) => (coreName.ToLowerInvariant(), format) switch
+    {
+        ("mesen" or "fceumm" or "nestopia", GameGenie) => "SXIOPO",
+        ("mesen" or "fceumm" or "nestopia", ProActionReplay) => "0075FF09",
+        ("mesen" or "fceumm" or "nestopia", Raw) => "0075:09",
+        (_, GameGenie) when coreName is "snes9x" or "bsnes" or "mesen-s" => "C2AB-6DA4",
+        (_, GameGenie) when coreName is "genesis_plus_gx" or "picodrive" => "AJBT-AA4L",
+        (_, GameGenie) => "00A-17B-C49",
+        ("genesis_plus_gx" or "picodrive", ProActionReplay) => "FFF4A3:0063",
+        ("snes9x" or "bsnes" or "mesen-s", ProActionReplay) => "7E0DBE05",
+        ("mednafen_saturn", ProActionReplay) => "16046C4E 0063",
+        ("virtualjaguar", ProActionReplay) => "003D00 00FF",
+        ("gpsp", ProActionReplay) => "XXXXXXXX YYYYYYYY",
+        (_, GameShark) when coreName is "gambatte" => "01FFC2D0",
+        (_, GameShark) when coreName is "mgba" or "gpsp" => "XXXXXXXX YYYYYYYY",
+        (_, GameShark) => "8009C6E4 03E7",
+        (_, CodeBreaker) => "XXXXXXXX YYYY",
+        (_, ActionReplay) when coreName is "yabause" or "kronos" => "1606B2E2 0063",
+        (_, ActionReplay) when coreName is "dolphin" => "XXXXXXXX YYYYYYYY",
+        (_, ActionReplay) => "0209F4C8 000003E7",
+        (_, Gecko) => "04XXXXXX YYYYYYYY",
+        (_, CWCheat) => "_L 0x2089F4C8 0x000003E7",
+        (_, GoldFinger) => "XXXXXXXXXXXXXX",
+        (_, Mcf) => "0,49152,99",
+        (_, Pok) => "M 0 32768 99 0",
+        ("mednafen_pce_fast" or "mednafen_supergrafx", Raw) => "1F0045:09",
+        ("mednafen_wswan", Raw) => "0A3C0:09",
+        _ => ""
+    };
+}

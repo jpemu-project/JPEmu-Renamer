@@ -150,6 +150,8 @@
             <Separator />
             <MenuItem Header="{Binding [MenuGameSettings], Source={x:Static s:Loc.Instance}}" Command="{Binding OpenPlaySettingsCommand}" CommandParameter="Game" />
             <MenuItem Header="{Binding [MenuSystemSettings], Source={x:Static s:Loc.Instance}}" Command="{Binding OpenPlaySettingsCommand}" CommandParameter="System" />
+            <MenuItem Header="{Binding [MenuCheats], Source={x:Static s:Loc.Instance}}" Command="{Binding OpenCheatsCommand}"
+                      ToolTip="{Binding CheatMenuReason}" ToolTipService.ShowOnDisabled="True" />
             <Separator />
             <MenuItem Header="{Binding [MenuSnapshotBatch], Source={x:Static s:Loc.Instance}}" Command="{Binding CreateSnapshotsCommand}" />
             <Separator />

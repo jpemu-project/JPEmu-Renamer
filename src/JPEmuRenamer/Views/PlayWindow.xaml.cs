@@ -51,6 +51,7 @@ public partial class PlayWindow : Window
         session.Hotkey += name => Dispatcher.BeginInvoke(() => OnHotkey(name));
         session.GeometryChanged += () => Dispatcher.BeginInvoke(UpdateLayoutSize);
         session.Stopped += () => Dispatcher.BeginInvoke(OnSessionStopped);
+        CheatWindow.CheatsChanged += OnCheatsChanged;
 
         osdTimer.Tick += (_, _) => { OsdBorder.Visibility = Visibility.Collapsed; osdTimer.Stop(); };
         navTimer.Tick += OnNavTick;
@@ -420,6 +421,8 @@ public partial class PlayWindow : Window
         MenuList.Items.Add(new MenuItem("Screenshot", Loc.T("MenuScreenshot")));
         MenuList.Items.Add(new MenuItem("Fullscreen", fullscreen ? Loc.T("MenuWindowed") : Loc.T("MenuFullscreen")));
         MenuList.Items.Add(new MenuItem("Settings", Loc.T("MenuSettings")));
+        if (CheatSupport.Supports(session.Request.CoreName) && context.GameKey != null)
+            MenuList.Items.Add(new MenuItem("Cheats", Loc.T("MenuCheats")));
         MenuList.Items.Add(new MenuItem("Reset", Loc.T("MenuReset")));
         MenuList.Items.Add(new MenuItem("Exit", Loc.T("MenuExit")));
         MenuList.SelectedIndex = Math.Min(keep, MenuList.Items.Count - 1);
@@ -474,6 +477,9 @@ public partial class PlayWindow : Window
             case "Settings":
                 OpenSettings();
                 break;
+            case "Cheats":
+                OpenCheats();
+                break;
             case "Reset":
                 session.RequestReset();
                 CloseMenu();
@@ -500,6 +506,28 @@ public partial class PlayWindow : Window
         navState.Clear();
         foreach (var k in new[] { "up", "down", "ok", "back" }) navState[k] = (true, DateTime.MaxValue);
         navTimer.Start();
+    }
+
+    /// <summary>改造コードの画面（ON/OFF を変えるとその場で効く）</summary>
+    private void OpenCheats()
+    {
+        navTimer.Stop();
+        bool wasFull = fullscreen;
+        if (wasFull) Topmost = false;
+        new CheatWindow(context, session.Request.CoreName) { Owner = this }.ShowDialog();
+        if (wasFull) Topmost = true;
+        navState.Clear();
+        foreach (var k in new[] { "up", "down", "ok", "back" }) navState[k] = (true, DateTime.MaxValue);
+        navTimer.Start();
+    }
+
+    /// <summary>どこかの改造コードの画面で、このゲームのコードが変わった</summary>
+    private void OnCheatsChanged(string gameKey, IReadOnlyList<CheatEntry> list)
+    {
+        if (gameKey != context.GameKey) return;
+        // あとで設定を保存したときに古い一覧で上書きしないよう、この画面が持っている分も入れ替える
+        if (context.Game != null && !ReferenceEquals(context.Game.Cheats, list)) context.Game.Cheats = list.ToList();
+        session.SetCheats(list);
     }
 
     /// <summary>設定画面で変えた内容をこの画面とセッションに反映する</summary>
@@ -577,5 +605,9 @@ public partial class PlayWindow : Window
         session.Stop();
     }
 
-    private void OnClosed(object? sender, EventArgs e) => session.Dispose();
+    private void OnClosed(object? sender, EventArgs e)
+    {
+        CheatWindow.CheatsChanged -= OnCheatsChanged;
+        session.Dispose();
+    }
 }

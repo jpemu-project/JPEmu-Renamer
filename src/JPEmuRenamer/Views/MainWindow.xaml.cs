@@ -38,6 +38,7 @@ public partial class MainWindow : Window
         });
         vm.OpenPlayWindow = OpenPlayWindow;
         vm.OpenPlaySettingsDialog = (ctx, scope) => WithoutPreview(() => new PlaySettingsWindow(ctx, scope) { Owner = this }.ShowDialog());
+        vm.OpenCheatsDialog = (ctx, core) => WithoutPreview(() => new CheatWindow(ctx, core) { Owner = (Window?)playWindow ?? this }.ShowDialog());
         vm.OpenSnapshotBatch = (sys, items) => WithoutPreview(() =>
             new SnapshotBatchWindow(vm.Settings, sys, items, vm.Save) { Owner = this }.ShowDialog());
 
