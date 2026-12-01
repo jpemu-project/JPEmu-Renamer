@@ -15,12 +15,35 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContentControl">
+                    <!-- 影の板は、半透明の地（ガラスなど）のテーマでは CardShadowOpacity を 0 にして消す（透けて重なるため）。
+                         ふちの線は中身の大きさを変えないよう、上に別の枠として重ねる -->
                     <Grid>
-                        <Border CornerRadius="22" Background="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowDark}" />
-                        <Border CornerRadius="22" Background="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowLight}" />
-                        <Border CornerRadius="22" Background="{DynamicResource BgBrush}" Padding="{TemplateBinding Padding}">
+                        <Border CornerRadius="22" Background="{DynamicResource CardBrush}" Effect="{DynamicResource SoftShadowDark}" Opacity="{DynamicResource CardShadowOpacity}" />
+                        <Border CornerRadius="22" Background="{DynamicResource CardBrush}" Effect="{DynamicResource SoftShadowLight}" Opacity="{DynamicResource CardShadowOpacity}" />
+                        <Border CornerRadius="22" Background="{DynamicResource CardBrush}" Padding="{TemplateBinding Padding}">
                             <ContentPresenter />
                         </Border>
+                        <Border CornerRadius="22" BorderBrush="{DynamicResource CardEdgeBrush}" BorderThickness="1" IsHitTestVisible="False" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- テレビ風プレビューの枠：カードと同じ形で、地と縁取りはテーマの Tv* の色 -->
+    <Style x:Key="TvCard" TargetType="ContentControl">
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border CornerRadius="22" Background="{DynamicResource TvBezelBrush}" Effect="{DynamicResource SoftShadowDark}" />
+                        <Border CornerRadius="22" Background="{DynamicResource TvBezelBrush}" Effect="{DynamicResource SoftShadowLight}" />
+                        <Border CornerRadius="22" Background="{DynamicResource TvBezelBrush}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <Border CornerRadius="22" BorderBrush="{DynamicResource TvBezelBorderBrush}" BorderThickness="2" IsHitTestVisible="False" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -30,7 +53,7 @@
     <!-- へこんだ面（一覧・入力欄の地・情報カード） -->
     <!-- 内側に影を描くので、地は平らな色にし、ふちの線も薄くする（影の色はテーマの SoftLo / SoftHi） -->
     <Style x:Key="SoftWell" TargetType="ui:SoftInsetBorder">
-        <Setter Property="Background" Value="{DynamicResource BgBrush}" />
+        <Setter Property="Background" Value="{DynamicResource WellBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SoftInsetEdgeBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="18" />
@@ -44,7 +67,7 @@
         <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="{DynamicResource ButtonBgBrush}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonEdgeBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="18,8" />
         <Setter Property="MinHeight" Value="38" />
@@ -55,12 +78,12 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="ShD" CornerRadius="20" Background="{TemplateBinding Background}" Effect="{DynamicResource SoftShadowDarkSmall}" />
-                        <Border x:Name="ShL" CornerRadius="20" Background="{TemplateBinding Background}" Effect="{DynamicResource SoftShadowLightSmall}" />
+                        <Border x:Name="ShD" CornerRadius="20" Background="{TemplateBinding Background}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" />
+                        <Border x:Name="ShL" CornerRadius="20" Background="{TemplateBinding Background}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" />
                         <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="20" Padding="{TemplateBinding Padding}">
-                            <!-- 幅が足りないときだけ文字を縮めて収める（広いときは等倍のまま） -->
-                            <Viewbox StretchDirection="DownOnly" Stretch="Uniform"
+                            <!-- 幅が足りないときだけ文字を縮めて収める（広いときは等倍のまま）。メタルでは文字を刻印風にする -->
+                            <Viewbox StretchDirection="DownOnly" Stretch="Uniform" Effect="{DynamicResource EngraveEffect}"
                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center">
                                 <ContentPresenter RecognizesAccessKey="True" />
                             </Viewbox>
@@ -90,19 +113,32 @@
         </Setter>
     </Style>
 
-    <!-- 起動・リネームなどの主なボタン：アクセントのグラデーションに、同じ色の光 -->
+    <!-- 起動・リネームなどの主なボタン：アクセントのグラデーションに、同じ色の光。
+         テーマによっては、上半分の白い反射（AccentGloss）・ふちの線（AccentEdge）・外側のもう一重の縁（AccentRing）を重ねる。
+         文字は反射の上に置き、AccentTextEffect で読みやすくする -->
     <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
         <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid>
+                    <Grid x:Name="Root">
+                        <Border CornerRadius="28" Margin="-4" Background="{DynamicResource AccentRingBrush}"
+                                BorderBrush="{DynamicResource AccentRingEdgeBrush}" BorderThickness="1" IsHitTestVisible="False" />
                         <Border x:Name="Glow" CornerRadius="24" Background="{TemplateBinding Background}" Effect="{DynamicResource AccentGlow}" />
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="24" Padding="{TemplateBinding Padding}">
-                            <Viewbox StretchDirection="DownOnly" Stretch="Uniform"
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="24" />
+                        <Grid IsHitTestVisible="False">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="45*" />
+                                <RowDefinition Height="55*" />
+                            </Grid.RowDefinitions>
+                            <Border CornerRadius="24,24,14,14" Margin="12,2,12,0" Background="{DynamicResource AccentGlossBrush}" />
+                        </Grid>
+                        <Border CornerRadius="24" BorderBrush="{DynamicResource AccentEdgeBrush}" BorderThickness="1" IsHitTestVisible="False" />
+                        <Border Padding="{TemplateBinding Padding}">
+                            <Viewbox StretchDirection="DownOnly" Stretch="Uniform" Effect="{DynamicResource AccentTextEffect}"
                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center">
                                 <ContentPresenter RecognizesAccessKey="True" />
                             </Viewbox>
@@ -116,7 +152,7 @@
                             <Setter TargetName="Glow" Property="Visibility" Value="Hidden" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                            <Setter TargetName="Root" Property="Opacity" Value="0.45" />
                             <Setter TargetName="Glow" Property="Visibility" Value="Hidden" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -136,8 +172,18 @@
                     <Grid>
                         <Border x:Name="Glow" CornerRadius="16" Background="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                 Effect="{DynamicResource AccentGlow}" Visibility="Hidden" />
-                        <Border x:Name="Bd" Background="Transparent" CornerRadius="16" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="16" />
+                        <!-- 選んだときだけ：上半分の反射と、ふちの線（テーマによっては透明） -->
+                        <Grid x:Name="Shine" IsHitTestVisible="False" Visibility="Hidden">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="45*" />
+                                <RowDefinition Height="55*" />
+                            </Grid.RowDefinitions>
+                            <Border CornerRadius="16,16,9,9" Margin="7,1,7,0" Background="{DynamicResource AccentGlossBrush}" />
+                            <Border Grid.RowSpan="2" CornerRadius="16" BorderBrush="{DynamicResource AccentEdgeBrush}" BorderThickness="1" />
+                        </Grid>
+                        <Border Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="Text" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{DynamicResource EngraveEffect}" />
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -147,7 +193,9 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="Glow" Property="Visibility" Value="Visible" />
-                            <Setter Property="Foreground" Value="White" />
+                            <Setter TargetName="Shine" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Text" Property="Effect" Value="{DynamicResource AccentTextEffect}" />
+                            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
                             <Setter Property="FontWeight" Value="Bold" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -221,9 +269,9 @@
                         <Border x:Name="Box" Width="20" Height="20" CornerRadius="6" VerticalAlignment="Center"
                                 Background="{DynamicResource SoftInsetBrush}" BorderBrush="{DynamicResource SoftInsetEdgeBrush}" BorderThickness="1">
                             <Grid>
-                                <Path x:Name="Check" Data="M4,10 L8,14 L15,5" Stroke="White" StrokeThickness="2.2"
+                                <Path x:Name="Check" Data="M4,10 L8,14 L15,5" Stroke="{DynamicResource AccentForegroundBrush}" StrokeThickness="2.2"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Hidden" />
-                                <Rectangle x:Name="Partial" Width="9" Height="2.4" RadiusX="1.2" RadiusY="1.2" Fill="White" Visibility="Hidden" />
+                                <Rectangle x:Name="Partial" Width="9" Height="2.4" RadiusX="1.2" RadiusY="1.2" Fill="{DynamicResource AccentForegroundBrush}" Visibility="Hidden" />
                             </Grid>
                         </Border>
                         <ContentPresenter x:Name="Content" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -369,7 +417,7 @@
     <Style x:Key="StatusText" TargetType="TextBlock">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ListSubBrush}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding StatusKey}" Value="Match">
                 <Setter Property="Foreground" Value="{DynamicResource OkFgBrush}" />
@@ -381,7 +429,7 @@
                 <Setter Property="Foreground" Value="{DynamicResource ErrFgBrush}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding StatusKey}" Value="Missing">
-                <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ListMutedBrush}" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -389,13 +437,13 @@
     <!-- 管理表：地は透明にして、へこんだ枠の中に罫線だけを引く -->
     <Style TargetType="DataGrid">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ListSubBrush}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="RowBackground" Value="Transparent" />
         <Setter Property="AlternatingRowBackground" Value="Transparent" />
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
-        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource LineBrush}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource ListLineBrush}" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="AutoGenerateColumns" Value="False" />
         <Setter Property="CanUserAddRows" Value="False" />
@@ -406,9 +454,9 @@
 
     <Style TargetType="DataGridColumnHeader">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ListMutedBrush}" />
         <Setter Property="Padding" Value="10,8" />
-        <Setter Property="BorderBrush" Value="{DynamicResource HeaderLineBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ListHeaderLineBrush}" />
         <Setter Property="BorderThickness" Value="0,0,0,1" />
     </Style>
 
@@ -427,7 +475,7 @@
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Background" Value="{DynamicResource SelectedRowBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ListTextBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -574,9 +622,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
                     <Grid>
-                        <Ellipse Fill="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" />
-                        <Ellipse Fill="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowLightSmall}" />
-                        <Ellipse Fill="{DynamicResource BgBrush}" />
+                        <Ellipse Fill="{DynamicResource ButtonBgBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" />
+                        <Ellipse Fill="{DynamicResource ButtonBgBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" />
+                        <Ellipse Fill="{DynamicResource ButtonBgBrush}" Stroke="{DynamicResource ButtonEdgeBrush}" StrokeThickness="1" />
                         <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{DynamicResource AccentBrush}" />
                     </Grid>
                     <ControlTemplate.Triggers>

@@ -12,31 +12,33 @@
     <Window.Resources>
         <!-- タイトル一覧：へこんだ枠の中で、ゲームごとに細い線で区切る。選んだ行だけ浮き上がる（その行の線は消す） -->
         <Style x:Key="GameRow" TargetType="ListBoxItem">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ListTextBrush}" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Grid>
-                            <Border x:Name="ShD" CornerRadius="12" Background="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Visibility="Hidden" />
-                            <Border x:Name="ShL" CornerRadius="12" Background="{DynamicResource BgBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Visibility="Hidden" />
-                            <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource LineBrush}"
+                            <Border x:Name="ShD" CornerRadius="12" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
+                            <Border x:Name="ShL" CornerRadius="12" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
+                            <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource ListLineBrush}"
                                     BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
                                 <ContentPresenter />
                             </Border>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Panel3Brush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ListHoverBrush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="ShD" Property="Visibility" Value="Visible" />
                                 <Setter TargetName="ShL" Property="Visibility" Value="Visible" />
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource BgBrush}" />
-                                <Setter TargetName="Bd" Property="BorderThickness" Value="0" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource GameRowSelBrush}" />
+                                <!-- ふちの線の1px ぶん、内側の余白を減らす（文字の位置を変えない） -->
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource GameRowSelEdgeBrush}" />
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="1" />
                                 <Setter TargetName="Bd" Property="CornerRadius" Value="12" />
                                 <Setter TargetName="Bd" Property="Margin" Value="0" />
-                                <Setter TargetName="Bd" Property="Padding" Value="20,6" />
+                                <Setter TargetName="Bd" Property="Padding" Value="19,5" />
                                 <Setter Property="FontWeight" Value="Bold" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -65,8 +67,8 @@
                                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Panel3Brush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SoftInsetBrush}" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SoftInsetEdgeBrush}" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemSelBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SystemSelEdgeBrush}" />
                                 <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -97,12 +99,12 @@
         </Style>
 
         <Style x:Key="GameTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ListTextBrush}" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding StatusKey}" Value="Missing">
-                    <Setter Property="Foreground" Value="{DynamicResource DimBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource ListDimBrush}" />
                     <Setter Property="FontWeight" Value="Normal" />
                 </DataTrigger>
             </Style.Triggers>
@@ -116,13 +118,13 @@
             <Setter Property="Background" Value="#6B7280" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding StatusKey}" Value="Match">
-                    <Setter Property="Background" Value="{DynamicResource OkFgBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource ListOkFgBrush}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding StatusKey}" Value="NameDiff">
-                    <Setter Property="Background" Value="{DynamicResource WarnFgBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource ListWarnFgBrush}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding StatusKey}" Value="Duplicate">
-                    <Setter Property="Background" Value="{DynamicResource ErrFgBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource ListErrFgBrush}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding StatusKey}" Value="Missing">
                     <Setter Property="Background" Value="Transparent" />
@@ -134,6 +136,10 @@
             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <!-- 一覧（シックでは紙の上）の薄い文字 -->
+        <Style x:Key="ListMuted" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+            <Setter Property="Foreground" Value="{DynamicResource ListMutedBrush}" />
         </Style>
 
         <!-- タイトルの右クリック（別の方法で起動など） -->
@@ -151,6 +157,12 @@
         </ContextMenu>
     </Window.Resources>
 
+    <!-- 地：窓の背景（BgBrush）の上に、テーマの模様（水面・ヘアライン・木目）・飾り（泡）・光を重ねる。
+         模様は画面の拡大率に合わせて大きくしない（細かさを保つ）ので、拡大する Grid の外に置く。ライト・ダークでは透明 -->
+    <Grid>
+    <Rectangle Fill="{DynamicResource WindowTextureBrush}" IsHitTestVisible="False" />
+    <Rectangle Fill="{DynamicResource WindowSheenBrush}" IsHitTestVisible="False" />
+    <Rectangle Fill="{DynamicResource WindowDecorBrush}" IsHitTestVisible="False" />
     <Grid>
         <Grid.LayoutTransform>
             <ScaleTransform ScaleX="{Binding UiScale}" ScaleY="{Binding UiScale}" />
@@ -161,6 +173,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
+        <!-- ヘッダーの帯（素材のテーマだけ色が付く。中身の大きさを変えないよう、別の枠として後ろに敷く） -->
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBarBrush}" BorderBrush="{DynamicResource HeaderBarEdgeBrush}" BorderThickness="0,0,0,1" IsHitTestVisible="False" />
         <!-- ヘッダー -->
         <Border Grid.Row="0" Background="Transparent" Padding="20,12,20,6">
             <Border.Resources>
@@ -184,7 +198,7 @@
                     <!-- 公式サイトの見出しと同じ筆記体（Assets/Fonts に同梱、OFL）。
                          ロゴと同じく、タイトルの真ん中の下に赤・黒・赤の丸を置く（黒は文字色にしてダーク系テーマでも見えるようにする） -->
                     <Grid Margin="4,0,20,0" VerticalAlignment="Center">
-                        <TextBlock Text="JPEmu Renamer" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="26" />
+                        <TextBlock Text="JPEmu Renamer" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="26" Effect="{DynamicResource EngraveEffect}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-3">
                             <Ellipse Width="5" Height="5" Fill="#E5484D" />
                             <Ellipse Width="5" Height="5" Fill="{DynamicResource TextBrush}" Margin="3,0" />
@@ -263,7 +277,7 @@
             <!-- 機種一覧：浮き上がったカード -->
             <ContentControl Grid.Column="0" Style="{StaticResource SoftCard}" Margin="18,8,8,10" Padding="10,14">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Systems], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" Margin="10,0,0,8" />
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Systems], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" Margin="10,0,0,8" Effect="{DynamicResource EngraveEffect}" />
                     <Button DockPanel.Dock="Bottom" Command="{Binding AddSystemCommand}" Content="{Binding [AddSystem], Source={x:Static s:Loc.Instance}}" Margin="0,8,0,0" />
                     <!-- ドラッグ＆ドロップで並べ替えられる -->
                     <ListBox x:Name="SystemList" ItemsSource="{Binding Systems}" SelectedItem="{Binding SelectedSystem}" ItemContainerStyle="{StaticResource SystemRow}"
@@ -347,7 +361,7 @@
                             <Run Text="{Binding CountText, Mode=OneWay}" FontSize="12" />
                         </TextBlock>
                     </Canvas>
-                    <TextBlock x:Name="SystemTitle" Grid.Column="0" Margin="4,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                    <TextBlock x:Name="SystemTitle" Grid.Column="0" Margin="4,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Effect="{DynamicResource EngraveEffect}"
                                DataContext="{Binding SelectedSystem}" SizeChanged="OnSystemTitleSizeChanged">
                         <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold" FontSize="17" />
                         <Run Text="{Binding CountText, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource SubBrush}" />
@@ -398,10 +412,10 @@
                 <Grid Grid.Row="1" Visibility="{Binding NeedsSetup, Converter={StaticResource InvBoolToVis}}">
                     <!-- 遊ぶ（リスト） -->
                     <ui:SoftInsetBorder Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}"
-                            Style="{StaticResource SoftWell}" Padding="6,4,6,8">
+                            Style="{StaticResource SoftWell}" Background="{DynamicResource ListWellBrush}" Padding="6,4,6,8">
                         <DockPanel>
-                            <Border DockPanel.Dock="Top" Background="Transparent" BorderBrush="{DynamicResource HeaderLineBrush}" BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
-                                <Grid TextElement.Foreground="{DynamicResource MutedBrush}" TextElement.FontSize="12">
+                            <Border DockPanel.Dock="Top" Background="Transparent" BorderBrush="{DynamicResource ListHeaderLineBrush}" BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
+                                <Grid TextElement.Foreground="{DynamicResource ListMutedBrush}" TextElement.FontSize="12">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="22" />
                                         <ColumnDefinition Width="*" />
@@ -436,7 +450,7 @@
                                                        RenderOptions.BitmapScalingMode="HighQuality" />
                                                 <TextBlock Text="{Binding ListTitle}" Style="{StaticResource GameTitle}" FontSize="15" />
                                             </DockPanel>
-                                            <TextBlock Grid.Column="2" Text="{Binding Publisher}" Style="{StaticResource Muted}" FontSize="13" FontWeight="Normal" TextTrimming="CharacterEllipsis" ToolTip="{Binding Publisher}" Margin="0,0,6,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Publisher}" Style="{StaticResource ListMuted}" FontSize="13" FontWeight="Normal" TextTrimming="CharacterEllipsis" ToolTip="{Binding Publisher}" Margin="0,0,6,0" />
                                             <Border Grid.Column="3" Style="{StaticResource StatusBadge}">
                                                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource StatusText}" FontWeight="Normal" />
                                             </Border>
@@ -448,7 +462,7 @@
                     </ui:SoftInsetBorder>
 
                     <!-- 整理（管理表）：へこんだ枠の中に置く -->
-                    <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
+                    <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource ListWellBrush}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
                     <DataGrid Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
                               ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}" IsReadOnly="True"
                               EnableRowVirtualization="True" ContextMenu="{StaticResource GameMenu}">
@@ -501,13 +515,13 @@
                     <!-- 遊ぶ：プレビューと起動 -->
                     <DockPanel Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}">
                         <!-- テレビ風の枠：浮き上がったカードに、へこんだ画面を埋め込む -->
-                        <ContentControl DockPanel.Dock="Top" Height="320" Style="{StaticResource SoftCard}" Padding="12,12,12,4">
+                        <ContentControl DockPanel.Dock="Top" Height="320" Style="{StaticResource TvCard}" Padding="12,12,12,4">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="26" />
                                 </Grid.RowDefinitions>
-                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" CornerRadius="14" Padding="7">
+                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource TvWellBrush}" CornerRadius="14" Padding="7">
                                 <Border Background="Black" CornerRadius="9">
                                     <Grid ClipToBounds="True">
                                         <!-- 待機中：左が黒に溶ける4色の横縞 -->
@@ -774,5 +788,6 @@
                 </StackPanel>
             </Grid>
         </Border>
+    </Grid>
     </Grid>
 </Window>

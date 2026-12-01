@@ -17,16 +17,24 @@ public static class ThemeManager
     /// <summary>テーマが変わった（DynamicResource で追えない、描いた絵を作り直すため）</summary>
     public static event Action? Changed;
 
-    /// <summary>いまのテーマの色（選んだボタンのグラデーションの、始まりと終わり）</summary>
+    /// <summary>いまのテーマの、機種アイコンの水玉の色。
+    /// OrbFromColor・OrbToColor があればそれを使い（アクセントが光沢のある多段のグラデーションのテーマ）、
+    /// 無ければ選んだボタンのグラデーションの、始まりと終わり</summary>
     public static (Color from, Color to) AccentColors
     {
         get
         {
-            if (Application.Current?.TryFindResource("AccentBrush") is GradientBrush { GradientStops.Count: > 0 } b)
+            var app = Application.Current;
+            if (app?.TryFindResource("OrbFromColor") is Color f && app.TryFindResource("OrbToColor") is Color t)
+                return (f, t);
+            if (app?.TryFindResource("AccentBrush") is GradientBrush { GradientStops.Count: > 0 } b)
                 return (b.GradientStops[0].Color, b.GradientStops[b.GradientStops.Count - 1].Color);
             return (Color.FromRgb(0x22, 0xB8, 0xCF), Color.FromRgb(0x3D, 0xD6, 0xA0));
         }
     }
+
+    /// <summary>機種アイコンの水玉の仕上げ（"Chrome" ならクロームのリングを付ける。無ければふつうの水玉）</summary>
+    public static string OrbStyle => Application.Current?.TryFindResource("OrbStyle") as string ?? "";
 
     public static void Apply(string theme)
     {

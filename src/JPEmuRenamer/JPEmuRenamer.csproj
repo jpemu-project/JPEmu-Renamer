@@ -30,6 +30,8 @@
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\logo.png" />
     <Resource Include="Assets\Fonts\GreatVibes-Regular.ttf" />
+    <!-- テーマの地に重ねる模様（tools/make-theme-textures.ps1 で作る） -->
+    <Resource Include="Assets\Themes\*.png" />
     <!-- libretro 公式のコア情報（tools/gen-coreinfo.ps1 で作る） -->
     <EmbeddedResource Include="Emulation\CoreInfo.json" LogicalName="JPEmuRenamer.Emulation.CoreInfo.json" />
     <EmbeddedResource Include="Emulation\BiosHashes.txt" LogicalName="JPEmuRenamer.Emulation.BiosHashes.txt" />

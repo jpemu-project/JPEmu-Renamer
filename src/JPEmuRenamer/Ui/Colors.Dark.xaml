@@ -70,6 +70,10 @@
     <SolidColorBrush x:Key="WarnFgBrush" Color="#FACC15" />
     <SolidColorBrush x:Key="ErrBgBrush" Color="#3B1A1C" />
     <SolidColorBrush x:Key="ErrFgBrush" Color="#F87171" />
+    <!-- 一覧の左の小さな印（シックでは紙の上なので濃い色にする） -->
+    <SolidColorBrush x:Key="ListOkFgBrush" Color="#4ADE9A" />
+    <SolidColorBrush x:Key="ListWarnFgBrush" Color="#FACC15" />
+    <SolidColorBrush x:Key="ListErrFgBrush" Color="#F87171" />
 
     <!-- 機種アイコン：地の色で小さく浮き上がる -->
     <CornerRadius x:Key="SystemIconRadius">14</CornerRadius>
@@ -84,5 +88,42 @@
     <SolidColorBrush x:Key="TvLogoBrush" Color="#8C97A8" />
     <SolidColorBrush x:Key="TvSaveBgBrush" Color="#262B34" />
     <SolidColorBrush x:Key="TvSaveBorderBrush" Color="#414955" />
+
+    <!-- 素材感のある4テーマ（アクア・メタル・ピンク・シック）用のキー。このテーマでは今までどおりの平らな見た目にする -->
+    <SolidColorBrush x:Key="WindowTextureBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="WindowDecorBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="WindowSheenBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="HeaderBarBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="HeaderBarEdgeBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="CardBrush" Color="#262B34" />
+    <SolidColorBrush x:Key="CardEdgeBrush" Color="Transparent" />
+    <sys:Double x:Key="CardShadowOpacity">1</sys:Double>
+    <sys:Double x:Key="ButtonShadowOpacity">1</sys:Double>
+    <SolidColorBrush x:Key="ButtonEdgeBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="WellBrush" Color="#262B34" />
+    <SolidColorBrush x:Key="ListWellBrush" Color="#262B34" />
+    <SolidColorBrush x:Key="ListTextBrush" Color="#E3E8F0" />
+    <SolidColorBrush x:Key="ListSubBrush" Color="#B9C2CF" />
+    <SolidColorBrush x:Key="ListMutedBrush" Color="#8C97A8" />
+    <SolidColorBrush x:Key="ListDimBrush" Color="#7C8696" />
+    <SolidColorBrush x:Key="ListLineBrush" Color="#343B46" />
+    <SolidColorBrush x:Key="ListHeaderLineBrush" Color="#343B46" />
+    <SolidColorBrush x:Key="ListHoverBrush" Color="#2C323C" />
+    <SolidColorBrush x:Key="GameRowSelBrush" Color="#262B34" />
+    <SolidColorBrush x:Key="GameRowSelEdgeBrush" Color="Transparent" />
+    <LinearGradientBrush x:Key="SystemSelBrush" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#20242C" Offset="0" /><GradientStop Color="#262B34" Offset="0.45" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SystemSelEdgeBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A1E25" Offset="0" /><GradientStop Color="#30363F" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="White" />
+    <SolidColorBrush x:Key="AccentGlossBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="AccentEdgeBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="AccentRingBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="AccentRingEdgeBrush" Color="Transparent" />
+    <x:Null x:Key="AccentTextEffect" />
+    <x:Null x:Key="EngraveEffect" />
+    <SolidColorBrush x:Key="TvWellBrush" Color="#262B34" />
 
 </ResourceDictionary>
