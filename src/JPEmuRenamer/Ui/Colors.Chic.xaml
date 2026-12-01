@@ -64,6 +64,7 @@
     <SolidColorBrush x:Key="CardBrush" Color="#47140A04" />
     <SolidColorBrush x:Key="CardEdgeBrush" Color="#33FFDCAA" />
     <sys:Double x:Key="CardShadowOpacity">0</sys:Double>
+    <sys:Double x:Key="AccentDisabledOpacity">0.45</sys:Double>
     <!-- へこんだ面（情報など、木の上） -->
     <SolidColorBrush x:Key="WellBrush" Color="#59140A04" />
     <!-- ゲーム一覧：生成りの紙 -->

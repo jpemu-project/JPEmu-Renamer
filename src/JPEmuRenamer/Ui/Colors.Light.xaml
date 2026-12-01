@@ -98,6 +98,7 @@
     <SolidColorBrush x:Key="CardBrush" Color="#E4E9F0" />
     <SolidColorBrush x:Key="CardEdgeBrush" Color="Transparent" />
     <sys:Double x:Key="CardShadowOpacity">1</sys:Double>
+    <sys:Double x:Key="AccentDisabledOpacity">0.45</sys:Double>
     <sys:Double x:Key="ButtonShadowOpacity">1</sys:Double>
     <SolidColorBrush x:Key="ButtonEdgeBrush" Color="Transparent" />
     <SolidColorBrush x:Key="WellBrush" Color="#E4E9F0" />

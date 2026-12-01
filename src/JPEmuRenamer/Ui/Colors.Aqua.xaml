@@ -67,6 +67,8 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="CardEdgeBrush" Color="#D9FFFFFF" />
     <sys:Double x:Key="CardShadowOpacity">0</sys:Double>
+    <!-- 水の模様の上でも、まだ押せない起動ボタンの文字が読めるように -->
+    <sys:Double x:Key="AccentDisabledOpacity">0.72</sys:Double>
     <!-- へこんだ面（一覧・情報）：文字を読みやすくするため、白を濃くしたガラス -->
     <LinearGradientBrush x:Key="WellBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#A6FFFFFF" Offset="0" /><GradientStop Color="#99F4FBFF" Offset="0.7" /><GradientStop Color="#A6D8F0FF" Offset="1" />
@@ -81,7 +83,7 @@
     <SolidColorBrush x:Key="HeaderLineBrush" Color="#662A7FB5" />
     <SolidColorBrush x:Key="TextBrush" Color="#06304A" />
     <SolidColorBrush x:Key="SubBrush" Color="#164E6E" />
-    <SolidColorBrush x:Key="MutedBrush" Color="#2F6383" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#1D4F6E" />
     <SolidColorBrush x:Key="DimBrush" Color="#5A87A2" />
     <SolidColorBrush x:Key="ListTextBrush" Color="#06304A" />
     <SolidColorBrush x:Key="ListSubBrush" Color="#164E6E" />

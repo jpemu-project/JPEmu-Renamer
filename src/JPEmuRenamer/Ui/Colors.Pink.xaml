@@ -66,6 +66,7 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="CardEdgeBrush" Color="#FFFFFFFF" />
     <sys:Double x:Key="CardShadowOpacity">0</sys:Double>
+    <sys:Double x:Key="AccentDisabledOpacity">0.45</sys:Double>
     <LinearGradientBrush x:Key="WellBrush" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#D9FFFFFF" Offset="0" /><GradientStop Color="#C7FFF2F8" Offset="0.5" /><GradientStop Color="#C7F4EAFF" Offset="1" />
     </LinearGradientBrush>

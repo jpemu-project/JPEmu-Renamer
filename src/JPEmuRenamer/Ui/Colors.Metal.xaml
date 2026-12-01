@@ -68,6 +68,7 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="CardEdgeBrush" Color="#996E747D" />
     <sys:Double x:Key="CardShadowOpacity">0</sys:Double>
+    <sys:Double x:Key="AccentDisabledOpacity">0.45</sys:Double>
     <!-- へこんだ面（一覧・情報）：文字を読みやすくするため、明るいアルミ -->
     <LinearGradientBrush x:Key="WellBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#CCE4E7EA" Offset="0" /><GradientStop Color="#D9F2F3F5" Offset="1" />
