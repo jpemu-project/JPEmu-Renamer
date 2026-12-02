@@ -7,7 +7,7 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
 - ダウンロード / Download：[最新版 / Latest release](../../releases/latest)（`JPEmuRenamer-win-x64.zip`、インストール不要）
 - 日本語DAT / Japanese DATs：[公式サイトで配布](https://jpemu-project.github.io/#download)
 
-## 最新版（1.12）でできること
+## 最新版（1.13）でできること
 
 - **138機種**に対応（アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360・Wii U は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは6種類
 - **BIOS**：exe と同じフォルダの `bios` に入れるだけ。名前が違っても中身で見分けて使い、機種の設定で必要なファイルとあるかどうかを確認できる
@@ -25,7 +25,7 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
   - コアは機種ごとに候補から選び、libretro公式の配布サイトから利用者の操作でダウンロード（アプリには同梱しない）
   - ウィンドウ／全画面、表示サイズ（等倍〜3倍・画面に合わせる）、縦横比、整数倍拡大、補間、走査線・CRT風シェーダー、垂直同期
   - キーボードとゲームパッド（SDL2：XInput・DirectInput・Switch Proコントローラー・DualSenseなど）、プレイヤー1〜4、連射、振動、ホットキー
-  - バッテリーバックアップの自動保存、ステートセーブ（スロット切り替え）、スクリーンショット、早送り
+  - バッテリーバックアップの自動保存、クイックセーブ・クイックロード（Alt+F2・Alt+F3、スロット切り替え）、スクリーンショット、早送り
   - プレイ中のメニュー（F1）から設定を変えるとその場で反映。設定は「全体→機種→ゲーム」の順に上書きでき、コア固有の設定も変更可
   - OpenGLで描画するコア（N64など）にも対応
 - **外部exeで起動**：機種ごとに外部exe（エミュレーター）と引数（`{rom}` `{romdir}` `{romname}`）を指定して起動。右クリックで起動方法を切り替え可
