@@ -128,7 +128,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 
 | 項目 | 内容 |
 | ゲームに戻る | メニューを閉じます |
-| ステートセーブ / ロード | いまのスロットに保存・読み込みします |
+| クイックセーブ / ロード | いまのスロットに保存・読み込みします |
 | スロットを変える | 保存先のスロットを順に切り替えます |
 | スクリーンショット | ゲーム画面をPNGで保存します |
 | 全画面 / ウィンドウ | 表示を切り替えます |
@@ -136,17 +136,17 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 | リセット | ゲームをリセットします |
 | 終了してランチャーに戻る | ゲームを終了します |
 
-# セーブとステートセーブ
+# セーブとクイックセーブ
 ## セーブ（バッテリーバックアップ）
 ゲーム内でセーブしたデータは自動で保存されます（約10秒ごとと、終了したとき）。次に起動すると自動で読み込みます。
 
-## ステートセーブ
+## クイックセーブ
 ゲームのその瞬間の状態をまるごと保存します。`Alt+F2` で保存、`Alt+F3` で読み込み、`F6` / `F7` でスロット（既定は0〜9の10個）を切り替えます。
 
 ## 保存先
 | 種類 | 既定の保存先 |
 | セーブ | 設定フォルダの `saves\機種名` |
-| ステートセーブ | 設定フォルダの `states\機種名` |
+| クイックセーブ | 設定フォルダの `states\機種名` |
 | スクリーンショット | 設定フォルダの `screenshots\機種名` |
 
 設定フォルダは、exeと同じフォルダの `data` です。フォルダごとUSBメモリなどに入れて持ち運べます（exeのフォルダに書き込めないときは `%APPDATA%\JPEmuRenamer`）。保存先は「プレイ設定」で変えられます。
@@ -161,7 +161,7 @@ exeのフォルダの外にある ROM・DAT・BIOS も持ち運びたいとき�
 ## 基本タブ
 | 分類 | 内容 |
 | コントローラー・キーボード | プレイヤー1の割り当て。変えたい項目をクリックして、パッドのボタンかキーを押します（`Esc` で取り消し、`Delete` で削除） |
-| 保存先 | セーブ・ステートセーブ・スクリーンショットのフォルダ |
+| 保存先 | セーブ・クイックセーブ・スクリーンショットのフォルダ |
 | 画面 | ウィンドウ/全画面、表示サイズ（等倍・2倍・3倍・画面に合わせる）、縦横比 |
 | 音声 | 音量、ミュート、出力デバイス |
 
@@ -403,7 +403,7 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 
 | Item | Description |
 | Resume | Close the menu |
-| Save / load state | Save to or load from the current slot |
+| Quick save / load | Save to or load from the current slot |
 | Change slot | Cycle through slots |
 | Screenshot | Save the game screen as PNG |
 | Full screen / window | Switch the display |
@@ -411,17 +411,17 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 | Reset | Reset the game |
 | Quit to launcher | End the game |
 
-# Saves and save states
+# Saves and quick saves
 ## Save data (battery backup)
 In-game saves are stored automatically (about every 10 seconds and when you quit) and loaded the next time.
 
-## Save states
+## Quick saves
 Save the exact moment of the game. `Alt+F2` saves, `Alt+F3` loads, `F6` / `F7` change the slot (10 slots, 0–9, by default).
 
 ## Locations
 | Type | Default location |
 | Save data | `saves\<system>` in the settings folder |
-| Save states | `states\<system>` in the settings folder |
+| Quick saves | `states\<system>` in the settings folder |
 | Screenshots | `screenshots\<system>` in the settings folder |
 
 The settings folder is `data` next to the exe, so you can carry the whole folder on a USB drive (`%APPDATA%\JPEmuRenamer` is used only when the exe's folder is not writable). Locations can be changed in "Play settings".
@@ -436,7 +436,7 @@ Settings stack in the order "All → System → Game". Choose the level to edit 
 ## Basic tab
 | Category | Description |
 | Controller & keyboard | Player 1 mappings. Click an item, then press a pad button or key (`Esc` cancels, `Delete` clears) |
-| Save locations | Folders for save data, save states and screenshots |
+| Save locations | Folders for save data, quick saves and screenshots |
 | Video | Window/full screen, window size (1x/2x/3x/fit), aspect ratio |
 | Audio | Volume, mute, output device |
 

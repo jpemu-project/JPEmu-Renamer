@@ -101,7 +101,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 | Menu | `F12` (botão Guide no controle) |
 | Tela cheia | `F11` |
 
-- Use o menu para os outros atalhos, como save states. O controle continua funcionando como joystick.
+- As teclas combinadas com Alt, como o salvamento rápido (`Alt+F2`) e o carregamento rápido (`Alt+F3`), continuam funcionando. Use o menu para os outros atalhos. O controle continua funcionando como joystick.
 - No Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh e MS-DOS, clique na tela do jogo para usar o mouse no jogo. Abra o menu com F12 ou mude para outra janela para liberá-lo.
 - Para jogos com dois ou mais discos, crie um arquivo `.m3u` com um nome de arquivo de disco por linha e abra-o; "Trocar disco" no menu troca o disco.
 - Coloque os arquivos de BIOS (ROM) diretamente na pasta BIOS, com os nomes mostrados nas configurações do sistema. Não são necessárias subpastas.
@@ -110,7 +110,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 
 | Item | Descrição |
 | Voltar ao jogo | Fecha o menu |
-| Salvar / carregar estado | No espaço atual |
+| Salvamento rápido / carregamento rápido | No espaço atual |
 | Trocar espaço | Alterna entre os espaços |
 | Captura de tela | Salva a tela do jogo em PNG |
 | Tela cheia / janela | Alterna a exibição |
@@ -118,17 +118,17 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 | Reiniciar | Reinicia o jogo |
 | Sair para o iniciador | Encerra o jogo |
 
-# Jogos salvos e estados
+# Jogos salvos e salvamentos rápidos
 ## Jogos salvos (bateria)
 O que você salva dentro do jogo é gravado automaticamente (a cada 10 segundos aprox. e ao sair) e carregado da próxima vez.
 
-## Estados salvos
+## Salvamentos rápidos
 Salvam o momento exato do jogo. `Alt+F2` salva, `Alt+F3` carrega e `F6` / `F7` trocam de espaço (10 espaços, de 0 a 9, por padrão).
 
 ## Locais
 | Tipo | Local padrão |
 | Jogos salvos | `saves\<sistema>` na pasta de configurações |
-| Estados salvos | `states\<sistema>` na pasta de configurações |
+| Salvamentos rápidos | `states\<sistema>` na pasta de configurações |
 | Capturas de tela | `screenshots\<sistema>` na pasta de configurações |
 
 A pasta de configurações é `data` ao lado do exe, então você pode levar a pasta inteira num pendrive USB (`%APPDATA%\JPEmuRenamer` só se a pasta do exe não permitir gravação). Os locais podem ser alterados em "Configurações de jogo".
@@ -142,7 +142,7 @@ As configurações se sobrepõem na ordem "Todos → Sistema → Jogo". Escolha 
 ## Aba Básico
 | Categoria | Descrição |
 | Controle e teclado | Comandos do jogador 1. Clique em um item e pressione um botão ou tecla (`Esc` cancela, `Delete` apaga) |
-| Locais de salvamento | Pastas de jogos salvos, estados e capturas |
+| Locais de salvamento | Pastas de jogos salvos, salvamentos rápidos e capturas |
 | Vídeo | Janela/tela cheia, tamanho da janela (1x/2x/3x/ajustar), proporção |
 | Áudio | Volume, mudo, dispositivo de saída |
 

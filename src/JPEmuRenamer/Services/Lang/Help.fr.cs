@@ -101,7 +101,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 | Menu | `F12` (bouton Guide de la manette) |
 | Plein écran | `F11` |
 
-- Utilisez le menu pour les autres raccourcis, comme les sauvegardes d'état. La manette fonctionne toujours comme joystick.
+- Les touches combinées avec Alt, comme la sauvegarde rapide (`Alt+F2`) et le chargement rapide (`Alt+F3`), fonctionnent toujours. Utilisez le menu pour les autres raccourcis. La manette fonctionne toujours comme joystick.
 - Sur Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh et MS-DOS, cliquez sur l'écran du jeu pour utiliser la souris dans le jeu. Ouvrez le menu avec F12 ou passez à une autre fenêtre pour la libérer.
 - Pour les jeux à plusieurs disques, créez un fichier `.m3u` listant un nom de fichier de disque par ligne et lancez-le ; « Changer de disque » dans le menu change de disque.
 - Placez les fichiers BIOS (ROM) directement dans le dossier BIOS, avec les noms indiqués dans les paramètres du système. Aucun sous-dossier n'est nécessaire.
@@ -110,7 +110,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 
 | Élément | Description |
 | Reprendre | Ferme le menu |
-| Sauvegarder / charger l'état | Dans l'emplacement actuel |
+| Sauvegarde rapide / chargement rapide | Dans l'emplacement actuel |
 | Changer d'emplacement | Passe d'un emplacement à l'autre |
 | Capture d'écran | Enregistre l'écran du jeu en PNG |
 | Plein écran / fenêtre | Change l'affichage |
@@ -118,17 +118,17 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 | Réinitialiser | Réinitialise le jeu |
 | Quitter vers le lanceur | Termine le jeu |
 
-# Sauvegardes et sauvegardes d'état
+# Sauvegardes et sauvegardes rapides
 ## Sauvegardes (batterie)
 Les sauvegardes faites dans le jeu sont enregistrées automatiquement (environ toutes les 10 secondes et à la fermeture) et rechargées la fois suivante.
 
-## Sauvegardes d'état
+## Sauvegardes rapides
 Enregistrent l'instant exact du jeu. `Alt+F2` sauvegarde, `Alt+F3` charge, `F6` / `F7` changent d'emplacement (10 emplacements, de 0 à 9, par défaut).
 
 ## Dossiers
 | Type | Emplacement par défaut |
 | Sauvegardes | `saves\<système>` dans le dossier des paramètres |
-| Sauvegardes d'état | `states\<système>` dans le dossier des paramètres |
+| Sauvegardes rapides | `states\<système>` dans le dossier des paramètres |
 | Captures d'écran | `screenshots\<système>` dans le dossier des paramètres |
 
 Le dossier des paramètres est `data` à côté de l'exe : vous pouvez emporter tout le dossier sur une clé USB (`%APPDATA%\JPEmuRenamer` seulement si le dossier de l'exe n'est pas accessible en écriture). Les dossiers se modifient dans « Paramètres de jeu ».
@@ -142,7 +142,7 @@ Les réglages s'empilent dans l'ordre « Tous → Système → Jeu ». Choisisse
 ## Onglet Essentiel
 | Catégorie | Description |
 | Manette et clavier | Commandes du joueur 1. Cliquez sur un élément, puis appuyez sur un bouton ou une touche (`Échap` annule, `Suppr` efface) |
-| Emplacements de sauvegarde | Dossiers des sauvegardes, sauvegardes d'état et captures |
+| Emplacements de sauvegarde | Dossiers des sauvegardes, sauvegardes rapides et captures |
 | Vidéo | Fenêtre/plein écran, taille de la fenêtre (1x/2x/3x/adapter), format d'image |
 | Audio | Volume, muet, périphérique de sortie |
 

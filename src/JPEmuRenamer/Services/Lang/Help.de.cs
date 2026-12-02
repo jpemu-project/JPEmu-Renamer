@@ -101,7 +101,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 | Menü | `F12` (Guide-Taste am Gamepad) |
 | Vollbild umschalten | `F11` |
 
-- Andere Tastenkürzel wie Speicherstände findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
+- Tasten mit Alt, etwa Schnellspeichern (`Alt+F2`) und Schnellladen (`Alt+F3`), funktionieren weiterhin. Andere Tastenkürzel findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
 - Bei Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh und MS-DOS klickst du auf das Spielbild, um die Maus im Spiel zu verwenden. Mit F12 (Menü) oder beim Wechsel zu einem anderen Fenster wird sie freigegeben.
 - Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Diskette wechseln“ im Menü wechselst du die Diskette.
 - Lege BIOS-Dateien (ROM) mit den in den Systemeinstellungen angezeigten Namen direkt in den BIOS-Ordner. Unterordner sind nicht nötig.
@@ -110,7 +110,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 
 | Eintrag | Beschreibung |
 | Weiterspielen | Schließt das Menü |
-| Speicherstand sichern / laden | Im aktuellen Platz |
+| Schnellspeichern / Schnellladen | Im aktuellen Platz |
 | Platz wechseln | Wechselt den Speicherplatz |
 | Screenshot | Speichert das Spielbild als PNG |
 | Vollbild / Fenster | Wechselt die Anzeige |
@@ -118,17 +118,17 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 | Zurücksetzen | Startet das Spiel neu |
 | Zum Launcher zurück | Beendet das Spiel |
 
-# Spielstände und Speicherstände
+# Spielstände und Schnellspeicherstände
 ## Spielstände (Batterie)
 Was du im Spiel speicherst, wird automatisch gesichert (etwa alle 10 Sekunden und beim Beenden) und beim nächsten Mal geladen.
 
-## Speicherstände
+## Schnellspeicherstände
 Sichern genau den aktuellen Moment. `Alt+F2` sichert, `Alt+F3` lädt, `F6` / `F7` wechseln den Platz (standardmäßig 10 Plätze, 0–9).
 
 ## Speicherorte
 | Art | Standardort |
 | Spielstände | `saves\<System>` im Einstellungsordner |
-| Speicherstände | `states\<System>` im Einstellungsordner |
+| Schnellspeicherstände | `states\<System>` im Einstellungsordner |
 | Screenshots | `screenshots\<System>` im Einstellungsordner |
 
 Der Einstellungsordner ist `data` neben der exe, sodass du den ganzen Ordner auf einem USB-Stick mitnehmen kannst (`%APPDATA%\JPEmuRenamer` nur, wenn der Ordner der exe nicht beschreibbar ist). Die Orte lassen sich in den „Spieleinstellungen“ ändern.
@@ -142,7 +142,7 @@ Einstellungen werden in der Reihenfolge „Alle → System → Spiel“ überein
 ## Reiter „Grundlagen“
 | Bereich | Beschreibung |
 | Controller & Tastatur | Steuerung von Spieler 1. Eintrag anklicken, dann eine Taste drücken (`Esc` bricht ab, `Entf` löscht) |
-| Speicherorte | Ordner für Spielstände, Speicherstände und Screenshots |
+| Speicherorte | Ordner für Spielstände, Schnellspeicherstände und Screenshots |
 | Video | Fenster/Vollbild, Fenstergröße (1x/2x/3x/anpassen), Seitenverhältnis |
 | Audio | Lautstärke, stumm, Ausgabegerät |
 

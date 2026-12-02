@@ -101,7 +101,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 | Menü | `F12` (oyun kolunda Guide düğmesi) |
 | Tam ekran | `F11` |
 
-- Durum kaydı gibi diğer kısayollar için menüyü kullanın. Oyun kolu yine joystick olarak çalışır.
+- Hızlı kaydet (`Alt+F2`) ve hızlı yükle (`Alt+F3`) gibi Alt ile birlikte basılan tuşlar çalışmaya devam eder. Diğer kısayollar için menüyü kullanın. Oyun kolu yine joystick olarak çalışır.
 - Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh ve MS-DOS sistemlerinde fareyi oyunda kullanmak için oyun ekranına tıklayın. F12 ile menüyü açınca veya başka bir pencereye geçince serbest kalır.
 - İki veya daha fazla diskli oyunlar için her satıra bir disk dosyası adı yazılmış bir `.m3u` dosyası oluşturup başlatın; menüdeki "Diski değiştir" diski değiştirir.
 - BIOS (ROM) dosyalarını sistem ayarlarında gösterilen adlarla doğrudan BIOS klasörüne koyun. Alt klasör gerekmez.
@@ -110,7 +110,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 
 | Öğe | Açıklama |
 | Oyuna dön | Menüyü kapatır |
-| Durumu kaydet / yükle | Geçerli yuvada |
+| Hızlı kaydet / hızlı yükle | Geçerli yuvada |
 | Yuvayı değiştir | Yuvalar arasında geçiş yapar |
 | Ekran görüntüsü | Oyun ekranını PNG olarak kaydeder |
 | Tam ekran / pencere | Görünümü değiştirir |
@@ -118,17 +118,17 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 | Sıfırla | Oyunu yeniden başlatır |
 | Başlatıcıya dön | Oyunu kapatır |
 
-# Oyun kayıtları ve durum kayıtları
+# Oyun kayıtları ve hızlı kayıtlar
 ## Oyun kayıtları (pil)
 Oyun içinde yaptığınız kayıtlar otomatik saklanır (yaklaşık 10 saniyede bir ve çıkışta) ve bir dahaki sefere yüklenir.
 
-## Durum kayıtları
+## Hızlı kayıtlar
 Oyunun tam o anını kaydeder. `Alt+F2` kaydeder, `Alt+F3` yükler, `F6` / `F7` yuvayı değiştirir (varsayılan olarak 10 yuva, 0–9).
 
 ## Konumlar
 | Tür | Varsayılan konum |
 | Oyun kayıtları | Ayarlar klasöründe `saves\<sistem>` |
-| Durum kayıtları | Ayarlar klasöründe `states\<sistem>` |
+| Hızlı kayıtlar | Ayarlar klasöründe `states\<sistem>` |
 | Ekran görüntüleri | Ayarlar klasöründe `screenshots\<sistem>` |
 
 Ayarlar klasörü exe'nin yanındaki `data`'dır; klasörün tamamını USB bellekte taşıyabilirsiniz (`%APPDATA%\JPEmuRenamer` yalnızca exe'nin klasörüne yazılamıyorsa kullanılır). Konumlar "Oyun ayarları"ndan değiştirilebilir.
@@ -142,7 +142,7 @@ Ayarlar "Tümü → Sistem → Oyun" sırasıyla üst üste biner. Üstten düze
 ## "Temel" sekmesi
 | Bölüm | Açıklama |
 | Kumanda ve klavye | 1. oyuncunun kontrolleri. Bir öğeye tıklayıp bir düğmeye veya tuşa basın (`Esc` iptal, `Delete` temizler) |
-| Kayıt konumları | Oyun kayıtları, durum kayıtları ve ekran görüntüleri klasörleri |
+| Kayıt konumları | Oyun kayıtları, hızlı kayıtlar ve ekran görüntüleri klasörleri |
 | Görüntü | Pencere/tam ekran, pencere boyutu (1x/2x/3x/sığdır), en-boy oranı |
 | Ses | Ses düzeyi, sessiz, çıkış aygıtı |
 

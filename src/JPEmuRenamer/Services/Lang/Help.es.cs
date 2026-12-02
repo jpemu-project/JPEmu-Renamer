@@ -101,7 +101,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 | Menú | `F12` (botón Guide en el mando) |
 | Pantalla completa | `F11` |
 
-- Usa el menú para los demás atajos, como los estados guardados. El mando sigue funcionando como joystick.
+- Las teclas combinadas con Alt, como el guardado rápido (`Alt+F2`) y la carga rápida (`Alt+F3`), siguen funcionando. Usa el menú para los demás atajos. El mando sigue funcionando como joystick.
 - En Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh y MS-DOS, haz clic en la pantalla del juego para usar el ratón en el juego. Abre el menú con F12 o cambia a otra ventana para liberarlo.
 - Para juegos con varios discos, crea un archivo `.m3u` con un nombre de archivo de disco por línea y ábrelo; "Cambiar disco" en el menú cambia de disco.
 - Coloca los archivos BIOS (ROM) directamente en la carpeta BIOS con los nombres que se muestran en los ajustes del sistema. No hacen falta subcarpetas.
@@ -110,7 +110,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 
 | Opción | Descripción |
 | Volver al juego | Cierra el menú |
-| Guardar / cargar estado | En la ranura actual |
+| Guardado rápido / carga rápida | En la ranura actual |
 | Cambiar ranura | Pasa de una ranura a otra |
 | Captura de pantalla | Guarda la pantalla del juego en PNG |
 | Pantalla completa / ventana | Cambia la visualización |
@@ -118,17 +118,17 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 | Reiniciar | Reinicia el juego |
 | Salir al lanzador | Termina el juego |
 
-# Partidas guardadas y estados
+# Partidas guardadas y guardados rápidos
 ## Partidas guardadas (batería)
 Las partidas que guardas dentro del juego se almacenan automáticamente (cada 10 segundos aprox. y al salir) y se cargan la próxima vez.
 
-## Guardados de estado
+## Guardados rápidos
 Guardan el instante exacto del juego. `Alt+F2` guarda, `Alt+F3` carga y `F6` / `F7` cambian de ranura (10 ranuras, de 0 a 9, por defecto).
 
 ## Ubicaciones
 | Tipo | Ubicación predeterminada |
 | Partidas guardadas | `saves\<sistema>` en la carpeta de ajustes |
-| Guardados de estado | `states\<sistema>` en la carpeta de ajustes |
+| Guardados rápidos | `states\<sistema>` en la carpeta de ajustes |
 | Capturas de pantalla | `screenshots\<sistema>` en la carpeta de ajustes |
 
 La carpeta de ajustes es `data` junto al exe, así que puedes llevar toda la carpeta en una memoria USB (`%APPDATA%\JPEmuRenamer` solo si no se puede escribir en la carpeta del exe). Las ubicaciones se cambian en "Ajustes de juego".
@@ -142,7 +142,7 @@ Los ajustes se superponen en el orden "Todos → Sistema → Juego". Elige arrib
 ## Pestaña Básico
 | Categoría | Descripción |
 | Mando y teclado | Controles del jugador 1. Haz clic en una opción y pulsa un botón o una tecla (`Esc` cancela, `Supr` borra) |
-| Ubicaciones de guardado | Carpetas de partidas, estados y capturas |
+| Ubicaciones de guardado | Carpetas de partidas, guardados rápidos y capturas |
 | Vídeo | Ventana/pantalla completa, tamaño de ventana (1x/2x/3x/ajustar), relación de aspecto |
 | Audio | Volumen, silencio, dispositivo de salida |
 

@@ -101,7 +101,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 | Menu | `F12` (przycisk Guide na padzie) |
 | Pełny ekran | `F11` |
 
-- Inne skróty, np. stany gry, są dostępne w menu. Pad nadal działa jako joystick.
+- Klawisze z Alt, np. szybki zapis (`Alt+F2`) i szybkie wczytanie (`Alt+F3`), nadal działają. Inne skróty są dostępne w menu. Pad nadal działa jako joystick.
 - W systemach Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh i MS-DOS kliknij ekran gry, aby używać myszy w grze. Otwórz menu klawiszem F12 lub przełącz się na inne okno, aby ją zwolnić.
 - Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
 - Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
@@ -110,7 +110,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 
 | Pozycja | Opis |
 | Wróć do gry | Zamyka menu |
-| Zapisz / wczytaj stan | W bieżącym slocie |
+| Szybki zapis / szybkie wczytanie | W bieżącym slocie |
 | Zmień slot | Przełącza sloty |
 | Zrzut ekranu | Zapisuje obraz gry jako PNG |
 | Pełny ekran / okno | Przełącza tryb wyświetlania |
@@ -118,17 +118,17 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 | Reset | Uruchamia grę od nowa |
 | Wyjdź do launchera | Kończy grę |
 
-# Zapisy gry i zapisy stanu
+# Zapisy gry i szybkie zapisy
 ## Zapisy gry (bateria)
 To, co zapiszesz w samej grze, jest zapisywane automatycznie (mniej więcej co 10 sekund i przy wyjściu) i wczytywane następnym razem.
 
-## Zapisy stanu
+## Szybkie zapisy
 Zapisują dokładny moment gry. `Alt+F2` zapisuje, `Alt+F3` wczytuje, `F6` / `F7` zmieniają slot (domyślnie 10 slotów, 0–9).
 
 ## Lokalizacje
 | Rodzaj | Domyślna lokalizacja |
 | Zapisy gry | `saves\<system>` w folderze ustawień |
-| Zapisy stanu | `states\<system>` w folderze ustawień |
+| Szybkie zapisy | `states\<system>` w folderze ustawień |
 | Zrzuty ekranu | `screenshots\<system>` w folderze ustawień |
 
 Folder ustawień to `data` obok pliku exe, więc cały folder można nosić na pendrivie USB (`%APPDATA%\JPEmuRenamer` tylko wtedy, gdy do folderu exe nie da się zapisywać). Lokalizacje zmienisz w „Ustawieniach gry”.
@@ -142,7 +142,7 @@ Ustawienia nakładają się w kolejności „Wszystkie → System → Gra”. U 
 ## Karta „Podstawowe”
 | Kategoria | Opis |
 | Kontroler i klawiatura | Sterowanie gracza 1. Kliknij pozycję i naciśnij przycisk lub klawisz (`Esc` anuluje, `Delete` czyści) |
-| Miejsca zapisu | Foldery zapisów gry, zapisów stanu i zrzutów ekranu |
+| Miejsca zapisu | Foldery zapisów gry, szybkich zapisów i zrzutów ekranu |
 | Obraz | Okno/pełny ekran, rozmiar okna (1x/2x/3x/dopasuj), proporcje |
 | Dźwięk | Głośność, wyciszenie, urządzenie wyjściowe |
 

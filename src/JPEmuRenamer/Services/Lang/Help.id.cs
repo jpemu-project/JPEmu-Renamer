@@ -101,7 +101,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 | Menu | `F12` (tombol Guide pada gamepad) |
 | Layar penuh | `F11` |
 
-- Gunakan menu untuk hotkey lain, seperti save state. Gamepad tetap berfungsi sebagai joystick.
+- Tombol yang dikombinasikan dengan Alt, seperti simpan cepat (`Alt+F2`) dan muat cepat (`Alt+F3`), tetap berfungsi. Gunakan menu untuk hotkey lain. Gamepad tetap berfungsi sebagai joystick.
 - Pada Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh, dan MS-DOS, klik layar game untuk memakai mouse di game. Buka menu dengan F12 atau pindah ke jendela lain untuk melepasnya.
 - Untuk game dengan dua disk atau lebih, buat file `.m3u` yang berisi satu nama file disk per baris lalu jalankan; "Ganti disk" di menu mengganti disk.
 - Letakkan file BIOS (ROM) langsung di folder BIOS dengan nama yang ditampilkan di pengaturan sistem. Tidak perlu subfolder.
@@ -110,7 +110,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 
 | Item | Keterangan |
 | Lanjutkan | Menutup menu |
-| Simpan / muat state | Di slot saat ini |
+| Simpan cepat / muat cepat | Di slot saat ini |
 | Ganti slot | Berpindah slot |
 | Tangkapan layar | Menyimpan layar game sebagai PNG |
 | Layar penuh / jendela | Mengganti tampilan |
@@ -118,17 +118,17 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 | Reset | Memulai ulang game |
 | Keluar ke peluncur | Mengakhiri game |
 
-# Data simpanan dan save state
+# Data simpanan dan simpan cepat
 ## Data simpanan (baterai)
 Simpanan yang Anda buat di dalam game disimpan otomatis (sekitar setiap 10 detik dan saat keluar) dan dimuat lagi lain kali.
 
-## Save state
+## Simpan cepat
 Menyimpan saat persis di dalam game. `Alt+F2` menyimpan, `Alt+F3` memuat, `F6` / `F7` mengganti slot (bawaan 10 slot, 0–9).
 
 ## Lokasi
 | Jenis | Lokasi bawaan |
 | Data simpanan | `saves\<sistem>` di folder pengaturan |
-| Save state | `states\<sistem>` di folder pengaturan |
+| Simpan cepat | `states\<sistem>` di folder pengaturan |
 | Tangkapan layar | `screenshots\<sistem>` di folder pengaturan |
 
 Folder pengaturan adalah `data` di sebelah exe, jadi seluruh folder bisa dibawa di flashdisk USB (`%APPDATA%\JPEmuRenamer` hanya dipakai jika folder exe tidak bisa ditulisi). Lokasi bisa diubah di "Pengaturan permainan".
@@ -142,7 +142,7 @@ Pengaturan bertumpuk dengan urutan "Semua → Sistem → Game". Pilih di atas le
 ## Tab "Dasar"
 | Kategori | Keterangan |
 | Kontroler & keyboard | Kontrol pemain 1. Klik item lalu tekan tombol (`Esc` membatalkan, `Delete` menghapus) |
-| Lokasi penyimpanan | Folder data simpanan, save state, dan tangkapan layar |
+| Lokasi penyimpanan | Folder data simpanan, simpan cepat, dan tangkapan layar |
 | Video | Jendela/layar penuh, ukuran jendela (1x/2x/3x/sesuaikan), rasio aspek |
 | Audio | Volume, bisukan, perangkat keluaran |
 

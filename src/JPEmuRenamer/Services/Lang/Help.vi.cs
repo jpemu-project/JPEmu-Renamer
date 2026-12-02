@@ -101,7 +101,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 | Menu | `F12` (nút Guide trên tay cầm) |
 | Toàn màn hình | `F11` |
 
-- Dùng menu cho các phím tắt khác, như lưu trạng thái. Tay cầm vẫn dùng như cần điều khiển.
+- Các phím kết hợp với Alt, như lưu nhanh (`Alt+F2`) và tải nhanh (`Alt+F3`), vẫn dùng được. Dùng menu cho các phím tắt khác. Tay cầm vẫn dùng như cần điều khiển.
 - Trên Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh và MS-DOS, nhấp vào màn hình trò chơi để dùng chuột trong trò chơi. Mở menu bằng F12 hoặc chuyển sang cửa sổ khác để trả lại chuột.
 - Với trò chơi có hai đĩa trở lên, hãy tạo tệp `.m3u` ghi mỗi dòng một tên tệp đĩa rồi mở tệp đó; "Đổi đĩa" trong menu sẽ đổi đĩa.
 - Đặt tệp BIOS (ROM) trực tiếp vào thư mục BIOS với đúng tên hiển thị trong cài đặt hệ máy. Không cần thư mục con.
@@ -110,7 +110,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 
 | Mục | Mô tả |
 | Quay lại game | Đóng menu |
-| Lưu nhanh / tải | Ở ô hiện tại |
+| Lưu nhanh / tải nhanh | Ở ô hiện tại |
 | Đổi ô | Chuyển giữa các ô |
 | Chụp màn hình | Lưu màn hình game thành PNG |
 | Toàn màn hình / cửa sổ | Đổi cách hiển thị |

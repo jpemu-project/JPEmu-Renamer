@@ -101,7 +101,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 | Menu | `F12` (tasto Guide sul controller) |
 | Schermo intero | `F11` |
 
-- Usa il menu per le altre scorciatoie, come i salvataggi di stato. Il controller funziona ancora come joystick.
+- I tasti combinati con Alt, come il salvataggio rapido (`Alt+F2`) e il caricamento rapido (`Alt+F3`), funzionano ancora. Usa il menu per le altre scorciatoie. Il controller funziona ancora come joystick.
 - Su Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh e MS-DOS, fai clic sullo schermo di gioco per usare il mouse nel gioco. Apri il menu con F12 o passa a un'altra finestra per rilasciarlo.
 - Per i giochi con più dischi, crea un file `.m3u` con un nome di file disco per riga e avvialo; "Cambia disco" nel menu cambia disco.
 - Metti i file BIOS (ROM) direttamente nella cartella BIOS con i nomi indicati nelle impostazioni del sistema. Non servono sottocartelle.
@@ -110,7 +110,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 
 | Voce | Descrizione |
 | Riprendi | Chiude il menu |
-| Salva / carica stato | Nello slot attuale |
+| Salvataggio rapido / caricamento rapido | Nello slot attuale |
 | Cambia slot | Passa da uno slot all'altro |
 | Screenshot | Salva la schermata del gioco in PNG |
 | Schermo intero / finestra | Cambia la visualizzazione |
@@ -118,17 +118,17 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 | Reset | Riavvia il gioco |
 | Esci al launcher | Termina il gioco |
 
-# Salvataggi e salvataggi di stato
+# Salvataggi e salvataggi rapidi
 ## Salvataggi (batteria)
 I salvataggi fatti nel gioco vengono memorizzati automaticamente (circa ogni 10 secondi e all'uscita) e caricati la volta successiva.
 
-## Salvataggi di stato
+## Salvataggi rapidi
 Salvano l'istante esatto del gioco. `Alt+F2` salva, `Alt+F3` carica, `F6` / `F7` cambiano slot (10 slot, da 0 a 9, per impostazione predefinita).
 
 ## Percorsi
 | Tipo | Percorso predefinito |
 | Salvataggi | `saves\<sistema>` nella cartella delle impostazioni |
-| Salvataggi di stato | `states\<sistema>` nella cartella delle impostazioni |
+| Salvataggi rapidi | `states\<sistema>` nella cartella delle impostazioni |
 | Screenshot | `screenshots\<sistema>` nella cartella delle impostazioni |
 
 La cartella delle impostazioni è `data` accanto all'exe, così puoi portare l'intera cartella su una chiavetta USB (`%APPDATA%\JPEmuRenamer` solo se la cartella dell'exe non è scrivibile). I percorsi si cambiano in "Impostazioni di gioco".
@@ -142,7 +142,7 @@ Le impostazioni si sovrappongono nell'ordine "Tutti → Sistema → Gioco". Sceg
 ## Scheda Base
 | Categoria | Descrizione |
 | Controller e tastiera | Comandi del giocatore 1. Fai clic su una voce, poi premi un pulsante o un tasto (`Esc` annulla, `Canc` cancella) |
-| Percorsi di salvataggio | Cartelle di salvataggi, salvataggi di stato e screenshot |
+| Percorsi di salvataggio | Cartelle di salvataggi, salvataggi rapidi e screenshot |
 | Video | Finestra/schermo intero, dimensione della finestra (1x/2x/3x/adatta), proporzioni |
 | Audio | Volume, muto, dispositivo di uscita |
 
