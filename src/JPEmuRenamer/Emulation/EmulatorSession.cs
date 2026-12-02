@@ -123,6 +123,17 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         if (core == null) return;
         bool sync = keySyncNeeded;
         keySyncNeeded = false;
+        // Alt と組み合わせたホットキー（クイックセーブの Alt+F2 など）を押したら、そのキーと Alt はゲームに送らない
+        // （PC-98 では Alt が GRPH、F2 がファンクションキーなので、セーブと同時にゲームにも入ってしまう）。離すまで止めておく
+        if (settings.Input?.Hotkeys is { } hk)
+            foreach (var list in hk.Values)
+                foreach (var b in list)
+                    if (b.Kind == "Key" && b.With is 0x12 or 0xA4 or 0xA5 && b.Code is > 0 and < 256
+                        && input.KeyDown(b.With) && input.KeyDown(b.Code))
+                    {
+                        ignoredKeys[b.Code] = true;
+                        ignoredKeys[0x12] = ignoredKeys[0xA4] = ignoredKeys[0xA5] = true;
+                    }
         foreach (var vk in KeyboardMap.MappedKeys)
         {
             bool raw = RawGameKey(vk);
