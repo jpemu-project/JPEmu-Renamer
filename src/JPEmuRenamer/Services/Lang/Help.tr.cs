@@ -83,8 +83,8 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 | İşlem | Tuş | Kumanda |
 | Menü | `F1` | Guide düğmesi |
 | Hızlı ileri (basılı tut) | `Tab` | |
-| Durumu kaydet | `F2` | |
-| Durumu yükle | `F4` | |
+| Hızlı kaydet | `Alt+F2` | |
+| Hızlı yükle | `Alt+F3` | |
 | Yuva − / + | `F6` / `F7` | |
 | Ekran görüntüsü | `F12` | |
 | Tam ekran aç/kapat | `F11` veya `Alt+Enter` | |
@@ -123,7 +123,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 Oyun içinde yaptığınız kayıtlar otomatik saklanır (yaklaşık 10 saniyede bir ve çıkışta) ve bir dahaki sefere yüklenir.
 
 ## Durum kayıtları
-Oyunun tam o anını kaydeder. `F2` kaydeder, `F4` yükler, `F6` / `F7` yuvayı değiştirir (varsayılan olarak 10 yuva, 0–9).
+Oyunun tam o anını kaydeder. `Alt+F2` kaydeder, `Alt+F3` yükler, `F6` / `F7` yuvayı değiştirir (varsayılan olarak 10 yuva, 0–9).
 
 ## Konumlar
 | Tür | Varsayılan konum |

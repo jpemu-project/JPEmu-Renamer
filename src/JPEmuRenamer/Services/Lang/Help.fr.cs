@@ -83,8 +83,8 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 | Action | Touche | Manette |
 | Menu | `F1` | Bouton Guide |
 | Avance rapide (maintenir) | `Tab` | |
-| Sauvegarder l'état | `F2` | |
-| Charger l'état | `F4` | |
+| Sauvegarde rapide | `Alt+F2` | |
+| Chargement rapide | `Alt+F3` | |
 | Emplacement − / + | `F6` / `F7` | |
 | Capture d'écran | `F12` | |
 | Basculer en plein écran | `F11` ou `Alt+Entrée` | |
@@ -123,7 +123,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 Les sauvegardes faites dans le jeu sont enregistrées automatiquement (environ toutes les 10 secondes et à la fermeture) et rechargées la fois suivante.
 
 ## Sauvegardes d'état
-Enregistrent l'instant exact du jeu. `F2` sauvegarde, `F4` charge, `F6` / `F7` changent d'emplacement (10 emplacements, de 0 à 9, par défaut).
+Enregistrent l'instant exact du jeu. `Alt+F2` sauvegarde, `Alt+F3` charge, `F6` / `F7` changent d'emplacement (10 emplacements, de 0 à 9, par défaut).
 
 ## Dossiers
 | Type | Emplacement par défaut |

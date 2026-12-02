@@ -83,8 +83,8 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 | Aksi | Tombol | Kontroler |
 | Menu | `F1` | Tombol Guide |
 | Percepat (tahan) | `Tab` | |
-| Simpan state | `F2` | |
-| Muat state | `F4` | |
+| Simpan cepat | `Alt+F2` | |
+| Muat cepat | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
 | Tangkapan layar | `F12` | |
 | Layar penuh hidup/mati | `F11` atau `Alt+Enter` | |
@@ -123,7 +123,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 Simpanan yang Anda buat di dalam game disimpan otomatis (sekitar setiap 10 detik dan saat keluar) dan dimuat lagi lain kali.
 
 ## Save state
-Menyimpan saat persis di dalam game. `F2` menyimpan, `F4` memuat, `F6` / `F7` mengganti slot (bawaan 10 slot, 0–9).
+Menyimpan saat persis di dalam game. `Alt+F2` menyimpan, `Alt+F3` memuat, `F6` / `F7` mengganti slot (bawaan 10 slot, 0–9).
 
 ## Lokasi
 | Jenis | Lokasi bawaan |

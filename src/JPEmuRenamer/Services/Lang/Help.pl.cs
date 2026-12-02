@@ -83,8 +83,8 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 | Czynność | Klawisz | Kontroler |
 | Menu | `F1` | Przycisk Guide |
 | Przewijanie (przytrzymaj) | `Tab` | |
-| Zapisz stan | `F2` | |
-| Wczytaj stan | `F4` | |
+| Szybki zapis | `Alt+F2` | |
+| Szybkie wczytanie | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
 | Zrzut ekranu | `F12` | |
 | Pełny ekran wł./wył. | `F11` lub `Alt+Enter` | |
@@ -123,7 +123,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 To, co zapiszesz w samej grze, jest zapisywane automatycznie (mniej więcej co 10 sekund i przy wyjściu) i wczytywane następnym razem.
 
 ## Zapisy stanu
-Zapisują dokładny moment gry. `F2` zapisuje, `F4` wczytuje, `F6` / `F7` zmieniają slot (domyślnie 10 slotów, 0–9).
+Zapisują dokładny moment gry. `Alt+F2` zapisuje, `Alt+F3` wczytuje, `F6` / `F7` zmieniają slot (domyślnie 10 slotów, 0–9).
 
 ## Lokalizacje
 | Rodzaj | Domyślna lokalizacja |

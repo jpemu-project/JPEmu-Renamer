@@ -169,8 +169,8 @@ public class InputProfile
     // 仮想キーコード
     private const int VK_TAB = 0x09, VK_RETURN = 0x0D, VK_SHIFT = 0x10, VK_ESCAPE = 0x1B, VK_SPACE = 0x20,
         VK_LEFT = 0x25, VK_UP = 0x26, VK_RIGHT = 0x27, VK_DOWN = 0x28,
-        VK_F1 = 0x70, VK_F2 = 0x71, VK_F4 = 0x73, VK_F6 = 0x75, VK_F7 = 0x76, VK_F10 = 0x79, VK_F11 = 0x7A, VK_F12 = 0x7B,
-        VK_RSHIFT = 0xA1;
+        VK_F1 = 0x70, VK_F2 = 0x71, VK_F3 = 0x72, VK_F4 = 0x73, VK_F6 = 0x75, VK_F7 = 0x76, VK_F10 = 0x79, VK_F11 = 0x7A, VK_F12 = 0x7B,
+        VK_RSHIFT = 0xA1, VK_MENU = 0x12;
 
     // SDL GameController のボタン・軸の番号
     public const int PadA = 0, PadB = 1, PadX = 2, PadY = 3, PadBack = 4, PadGuide = 5, PadStart = 6, PadLStick = 7, PadRStick = 8,
@@ -183,8 +183,10 @@ public class InputProfile
         for (int i = 0; i < 4; i++) p.Players.Add(DefaultPlayer(i == 0));
         p.Hotkeys["Menu"] = new() { InputBinding.Key(VK_F1), InputBinding.Button(PadGuide) };
         p.Hotkeys["FastForward"] = new() { InputBinding.Key(VK_TAB) };
-        p.Hotkeys["SaveState"] = new() { InputBinding.Key(VK_F2) };
-        p.Hotkeys["LoadState"] = new() { InputBinding.Key(VK_F4) };
+        // クイックセーブ・ロードは Alt と組み合わせる（F キーだけだと、パソコン系のゲームのキー操作とぶつかる）。
+        // ロードを Alt+F4 にしないのは、Windows の「ウィンドウを閉じる」と同じだから
+        p.Hotkeys["SaveState"] = new() { InputBinding.Key(VK_F2, VK_MENU) };
+        p.Hotkeys["LoadState"] = new() { InputBinding.Key(VK_F3, VK_MENU) };
         p.Hotkeys["SlotPrev"] = new() { InputBinding.Key(VK_F6) };
         p.Hotkeys["SlotNext"] = new() { InputBinding.Key(VK_F7) };
         p.Hotkeys["Screenshot"] = new() { InputBinding.Key(VK_F12) };
@@ -193,6 +195,19 @@ public class InputProfile
         p.Hotkeys["Reset"] = new() { InputBinding.Key(VK_F10) };
         p.Hotkeys["Exit"] = new() { InputBinding.Key(VK_ESCAPE) };
         return p;
+    }
+
+    /// <summary>
+    /// 1.12 までの初期キー（クイックセーブ F2・クイックロード F4 だけ）のままなら、新しい初期キー（Alt+F2・Alt+F3）に替える。
+    /// 自分で変えたキーには触れない。替えたら true
+    /// </summary>
+    public bool MigrateQuickKeys()
+    {
+        bool changed = false;
+        bool Only(string name, int vk) => Hotkeys.TryGetValue(name, out var l) && l.Count == 1 && l[0].Kind == "Key" && l[0].Code == vk && l[0].With == 0;
+        if (Only("SaveState", VK_F2)) { Hotkeys["SaveState"] = new() { InputBinding.Key(VK_F2, VK_MENU) }; changed = true; }
+        if (Only("LoadState", VK_F4)) { Hotkeys["LoadState"] = new() { InputBinding.Key(VK_F3, VK_MENU) }; changed = true; }
+        return changed;
     }
 
     /// <summary>機種共通の標準配置（任天堂系の並び：右=A、下=B）</summary>

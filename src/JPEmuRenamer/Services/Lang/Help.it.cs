@@ -83,8 +83,8 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 | Azione | Tasto | Controller |
 | Menu | `F1` | Tasto Guide |
 | Avanti veloce (tenere premuto) | `Tab` | |
-| Salva stato | `F2` | |
-| Carica stato | `F4` | |
+| Salvataggio rapido | `Alt+F2` | |
+| Caricamento rapido | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
 | Screenshot | `F12` | |
 | Attiva/disattiva schermo intero | `F11` o `Alt+Invio` | |
@@ -123,7 +123,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 I salvataggi fatti nel gioco vengono memorizzati automaticamente (circa ogni 10 secondi e all'uscita) e caricati la volta successiva.
 
 ## Salvataggi di stato
-Salvano l'istante esatto del gioco. `F2` salva, `F4` carica, `F6` / `F7` cambiano slot (10 slot, da 0 a 9, per impostazione predefinita).
+Salvano l'istante esatto del gioco. `Alt+F2` salva, `Alt+F3` carica, `F6` / `F7` cambiano slot (10 slot, da 0 a 9, per impostazione predefinita).
 
 ## Percorsi
 | Tipo | Percorso predefinito |

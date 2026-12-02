@@ -83,8 +83,8 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 | Aktion | Taste | Controller |
 | Menü | `F1` | Guide-Taste |
 | Vorspulen (halten) | `Tab` | |
-| Speicherstand sichern | `F2` | |
-| Speicherstand laden | `F4` | |
+| Schnellspeichern | `Alt+F2` | |
+| Schnellladen | `Alt+F3` | |
 | Platz − / + | `F6` / `F7` | |
 | Screenshot | `F12` | |
 | Vollbild ein/aus | `F11` oder `Alt+Enter` | |
@@ -123,7 +123,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 Was du im Spiel speicherst, wird automatisch gesichert (etwa alle 10 Sekunden und beim Beenden) und beim nächsten Mal geladen.
 
 ## Speicherstände
-Sichern genau den aktuellen Moment. `F2` sichert, `F4` lädt, `F6` / `F7` wechseln den Platz (standardmäßig 10 Plätze, 0–9).
+Sichern genau den aktuellen Moment. `Alt+F2` sichert, `Alt+F3` lädt, `F6` / `F7` wechseln den Platz (standardmäßig 10 Plätze, 0–9).
 
 ## Speicherorte
 | Art | Standardort |

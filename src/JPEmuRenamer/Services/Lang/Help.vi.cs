@@ -83,8 +83,8 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 | Thao tác | Phím | Tay cầm |
 | Menu | `F1` | Nút Guide |
 | Tua nhanh (giữ) | `Tab` | |
-| Lưu nhanh | `F2` | |
-| Tải bản lưu nhanh | `F4` | |
+| Lưu nhanh | `Alt+F2` | |
+| Tải nhanh | `Alt+F3` | |
 | Ô − / + | `F6` / `F7` | |
 | Chụp màn hình | `F12` | |
 | Bật/tắt toàn màn hình | `F11` hoặc `Alt+Enter` | |
@@ -123,7 +123,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 Những gì bạn lưu trong game được tự động lưu lại (khoảng mỗi 10 giây và khi thoát) và tải lại vào lần sau.
 
 ## Lưu nhanh
-Lưu đúng khoảnh khắc hiện tại của game. `F2` để lưu, `F4` để tải, `F6` / `F7` để đổi ô (mặc định 10 ô, từ 0 đến 9).
+Lưu đúng khoảnh khắc hiện tại của game. `Alt+F2` để lưu, `Alt+F3` để tải, `F6` / `F7` để đổi ô (mặc định 10 ô, từ 0 đến 9).
 
 ## Vị trí lưu
 | Loại | Vị trí mặc định |

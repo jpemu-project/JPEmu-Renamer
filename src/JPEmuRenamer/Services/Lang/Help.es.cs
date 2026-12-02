@@ -83,8 +83,8 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 | Acción | Tecla | Mando |
 | Menú | `F1` | Botón Guide |
 | Avance rápido (mantener) | `Tab` | |
-| Guardar estado | `F2` | |
-| Cargar estado | `F4` | |
+| Guardado rápido | `Alt+F2` | |
+| Carga rápida | `Alt+F3` | |
 | Ranura − / + | `F6` / `F7` | |
 | Captura de pantalla | `F12` | |
 | Pantalla completa sí/no | `F11` o `Alt+Intro` | |
@@ -123,7 +123,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 Las partidas que guardas dentro del juego se almacenan automáticamente (cada 10 segundos aprox. y al salir) y se cargan la próxima vez.
 
 ## Guardados de estado
-Guardan el instante exacto del juego. `F2` guarda, `F4` carga y `F6` / `F7` cambian de ranura (10 ranuras, de 0 a 9, por defecto).
+Guardan el instante exacto del juego. `Alt+F2` guarda, `Alt+F3` carga y `F6` / `F7` cambian de ranura (10 ranuras, de 0 a 9, por defecto).
 
 ## Ubicaciones
 | Tipo | Ubicación predeterminada |

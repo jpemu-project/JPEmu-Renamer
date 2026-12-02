@@ -83,8 +83,8 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 | Ação | Tecla | Controle |
 | Menu | `F1` | Botão Guide |
 | Avanço rápido (segurar) | `Tab` | |
-| Salvar estado | `F2` | |
-| Carregar estado | `F4` | |
+| Salvamento rápido | `Alt+F2` | |
+| Carregamento rápido | `Alt+F3` | |
 | Espaço − / + | `F6` / `F7` | |
 | Captura de tela | `F12` | |
 | Tela cheia sim/não | `F11` ou `Alt+Enter` | |
@@ -123,7 +123,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 O que você salva dentro do jogo é gravado automaticamente (a cada 10 segundos aprox. e ao sair) e carregado da próxima vez.
 
 ## Estados salvos
-Salvam o momento exato do jogo. `F2` salva, `F4` carrega e `F6` / `F7` trocam de espaço (10 espaços, de 0 a 9, por padrão).
+Salvam o momento exato do jogo. `Alt+F2` salva, `Alt+F3` carrega e `F6` / `F7` trocam de espaço (10 espaços, de 0 a 9, por padrão).
 
 ## Locais
 | Tipo | Local padrão |

@@ -101,8 +101,8 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 | 操作 | キー | パッド |
 | メニュー | `F1` | ガイドボタン |
 | 早送り（押している間） | `Tab` | |
-| ステートセーブ | `F2` | |
-| ステートロード | `F4` | |
+| クイックセーブ | `Alt+F2` | |
+| クイックロード | `Alt+F3` | |
 | スロット − / ＋ | `F6` / `F7` | |
 | スクリーンショット | `F12` | |
 | 全画面の切り替え | `F11` または `Alt+Enter` | |
@@ -119,7 +119,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 | メニュー | `F12`（パッドはガイドボタン） |
 | 全画面の切り替え | `F11` |
 
-- ステートセーブなど、ほかのホットキーはメニューから使ってください。ゲームパッドは、そのままジョイスティックとして使えます。
+- クイックセーブ（`Alt+F2`）・クイックロード（`Alt+F3`）など Alt と組み合わせたキーは使えます。ほかのホットキーはメニューから使ってください。ゲームパッドは、そのままジョイスティックとして使えます。
 - Amiga・X68000・PC-9801・FM TOWNS・Atari ST・マッキントッシュ・MS-DOS では、ゲーム画面をクリックするとマウスをゲームで使えます。F12 でメニューを開くか、ほかのウィンドウに切り替えると戻ります。
 - ディスクが2枚以上のゲームは、ディスクのファイル名を1行に1つずつ書いた `.m3u` ファイルを作って起動すると、メニューの「ディスクを入れ替える」で入れ替えられます。
 - BIOS（ROM）は、機種の設定に表示される名前のまま、BIOSフォルダに直接置いてください。サブフォルダに分ける必要はありません。
@@ -141,7 +141,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 ゲーム内でセーブしたデータは自動で保存されます（約10秒ごとと、終了したとき）。次に起動すると自動で読み込みます。
 
 ## ステートセーブ
-ゲームのその瞬間の状態をまるごと保存します。`F2` で保存、`F4` で読み込み、`F6` / `F7` でスロット（既定は0〜9の10個）を切り替えます。
+ゲームのその瞬間の状態をまるごと保存します。`Alt+F2` で保存、`Alt+F3` で読み込み、`F6` / `F7` でスロット（既定は0〜9の10個）を切り替えます。
 
 ## 保存先
 | 種類 | 既定の保存先 |
@@ -376,8 +376,8 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 | Action | Key | Pad |
 | Menu | `F1` | Guide button |
 | Fast forward (hold) | `Tab` | |
-| Save state | `F2` | |
-| Load state | `F4` | |
+| Quick save | `Alt+F2` | |
+| Quick load | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
 | Screenshot | `F12` | |
 | Toggle full screen | `F11` or `Alt+Enter` | |
@@ -394,7 +394,7 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 | Menu | `F12` (Guide button on a pad) |
 | Toggle fullscreen | `F11` |
 
-- Use the menu for the other hotkeys, such as save states. A gamepad still works as the joystick.
+- Keys combined with Alt, such as quick save (`Alt+F2`) and quick load (`Alt+F3`), still work. Use the menu for the other hotkeys. A gamepad still works as the joystick.
 - On Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh and MS-DOS, click the game screen to use the mouse in the game. Open the menu with F12 or switch to another window to release it.
 - For games with two or more disks, make an `.m3u` file listing the disk file names one per line and launch it; then "Swap disk" in the menu changes disks.
 - Put BIOS (ROM) files directly in the BIOS folder with the names shown in the system settings. No subfolders are needed.
@@ -416,7 +416,7 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 In-game saves are stored automatically (about every 10 seconds and when you quit) and loaded the next time.
 
 ## Save states
-Save the exact moment of the game. `F2` saves, `F4` loads, `F6` / `F7` change the slot (10 slots, 0–9, by default).
+Save the exact moment of the game. `Alt+F2` saves, `Alt+F3` loads, `F6` / `F7` change the slot (10 slots, 0–9, by default).
 
 ## Locations
 | Type | Default location |

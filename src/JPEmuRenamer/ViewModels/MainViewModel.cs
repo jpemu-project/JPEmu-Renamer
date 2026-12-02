@@ -50,6 +50,14 @@ public partial class MainViewModel : ObservableObject
             settings.MoveDefaultsApplied = true;
             Storage.SaveSettings(settings);
         }
+        // クイックセーブ・ロードの初期キーを、F2・F4 から Alt+F2・Alt+F3 に替える（自分で変えたキーはそのまま）
+        if (!settings.QuickKeysMigrated)
+        {
+            bool changed = settings.Play.Input?.MigrateQuickKeys() == true;
+            foreach (var s in settings.Systems) changed |= s.Play.Input?.MigrateQuickKeys() == true;
+            settings.QuickKeysMigrated = true;
+            if (changed) Storage.SaveSettings(settings);
+        }
         foreach (var s in settings.Systems) Systems.Add(new SystemItem(s));
         Systems.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasNoSystems));
         itemsView = CollectionViewSource.GetDefaultView(items);

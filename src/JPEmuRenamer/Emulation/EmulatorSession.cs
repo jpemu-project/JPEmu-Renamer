@@ -139,6 +139,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private IEnumerable<InputBinding>? PadBindings(IEnumerable<InputBinding>? list) =>
         KeyboardMode && list != null ? list.Where(b => b.Kind != "Key") : list;
 
+    /// <summary>ホットキーの割り当て。キーボードモードでも、Alt と組み合わせたキー（クイックセーブの Alt+F2 など）は使う</summary>
+    private IEnumerable<InputBinding>? HotkeyBindings(IEnumerable<InputBinding>? list) =>
+        KeyboardMode && list != null ? list.Where(b => b.Kind != "Key" || b.With is 0x12 or 0xA4 or 0xA5) : list;
+
     // ---------- マウス（Amiga・X68000・PC-98 など） ----------
 
     /// <summary>マウスをゲームに渡せるコアか。画面をクリックすると渡し、メニューを開くかほかのウィンドウに切り替えると戻す</summary>
@@ -890,7 +894,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         foreach (var name in InputProfile.HotkeyNames)
         {
             // キーボードモードではキーボードの割り当てを使わず、メニューは F12、全画面は F11 にする（ほかのキーはゲームが使う）
-            bool now = hk.TryGetValue(name, out var list) && input.AnyActive(PadBindings(list), 0)
+            bool now = hk.TryGetValue(name, out var list) && input.AnyActive(HotkeyBindings(list), 0)
                        || KeyboardMode && (name == "Menu" && input.KeyDown(VkMenu) || name == "Fullscreen" && input.KeyDown(VkFullscreen));
             hotkeyPrev.TryGetValue(name, out var before);
             hotkeyPrev[name] = now;

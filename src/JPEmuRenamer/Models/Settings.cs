@@ -35,6 +35,8 @@ public class AppSettings
     public bool FirstRunDone { get; set; }
     /// <summary>移動先が未設定の機種に、ほかの機種の移動先を一度だけ当てはめたか</summary>
     public bool MoveDefaultsApplied { get; set; }
+    /// <summary>クイックセーブ・ロードの初期キーを Alt+F2・Alt+F3 に替えたか（1.13 で一度だけ）</summary>
+    public bool QuickKeysMigrated { get; set; }
 
     /// <summary>BIOSなどを置くフォルダ（空ならデータフォルダの system）</summary>
     public string BiosDir { get; set; } = "";
