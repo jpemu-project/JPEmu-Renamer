@@ -126,13 +126,31 @@ public sealed class StorageTests : IDisposable
 
         var c = Storage.LoadCache("sys1");
 
-        var r = Assert.Single(c.Values);
+        // exe と別のドライブのパスは、ドライブ文字が変わったとき用の項目も足される（GitHub ではリポジトリが D:、一時フォルダが C:）
+        var r = c[path];
         Assert.Equal(path, r.Path);
+        Assert.All(c.Values, v => Assert.Equal(0x1234u, v.Crc));
         Assert.Equal(0x1234u, r.Crc);
         Assert.Equal(0x5678u, r.CrcNoHeader);
         Assert.True(c.ContainsKey(path.ToUpperInvariant()));   // パスの大文字小文字は区別しない
         Storage.DeleteCache("sys1");
         Assert.Empty(Storage.LoadCache("sys1"));
+    }
+
+    [Fact]
+    public void Cache_on_another_drive_is_also_found_on_the_exe_drive()
+    {
+        // 例：USB メモリが E: から F: に変わっても、読み込みの記録を使えるように
+        var other = (char.ToUpperInvariant(Storage.AppDir[0]) == 'Q' ? 'R' : 'Q') + @":\roms\a.nes";
+        Storage.SaveCache("sys2", new[] { new RomFile { Path = other, Crc = 7, Size = 1 } });
+
+        var c = Storage.LoadCache("sys2");
+
+        Assert.True(c.ContainsKey(other));
+        var moved = Storage.AppDir[0] + other[1..];
+        if (char.ToUpperInvariant(Storage.AppDir[0]) != char.ToUpperInvariant(Environment.SystemDirectory[0]))
+            Assert.Equal(moved, c[moved].Path);   // システムのドライブ以外で動かしているときだけ読み替える
+        Storage.DeleteCache("sys2");
     }
 
     [Fact]
