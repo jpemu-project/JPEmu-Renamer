@@ -553,37 +553,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// <summary>ROM を一時ファイルの名前（game_CRC）で渡したか</summary>
     private bool renamedContent;
 
-    /// <summary>
-    /// コアが ROM の名前で作るセーブを、別の名前へ写す（セーブフォルダの直下と、その1つ下のフォルダ）。
-    /// 写し先のほうが新しければ触らない。アプリが作る .srm は名前が変わらないので対象にしない。
-    /// keepSource が false なら、写したあと元を消す（一時ファイルの名前のセーブを残さない）
-    /// </summary>
-    private void SyncCoreSaves(string fromName, string toName, bool keepSource)
-    {
-        if (string.Equals(fromName, toName, StringComparison.OrdinalIgnoreCase)) return;
-        try
-        {
-            var dirs = new List<string> { SaveDir };
-            if (Directory.Exists(SaveDir)) dirs.AddRange(Directory.GetDirectories(SaveDir));
-            foreach (var dir in dirs)
-            {
-                foreach (var src in Directory.GetFiles(dir, "*", SearchOption.TopDirectoryOnly))
-                {
-                    var name = System.IO.Path.GetFileName(src);
-                    if (!name.StartsWith(fromName + ".", StringComparison.OrdinalIgnoreCase)) continue;
-                    if (name.EndsWith(".srm", StringComparison.OrdinalIgnoreCase)) continue;
-                    var dst = System.IO.Path.Combine(dir, toName + name[fromName.Length..]);
-                    try
-                    {
-                        if (!File.Exists(dst) || File.GetLastWriteTimeUtc(src) > File.GetLastWriteTimeUtc(dst)) File.Copy(src, dst, true);
-                        if (!keepSource) File.Delete(src);
-                    }
-                    catch (Exception ex) { Debug.WriteLine(ex); }
-                }
-            }
-        }
-        catch (Exception ex) { Debug.WriteLine(ex); }
-    }
+    /// <summary>コアが ROM の名前で作るセーブを、別の名前へ写す（CoreSaves.Sync）</summary>
+    private void SyncCoreSaves(string fromName, string toName, bool keepSource) => CoreSaves.Sync(SaveDir, fromName, toName, keepSource);
 
     /// <summary>一時ファイルの名前（ゲームごとに違う英数字。CRC を使う）</summary>
     private string ContentName => "game_" + new string(req.GameKey.Where(c => c < 0x7F && char.IsLetterOrDigit(c)).ToArray());
