@@ -285,6 +285,7 @@ public partial class MainViewModel : ObservableObject
         try
         {
             string? datError = null;
+            var unreadable = new List<string>();
             var list = await Task.Run(() =>
             {
                 var dat = new List<DatEntry>();
@@ -299,7 +300,7 @@ public partial class MainViewModel : ObservableObject
                     var cache = Storage.LoadCache(sys.Id);
                     // 別の機種に切り替えても読み込みは最後まで続け、キャッシュと左の一覧の本数を更新する
                     // （途中で捨てると、本数が空のままになり、次に開いたときに最初から読み直しになる）
-                    roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None);
+                    roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, unreadable);
                     Storage.SaveCache(sys.Id, roms);
                 }
                 var matched = Matcher.Match(dat, roms, sys);
@@ -328,6 +329,9 @@ public partial class MainViewModel : ObservableObject
             StatusText = datError != null
                 ? Loc.F("DatError", datError)
                 : Loc.F("Loaded", sys.Name, OwnedCount, list.Count(i => i.Status == MatchStatus.NameDiff), MissingCount);
+            // 壊れた・パスワード付きなどで読めなかった圧縮ファイルは一覧に出ないので、数だけ知らせる
+            if (datError == null && unreadable.Count > 0)
+                StatusText += "　" + Loc.F("ArchivesUnreadable", unreadable.Count, string.Join(" / ", unreadable.Take(3).Select(System.IO.Path.GetFileName)) + (unreadable.Count > 3 ? " …" : ""));
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)

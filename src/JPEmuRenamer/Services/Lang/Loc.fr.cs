@@ -229,6 +229,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Téléchargement des fichiers nécessaires au cœur « {0} » (la première fois seulement ; cela peut prendre un moment)…",
         ["CoreAssetsFailed"] = "Impossible de télécharger les fichiers nécessaires au cœur « {0} » ({1}). Vérifiez votre connexion internet.",
         ["ZipEmpty"] = "Le fichier ZIP ne contient aucune ROM.",
+        ["ArchiveBroken"] = "Impossible d’extraire la ROM : l’archive ({0}) est endommagée ou protégée par mot de passe.",
+        ["ArchivesUnreadable"] = "{0} archive(s) illisible(s) (endommagée, protégée par mot de passe, etc.) : {1}",
         ["HwNotSupported"] = "Le mode de rendu requis par ce cœur (OpenGL) n'est pas disponible. Mettez à jour le pilote graphique ou choisissez un autre cœur.",
         ["LoadGameFailed"] = "{0} n'a pas pu charger le jeu. Si ce système nécessite un BIOS, vérifiez qu'il se trouve dans le dossier BIOS.",
         ["CoreLoading"] = "Chargement de {0}…",

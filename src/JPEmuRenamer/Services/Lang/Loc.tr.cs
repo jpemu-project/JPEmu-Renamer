@@ -229,6 +229,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "\"{0}\" çekirdeğinin ihtiyaç duyduğu dosyalar indiriliyor (yalnızca ilk sefer; biraz sürebilir)…",
         ["CoreAssetsFailed"] = "\"{0}\" çekirdeğinin ihtiyaç duyduğu dosyalar indirilemedi ({1}). İnternet bağlantınızı kontrol edin.",
         ["ZipEmpty"] = "ZIP dosyasında ROM yok.",
+        ["ArchiveBroken"] = "Arşiv ({0}) bozuk veya parola korumalı olduğu için ROM çıkarılamadı.",
+        ["ArchivesUnreadable"] = "{0} arşiv okunamadı (bozuk, parola korumalı vb.): {1}",
         ["HwNotSupported"] = "Bu çekirdeğin gerektirdiği çizim yöntemi (OpenGL) kullanılamıyor. Ekran kartı sürücüsünü güncelleyin veya başka bir çekirdek seçin.",
         ["LoadGameFailed"] = "{0} oyunu yükleyemedi. Sistem BIOS gerektiriyorsa BIOS klasöründe olduğundan emin olun.",
         ["CoreLoading"] = "{0} yükleniyor…",

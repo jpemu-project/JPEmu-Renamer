@@ -228,6 +228,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Mengunduh file yang dibutuhkan core \"{0}\" (hanya pertama kali; mungkin perlu waktu)…",
         ["CoreAssetsFailed"] = "Tidak dapat mengunduh file yang dibutuhkan core \"{0}\" ({1}). Periksa koneksi internet Anda.",
         ["ZipEmpty"] = "Tidak ada ROM di dalam file ZIP.",
+        ["ArchiveBroken"] = "ROM tidak dapat diekstrak karena arsip ({0}) rusak atau dilindungi kata sandi.",
+        ["ArchivesUnreadable"] = "{0} arsip tidak dapat dibaca (rusak, dilindungi kata sandi, dll.): {1}",
         ["HwNotSupported"] = "Cara render yang dibutuhkan core ini (OpenGL) tidak tersedia. Perbarui driver grafis atau pilih core lain.",
         ["LoadGameFailed"] = "{0} tidak dapat memuat game. Jika sistem ini butuh BIOS, pastikan BIOS ada di folder BIOS.",
         ["CoreLoading"] = "Memuat {0}…",

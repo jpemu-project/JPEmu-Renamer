@@ -96,9 +96,11 @@ public class ArchiveTests
         var sys = Roms.Sys(t.Path);
         sys.Extensions.AddRange(new[] { ".7z", ".rar" });
 
-        var roms = RomScanner.Scan(sys, false, new(), null, CancellationToken.None);
+        var unreadable = new List<string>();
+        var roms = RomScanner.Scan(sys, false, new(), null, CancellationToken.None, unreadable);
 
         Assert.Contains(roms, r => r.Crc == Roms.Crc(good));
+        Assert.Equal(new[] { "broken.7z", "broken.rar" }, unreadable.Select(Path.GetFileName).OrderBy(x => x));
     }
 
     [Fact]

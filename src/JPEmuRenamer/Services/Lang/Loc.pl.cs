@@ -228,6 +228,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Pobieranie plików potrzebnych rdzeniowi „{0}” (tylko za pierwszym razem; może to chwilę potrwać)…",
         ["CoreAssetsFailed"] = "Nie udało się pobrać plików potrzebnych rdzeniowi „{0}” ({1}). Sprawdź połączenie z internetem.",
         ["ZipEmpty"] = "W pliku ZIP nie ma ROM-u.",
+        ["ArchiveBroken"] = "Nie udało się wypakować ROM-u, ponieważ archiwum ({0}) jest uszkodzone lub chronione hasłem.",
+        ["ArchivesUnreadable"] = "Nie można odczytać archiwów: {0} (uszkodzone, chronione hasłem itp.): {1}",
         ["HwNotSupported"] = "Sposób renderowania wymagany przez ten rdzeń (OpenGL) jest niedostępny. Zaktualizuj sterownik karty graficznej lub wybierz inny rdzeń.",
         ["LoadGameFailed"] = "{0} nie mógł wczytać gry. Jeśli system wymaga BIOS-u, sprawdź, czy jest w folderze BIOS.",
         ["CoreLoading"] = "Wczytywanie {0}…",

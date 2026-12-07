@@ -230,6 +230,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "正在下载核心“{0}”所需的文件（仅限第一次，可能需要一点时间）…",
         ["CoreAssetsFailed"] = "无法下载核心“{0}”所需的文件（{1}）。请检查网络连接。",
         ["ZipEmpty"] = "ZIP 中没有 ROM。",
+        ["ArchiveBroken"] = "压缩文件（{0}）已损坏或设有密码，无法取出其中的 ROM。",
+        ["ArchivesUnreadable"] = "有 {0} 个无法读取的压缩文件（损坏、设有密码等）：{1}",
         ["HwNotSupported"] = "无法使用此核心所需的绘图方式（OpenGL）。请更新显卡驱动或选择其他核心。",
         ["LoadGameFailed"] = "{0} 无法读取游戏。需要 BIOS 的机种请确认 BIOS 文件夹中已放入文件。",
         ["CoreLoading"] = "正在读取 {0}…",

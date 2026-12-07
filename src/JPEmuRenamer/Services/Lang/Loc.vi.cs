@@ -228,6 +228,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Đang tải các tệp mà lõi \"{0}\" cần (chỉ lần đầu; có thể mất một lúc)…",
         ["CoreAssetsFailed"] = "Không tải được các tệp mà lõi \"{0}\" cần ({1}). Hãy kiểm tra kết nối internet.",
         ["ZipEmpty"] = "Không có ROM trong tệp ZIP.",
+        ["ArchiveBroken"] = "Không giải nén được ROM vì tệp nén ({0}) bị hỏng hoặc có mật khẩu.",
+        ["ArchivesUnreadable"] = "Có {0} tệp nén không đọc được (bị hỏng, có mật khẩu…): {1}",
         ["HwNotSupported"] = "Không dùng được cách vẽ mà lõi này cần (OpenGL). Hãy cập nhật driver đồ họa hoặc chọn lõi khác.",
         ["LoadGameFailed"] = "{0} không tải được game. Nếu hệ máy cần BIOS, hãy kiểm tra BIOS đã nằm trong thư mục BIOS chưa.",
         ["CoreLoading"] = "Đang tải {0}…",

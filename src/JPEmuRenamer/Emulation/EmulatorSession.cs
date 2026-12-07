@@ -415,7 +415,14 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             }
             loadPath = TempContentPath(System.IO.Path.GetExtension(entry.FullName));
             renamedContent = true;
-            Archives.Extract(req.RomPath, entry.FullName, loadPath);
+            try { Archives.Extract(req.RomPath, entry.FullName, loadPath); }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                // 中身が壊れている・パスワードが付いているなど（取り出す部品の英語のお知らせは出さない）
+                Debug.WriteLine(ex);
+                error = Loc.F("ArchiveBroken", System.IO.Path.GetFileName(req.RomPath));
+                return false;
+            }
         }
         else if (!AsciiPaths.IsAscii(req.RomPath))
         {

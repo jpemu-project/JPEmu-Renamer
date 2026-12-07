@@ -8,7 +8,7 @@ namespace JPEmuRenamer.Services;
 public static class RomScanner
 {
     public static List<RomFile> Scan(SystemConfig sys, bool subfolders, Dictionary<string, RomFile> cache,
-        IProgress<(int done, int total)>? progress, CancellationToken ct)
+        IProgress<(int done, int total)>? progress, CancellationToken ct, List<string>? unreadable = null)
     {
         var exts = new HashSet<string>(sys.Extensions, StringComparer.OrdinalIgnoreCase);
         var files = new List<string>();
@@ -48,9 +48,9 @@ public static class RomScanner
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
-            catch (InvalidDataException) { }
+            catch (InvalidDataException) { if (Archives.IsArchive(path)) unreadable?.Add(path); }
             // 壊れた・パスワード付きの 7z・RAR は飛ばす（ほかのファイルの読み込みは続ける）
-            catch (Exception ex) when (Archives.IsOther(path) && ex is not OperationCanceledException) { }
+            catch (Exception ex) when (Archives.IsOther(path) && ex is not OperationCanceledException) { unreadable?.Add(path); }
 
             if (i % 8 == 0 || i == files.Count - 1) progress?.Report((i + 1, files.Count));
         }

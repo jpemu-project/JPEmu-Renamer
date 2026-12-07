@@ -228,6 +228,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Die für den Core „{0}“ nötigen Dateien werden heruntergeladen (nur beim ersten Mal; das kann etwas dauern)…",
         ["CoreAssetsFailed"] = "Die für den Core „{0}“ nötigen Dateien konnten nicht heruntergeladen werden ({1}). Prüfe deine Internetverbindung.",
         ["ZipEmpty"] = "Die ZIP-Datei enthält kein ROM.",
+        ["ArchiveBroken"] = "Das ROM konnte nicht entpackt werden, weil das Archiv ({0}) beschädigt oder passwortgeschützt ist.",
+        ["ArchivesUnreadable"] = "{0} Archiv(e) konnten nicht gelesen werden (beschädigt, passwortgeschützt usw.): {1}",
         ["HwNotSupported"] = "Die von diesem Core benötigte Darstellung (OpenGL) ist nicht verfügbar. Aktualisiere den Grafiktreiber oder wähle einen anderen Core.",
         ["LoadGameFailed"] = "{0} konnte das Spiel nicht laden. Wenn das System ein BIOS braucht, prüfe, ob es im BIOS-Ordner liegt.",
         ["CoreLoading"] = "{0} wird geladen…",

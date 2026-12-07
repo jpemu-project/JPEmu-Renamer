@@ -230,6 +230,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "코어 \"{0}\"에 필요한 파일을 내려받는 중입니다(처음 한 번만, 시간이 조금 걸립니다)…",
         ["CoreAssetsFailed"] = "코어 \"{0}\"에 필요한 파일을 내려받지 못했습니다({1}). 인터넷 연결을 확인하세요.",
         ["ZipEmpty"] = "ZIP 안에 ROM이 없습니다.",
+        ["ArchiveBroken"] = "압축 파일({0})이 손상되었거나 암호가 걸려 있어 ROM을 꺼낼 수 없습니다.",
+        ["ArchivesUnreadable"] = "읽을 수 없는 압축 파일이 {0}개 있습니다(손상, 암호 등): {1}",
         ["HwNotSupported"] = "이 코어에 필요한 그리기 방식(OpenGL)을 사용할 수 없습니다. 그래픽 드라이버를 업데이트하거나 다른 코어를 선택하세요.",
         ["LoadGameFailed"] = "{0}(으)로 게임을 읽을 수 없습니다. BIOS가 필요한 기종은 BIOS 폴더에 파일이 있는지 확인하세요.",
         ["CoreLoading"] = "{0} 읽는 중…",

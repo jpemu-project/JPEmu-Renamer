@@ -254,6 +254,8 @@ public sealed unsafe class LibretroCore : IDisposable
     /// <summary>バッテリーバックアップなどのメモリ領域（無ければ空）</summary>
     public Span<byte> Memory(uint id)
     {
+        // ゲームを読み込む前（読み込みに失敗したあとの片付けなど）に聞くと、落ちるコアがある
+        if (!gameLoaded) return Span<byte>.Empty;
         var data = getMemoryData(id);
         var size = getMemorySize(id);
         return data == null || size == 0 ? Span<byte>.Empty : new Span<byte>(data, (int)size);

@@ -228,6 +228,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Baixando os arquivos de que o núcleo \"{0}\" precisa (só na primeira vez; pode demorar um pouco)…",
         ["CoreAssetsFailed"] = "Não foi possível baixar os arquivos de que o núcleo \"{0}\" precisa ({1}). Verifique sua conexão com a internet.",
         ["ZipEmpty"] = "O arquivo ZIP não contém nenhuma ROM.",
+        ["ArchiveBroken"] = "Não foi possível extrair a ROM porque o arquivo compactado ({0}) está danificado ou protegido por senha.",
+        ["ArchivesUnreadable"] = "{0} arquivo(s) compactado(s) não puderam ser lidos (danificados, com senha etc.): {1}",
         ["HwNotSupported"] = "O método de renderização exigido por este núcleo (OpenGL) não está disponível. Atualize o driver de vídeo ou escolha outro núcleo.",
         ["LoadGameFailed"] = "{0} não conseguiu carregar o jogo. Se o sistema precisar de BIOS, verifique se ela está na pasta BIOS.",
         ["CoreLoading"] = "Carregando {0}…",

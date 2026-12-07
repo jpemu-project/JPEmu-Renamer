@@ -229,6 +229,8 @@ public sealed partial class Loc
         ["CoreAssetsDownloading"] = "Descargando los archivos que necesita el núcleo \"{0}\" (solo la primera vez; puede tardar un poco)…",
         ["CoreAssetsFailed"] = "No se pudieron descargar los archivos que necesita el núcleo \"{0}\" ({1}). Comprueba tu conexión a internet.",
         ["ZipEmpty"] = "El archivo ZIP no contiene ninguna ROM.",
+        ["ArchiveBroken"] = "No se pudo extraer la ROM porque el archivo comprimido ({0}) está dañado o protegido con contraseña.",
+        ["ArchivesUnreadable"] = "No se pudieron leer {0} archivo(s) comprimido(s) (dañados, con contraseña, etc.): {1}",
         ["HwNotSupported"] = "No está disponible el método de renderizado que necesita este núcleo (OpenGL). Actualiza el controlador gráfico o elige otro núcleo.",
         ["LoadGameFailed"] = "{0} no pudo cargar el juego. Si el sistema necesita BIOS, comprueba que esté en la carpeta BIOS.",
         ["CoreLoading"] = "Cargando {0}…",
