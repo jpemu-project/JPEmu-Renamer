@@ -401,6 +401,22 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             renamedContent = true;
             entry.ExtractToFile(loadPath, true);
         }
+        else if (Archives.IsOther(req.RomPath) && !core.ValidExtensions.Contains(System.IO.Path.GetExtension(req.RomPath).TrimStart('.').ToLowerInvariant()))
+        {
+            // 7z・RAR：開けないコアには、中の ROM を取り出して渡す（ZIP と同じ選び方）
+            var entries = Archives.List(req.RomPath);
+            var entry = entries.OrderByDescending(e => core.ValidExtensions.Contains(System.IO.Path.GetExtension(e.FullName).TrimStart('.')))
+                               .ThenByDescending(e => e.FullName == req.InnerName)
+                               .ThenByDescending(e => e.Length).FirstOrDefault();
+            if (entry == null)
+            {
+                error = Loc.T("ZipEmpty");
+                return false;
+            }
+            loadPath = TempContentPath(System.IO.Path.GetExtension(entry.FullName));
+            renamedContent = true;
+            Archives.Extract(req.RomPath, entry.FullName, loadPath);
+        }
         else if (!AsciiPaths.IsAscii(req.RomPath))
         {
             // CD のシートは、中のトラックのファイルもいっしょに英数字の名前で並べる。

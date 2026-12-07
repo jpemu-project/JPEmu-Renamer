@@ -49,6 +49,8 @@ public static class RomScanner
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
             catch (InvalidDataException) { }
+            // 壊れた・パスワード付きの 7z・RAR は飛ばす（ほかのファイルの読み込みは続ける）
+            catch (Exception ex) when (Archives.IsOther(path) && ex is not OperationCanceledException) { }
 
             if (i % 8 == 0 || i == files.Count - 1) progress?.Report((i + 1, files.Count));
         }
@@ -108,12 +110,26 @@ public static class RomScanner
             var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
             if (entries.Count == 0) return null;
             // 対象拡張子のROMを優先し、無ければ一番大きいファイル
-            var entry = entries.Where(e => !System.IO.Path.GetExtension(e.Name).Equals(".zip", StringComparison.OrdinalIgnoreCase)
-                                            && exts.Contains(System.IO.Path.GetExtension(e.Name)))
+            var entry = entries.Where(e => !Archives.IsArchive(e.Name) && exts.Contains(System.IO.Path.GetExtension(e.Name)))
                                .OrderByDescending(e => e.Length).FirstOrDefault()
                         ?? entries.OrderByDescending(e => e.Length).First();
             using var s = entry.Open();
             (rom.Crc, rom.CrcNoHeader) = Crc(s);
+            rom.InnerName = entry.FullName;
+            rom.RomSize = entry.Length;
+        }
+        else if (Archives.IsOther(fi.FullName))
+        {
+            // 7z・RAR：中のファイルの CRC が記録されているので、ふつうは解かずに使う（7z は全体を解くと時間がかかる）。
+            // ヘッダーを除いた CRC が要る形式（ファミコンの .nes・.fds）と、CRC が記録されていないときだけ中身を読む
+            var entries = Archives.List(fi.FullName);
+            var entry = Archives.PickRom(entries, exts.Contains);
+            if (entry == null) return null;
+            var ext = System.IO.Path.GetExtension(entry.FullName).ToLowerInvariant();
+            if (entry.Crc is uint crc && ext is not (".nes" or ".fds"))
+                rom.Crc = crc;
+            else
+                Archives.Read(fi.FullName, entry.FullName, s => (rom.Crc, rom.CrcNoHeader) = Crc(s));
             rom.InnerName = entry.FullName;
             rom.RomSize = entry.Length;
         }

@@ -376,7 +376,7 @@ public static class CoreCatalog
         if (key != null) return BySystem[key].cores.Select(n => Cores[n]).ToList();
         var all = Cores.Values.Concat(InfoOnlyCores.Value.Values).OrderBy(c => c.DisplayName, StringComparer.OrdinalIgnoreCase).ToList();
         // zip は多くのコアが対応しているので、機種を見分ける手がかりにしない
-        var exts = sys.Extensions.Select(e => e.TrimStart('.').ToLowerInvariant()).Where(e => e is not ("zip" or "7z")).ToHashSet();
+        var exts = sys.Extensions.Select(e => e.TrimStart('.').ToLowerInvariant()).Where(e => e is not ("zip" or "7z" or "rar")).ToHashSet();
         if (exts.Count == 0) return all;
         var matched = all.Where(c => CoreInfoDb.Get(c.Name)?.Extensions.Any(exts.Contains) == true).ToList();
         return matched.Count > 0 ? matched : all;

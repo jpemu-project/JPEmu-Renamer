@@ -23,13 +23,14 @@ public static class RomArchiver
         return System.Text.Encoding.GetEncoding(932);
     }
 
-    public static bool CanExtract(string path) => Path.GetExtension(path).Equals(".zip", StringComparison.OrdinalIgnoreCase);
+    public static bool CanExtract(string path) => Archives.IsArchive(path);
 
     public static bool CanCompress(string path) => !SkipCompress.Contains(Path.GetExtension(path));
 
     /// <summary>ZIPを同じフォルダに解凍する。できたファイルのパス（飛ばしたときは null）</summary>
     public static string? Extract(string zipPath)
     {
+        if (Archives.IsOther(zipPath)) return ExtractOther(zipPath);
         string dir = Path.GetDirectoryName(zipPath)!;
         string tmp;
         string target;
@@ -52,6 +53,47 @@ public static class RomArchiver
         File.Move(tmp, target);
         File.SetLastWriteTimeUtc(target, File.GetLastWriteTimeUtc(zipPath));
         MoveToRecycleBin(zipPath);
+        return target;
+    }
+
+    /// <summary>
+    /// 7z・RAR を同じフォルダに解凍する（中身が1つのときだけ）。
+    /// 取り出したファイルの大きさと CRC が、圧縮ファイルに記録された値と同じときだけ、元をごみ箱に移す
+    /// </summary>
+    private static string? ExtractOther(string archivePath)
+    {
+        string dir = Path.GetDirectoryName(archivePath)!;
+        var entries = Archives.List(archivePath);
+        if (entries.Count != 1) return null;
+        var entry = entries[0];
+        string target = Path.Combine(dir, Path.GetFileNameWithoutExtension(archivePath) + Path.GetExtension(entry.FullName));
+        if (File.Exists(target)) return null;
+        string tmp = target + ".jpemu-tmp";
+        try
+        {
+            Archives.Extract(archivePath, entry.FullName, tmp);
+            bool ok = new FileInfo(tmp).Length == entry.Length;
+            if (ok && entry.Crc is uint crc)
+            {
+                using var s = File.OpenRead(tmp);
+                var h = new System.IO.Hashing.Crc32();
+                h.Append(s);
+                ok = h.GetCurrentHashAsUInt32() == crc;
+            }
+            if (!ok)
+            {
+                File.Delete(tmp);
+                return null;
+            }
+        }
+        catch
+        {
+            try { File.Delete(tmp); } catch { }
+            return null;
+        }
+        File.Move(tmp, target);
+        File.SetLastWriteTimeUtc(target, File.GetLastWriteTimeUtc(archivePath));
+        MoveToRecycleBin(archivePath);
         return target;
     }
 
