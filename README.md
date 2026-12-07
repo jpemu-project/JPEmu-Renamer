@@ -7,7 +7,7 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
 - ダウンロード / Download：[最新版 / Latest release](../../releases/latest)（`JPEmuRenamer-win-x64.zip`、インストール不要）
 - 日本語DAT / Japanese DATs：[公式サイトで配布](https://jpemu-project.github.io/#download)
 
-## 最新版（1.13）でできること
+## 最新版（1.14）でできること
 
 - **138機種**に対応（アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360・Wii U は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは6種類
 - **BIOS**：exe と同じフォルダの `bios` に入れるだけ。名前が違っても中身で見分けて使い、機種の設定で必要なファイルとあるかどうかを確認できる
@@ -15,7 +15,7 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
 - **インターネットにつなぐ**：DS・ドリームキャスト・PSP の機種の設定に、有志が運営するサーバーを使うネット機能の切り替えを用意（遊べるかはゲームとサーバーによる）
 - **持ち運び**：「持ち運びの基準フォルダ」を決めると、exe のフォルダの外にある ROM・DAT・BIOS も、フォルダごと USB メモリなどにコピーしてそのまま使える（読み込み済みの ROM も読み直しにならない）
 - **改造コード**：ゲーム一覧の右クリック、または遊んでいる最中のメニュー（F1）から、ゲームごとに改造コード（Game Genie・Pro Action Replay・GameShark・Action Replay など）を登録して ON/OFF できる。コード集は同梱しない
-- **ROM管理**：機種ごとにROMフォルダとDAT（OfflineList形式、または No-Intro などの clrmamepro 形式。ZIPのままでも可）を登録し、CRC32を計算して照合（ZIP内のROM、iNES/FDSヘッダー込み・除外の両方に対応）
+- **ROM管理**：機種ごとにROMフォルダとDAT（OfflineList形式、または No-Intro などの clrmamepro 形式。ZIPのままでも可）を登録し、CRC32を計算して照合（ZIP・7z・RAR 内のROM、iNES/FDSヘッダー込み・除外の両方に対応。分割・パスワード付きの圧縮ファイルは対象外）
 - **未所有の表示**：DATにあって手元に無いタイトルも一覧に表示（すべて／所有のみ／未所有のみ）。左の機種一覧に所有／未所有の本数を表示
 - **並び替え**：あいうえお順・発売日順・メーカー順・ジャンル順・価格順・状態順。発売地域の国旗も表示
 - **リネーム**：CRC32が一致したファイルだけをDATの名前に変更。ZIP内のROM名も変更可。実行前に一覧で確認、「元に戻す」で1回分を丸ごと戻せる。DATに無いファイルや重複ファイルは、指定したフォルダへ移動できる
