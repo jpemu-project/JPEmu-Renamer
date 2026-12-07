@@ -29,7 +29,18 @@ public static class Archives
         return System.Text.Encoding.GetEncoding(932);
     }
 
-    /// <summary>中のファイル（フォルダは除く）</summary>
+    /// <summary>扱わない圧縮ファイル（分割したもの・パスワード付き）。読めないものと同じく、一覧に出さずに数だけ知らせる</summary>
+    public sealed class NotSupportedArchiveException(string message) : Exception(message);
+
+    /// <summary>分割した RAR の名前（name.part1.rar など）</summary>
+    public static bool IsSplitName(string path) =>
+        System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(path), @"\.part\d+\.rar$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// 中のファイル（フォルダは除く）。
+    /// 分割した RAR と、中身がパスワードで守られているもの（記録された CRC が本当の値ではない）は NotSupportedArchiveException。
+    /// 分割したものを1つだけリネームすると組がばらばらになって解凍できなくなり、パスワード付きを「DAT に無し」として移すのも困るので、どちらも対象にしない
+    /// </summary>
     public static List<Entry> List(string path)
     {
         if (IsZip(path))
@@ -38,9 +49,12 @@ public static class Archives
             return zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name))
                               .Select(e => new Entry(e.FullName, e.Length, e.Crc32)).ToList();
         }
+        if (IsSplitName(path)) throw new NotSupportedArchiveException("split");
         using var a = ArchiveFactory.OpenArchive(path);
-        return a.Entries.Where(e => !e.IsDirectory && e.Key != null)
-                        .Select(e => new Entry(Normalize(e.Key!), e.Size, e.Crc != 0 ? (uint)e.Crc : null)).ToList();
+        var files = a.Entries.Where(e => !e.IsDirectory && e.Key != null).ToList();
+        if (files.Any(e => e.IsSplitAfter)) throw new NotSupportedArchiveException("split");
+        if (files.Any(e => e.IsEncrypted)) throw new NotSupportedArchiveException("encrypted");
+        return files.Select(e => new Entry(Normalize(e.Key!), e.Size, e.Crc != 0 ? (uint)e.Crc : null)).ToList();
     }
 
     private static string Normalize(string key) => key.Replace('\\', '/');

@@ -23,7 +23,7 @@ public static class RomArchiver
         return System.Text.Encoding.GetEncoding(932);
     }
 
-    public static bool CanExtract(string path) => Archives.IsArchive(path);
+    public static bool CanExtract(string path) => Archives.IsArchive(path) && !Archives.IsSplitName(path);
 
     public static bool CanCompress(string path) => !SkipCompress.Contains(Path.GetExtension(path));
 

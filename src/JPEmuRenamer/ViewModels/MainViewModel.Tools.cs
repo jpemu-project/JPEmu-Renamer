@@ -60,7 +60,11 @@ public partial class MainViewModel
             Info?.Invoke(Loc.T("NothingToProcess"));
             return;
         }
-        if (Confirm?.Invoke(Loc.F(extract ? "ConfirmExtractAll" : "ConfirmCompressAll", sys.Name, targets.Count)) != true) return;
+        var question = Loc.F(extract ? "ConfirmExtractAll" : "ConfirmCompressAll", sys.Name, targets.Count);
+        // RAR を解凍すると元はごみ箱へ行き、リカバリーレコードの守りもなくなるので、ひとこと添える
+        int rars = extract ? targets.Count(p => Path.GetExtension(p).Equals(".rar", StringComparison.OrdinalIgnoreCase)) : 0;
+        if (rars > 0) question += "\n\n" + Loc.F("ConfirmExtractRar", rars);
+        if (Confirm?.Invoke(question) != true) return;
 
         IsBusy = true;
         int done = 0, skipped = 0, n = 0;

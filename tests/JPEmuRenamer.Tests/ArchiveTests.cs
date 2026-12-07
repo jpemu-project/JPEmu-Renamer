@@ -130,6 +130,34 @@ public class ArchiveTests
         Assert.Equal(Roms.Data(46), File.ReadAllBytes(existing));
     }
 
+    [Theory]
+    [InlineData("game.part1.rar", true)]
+    [InlineData("game.PART12.RAR", true)]
+    [InlineData("game.rar", false)]
+    [InlineData("part1.rar", false)]
+    [InlineData("game.part1.7z", false)]
+    public void Split_rar_names_are_recognised(string name, bool split) =>
+        Assert.Equal(split, Archives.IsSplitName(name));
+
+    [Fact]
+    public void Split_rar_is_not_renamed_moved_or_extracted()
+    {
+        using var t = new TempDir();
+        var data = Roms.Data(47);
+        var a = Make7z(t, "tmp.7z", "game.nes", data);
+        var part1 = Path.Combine(t.Path, "game.part1.rar");
+        File.Move(a, part1);   // 名前だけ分割 RAR の形にする（中身が読めても対象にしない）
+        var sys = Roms.Sys(t.Path);
+        sys.Extensions.Add(".rar");
+
+        var unreadable = new List<string>();
+        var roms = RomScanner.Scan(sys, false, new(), null, CancellationToken.None, unreadable);
+
+        Assert.Empty(roms);
+        Assert.Equal("game.part1.rar", Path.GetFileName(Assert.Single(unreadable)));
+        Assert.False(RomArchiver.CanExtract(part1));
+    }
+
     [Fact]
     public void Pick_rom_prefers_the_system_extension_and_skips_archives_inside()
     {
