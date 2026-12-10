@@ -20,6 +20,8 @@ public partial class AppSettingsWindow : Window
         InitializeComponent();
         this.vm = vm;
         DataContext = vm;
+        // タスクバーを除いた画面の高さに収める。収まらない分は中をスクロールする（#25。位置は App.FitToWorkArea で直す）
+        MaxHeight = SystemParameters.WorkArea.Height;
 
         loading = true;
         LanguageBox.Items.Add(new ComboBoxItem { Content = Loc.T("LangAuto"), Tag = "" });

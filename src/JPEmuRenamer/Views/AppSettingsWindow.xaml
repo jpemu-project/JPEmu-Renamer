@@ -17,7 +17,12 @@
         </Style>
     </Window.Resources>
 
-    <StackPanel Margin="24,8,24,20">
+    <!-- 画面が低いときも「閉じる」が隠れないよう、閉じるボタンは下に固定し、ほかの項目はスクロールできるようにする（#25） -->
+    <DockPanel>
+        <Button DockPanel.Dock="Bottom" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="110" Margin="24,12,24,20"
+                Content="{Binding [Close], Source={x:Static s:Loc.Instance}}" Click="OnClose" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="24,8,24,4">
         <TextBlock Style="{StaticResource Label}" Text="{Binding [LanguageLabel], Source={x:Static s:Loc.Instance}}" />
         <ComboBox x:Name="LanguageBox" SelectionChanged="OnLanguageChanged" />
 
@@ -111,8 +116,7 @@
                 Content="{Binding [OpenBulkCores], Source={x:Static s:Loc.Instance}}" />
         <Button Margin="0,8,0,0" Click="OnBulkThumbnails" Padding="12,8"
                 Content="{Binding [ThumbBatchButton], Source={x:Static s:Loc.Instance}}" />
-
-        <Button IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="110" Margin="0,24,0,0"
-                Content="{Binding [Close], Source={x:Static s:Loc.Instance}}" Click="OnClose" />
     </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Window>

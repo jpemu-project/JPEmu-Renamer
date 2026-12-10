@@ -369,6 +369,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Bağlı kumandalar algılanır ve standart düzen atanır. Bir öğeye tıklayın, ardından bir kumanda düğmesine (veya tuşa) basın.",
         ["SecControllerDetailHint"] = "1–4. oyuncular için atamalar ve turbo, çubuk ölü bölgesi ve kısayollar. N. oyuncu N. bağlanan kumandayı kullanır.",
         ["NoPads"] = "Bağlı kumanda yok (klavyeyle oynayabilirsiniz)",
+        ["PadInitFailed"] = "Kumanda desteği yüklenemedi (klavyeyle oynayabilirsiniz). Neden: {0}",
         ["PadAssigned"] = "Oyuncu {0}: {1}",
         ["ColControl"] = "Kontrol",
         ["ColPad"] = "Kumanda",

@@ -368,6 +368,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Podłączone pady są wykrywane i dostają standardowy układ. Kliknij pozycję, a potem naciśnij przycisk pada (lub klawisz).",
         ["SecControllerDetailHint"] = "Przypisania i turbo dla graczy 1–4, martwa strefa gałek i skróty. Gracz N używa N-tego podłączonego pada.",
         ["NoPads"] = "Brak podłączonego pada (można grać na klawiaturze)",
+        ["PadInitFailed"] = "Nie udało się wczytać obsługi padów (można grać na klawiaturze). Powód: {0}",
         ["PadAssigned"] = "Gracz {0}: {1}",
         ["ColControl"] = "Sterowanie",
         ["ColPad"] = "Pad",

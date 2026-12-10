@@ -370,6 +370,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "連接的控制器會自動辨識並套用標準配置。點選項目後，再按下控制器按鈕（或鍵盤按鍵）。",
         ["SecControllerDetailHint"] = "玩家 1～4 的配置與連發、搖桿死區及快捷鍵。玩家 N 使用第 N 個連接的控制器。",
         ["NoPads"] = "未連接控制器（可以用鍵盤遊玩）",
+        ["PadInitFailed"] = "無法載入控制器支援（可以用鍵盤遊玩）。原因：{0}",
         ["PadAssigned"] = "玩家 {0}：{1}",
         ["ColControl"] = "操作",
         ["ColPad"] = "控制器",

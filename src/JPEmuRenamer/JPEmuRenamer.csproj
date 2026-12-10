@@ -38,4 +38,12 @@
     <EmbeddedResource Include="Emulation\BiosHashes.txt" LogicalName="JPEmuRenamer.Emulation.BiosHashes.txt" />
   </ItemGroup>
 
+  <!-- SDL2.dll（パッドの認識）は exe の中に入れず、exe の横に置く。
+       exe の中に入れると Silk.NET が見つけられず、パッドが一切認識されなかった（#22） -->
+  <Target Name="KeepSdlNextToExe" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'SDL2.dll'" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
+
 </Project>

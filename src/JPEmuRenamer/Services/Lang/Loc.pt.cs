@@ -368,6 +368,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Os controles conectados são detectados e recebem um layout padrão. Clique em um item e pressione um botão do controle (ou uma tecla).",
         ["SecControllerDetailHint"] = "Controles e turbo dos jogadores 1–4, zona morta dos analógicos e atalhos. O jogador N usa o N-ésimo controle conectado.",
         ["NoPads"] = "Nenhum controle conectado (você pode jogar com o teclado)",
+        ["PadInitFailed"] = "Não foi possível carregar o suporte a controles (você pode jogar com o teclado). Motivo: {0}",
         ["PadAssigned"] = "Jogador {0}: {1}",
         ["ColControl"] = "Comando",
         ["ColPad"] = "Controle",

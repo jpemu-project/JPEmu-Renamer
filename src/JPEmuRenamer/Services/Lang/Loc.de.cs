@@ -368,6 +368,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Angeschlossene Pads werden erkannt und erhalten eine Standardbelegung. Klicke einen Eintrag an und drücke dann eine Pad-Taste (oder Taste).",
         ["SecControllerDetailHint"] = "Belegung und Turbo für Spieler 1–4, Stick-Totzone und Tastenkürzel. Spieler N nutzt das N-te angeschlossene Pad.",
         ["NoPads"] = "Kein Pad angeschlossen (Spielen mit Tastatur möglich)",
+        ["PadInitFailed"] = "Pad-Unterstützung konnte nicht geladen werden (Spielen mit Tastatur möglich). Grund: {0}",
         ["PadAssigned"] = "Spieler {0}: {1}",
         ["ColControl"] = "Bedienung",
         ["ColPad"] = "Pad",

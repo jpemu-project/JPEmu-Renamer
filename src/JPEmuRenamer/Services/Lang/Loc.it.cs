@@ -368,6 +368,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "I controller collegati vengono rilevati e ricevono una disposizione standard. Fai clic su una voce, poi premi un pulsante del controller (o un tasto).",
         ["SecControllerDetailHint"] = "Comandi e turbo dei giocatori 1–4, zona morta delle levette e scorciatoie. Il giocatore N usa l'N-esimo controller collegato.",
         ["NoPads"] = "Nessun controller collegato (puoi giocare con la tastiera)",
+        ["PadInitFailed"] = "Impossibile caricare il supporto per i controller (puoi giocare con la tastiera). Motivo: {0}",
         ["PadAssigned"] = "Giocatore {0}: {1}",
         ["ColControl"] = "Comando",
         ["ColPad"] = "Controller",

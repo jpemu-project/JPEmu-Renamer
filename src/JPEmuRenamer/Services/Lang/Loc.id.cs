@@ -368,6 +368,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Kontroler yang terhubung dikenali dan diberi tata letak standar. Klik sebuah item, lalu tekan tombol kontroler (atau tombol keyboard).",
         ["SecControllerDetailHint"] = "Penetapan dan turbo untuk pemain 1–4, zona mati stik, dan pintasan. Pemain N memakai kontroler ke-N yang terhubung.",
         ["NoPads"] = "Tidak ada kontroler terhubung (bisa bermain dengan keyboard)",
+        ["PadInitFailed"] = "Dukungan kontroler gagal dimuat (bisa bermain dengan keyboard). Alasan: {0}",
         ["PadAssigned"] = "Pemain {0}: {1}",
         ["ColControl"] = "Kontrol",
         ["ColPad"] = "Kontroler",
