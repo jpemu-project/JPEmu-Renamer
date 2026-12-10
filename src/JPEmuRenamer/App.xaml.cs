@@ -27,6 +27,13 @@ public partial class App : Application
             return;
         }
 
+        // どの画面も、開いたときにタスクバーを除いた画面の中に収める（表示倍率が大きい PC で下が隠れないように。#25）。
+        // 遊ぶ画面は自分で大きさと全画面を決めるので除く
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) =>
+        {
+            if (s is Window w && s is not PlayWindow) FitToWorkArea(w);
+        }));
+
         var settings = Storage.LoadSettings();
         Ui.ThemeManager.Apply(settings.Theme);
         var vm = new MainViewModel(settings);
@@ -35,6 +42,20 @@ public partial class App : Application
         window.Show();
         vm.Start();
         window.ShowWelcomeIfNeeded();
+    }
+
+    /// <summary>ウィンドウが作業領域（タスクバーを除いた画面）からはみ出すなら、高さ・幅を縮めて中に入れる</summary>
+    internal static void FitToWorkArea(Window w)
+    {
+        if (w.WindowState != WindowState.Normal) return;
+        var work = SystemParameters.WorkArea;
+        if (w.ActualHeight > work.Height) { w.SizeToContent = w.SizeToContent == SizeToContent.WidthAndHeight ? SizeToContent.Width : w.SizeToContent == SizeToContent.Height ? SizeToContent.Manual : w.SizeToContent; w.Height = work.Height; }
+        if (w.ActualWidth > work.Width) w.Width = work.Width;
+        double h = Math.Min(w.ActualHeight, work.Height), wd = Math.Min(w.ActualWidth, work.Width);
+        if (w.Top + h > work.Bottom) w.Top = work.Bottom - h;
+        if (w.Top < work.Top) w.Top = work.Top;
+        if (w.Left + wd > work.Right) w.Left = work.Right - wd;
+        if (w.Left < work.Left) w.Left = work.Left;
     }
 
     /// <summary>exeの場所ごとの印（パスの区切りはMutex名に使えないのでハッシュにする）</summary>

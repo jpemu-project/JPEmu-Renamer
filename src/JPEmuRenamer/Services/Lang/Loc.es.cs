@@ -370,6 +370,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Los mandos conectados se detectan y reciben una distribución estándar. Haz clic en un elemento y pulsa un botón del mando (o una tecla).",
         ["SecControllerDetailHint"] = "Controles y turbo de los jugadores 1–4, zona muerta de los sticks y atajos. El jugador N usa el N-ésimo mando conectado.",
         ["NoPads"] = "No hay mandos conectados (puedes jugar con el teclado)",
+        ["PadInitFailed"] = "No se pudo cargar el soporte de mandos (puedes jugar con el teclado). Motivo: {0}",
         ["PadAssigned"] = "Jugador {0}: {1}",
         ["ColControl"] = "Control",
         ["ColPad"] = "Mando",

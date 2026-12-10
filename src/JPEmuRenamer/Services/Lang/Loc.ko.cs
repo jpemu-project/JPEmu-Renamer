@@ -371,6 +371,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "연결한 패드는 자동으로 인식해 표준 배치를 할당합니다. 바꿀 항목을 클릭하고 패드 버튼(또는 키)을 누르세요.",
         ["SecControllerDetailHint"] = "플레이어 1~4의 할당과 연사, 스틱 데드존, 단축키를 바꿀 수 있습니다. 플레이어 N에는 N번째로 연결한 패드가 대응합니다.",
         ["NoPads"] = "패드가 연결되지 않았습니다(키보드로 플레이할 수 있습니다)",
+        ["PadInitFailed"] = "패드 기능을 불러오지 못했습니다(키보드로 플레이할 수 있습니다). 이유: {0}",
         ["PadAssigned"] = "플레이어{0}: {1}",
         ["ColControl"] = "조작",
         ["ColPad"] = "패드",

@@ -371,6 +371,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "连接的手柄会被自动识别并分配标准布局。点击要更改的项目，然后按下手柄按钮（或键盘按键）。",
         ["SecControllerDetailHint"] = "可更改玩家 1〜4 的按键与连发、摇杆死区和快捷键。玩家 N 对应第 N 个连接的手柄。",
         ["NoPads"] = "未连接手柄（可以用键盘游玩）",
+        ["PadInitFailed"] = "无法加载手柄支持（可以用键盘游玩）。原因：{0}",
         ["PadAssigned"] = "玩家{0}：{1}",
         ["ColControl"] = "操作",
         ["ColPad"] = "手柄",

@@ -88,12 +88,20 @@ public sealed unsafe class InputManager : IDisposable
             sdl.SetHint(Sdl.HintJoystickAllowBackgroundEvents, "1");
             sdl.SetHint("SDL_JOYSTICK_HIDAPI_PS4_RUMBLE", "1");
             sdl.SetHint("SDL_JOYSTICK_HIDAPI_PS5_RUMBLE", "1");
+            // RawInput で読むと、Xbox One コントローラなどで認識はされてもボタンが一切届かないことがある（#22）。
+            // RawInput を使わず、XInput / HIDAPI で読ませる
+            sdl.SetHint("SDL_JOYSTICK_RAWINPUT", "0");
             if (sdl.Init(Sdl.InitGamecontroller | Sdl.InitJoystick) != 0)
-                Debug.WriteLine("SDL_Init failed: " + sdl.GetErrorS());
+            {
+                InitError = sdl.GetErrorS();
+                Debug.WriteLine("SDL_Init failed: " + InitError);
+            }
+            else InitError = null;
         }
         catch (Exception ex)
         {
-            // SDL2.dll が読めなくてもキーボードは使えるようにする
+            // SDL2.dll が読めなくてもキーボードは使えるようにする。黙って続けず、割り当て画面に理由を出す（#22）
+            InitError = ex.GetType().Name + ": " + ex.Message;
             Debug.WriteLine(ex);
             sdl = null;
         }
@@ -227,6 +235,9 @@ public sealed unsafe class InputManager : IDisposable
     }
 
     // ---------- 状態の読み取り ----------
+
+    /// <summary>パッドを読む仕組み（SDL2）を使えなかったときの理由。使えていれば null</summary>
+    public volatile string? InitError;
 
     /// <summary>パッドの一覧（接続順。プレイヤーNはN番目のパッド）</summary>
     public IReadOnlyList<Pad> Pads

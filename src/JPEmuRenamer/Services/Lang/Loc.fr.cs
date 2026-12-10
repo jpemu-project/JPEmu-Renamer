@@ -370,6 +370,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Les manettes connectées sont détectées et reçoivent une disposition standard. Cliquez sur un élément, puis appuyez sur un bouton de la manette (ou une touche).",
         ["SecControllerDetailHint"] = "Commandes et turbo des joueurs 1 à 4, zone morte des sticks et raccourcis. Le joueur N utilise la N-ième manette connectée.",
         ["NoPads"] = "Aucune manette connectée (vous pouvez jouer au clavier)",
+        ["PadInitFailed"] = "Impossible de charger la prise en charge des manettes (vous pouvez jouer au clavier). Raison : {0}",
         ["PadAssigned"] = "Joueur {0} : {1}",
         ["ColControl"] = "Commande",
         ["ColPad"] = "Manette",

@@ -429,8 +429,9 @@ public partial class PlaySettingsWindow : Window
         void Update()
         {
             var pads = InputManager.Instance.Pads;
+            var error = InputManager.Instance.InitError;
             text.Text = pads.Count == 0
-                ? Loc.T("NoPads")
+                ? (error != null ? Loc.F("PadInitFailed", error) : Loc.T("NoPads"))
                 : string.Join("\n", pads.Select((x, i) => Loc.F("PadAssigned", i + 1, x.Name)));
         }
         Update();

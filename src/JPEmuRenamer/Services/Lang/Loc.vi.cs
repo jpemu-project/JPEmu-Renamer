@@ -369,6 +369,7 @@ public sealed partial class Loc
         ["SecControllerHint"] = "Tay cầm đã kết nối sẽ được nhận diện và gán bố cục chuẩn. Nhấp vào một mục rồi bấm nút trên tay cầm (hoặc phím).",
         ["SecControllerDetailHint"] = "Cách gán và turbo cho người chơi 1–4, vùng chết của cần điều khiển và phím tắt. Người chơi N dùng tay cầm thứ N được kết nối.",
         ["NoPads"] = "Chưa kết nối tay cầm (có thể chơi bằng bàn phím)",
+        ["PadInitFailed"] = "Không tải được hỗ trợ tay cầm (có thể chơi bằng bàn phím). Lý do: {0}",
         ["PadAssigned"] = "Người chơi {0}: {1}",
         ["ColControl"] = "Thao tác",
         ["ColPad"] = "Tay cầm",
