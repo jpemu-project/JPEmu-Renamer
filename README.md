@@ -7,9 +7,9 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
 - ダウンロード / Download：[最新版 / Latest release](../../releases/latest)（`JPEmuRenamer-win-x64.zip`、インストール不要）
 - 日本語DAT / Japanese DATs：[公式サイトで配布](https://jpemu-project.github.io/#download)
 
-## 最新版（1.14）でできること
+## 最新版（1.15）でできること
 
-- **138機種**に対応（アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360・Wii U は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは6種類
+- **138機種**に対応（アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360・Wii U は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは7種類（昔の Windows 風の「クラシック」を含む）
 - **BIOS**：exe と同じフォルダの `bios` に入れるだけ。名前が違っても中身で見分けて使い、機種の設定で必要なファイルとあるかどうかを確認できる
 - **パッケージ・タイトル・ゲーム画面**：TVの下のボタンで、自動プレビューのかわりにパッケージなどの画像を表示。画像は libretro の画像集から ROM の CRC で探して自動で取ってくる（所有している ROM の分をまとめて取ることも可）
 - **インターネットにつなぐ**：DS・ドリームキャスト・PSP の機種の設定に、有志が運営するサーバーを使うネット機能の切り替えを用意（遊べるかはゲームとサーバーによる）
@@ -63,7 +63,7 @@ dotnet publish src/JPEmuRenamer/JPEmuRenamer.csproj -c Release -r win-x64 --self
 
 GPL-3.0-or-later（[LICENSE](LICENSE)）。
 
-利用しているライブラリ：CommunityToolkit.Mvvm（MIT）、System.IO.Hashing（MIT）、NAudio（MIT）、Silk.NET（MIT）、SDL2（zlib）。
+利用しているライブラリ：CommunityToolkit.Mvvm（MIT）、System.IO.Hashing（MIT）、NAudio（MIT）、Silk.NET（MIT）、SDL2（zlib。配布の zip に SDL2.dll を同梱）、SharpCompress（MIT）。
 内蔵コア（libretroコア）はアプリに含まれず、利用者がダウンロードしたものを使います。各コアのライセンスはそれぞれのコアに従います。
 アプリアイコンとロゴの画像は、Dancing Script（SIL Open Font License 1.1）で描いた文字を画像化したものです（`tools/make_icon.py`）。
 BIOSの指紋の表（`src/JPEmuRenamer/Emulation/BiosHashes.txt`）は、libretro の [libretro-database](https://github.com/libretro/libretro-database) の `dat/System.dat` から作ったもので、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従います（`tools/gen-bioshashes.ps1`）。
