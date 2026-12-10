@@ -24,16 +24,10 @@
     <SolidColorBrush x:Key="ButtonBgBrush" Color="#D4D0C8" />
     <!-- へこんだ面（入力欄・一覧）：白 -->
     <SolidColorBrush x:Key="SoftInsetBrush" Color="#FFFFFF" />
-    <!-- へこんだ面のふち（左上が濃い灰色、右下が白） -->
-    <LinearGradientBrush x:Key="SoftInsetEdgeBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#808080" Offset="0" /><GradientStop Color="#808080" Offset="0.5" />
-        <GradientStop Color="#FFFFFF" Offset="0.5" /><GradientStop Color="#FFFFFF" Offset="1" />
-    </LinearGradientBrush>
-    <!-- 浮き上がった部品のふち（左上が白、右下が濃い灰色） -->
-    <LinearGradientBrush x:Key="SoftRaisedEdgeBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#FFFFFF" Offset="0.5" />
-        <GradientStop Color="#808080" Offset="0.5" /><GradientStop Color="#808080" Offset="1" />
-    </LinearGradientBrush>
+    <!-- へこんだ面のふち：濃い灰色の1本線（白と黒の2色にすると、細長いバーが途中で切れて見える） -->
+    <SolidColorBrush x:Key="SoftInsetEdgeBrush" Color="#505050" />
+    <!-- 浮き上がった部品のふち：濃い灰色の1本線 -->
+    <SolidColorBrush x:Key="SoftRaisedEdgeBrush" Color="#505050" />
     <!-- 影は使わない（ぼかしの無い、見えない影にする） -->
     <DropShadowEffect x:Key="SoftShadowDark" Color="#808080" ShadowDepth="0" BlurRadius="0" Opacity="0" />
     <DropShadowEffect x:Key="SoftShadowLight" Color="#FFFFFF" ShadowDepth="0" BlurRadius="0" Opacity="0" />
@@ -94,19 +88,13 @@
     <SolidColorBrush x:Key="HeaderBarBrush" Color="Transparent" />
     <SolidColorBrush x:Key="HeaderBarEdgeBrush" Color="Transparent" />
     <SolidColorBrush x:Key="CardBrush" Color="#D4D0C8" />
-    <!-- パネルは影の代わりに、浮き上がりの線で囲む -->
-    <LinearGradientBrush x:Key="CardEdgeBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#FFFFFF" Offset="0.5" />
-        <GradientStop Color="#808080" Offset="0.5" /><GradientStop Color="#808080" Offset="1" />
-    </LinearGradientBrush>
+    <!-- パネルは影の代わりに、濃い灰色の線で囲む -->
+    <SolidColorBrush x:Key="CardEdgeBrush" Color="#505050" />
     <sys:Double x:Key="CardShadowOpacity">0</sys:Double>
     <sys:Double x:Key="AccentDisabledOpacity">0.5</sys:Double>
     <sys:Double x:Key="ButtonShadowOpacity">0</sys:Double>
-    <!-- ボタンのふち：浮き上がりの線 -->
-    <LinearGradientBrush x:Key="ButtonEdgeBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFFFFF" Offset="0" /><GradientStop Color="#FFFFFF" Offset="0.5" />
-        <GradientStop Color="#404040" Offset="0.5" /><GradientStop Color="#404040" Offset="1" />
-    </LinearGradientBrush>
+    <!-- ボタンのふち：濃い灰色の線 -->
+    <SolidColorBrush x:Key="ButtonEdgeBrush" Color="#505050" />
     <SolidColorBrush x:Key="WellBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="ListWellBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="ListTextBrush" Color="#000000" />
@@ -118,8 +106,8 @@
     <SolidColorBrush x:Key="ListHoverBrush" Color="#E8E8F0" />
     <SolidColorBrush x:Key="GameRowSelBrush" Color="#C6D3EE" />
     <SolidColorBrush x:Key="GameRowSelEdgeBrush" Color="Transparent" />
-    <SolidColorBrush x:Key="SystemSelBrush" Color="#0A246A" />
-    <SolidColorBrush x:Key="SystemSelEdgeBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="SystemSelBrush" Color="#C6D3EE" />
+    <SolidColorBrush x:Key="SystemSelEdgeBrush" Color="#505050" />
     <SolidColorBrush x:Key="AccentForegroundBrush" Color="White" />
     <SolidColorBrush x:Key="AccentGlossBrush" Color="Transparent" />
     <SolidColorBrush x:Key="AccentEdgeBrush" Color="Transparent" />
@@ -129,10 +117,10 @@
     <x:Null x:Key="EngraveEffect" />
     <SolidColorBrush x:Key="TvWellBrush" Color="#000000" />
 
-    <!-- 選んだ行の文字：一覧は淡い青の上なので黒（メーカー名などの文字も読めるように）。機種は紺の上なので白 -->
+    <!-- 選んだ行の文字：一覧も機種も淡い青の上なので黒（所有・未所有の本数やメーカー名も読めるように） -->
     <SolidColorBrush x:Key="GameRowSelTextBrush" Color="#000000" />
     <SolidColorBrush x:Key="SelectedRowTextBrush" Color="#000000" />
-    <SolidColorBrush x:Key="SystemSelTextBrush" Color="White" />
+    <SolidColorBrush x:Key="SystemSelTextBrush" Color="#000000" />
     <!-- 角の丸み：四角（ほんの少しだけ丸める所は 1〜2） -->
     <CornerRadius x:Key="Radius2">0</CornerRadius><CornerRadius x:Key="Radius4">0</CornerRadius><CornerRadius x:Key="Radius5">0</CornerRadius><CornerRadius x:Key="Radius6">0</CornerRadius><CornerRadius x:Key="Radius8">0</CornerRadius><CornerRadius x:Key="Radius9">0</CornerRadius><CornerRadius x:Key="Radius10">0</CornerRadius><CornerRadius x:Key="Radius11">0</CornerRadius><CornerRadius x:Key="Radius12">0</CornerRadius><CornerRadius x:Key="Radius14">0</CornerRadius><CornerRadius x:Key="Radius16">0</CornerRadius><CornerRadius x:Key="Radius18">0</CornerRadius><CornerRadius x:Key="Radius20">0</CornerRadius><CornerRadius x:Key="Radius22">0</CornerRadius><CornerRadius x:Key="Radius24">0</CornerRadius><CornerRadius x:Key="Radius28">0</CornerRadius>
 
