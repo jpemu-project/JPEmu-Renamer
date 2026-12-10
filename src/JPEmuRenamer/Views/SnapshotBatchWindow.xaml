@@ -13,7 +13,7 @@
         <CheckBox x:Name="SkipExisting" Margin="0,14,0,0" IsChecked="True"
                   Content="{Binding [SnapBatchSkipExisting], Source={x:Static s:Loc.Instance}}" />
 
-        <Border Margin="0,16,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="10"
+        <Border Margin="0,16,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource Radius10}" Padding="10"
                 HorizontalAlignment="Center">
             <Grid Width="320" Height="240">
                 <TextBlock x:Name="ShotText" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />

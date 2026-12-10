@@ -154,4 +154,11 @@
     <SolidColorBrush x:Key="TvSaveBgBrush" Color="#3B2213" />
     <SolidColorBrush x:Key="TvSaveBorderBrush" Color="#8A6A3A" />
 
+    <!-- 選んだ行の文字（クラシックでは紺の上なので白） -->
+    <SolidColorBrush x:Key="GameRowSelTextBrush" Color="#32220F" />
+    <SolidColorBrush x:Key="SelectedRowTextBrush" Color="#32220F" />
+    <SolidColorBrush x:Key="SystemSelTextBrush" Color="#F7EDDD" />
+    <!-- 角の丸み（Theme.xaml と画面が DynamicResource RadiusN で使う。クラシックでは四角くする） -->
+    <CornerRadius x:Key="Radius2">2</CornerRadius><CornerRadius x:Key="Radius4">4</CornerRadius><CornerRadius x:Key="Radius5">5</CornerRadius><CornerRadius x:Key="Radius6">6</CornerRadius><CornerRadius x:Key="Radius8">8</CornerRadius><CornerRadius x:Key="Radius9">9</CornerRadius><CornerRadius x:Key="Radius10">10</CornerRadius><CornerRadius x:Key="Radius11">11</CornerRadius><CornerRadius x:Key="Radius12">12</CornerRadius><CornerRadius x:Key="Radius14">14</CornerRadius><CornerRadius x:Key="Radius16">16</CornerRadius><CornerRadius x:Key="Radius18">18</CornerRadius><CornerRadius x:Key="Radius20">20</CornerRadius><CornerRadius x:Key="Radius22">22</CornerRadius><CornerRadius x:Key="Radius24">24</CornerRadius><CornerRadius x:Key="Radius28">28</CornerRadius>
+
 </ResourceDictionary>

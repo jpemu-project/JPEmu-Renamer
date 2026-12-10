@@ -176,6 +176,7 @@ public sealed partial class Loc
         ["ThemeMetal"] = "金屬",
         ["ThemePink"] = "粉紅",
         ["ThemeChic"] = "雅致",
+        ["ThemeClassic"] = "經典",
         ["UiScale"] = "介面縮放",
         ["FontSizeLabel"] = "文字大小",
         ["RenameInsideZip"] = "同時重新命名 ZIP 內的 ROM",

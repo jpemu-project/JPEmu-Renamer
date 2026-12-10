@@ -37,6 +37,8 @@
                              Content="{Binding [ThemePink], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
                 <RadioButton x:Name="ThemeChicRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
                              Content="{Binding [ThemeChic], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeClassicRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
+                             Content="{Binding [ThemeClassic], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
             </WrapPanel>
         </Border>
 

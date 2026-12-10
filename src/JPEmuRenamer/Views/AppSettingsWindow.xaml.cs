@@ -31,7 +31,8 @@ public partial class AppSettingsWindow : Window
         themeRadios = new()
         {
             [ThemeLightRadio] = ThemeManager.Light, [ThemeDarkRadio] = ThemeManager.Dark, [ThemeAquaRadio] = ThemeManager.Aqua,
-            [ThemeMetalRadio] = ThemeManager.Metal, [ThemePinkRadio] = ThemeManager.Pink, [ThemeChicRadio] = ThemeManager.Chic
+            [ThemeMetalRadio] = ThemeManager.Metal, [ThemePinkRadio] = ThemeManager.Pink, [ThemeChicRadio] = ThemeManager.Chic,
+            [ThemeClassicRadio] = ThemeManager.Classic
         };
         (themeRadios.FirstOrDefault(r => r.Value == vm.Settings.Theme).Key ?? ThemeLightRadio).IsChecked = true;
 

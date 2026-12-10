@@ -175,6 +175,7 @@ public sealed partial class Loc
         ["ThemeMetal"] = "Kim loại",
         ["ThemePink"] = "Hồng",
         ["ThemeChic"] = "Thanh lịch",
+        ["ThemeClassic"] = "Cổ điển",
         ["UiScale"] = "Tỷ lệ giao diện",
         ["FontSizeLabel"] = "Cỡ chữ",
         ["RenameInsideZip"] = "Đổi tên cả ROM bên trong tệp ZIP",

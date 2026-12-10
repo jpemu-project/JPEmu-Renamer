@@ -20,7 +20,7 @@
         </StackPanel>
 
         <!-- 上：登録した改造コードの一覧 -->
-        <Border Grid.Row="1" Margin="0,12,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8">
+        <Border Grid.Row="1" Margin="0,12,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource Radius8}">
             <Grid Grid.IsSharedSizeScope="True">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />

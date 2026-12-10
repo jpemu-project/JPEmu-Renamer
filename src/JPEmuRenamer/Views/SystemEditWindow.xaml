@@ -102,7 +102,7 @@
                 </DockPanel>
                 <TextBlock x:Name="CoreStatus" Foreground="{DynamicResource MutedBrush}" FontSize="12.5" Margin="0,6,0,0" TextWrapping="Wrap" />
                 <Border x:Name="BiosPanel" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
-                        CornerRadius="8" Padding="12,10" Margin="0,8,0,0" Visibility="Collapsed">
+                        CornerRadius="{DynamicResource Radius8}" Padding="12,10" Margin="0,8,0,0" Visibility="Collapsed">
                     <StackPanel>
                         <DockPanel>
                             <Button x:Name="OpenBiosButton" DockPanel.Dock="Right" Click="OnOpenBiosFolder" Margin="8,0,0,0"

@@ -18,8 +18,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Grid>
-                            <Border x:Name="ShD" CornerRadius="12" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
-                            <Border x:Name="ShL" CornerRadius="12" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
+                            <Border x:Name="ShD" CornerRadius="{DynamicResource Radius12}" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
+                            <Border x:Name="ShL" CornerRadius="{DynamicResource Radius12}" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
                             <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource ListLineBrush}"
                                     BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
                                 <ContentPresenter />
@@ -36,10 +36,11 @@
                                 <!-- ふちの線の1px ぶん、内側の余白を減らす（文字の位置を変えない） -->
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource GameRowSelEdgeBrush}" />
                                 <Setter TargetName="Bd" Property="BorderThickness" Value="1" />
-                                <Setter TargetName="Bd" Property="CornerRadius" Value="12" />
+                                <Setter TargetName="Bd" Property="CornerRadius" Value="{DynamicResource Radius12}" />
                                 <Setter TargetName="Bd" Property="Margin" Value="0" />
                                 <Setter TargetName="Bd" Property="Padding" Value="19,5" />
                                 <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Foreground" Value="{DynamicResource GameRowSelTextBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -56,10 +57,10 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Grid>
-                            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="16" Padding="10,8">
+                            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource Radius16}" Padding="10,8">
                                 <ContentPresenter />
                             </Border>
-                            <Border x:Name="Mark" Width="4" Margin="2,14" HorizontalAlignment="Left" CornerRadius="2"
+                            <Border x:Name="Mark" Width="4" Margin="2,14" HorizontalAlignment="Left" CornerRadius="{DynamicResource Radius2}"
                                     Background="{DynamicResource AccentBrush}" Visibility="Collapsed" />
                         </Grid>
                         <ControlTemplate.Triggers>
@@ -70,6 +71,7 @@
                                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemSelBrush}" />
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SystemSelEdgeBrush}" />
                                 <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                                <Setter Property="Foreground" Value="{DynamicResource SystemSelTextBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -113,7 +115,7 @@
         <Style x:Key="StatusDot" TargetType="Border">
             <Setter Property="Width" Value="8" />
             <Setter Property="Height" Value="8" />
-            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="CornerRadius" Value="{DynamicResource Radius2}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Background" Value="#6B7280" />
             <Style.Triggers>
@@ -523,8 +525,8 @@
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="26" />
                                 </Grid.RowDefinitions>
-                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource TvWellBrush}" CornerRadius="14" Padding="7">
-                                <Border Background="Black" CornerRadius="9">
+                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource TvWellBrush}" CornerRadius="{DynamicResource Radius14}" Padding="7">
+                                <Border Background="Black" CornerRadius="{DynamicResource Radius9}">
                                     <Grid ClipToBounds="True">
                                         <!-- 待機中：左が黒に溶ける4色の横縞 -->
                                         <UniformGrid Rows="4" Margin="0,4">

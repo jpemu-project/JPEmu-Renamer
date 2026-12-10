@@ -4,7 +4,7 @@ using System.Windows.Media;
 
 namespace JPEmuRenamer.Ui;
 
-/// <summary>テーマ（ライト／ダーク／アクア／メタル／ピンク／シック）の色を切り替える。色は DynamicResource で参照しているので、開いている画面もその場で変わる</summary>
+/// <summary>テーマ（ライト／ダーク／アクア／メタル／ピンク／シック／クラシック）の色を切り替える。色は DynamicResource で参照しているので、開いている画面もその場で変わる</summary>
 public static class ThemeManager
 {
     public const string Light = "Light";
@@ -13,6 +13,7 @@ public static class ThemeManager
     public const string Metal = "Metal";
     public const string Pink = "Pink";
     public const string Chic = "Chic";
+    public const string Classic = "Classic";
 
     /// <summary>テーマが変わった（DynamicResource で追えない、描いた絵を作り直すため）</summary>
     public static event Action? Changed;
@@ -38,7 +39,7 @@ public static class ThemeManager
 
     public static void Apply(string theme)
     {
-        var name = theme is Dark or Aqua or Metal or Pink or Chic ? theme : Light;
+        var name = theme is Dark or Aqua or Metal or Pink or Chic or Classic ? theme : Light;
         var colors = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Ui/Colors.{name}.xaml") };
         // App.xaml の MergedDictionaries の先頭が色の辞書
         Application.Current.Resources.MergedDictionaries[0] = colors;

@@ -16,7 +16,7 @@
             <CheckBox x:Name="SnapCheck" IsChecked="True" Content="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" />
         </StackPanel>
 
-        <Border Margin="0,16,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="10"
+        <Border Margin="0,16,0,0" Background="{DynamicResource BgBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource Radius10}" Padding="10"
                 HorizontalAlignment="Center">
             <Grid Width="320" Height="240">
                 <Image x:Name="ShotImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
