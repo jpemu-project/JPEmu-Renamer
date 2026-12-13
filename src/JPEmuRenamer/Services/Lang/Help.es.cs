@@ -81,7 +81,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 
 ## Atajos
 | Acción | Tecla | Mando |
-| Menú | `F1` | Botón Guide |
+| Menú | `F1` | Botón Back+Start |
 | Avance rápido (mantener) | `Tab` | |
 | Guardado rápido | `Alt+F2` | |
 | Carga rápida | `Alt+F3` | |
@@ -98,7 +98,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va directamente al juego (para escribir en BASIC y para juegos que se controlan con el teclado).
 
 | Acción | Tecla |
-| Menú | `F12` (botón Guide en el mando) |
+| Menú | `F12` (botón Back+Start en el mando) |
 | Pantalla completa | `F11` |
 
 - Las teclas combinadas con Alt, como el guardado rápido (`Alt+F2`) y la carga rápida (`Alt+F3`), siguen funcionando. Usa el menú para los demás atajos. El mando sigue funcionando como joystick.
@@ -106,7 +106,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 - Para juegos con varios discos, crea un archivo `.m3u` con un nombre de archivo de disco por línea y ábrelo; "Cambiar disco" en el menú cambia de disco.
 - Coloca los archivos BIOS (ROM) directamente en la carpeta BIOS con los nombres que se muestran en los ajustes del sistema. No hacen falta subcarpetas.
 # Menú del juego
-`F1` (o el botón Guide del mando) abre el menú y pausa el juego. Usa `↑` `↓` para elegir, `Intro` (A) para aceptar y `Esc` (B) para cerrar.
+`F1` (o el botón Back+Start del mando) abre el menú y pausa el juego. Usa `↑` `↓` para elegir, `Intro` (A) para aceptar y `Esc` (B) para cerrar.
 
 | Opción | Descripción |
 | Volver al juego | Cierra el menú |

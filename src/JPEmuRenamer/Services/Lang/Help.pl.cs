@@ -81,7 +81,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 
 ## Skróty
 | Czynność | Klawisz | Kontroler |
-| Menu | `F1` | Przycisk Guide |
+| Menu | `F1` | Przycisk Back+Start |
 | Przewijanie (przytrzymaj) | `Tab` | |
 | Szybki zapis | `Alt+F2` | |
 | Szybkie wczytanie | `Alt+F3` | |
@@ -98,7 +98,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawiatura trafia bezpośrednio do gry (do pisania w BASIC i gier sterowanych klawiaturą).
 
 | Działanie | Klawisz |
-| Menu | `F12` (przycisk Guide na padzie) |
+| Menu | `F12` (przycisk Back+Start na padzie) |
 | Pełny ekran | `F11` |
 
 - Klawisze z Alt, np. szybki zapis (`Alt+F2`) i szybkie wczytanie (`Alt+F3`), nadal działają. Inne skróty są dostępne w menu. Pad nadal działa jako joystick.
@@ -106,7 +106,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 - Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
 - Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
 # Menu w grze
-`F1` (lub przycisk Guide) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.
+`F1` (lub przycisk Back+Start) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.
 
 | Pozycja | Opis |
 | Wróć do gry | Zamyka menu |

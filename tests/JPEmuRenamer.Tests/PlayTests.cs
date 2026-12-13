@@ -117,3 +117,43 @@ public class QuickKeysTests
         Assert.Equal(2, p.Hotkeys["LoadState"].Count);
     }
 }
+
+public class MenuButtonTests
+{
+    [Fact]
+    public void Default_menu_uses_f1_and_back_plus_start_not_guide()
+    {
+        var d = InputProfile.CreateDefault();
+        var menu = d.Hotkeys["Menu"];
+        Assert.DoesNotContain(menu, b => b.Kind == "Button" && b.Code == InputProfile.PadGuide);
+        var combo = Assert.Single(menu, b => b.Kind == "Button");
+        Assert.Equal((InputProfile.PadStart, InputProfile.PadBack + 1), (combo.Code, combo.With));
+        Assert.Equal("🎮 Back+Start", InputManager.Describe(combo));
+        Assert.False(d.MigrateMenuButton());
+    }
+
+    [Fact]
+    public void Guide_in_menu_is_replaced_and_other_bindings_are_kept()
+    {
+        var p = InputProfile.CreateDefault();
+        p.Hotkeys["Menu"] = new() { InputBinding.Key(0x70), InputBinding.Button(InputProfile.PadGuide), InputBinding.Button(InputProfile.PadRStick) };
+
+        Assert.True(p.MigrateMenuButton());
+
+        var menu = p.Hotkeys["Menu"];
+        Assert.Equal(3, menu.Count);
+        Assert.Equal(0x70, menu[0].Code);
+        Assert.Equal((InputProfile.PadStart, InputProfile.PadBack + 1), (menu[1].Code, menu[1].With));
+        Assert.Equal(InputProfile.PadRStick, menu[2].Code);
+        Assert.False(p.MigrateMenuButton());
+    }
+
+    [Fact]
+    public void Menu_without_guide_is_left_alone()
+    {
+        var p = InputProfile.CreateDefault();
+        p.Hotkeys["Menu"] = new() { InputBinding.Button(InputProfile.PadRStick) };
+        Assert.False(p.MigrateMenuButton());
+        Assert.Equal(InputProfile.PadRStick, Assert.Single(p.Hotkeys["Menu"]).Code);
+    }
+}

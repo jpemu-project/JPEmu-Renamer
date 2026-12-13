@@ -81,7 +81,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 
 ## Raccourcis
 | Action | Touche | Manette |
-| Menu | `F1` | Bouton Guide |
+| Menu | `F1` | Bouton Back+Start |
 | Avance rapide (maintenir) | `Tab` | |
 | Sauvegarde rapide | `Alt+F2` | |
 | Chargement rapide | `Alt+F3` | |
@@ -98,7 +98,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le clavier est envoyé directement au jeu (pour taper en BASIC et pour les jeux au clavier).
 
 | Action | Touche |
-| Menu | `F12` (bouton Guide de la manette) |
+| Menu | `F12` (bouton Back+Start de la manette) |
 | Plein écran | `F11` |
 
 - Les touches combinées avec Alt, comme la sauvegarde rapide (`Alt+F2`) et le chargement rapide (`Alt+F3`), fonctionnent toujours. Utilisez le menu pour les autres raccourcis. La manette fonctionne toujours comme joystick.
@@ -106,7 +106,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 - Pour les jeux à plusieurs disques, créez un fichier `.m3u` listant un nom de fichier de disque par ligne et lancez-le ; « Changer de disque » dans le menu change de disque.
 - Placez les fichiers BIOS (ROM) directement dans le dossier BIOS, avec les noms indiqués dans les paramètres du système. Aucun sous-dossier n'est nécessaire.
 # Menu en jeu
-`F1` (ou le bouton Guide de la manette) ouvre le menu et met le jeu en pause. Utilisez `↑` `↓` pour choisir, `Entrée` (A) pour valider et `Échap` (B) pour fermer.
+`F1` (ou le bouton Back+Start de la manette) ouvre le menu et met le jeu en pause. Utilisez `↑` `↓` pour choisir, `Entrée` (A) pour valider et `Échap` (B) pour fermer.
 
 | Élément | Description |
 | Reprendre | Ferme le menu |

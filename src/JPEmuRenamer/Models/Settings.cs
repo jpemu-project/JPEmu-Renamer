@@ -37,6 +37,8 @@ public class AppSettings
     public bool MoveDefaultsApplied { get; set; }
     /// <summary>クイックセーブ・ロードの初期キーを Alt+F2・Alt+F3 に替えたか（1.13 で一度だけ）</summary>
     public bool QuickKeysMigrated { get; set; }
+    /// <summary>メニューのパッドの割り当てを Guide から Back＋Start に替えたか（1.16 で一度だけ）</summary>
+    public bool MenuButtonMigrated { get; set; }
 
     /// <summary>BIOSなどを置くフォルダ（空ならデータフォルダの system）</summary>
     public string BiosDir { get; set; } = "";

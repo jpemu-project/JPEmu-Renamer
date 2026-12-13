@@ -267,7 +267,8 @@ public sealed unsafe class InputManager : IDisposable
             switch (b.Kind)
             {
                 case "Button":
-                    return b.Code is >= 0 and < MaxButtons && p.IsController && p.Buttons[b.Code];
+                    return b.Code is >= 0 and < MaxButtons && p.IsController && p.Buttons[b.Code]
+                        && (b.With == 0 || (b.With - 1 is >= 0 and < MaxButtons && p.Buttons[b.With - 1]));
                 case "Axis":
                     if (!p.IsController || b.Code is < 0 or >= MaxAxes) return false;
                     return b.Dir >= 0 ? p.Axes[b.Code] > threshold : p.Axes[b.Code] < -threshold;
@@ -404,6 +405,8 @@ public sealed unsafe class InputManager : IDisposable
         _ => "#" + code
     };
 
+    private static string PadButtonName(int code) => code >= 0 && code < PadButtonNames.Length ? PadButtonNames[code] : "#" + code;
+
     public static string Describe(InputBinding b)
     {
         switch (b.Kind)
@@ -412,7 +415,7 @@ public sealed unsafe class InputManager : IDisposable
                 var name = KeyName(b.Code);
                 return b.With != 0 ? KeyName(b.With) + "+" + name : name;
             case "Button":
-                return "🎮 " + (b.Code >= 0 && b.Code < PadButtonNames.Length ? PadButtonNames[b.Code] : "#" + b.Code);
+                return "🎮 " + (b.With > 0 ? PadButtonName(b.With - 1) + "+" : "") + PadButtonName(b.Code);
             case "Axis":
                 if (b.Code is 4 or 5) return "🎮 " + PadAxisName(b.Code);
                 return "🎮 " + PadAxisName(b.Code) + (b.Dir >= 0 ? "+" : "−");

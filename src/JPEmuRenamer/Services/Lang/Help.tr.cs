@@ -81,7 +81,7 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 
 ## Kısayollar
 | İşlem | Tuş | Kumanda |
-| Menü | `F1` | Guide düğmesi |
+| Menü | `F1` | Back+Start düğmesi |
 | Hızlı ileri (basılı tut) | `Tab` | |
 | Hızlı kaydet | `Alt+F2` | |
 | Hızlı yükle | `Alt+F3` | |
@@ -98,7 +98,7 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrudan oyuna gönderilir (BASIC'te yazmak ve klavyeyle oynanan oyunlar için).
 
 | İşlem | Tuş |
-| Menü | `F12` (oyun kolunda Guide düğmesi) |
+| Menü | `F12` (oyun kolunda Back+Start düğmesi) |
 | Tam ekran | `F11` |
 
 - Hızlı kaydet (`Alt+F2`) ve hızlı yükle (`Alt+F3`) gibi Alt ile birlikte basılan tuşlar çalışmaya devam eder. Diğer kısayollar için menüyü kullanın. Oyun kolu yine joystick olarak çalışır.
@@ -106,7 +106,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 - İki veya daha fazla diskli oyunlar için her satıra bir disk dosyası adı yazılmış bir `.m3u` dosyası oluşturup başlatın; menüdeki "Diski değiştir" diski değiştirir.
 - BIOS (ROM) dosyalarını sistem ayarlarında gösterilen adlarla doğrudan BIOS klasörüne koyun. Alt klasör gerekmez.
 # Oyun içi menü
-`F1` (veya kumandanın Guide düğmesi) menüyü açar ve oyunu duraklatır. `↑` `↓` ile seçin, `Enter` (A) ile onaylayın, `Esc` (B) ile kapatın.
+`F1` (veya kumandanın Back+Start düğmesi) menüyü açar ve oyunu duraklatır. `↑` `↓` ile seçin, `Enter` (A) ile onaylayın, `Esc` (B) ile kapatın.
 
 | Öğe | Açıklama |
 | Oyuna dön | Menüyü kapatır |

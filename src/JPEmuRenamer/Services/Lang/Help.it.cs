@@ -81,7 +81,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 
 ## Scorciatoie
 | Azione | Tasto | Controller |
-| Menu | `F1` | Tasto Guide |
+| Menu | `F1` | Tasto Back+Start |
 | Avanti veloce (tenere premuto) | `Tab` | |
 | Salvataggio rapido | `Alt+F2` | |
 | Caricamento rapido | `Alt+F3` | |
@@ -98,7 +98,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va direttamente al gioco (per scrivere in BASIC e per i giochi controllati da tastiera).
 
 | Azione | Tasto |
-| Menu | `F12` (tasto Guide sul controller) |
+| Menu | `F12` (tasto Back+Start sul controller) |
 | Schermo intero | `F11` |
 
 - I tasti combinati con Alt, come il salvataggio rapido (`Alt+F2`) e il caricamento rapido (`Alt+F3`), funzionano ancora. Usa il menu per le altre scorciatoie. Il controller funziona ancora come joystick.
@@ -106,7 +106,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 - Per i giochi con più dischi, crea un file `.m3u` con un nome di file disco per riga e avvialo; "Cambia disco" nel menu cambia disco.
 - Metti i file BIOS (ROM) direttamente nella cartella BIOS con i nomi indicati nelle impostazioni del sistema. Non servono sottocartelle.
 # Menu di gioco
-`F1` (o il tasto Guide del controller) apre il menu e mette in pausa il gioco. Usa `↑` `↓` per scegliere, `Invio` (A) per confermare ed `Esc` (B) per chiudere.
+`F1` (o il tasto Back+Start del controller) apre il menu e mette in pausa il gioco. Usa `↑` `↓` per scegliere, `Invio` (A) per confermare ed `Esc` (B) per chiudere.
 
 | Voce | Descrizione |
 | Riprendi | Chiude il menu |

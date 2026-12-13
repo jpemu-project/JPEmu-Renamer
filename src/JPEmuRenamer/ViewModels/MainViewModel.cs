@@ -58,6 +58,14 @@ public partial class MainViewModel : ObservableObject
             settings.QuickKeysMigrated = true;
             if (changed) Storage.SaveSettings(settings);
         }
+        // メニューのパッドの割り当てを、Xbox（Guide）ボタンから Back＋Start の同時押しに替える
+        if (!settings.MenuButtonMigrated)
+        {
+            bool changed = settings.Play.Input?.MigrateMenuButton() == true;
+            foreach (var s in settings.Systems) changed |= s.Play.Input?.MigrateMenuButton() == true;
+            settings.MenuButtonMigrated = true;
+            if (changed) Storage.SaveSettings(settings);
+        }
         foreach (var s in settings.Systems) Systems.Add(new SystemItem(s));
         Systems.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasNoSystems));
         itemsView = CollectionViewSource.GetDefaultView(items);

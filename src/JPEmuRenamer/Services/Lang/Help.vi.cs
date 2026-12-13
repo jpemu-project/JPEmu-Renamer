@@ -81,7 +81,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 
 ## Phím tắt
 | Thao tác | Phím | Tay cầm |
-| Menu | `F1` | Nút Guide |
+| Menu | `F1` | Nút Back+Start |
 | Tua nhanh (giữ) | `Tab` | |
 | Lưu nhanh | `Alt+F2` | |
 | Tải nhanh | `Alt+F3` | |
@@ -98,7 +98,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím được gửi thẳng vào trò chơi (để gõ trong BASIC và cho các trò chơi điều khiển bằng bàn phím).
 
 | Thao tác | Phím |
-| Menu | `F12` (nút Guide trên tay cầm) |
+| Menu | `F12` (nút Back+Start trên tay cầm) |
 | Toàn màn hình | `F11` |
 
 - Các phím kết hợp với Alt, như lưu nhanh (`Alt+F2`) và tải nhanh (`Alt+F3`), vẫn dùng được. Dùng menu cho các phím tắt khác. Tay cầm vẫn dùng như cần điều khiển.
@@ -106,7 +106,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 - Với trò chơi có hai đĩa trở lên, hãy tạo tệp `.m3u` ghi mỗi dòng một tên tệp đĩa rồi mở tệp đó; "Đổi đĩa" trong menu sẽ đổi đĩa.
 - Đặt tệp BIOS (ROM) trực tiếp vào thư mục BIOS với đúng tên hiển thị trong cài đặt hệ máy. Không cần thư mục con.
 # Menu trong game
-`F1` (hoặc nút Guide trên tay cầm) mở menu và tạm dừng game. Dùng `↑` `↓` để chọn, `Enter` (A) để xác nhận và `Esc` (B) để đóng.
+`F1` (hoặc nút Back+Start trên tay cầm) mở menu và tạm dừng game. Dùng `↑` `↓` để chọn, `Enter` (A) để xác nhận và `Esc` (B) để đóng.
 
 | Mục | Mô tả |
 | Quay lại game | Đóng menu |

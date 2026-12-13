@@ -99,7 +99,7 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 
 ## ホットキー
 | 操作 | キー | パッド |
-| メニュー | `F1` | ガイドボタン |
+| メニュー | `F1` | Back＋Start の同時押し（Xbox のパッドでは ビュー＋メニュー） |
 | 早送り（押している間） | `Tab` | |
 | クイックセーブ | `Alt+F2` | |
 | クイックロード | `Alt+F3` | |
@@ -116,7 +116,7 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、キーボードがそのままゲームに送られます（BASIC の入力や、キーボードで操作するゲームのため）。
 
 | 操作 | キー |
-| メニュー | `F12`（パッドはガイドボタン） |
+| メニュー | `F12`（パッドは Back＋Start の同時押し） |
 | 全画面の切り替え | `F11` |
 
 - クイックセーブ（`Alt+F2`）・クイックロード（`Alt+F3`）など Alt と組み合わせたキーは使えます。ほかのホットキーはメニューから使ってください。ゲームパッドは、そのままジョイスティックとして使えます。
@@ -124,7 +124,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 - ディスクが2枚以上のゲームは、ディスクのファイル名を1行に1つずつ書いた `.m3u` ファイルを作って起動すると、メニューの「ディスクを入れ替える」で入れ替えられます。
 - BIOS（ROM）は、機種の設定に表示される名前のまま、BIOSフォルダに直接置いてください。サブフォルダに分ける必要はありません。
 # プレイ中のメニュー
-`F1`（またはパッドのガイドボタン）でメニューを開くと、ゲームが一時停止します。`↑` `↓` で選び、`Enter`（パッドのA）で決定、`Esc`（パッドのB）で閉じます。
+`F1`（またはパッドの Back＋Start の同時押し）でメニューを開くと、ゲームが一時停止します。`↑` `↓` で選び、`Enter`（パッドのA）で決定、`Esc`（パッドのB）で閉じます。
 
 | 項目 | 内容 |
 | ゲームに戻る | メニューを閉じます |
@@ -374,7 +374,7 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 
 ## Hotkeys
 | Action | Key | Pad |
-| Menu | `F1` | Guide button |
+| Menu | `F1` | Back+Start buttons together (View+Menu on an Xbox pad) |
 | Fast forward (hold) | `Tab` | |
 | Quick save | `Alt+F2` | |
 | Quick load | `Alt+F3` | |
@@ -391,7 +391,7 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard goes straight to the game (for typing in BASIC and for keyboard-controlled games).
 
 | Action | Key |
-| Menu | `F12` (Guide button on a pad) |
+| Menu | `F12` (Back+Start buttons together on a pad) |
 | Toggle fullscreen | `F11` |
 
 - Keys combined with Alt, such as quick save (`Alt+F2`) and quick load (`Alt+F3`), still work. Use the menu for the other hotkeys. A gamepad still works as the joystick.
@@ -399,7 +399,7 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 - For games with two or more disks, make an `.m3u` file listing the disk file names one per line and launch it; then "Swap disk" in the menu changes disks.
 - Put BIOS (ROM) files directly in the BIOS folder with the names shown in the system settings. No subfolders are needed.
 # In-game menu
-`F1` (or the pad's Guide button) opens the menu and pauses the game. Use `↑` `↓` to select, `Enter` (pad A) to confirm and `Esc` (pad B) to close.
+`F1` (or the pad's Back+Start buttons together) opens the menu and pauses the game. Use `↑` `↓` to select, `Enter` (pad A) to confirm and `Esc` (pad B) to close.
 
 | Item | Description |
 | Resume | Close the menu |

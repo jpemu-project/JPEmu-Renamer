@@ -1085,6 +1085,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                     mask |= (ushort)(1 << ControlToRetro(id));
                 }
             }
+            // パッドの同時押しのホットキー（メニューの Back＋Start など）を押している間は、そのパッドのボタンをゲームに送らない
+            if (mask != 0 && PadComboHeld(p)) mask = 0;
             padMask[p] = mask;
             analog[p, 0] = input.Stick(p, InputProfile.AxisLeftX);
             analog[p, 1] = input.Stick(p, InputProfile.AxisLeftY);
@@ -1092,6 +1094,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             analog[p, 3] = input.Stick(p, InputProfile.AxisRightY);
         }
     }
+
+    private bool PadComboHeld(int player) =>
+        player == 0 && settings.Input?.Hotkeys is { } hk
+        && hk.Values.Any(list => list.Any(b => b.Kind == "Button" && b.With > 0 && input.IsActive(b, 0)));
 
     /// <summary>InputProfile.Controls の並び → libretro のボタン番号</summary>
     private static int ControlToRetro(int index) => index switch

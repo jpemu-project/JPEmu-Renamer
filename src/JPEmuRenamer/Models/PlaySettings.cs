@@ -126,13 +126,15 @@ public class InputBinding
     public int Code { get; set; }
     /// <summary>軸は +1/-1、ハットは方向のビット（1=上 2=右 4=下 8=左）</summary>
     public int Dir { get; set; }
-    /// <summary>同時押し（キーボードのみ）。0 なら単独</summary>
+    /// <summary>同時押し。キーは仮想キーコード、パッドのボタンは「ボタンの番号＋1」（Back＋Start など）。0 なら単独</summary>
     public int With { get; set; }
 
     public InputBinding Clone() => (InputBinding)MemberwiseClone();
 
     public static InputBinding Key(int vk, int with = 0) => new() { Kind = "Key", Code = vk, With = with };
     public static InputBinding Button(int b) => new() { Kind = "Button", Code = b };
+    /// <summary>パッドの2つのボタンの同時押し（first を押しながら second）</summary>
+    public static InputBinding Buttons(int first, int second) => new() { Kind = "Button", Code = second, With = first + 1 };
     public static InputBinding Axis(int a, int dir) => new() { Kind = "Axis", Code = a, Dir = dir };
 
     public bool SameAs(InputBinding o) => Kind == o.Kind && Code == o.Code && Dir == o.Dir && With == o.With;
@@ -181,7 +183,8 @@ public class InputProfile
     {
         var p = new InputProfile();
         for (int i = 0; i < 4; i++) p.Players.Add(DefaultPlayer(i == 0));
-        p.Hotkeys["Menu"] = new() { InputBinding.Key(VK_F1), InputBinding.Button(PadGuide) };
+        // パッドは Back＋Start の同時押し。Xbox（Guide）ボタンは Windows も Xbox Game Bar を開こうとするので使わない
+        p.Hotkeys["Menu"] = new() { InputBinding.Key(VK_F1), InputBinding.Buttons(PadBack, PadStart) };
         p.Hotkeys["FastForward"] = new() { InputBinding.Key(VK_TAB) };
         // クイックセーブ・ロードは Alt と組み合わせる（F キーだけだと、パソコン系のゲームのキー操作とぶつかる）。
         // ロードを Alt+F4 にしないのは、Windows の「ウィンドウを閉じる」と同じだから
@@ -208,6 +211,19 @@ public class InputProfile
         if (Only("SaveState", VK_F2)) { Hotkeys["SaveState"] = new() { InputBinding.Key(VK_F2, VK_MENU) }; changed = true; }
         if (Only("LoadState", VK_F4)) { Hotkeys["LoadState"] = new() { InputBinding.Key(VK_F3, VK_MENU) }; changed = true; }
         return changed;
+    }
+
+    /// <summary>
+    /// メニューの割り当てに Xbox（Guide）ボタンがあれば、Back＋Start の同時押しに替える（1.15 までの初期の割り当て）。替えたら true。
+    /// Guide ボタンは Windows の Xbox Game Bar とぶつかる（Game Bar が無い PC では「ms-gamebar を開けない」と警告が出る）
+    /// </summary>
+    public bool MigrateMenuButton()
+    {
+        if (!Hotkeys.TryGetValue("Menu", out var list)) return false;
+        int i = list.FindIndex(b => b.Kind == "Button" && b.Code == PadGuide && b.With == 0);
+        if (i < 0) return false;
+        list[i] = InputBinding.Buttons(PadBack, PadStart);
+        return true;
     }
 
     /// <summary>機種共通の標準配置（任天堂系の並び：右=A、下=B）</summary>

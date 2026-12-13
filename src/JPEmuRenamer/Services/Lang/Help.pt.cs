@@ -81,7 +81,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 
 ## Atalhos
 | Ação | Tecla | Controle |
-| Menu | `F1` | Botão Guide |
+| Menu | `F1` | Botão Back+Start |
 | Avanço rápido (segurar) | `Tab` | |
 | Salvamento rápido | `Alt+F2` | |
 | Carregamento rápido | `Alt+F3` | |
@@ -98,7 +98,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai direto para o jogo (para digitar em BASIC e para jogos controlados pelo teclado).
 
 | Ação | Tecla |
-| Menu | `F12` (botão Guide no controle) |
+| Menu | `F12` (botão Back+Start no controle) |
 | Tela cheia | `F11` |
 
 - As teclas combinadas com Alt, como o salvamento rápido (`Alt+F2`) e o carregamento rápido (`Alt+F3`), continuam funcionando. Use o menu para os outros atalhos. O controle continua funcionando como joystick.
@@ -106,7 +106,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 - Para jogos com dois ou mais discos, crie um arquivo `.m3u` com um nome de arquivo de disco por linha e abra-o; "Trocar disco" no menu troca o disco.
 - Coloque os arquivos de BIOS (ROM) diretamente na pasta BIOS, com os nomes mostrados nas configurações do sistema. Não são necessárias subpastas.
 # Menu do jogo
-`F1` (ou o botão Guide do controle) abre o menu e pausa o jogo. Use `↑` `↓` para escolher, `Enter` (A) para confirmar e `Esc` (B) para fechar.
+`F1` (ou o botão Back+Start do controle) abre o menu e pausa o jogo. Use `↑` `↓` para escolher, `Enter` (A) para confirmar e `Esc` (B) para fechar.
 
 | Item | Descrição |
 | Voltar ao jogo | Fecha o menu |
