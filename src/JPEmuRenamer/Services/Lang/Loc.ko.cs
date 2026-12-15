@@ -177,6 +177,7 @@ public sealed partial class Loc
         ["ThemePink"] = "핑크",
         ["ThemeChic"] = "시크",
         ["ThemeClassic"] = "클래식",
+        ["OfficialSite"] = "공식 사이트",
         ["UiScale"] = "화면 배율",
         ["FontSizeLabel"] = "글자 크기",
         ["RenameInsideZip"] = "ZIP 안의 ROM 이름도 변경",

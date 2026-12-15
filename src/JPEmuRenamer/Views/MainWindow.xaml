@@ -776,7 +776,14 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
+                <!-- 公式サイトの案内（GitHub から直接ダウンロードして、サイトを見ない人が多いので、いつも見える下の欄に置く） -->
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="12" Margin="18,0,0,0">
+                    <Hyperlink Click="OnOfficialSite" Foreground="{DynamicResource AccentTextBrush}" ToolTip="https://jpemu-project.github.io/">
+                        <Run Text="{Binding [OfficialSite], Source={x:Static s:Loc.Instance}, Mode=OneWay}" />
+                    </Hyperlink>
+                </TextBlock>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="{Binding StatusText}" Style="{StaticResource Muted}" FontSize="12" />
                     <ProgressBar IsIndeterminate="True" Margin="0,6,0,0" MaxWidth="300" HorizontalAlignment="Left" Width="300"

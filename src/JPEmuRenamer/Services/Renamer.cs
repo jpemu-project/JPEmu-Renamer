@@ -199,6 +199,16 @@ public static class Launcher
         });
     }
 
+    /// <summary>公式サイト（アプリから案内する。GitHub から直接ダウンロードして、サイトを見ない人が多いため）</summary>
+    public const string OfficialSite = "https://jpemu-project.github.io/";
+
+    /// <summary>ブラウザでページを開く</summary>
+    public static void OpenUrl(string url)
+    {
+        try { Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true }); }
+        catch (Exception ex) { Debug.WriteLine(ex); }
+    }
+
     public static void OpenFolder(string path)
     {
         Process.Start(new ProcessStartInfo

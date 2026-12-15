@@ -177,6 +177,7 @@ public sealed partial class Loc
         ["ThemePink"] = "Pembe",
         ["ThemeChic"] = "Şık",
         ["ThemeClassic"] = "Klasik",
+        ["OfficialSite"] = "Resmi web sitesi",
         ["UiScale"] = "Arayüz ölçeği",
         ["FontSizeLabel"] = "Yazı boyutu",
         ["RenameInsideZip"] = "ZIP içindeki ROM'u da yeniden adlandır",

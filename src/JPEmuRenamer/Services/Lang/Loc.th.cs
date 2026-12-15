@@ -177,6 +177,7 @@ public sealed partial class Loc
         ["ThemePink"] = "ชมพู",
         ["ThemeChic"] = "หรูหรา",
         ["ThemeClassic"] = "คลาสสิก",
+        ["OfficialSite"] = "เว็บไซต์ทางการ",
         ["UiScale"] = "มาตราส่วนการแสดงผล",
         ["FontSizeLabel"] = "ขนาดตัวอักษร",
         ["RenameInsideZip"] = "เปลี่ยนชื่อ ROM ในไฟล์ ZIP ด้วย",

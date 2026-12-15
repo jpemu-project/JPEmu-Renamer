@@ -19,8 +19,16 @@
 
     <!-- 画面が低いときも「閉じる」が隠れないよう、閉じるボタンは下に固定し、ほかの項目はスクロールできるようにする（#25） -->
     <DockPanel>
-        <Button DockPanel.Dock="Bottom" IsCancel="True" IsDefault="True" HorizontalAlignment="Right" MinWidth="110" Margin="24,12,24,20"
-                Content="{Binding [Close], Source={x:Static s:Loc.Instance}}" Click="OnClose" />
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,12,24,20">
+            <Button DockPanel.Dock="Right" IsCancel="True" IsDefault="True" MinWidth="110"
+                    Content="{Binding [Close], Source={x:Static s:Loc.Instance}}" Click="OnClose" />
+            <!-- 公式サイトの案内（新しい版や使い方のお知らせはサイトに載せる） -->
+            <TextBlock VerticalAlignment="Center" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,12,0">
+                <Run Text="{Binding [OfficialSite], Source={x:Static s:Loc.Instance}, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}" />
+                <Run Text="：" Foreground="{DynamicResource MutedBrush}" />
+                <Hyperlink Click="OnOfficialSite" Foreground="{DynamicResource AccentTextBrush}">https://jpemu-project.github.io/</Hyperlink>
+            </TextBlock>
+        </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel Margin="24,8,24,4">
         <TextBlock Style="{StaticResource Label}" Text="{Binding [LanguageLabel], Source={x:Static s:Loc.Instance}}" />

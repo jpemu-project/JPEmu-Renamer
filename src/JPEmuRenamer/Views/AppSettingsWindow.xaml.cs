@@ -178,4 +178,6 @@ public partial class AppSettingsWindow : Window
         new ThumbnailBatchWindow(vm.Settings.Systems) { Owner = this }.ShowDialog();
 
     private void OnClose(object sender, RoutedEventArgs e) => Close();
+
+    private void OnOfficialSite(object sender, RoutedEventArgs e) => Launcher.OpenUrl(Launcher.OfficialSite);
 }
