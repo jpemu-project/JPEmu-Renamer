@@ -18,6 +18,32 @@
     <ApplicationIcon Condition="Exists('Assets\app.ico')">Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <!-- 配布用の exe を小さくする（publish のときだけ効く）。
+       使っていない .NET の部品（WinForms・XML・データベースなど）を外す。
+       アプリ本体と外部ライブラリは削らない（partial）。画面の部品（WPF）は名前で読み込まれるので丸ごと残す -->
+  <PropertyGroup>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <!-- WPF は正式には削る対象外。上の WPF を丸ごと残すことで動かしている -->
+    <_SuppressWpfTrimError>true</_SuppressWpfTrimError>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <!-- 設定ファイル（JSON）の読み書きと、日本語の読み（IME の COM）は、削ると動かなくなるので有効のままにする -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="PresentationFramework" />
+    <TrimmerRootAssembly Include="PresentationCore" />
+    <TrimmerRootAssembly Include="WindowsBase" />
+    <TrimmerRootAssembly Include="System.Xaml" />
+    <TrimmerRootAssembly Include="PresentationFramework.Aero2" />
+    <TrimmerRootAssembly Include="PresentationUI" />
+    <!-- XAML の値の変換（TypeConverter）は名前で探されるので残す -->
+    <TrimmerRootAssembly Include="System.ComponentModel.TypeConverter" />
+    <TrimmerRootAssembly Include="System.ComponentModel.Primitives" />
+    <TrimmerRootAssembly Include="System.ObjectModel" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
