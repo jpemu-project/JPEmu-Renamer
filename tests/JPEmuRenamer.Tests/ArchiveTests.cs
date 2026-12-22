@@ -169,3 +169,14 @@ public class ArchiveTests
         Assert.Equal("nested.zip", Archives.PickRom(entries, _ => false)!.FullName);   // 合うものが無ければ一番大きいもの
     }
 }
+
+/// <summary>一括圧縮で、圧縮すると遊べなくなるファイルを対象にしないこと</summary>
+public class CompressTargetTests
+{
+    [Theory]
+    [InlineData("RPG_RT.ldb", false)]
+    [InlineData("rpg_rt.LDB", false)]
+    [InlineData("game.nes", true)]
+    public void Rpg_maker_data_is_never_compressed(string name, bool expected) =>
+        Assert.Equal(expected, RomArchiver.CanCompress(Path.Combine(Path.GetTempPath(), name)));
+}

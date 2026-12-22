@@ -835,8 +835,20 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             Message?.Invoke(Loc.T("MsgStateUnsupported"));
             return;
         }
-        Directory.CreateDirectory(StateDir);
-        File.WriteAllBytes(StatePath(slot), data);
+        try
+        {
+            // 途中で失敗しても前のデータが壊れないように、別の名前で書いてから入れ替える
+            Directory.CreateDirectory(StateDir);
+            var tmp = StatePath(slot) + ".tmp";
+            File.WriteAllBytes(tmp, data);
+            File.Move(tmp, StatePath(slot), true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // ここで捕まえないと、ゲームごと止まる
+            Message?.Invoke(ex.Message);
+            return;
+        }
         Message?.Invoke(Loc.F("MsgStateSaved", slot));
     }
 
@@ -849,7 +861,14 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             Message?.Invoke(Loc.F("MsgStateNone", slot));
             return;
         }
-        bool ok = core.LoadState(File.ReadAllBytes(path));
+        byte[] saved;
+        try { saved = File.ReadAllBytes(path); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Message?.Invoke(Loc.T("MsgStateFailed"));
+            return;
+        }
+        bool ok = core.LoadState(saved);
         audio?.Clear();
         Message?.Invoke(ok ? Loc.F("MsgStateLoaded", slot) : Loc.T("MsgStateFailed"));
     }

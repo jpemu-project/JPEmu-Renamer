@@ -297,6 +297,8 @@ public partial class MainViewModel : ObservableObject
         NeedsSetup = string.IsNullOrWhiteSpace(sys.DatPath) && sys.RomFolders.Count == 0;
         if (NeedsSetup)
         {
+            // 前の機種の読み込みは、切り替えたあとは IsBusy を戻さないので、ここで戻す
+            IsBusy = false;
             SetItems(new List<GameItem>());
             StatusText = Loc.T("Ready");
             return;
