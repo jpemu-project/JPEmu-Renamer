@@ -166,10 +166,7 @@
                 <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                     <Setter Property="Opacity" Value="0.7" />
                 </DataTrigger>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource RatingStarBrush}" />
-                    <Setter Property="Opacity" Value="0.85" />
-                </Trigger>
+                <!-- 押そうとしている星に色を付けない（消した直後もマウスが乗ったままなので、付いているように見えてしまう） -->
                 <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="on">
                     <Setter Property="Foreground" Value="{DynamicResource RatingStarBrush}" />
                     <Setter Property="Opacity" Value="1" />
