@@ -115,6 +115,19 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string filter;
 
+    /// <summary>一覧の幅（画面から知らせる）。狭いときはメーカーの列を隠して、題名を広く見せる（メーカーは右の詳しい情報にも出ている）</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowPublisherColumn))]
+    [NotifyPropertyChangedFor(nameof(PublisherColumnWidth))]
+    [NotifyPropertyChangedFor(nameof(PublisherColumnMinWidth))]
+    private double listWidth;
+
+    /// <summary>この幅より狭い一覧では、メーカーの列を隠す</summary>
+    public const double NarrowListWidth = 720;
+    public bool ShowPublisherColumn => ListWidth <= 0 || ListWidth >= NarrowListWidth;
+    public System.Windows.GridLength PublisherColumnWidth => ShowPublisherColumn ? new(0.3, System.Windows.GridUnitType.Star) : new(0);
+    public double PublisherColumnMinWidth => ShowPublisherColumn ? 96 : 0;
+
     /// <summary>
     /// 遊ぶ画面の一覧の「状態」の列の幅。言語によって状態の言葉の長さが違うので、いちばん長い言葉が収まる幅にする（最低 88）
     /// </summary>

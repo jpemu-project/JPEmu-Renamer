@@ -269,6 +269,12 @@ public partial class MainWindow : Window
         return null;
     }
 
+    /// <summary>一覧の幅が変わった：狭いときはメーカーの列を隠す（MainViewModel.ShowPublisherColumn）</summary>
+    private void OnGameListSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged) vm.ListWidth = e.NewSize.Width;
+    }
+
     /// <summary>評価の星を押した：その数にする。同じ数をもう一度押すと消す</summary>
     private void OnRatingStarClick(object sender, RoutedEventArgs e)
     {

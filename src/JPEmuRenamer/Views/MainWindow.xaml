@@ -462,17 +462,17 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="22" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="0.3*" MinWidth="96" MaxWidth="128" />
+                                        <ColumnDefinition Width="{Binding PublisherColumnWidth}" MinWidth="{Binding PublisherColumnMinWidth}" MaxWidth="128" />
                                         <ColumnDefinition Width="84" />
                                         <ColumnDefinition Width="{Binding StatusColumnWidth}" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="1" Text="{Binding [ColTitle], Source={x:Static s:Loc.Instance}}" />
-                                    <TextBlock Grid.Column="2" Text="{Binding [ColPublisher], Source={x:Static s:Loc.Instance}}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding [ColPublisher], Source={x:Static s:Loc.Instance}}" Visibility="{Binding ShowPublisherColumn, Converter={StaticResource BoolToVis}}" />
                                     <TextBlock Grid.Column="3" Text="{Binding [ColRating], Source={x:Static s:Loc.Instance}}" HorizontalAlignment="Center" />
                                     <TextBlock Grid.Column="4" Text="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}" HorizontalAlignment="Center" />
                                 </Grid>
                             </Border>
-                            <ListBox x:Name="GameList" ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}"
+                            <ListBox x:Name="GameList" SizeChanged="OnGameListSizeChanged" ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}"
                                      ItemContainerStyle="{StaticResource GameRow}"
                                      Background="Transparent" BorderThickness="0" Padding="0,4,0,0"
                                      VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
@@ -485,7 +485,7 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="22" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="0.3*" MinWidth="96" MaxWidth="128" />
+                                                <ColumnDefinition Width="{Binding DataContext.PublisherColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" MinWidth="{Binding DataContext.PublisherColumnMinWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" MaxWidth="128" />
                                                 <ColumnDefinition Width="84" />
                                                 <ColumnDefinition Width="{Binding DataContext.StatusColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                             </Grid.ColumnDefinitions>
@@ -496,7 +496,8 @@
                                                        RenderOptions.BitmapScalingMode="HighQuality" />
                                                 <TextBlock Text="{Binding ListTitle}" Style="{StaticResource GameTitle}" FontSize="15" ToolTip="{Binding ListTitle}" />
                                             </DockPanel>
-                                            <TextBlock Grid.Column="2" Text="{Binding Publisher}" Style="{StaticResource ListMuted}" FontSize="13" FontWeight="Normal" TextTrimming="CharacterEllipsis" ToolTip="{Binding Publisher}" Margin="0,0,6,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Publisher}" Style="{StaticResource ListMuted}" FontSize="13" FontWeight="Normal" TextTrimming="CharacterEllipsis" ToolTip="{Binding Publisher}" Margin="0,0,6,0"
+                                                       Visibility="{Binding DataContext.ShowPublisherColumn, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}" />
                                             <!-- 評価（押した位置まで★。同じ★をもう一度押すと消す。CRC が分からない行には出さない） -->
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding CanRate, Converter={StaticResource BoolToVis}}">
                                                 <Button Style="{StaticResource RatingStar}" CommandParameter="1" Click="OnRatingStarClick"
