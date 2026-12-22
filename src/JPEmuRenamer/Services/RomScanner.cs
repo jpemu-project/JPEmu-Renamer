@@ -25,7 +25,7 @@ public static class RomScanner
                 {
                     RecurseSubdirectories = subfolders,
                     IgnoreInaccessible = true
-                }).Where(f => exts.Contains(System.IO.Path.GetExtension(f))));
+                }).Where(f => exts.Contains(System.IO.Path.GetExtension(f)) && !SaveCarrier.IsSaveArchive(f)));
             }
             catch (IOException) { unavailable?.Add(folder); }
             catch (UnauthorizedAccessException) { unavailable?.Add(folder); }

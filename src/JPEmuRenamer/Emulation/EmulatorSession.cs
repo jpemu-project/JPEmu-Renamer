@@ -594,7 +594,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     /// <summary>コアが ROM の名前で作るセーブを、別の名前へ写す（CoreSaves.Sync）</summary>
     private Exception? SyncCoreSaves(string fromName, string toName, bool keepSource) =>
-        CoreSaves.Sync(SaveDir, fromName, toName, keepSource, f => SaveCarrier.IsNotCoreSave(f, req.RomPath, req.System));
+        CoreSaves.Sync(SaveDir, fromName, toName, keepSource, f => SaveCarrier.IsNotCoreSave(f, fromName, req.RomPath, req.System));
 
     /// <summary>一時ファイルの名前（ゲームごとに違う英数字。CRC を使う）</summary>
     private string ContentName => "game_" + new string(req.GameKey.Where(c => c < 0x7F && char.IsLetterOrDigit(c)).ToArray());

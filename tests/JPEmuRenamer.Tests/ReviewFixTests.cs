@@ -118,6 +118,26 @@ public class SaveCarryTests
         Assert.True(File.Exists(Path.Combine(d, "old.v2.srm")));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Dosbox_saves_are_carried_and_not_listed_as_games(bool nextToRom)
+    {
+        using var t = new TempDir();
+        var (sys, data, from) = Setup(t);
+        sys.Extensions.Add(".zip");
+        app.Play.SaveNextToRom = nextToRom;
+        var d = Folders(sys, from).SaveDir;
+        Write(Path.Combine(d, "old.pure.zip"), "x");
+        Write(Path.Combine(d, "old.pure.sav"), "y");
+
+        Assert.Single(RomScanner.Scan(sys, true, new(), null, default));
+        Rename(sys, data);
+
+        Assert.Equal("x", File.ReadAllText(Path.Combine(d, "New.pure.zip")));
+        Assert.False(File.Exists(Path.Combine(d, "old.pure.zip")));
+    }
+
     [Fact]
     public void Next_to_the_rom_only_save_files_are_renamed()
     {
@@ -497,12 +517,12 @@ public class SaveMemoryTests
         using var t = new TempDir();
         var sys = Roms.Sys(t.Path);
         var rom = t.File("ゲーム.zip", new byte[] { 1 });
-        foreach (var n in new[] { "ゲーム.nes", "ゲーム.cue", "ゲーム.bin", "ゲーム.txt", "ゲーム.state1", "ゲーム.sav", "ゲーム.0.mcr", "ゲーム.xyz" }) t.File(n, new byte[] { 2 });
-        Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_1", true, f => SaveCarrier.IsNotCoreSave(f, rom, sys)));
-        Assert.Equal(new[] { "game_1.0.mcr", "game_1.sav", "game_1.xyz" }, Directory.GetFiles(t.Path, "game_1*").Select(Path.GetFileName).Order(StringComparer.Ordinal));
+        foreach (var n in new[] { "ゲーム.nes", "ゲーム.cue", "ゲーム.bin", "ゲーム.txt", "ゲーム.state1", "ゲーム.sav", "ゲーム.0.mcr", "ゲーム.xyz", "ゲーム.pure.zip", "ゲーム.7z" }) t.File(n, new byte[] { 2 });
+        Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_1", true, f => SaveCarrier.IsNotCoreSave(f, "ゲーム", rom, sys)));
+        Assert.Equal(new[] { "game_1.0.mcr", "game_1.pure.zip", "game_1.sav", "game_1.xyz" }, Directory.GetFiles(t.Path, "game_1*").Select(Path.GetFileName).Order(StringComparer.Ordinal));
         // ROM を使えなくても、写すセーブが無ければ失敗にならない
         using (File.Open(rom, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
-            Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_2", true, f => SaveCarrier.IsNotCoreSave(f, rom, sys)));
+            Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_2", true, f => SaveCarrier.IsNotCoreSave(f, "ゲーム", rom, sys)));
     }
 
     [Fact]

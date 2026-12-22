@@ -30,22 +30,37 @@ public sealed class SaveCarrier
     /// <summary>ROM と一緒に置いてあることが多い、セーブではないもの</summary>
     private static readonly HashSet<string> OtherExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        ".txt", ".nfo", ".htm", ".html", ".pdf", ".xml", ".dat", ".cht", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".mp4", ".ips", ".bps", ".ups"
+        ".txt", ".nfo", ".htm", ".html", ".pdf", ".cht", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".mp4", ".ips", ".bps", ".ups"
     };
+
+    /// <summary>圧縮ファイルや ROM と同じ拡張子でも、セーブと分かる名前か（DOSBox Pure は「名前.pure.zip」に保存する）</summary>
+    public static bool IsSaveName(string file) =>
+        SaveExtensions.Contains(Path.GetExtension(file)) || IsSaveArchive(file);
+
+    /// <summary>ZIP の形をしたセーブか（ROM として一覧に出したり、移したりしない）</summary>
+    public static bool IsSaveArchive(string file) => file.EndsWith(".pure.zip", NoCase);
 
     /// <summary>
     /// セーブを ROM と同じフォルダに置いているとき、ROM やその付属のファイルなど、セーブではないものか。
-    /// クイックセーブもアプリが ROM の名前で扱うので、コアには渡さない
+    /// クイックセーブもアプリが ROM の名前で扱うので、コアには渡さない。
+    /// 迷うものはセーブとして扱う（写さないと、前のセーブが消えたように見えるため）
     /// </summary>
-    public static bool IsNotCoreSave(string file, string romPath, SystemConfig sys)
+    /// <param name="name">ROM の名前（拡張子なし）か、コアに渡している一時の名前</param>
+    public static bool IsNotCoreSave(string file, string name, string romPath, SystemConfig sys)
     {
         if (string.Equals(file, romPath, NoCase) || IsState(file)) return true;
+        var dir = Path.GetDirectoryName(file) ?? "";
+        if (IsSaveName(file) || !string.Equals(dir, Path.GetDirectoryName(romPath), NoCase)) return false;
         var ext = Path.GetExtension(file);
-        var romDir = Path.GetDirectoryName(romPath) ?? "";
-        return string.Equals(Path.GetDirectoryName(file), romDir, NoCase)
-            && !SaveExtensions.Contains(ext)
-            && (RomExtensions.Contains(ext) || OtherExtensions.Contains(ext) || sys.Extensions.Contains(ext, StringComparer.OrdinalIgnoreCase));
+        // 「名前.0.bin」のように間に何か入るものは、コアが作ったもの
+        if (!string.Equals(Path.GetFileName(file), name + ext, NoCase)) return false;
+        if (OtherExtensions.Contains(ext) || sys.Extensions.Contains(ext, StringComparer.OrdinalIgnoreCase)) return true;
+        // .bin や .raw などは、シート（.cue など）と組のときだけトラックとみなす
+        return RomExtensions.Contains(ext)
+            && (!TrackExtensions.Contains(ext) || new[] { ".cue", ".ccd", ".gdi" }.Any(e => File.Exists(Path.Combine(dir, name + e))));
     }
+
+    private static readonly HashSet<string> TrackExtensions = new(StringComparer.OrdinalIgnoreCase) { ".bin", ".img", ".sub", ".raw", ".wav" };
 
     private readonly AppSettings app;
     private readonly SystemConfig sys;
@@ -74,7 +89,7 @@ public sealed class SaveCarrier
             {
                 if (!Directory.Exists(folder)) continue;
                 var files = Directory.EnumerateFiles(folder, "*", new EnumerationOptions { RecurseSubdirectories = app.ScanSubfolders, IgnoreInaccessible = true })
-                    .Where(f => exts.Contains(Path.GetExtension(f))).ToList();
+                    .Where(f => exts.Contains(Path.GetExtension(f)) && !IsSaveArchive(f)).ToList();
                 var sheets = files.Where(f => Path.GetExtension(f).ToLowerInvariant() is ".cue" or ".gdi" or ".ccd")
                     .Select(f => Path.ChangeExtension(f, null)).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 foreach (var f in files)
@@ -112,7 +127,7 @@ public sealed class SaveCarrier
             bool IsSave(string file)
             {
                 var ext = Path.GetExtension(file);
-                return IsState(file) || (!sysExtensions.Contains(ext) && (besideRom ? SaveExtensions.Contains(ext) : !RomExtensions.Contains(ext)));
+                return IsState(file) || IsSaveArchive(file) || (!sysExtensions.Contains(ext) && (besideRom ? SaveExtensions.Contains(ext) : !RomExtensions.Contains(ext)));
             }
             CarryDir(from.SaveDir, to.SaveDir, perGame && !besideRom, IsSave);
             CarryDir(from.StateDir, to.StateDir, perGame, IsState);
