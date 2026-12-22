@@ -389,11 +389,11 @@
                 </Grid.RowDefinitions>
 
                 <!-- いま選んでいる機種の名前と本数（1行）と、絞り込み・並び替え・機種の設定 -->
-                <Grid Margin="0,0,0,12">
+                <!-- 使える幅を測るだけの、見えない枠（下の折り返しの上限に使う） -->
+                <Border x:Name="ListBarRuler" Height="0" VerticalAlignment="Top" IsHitTestVisible="False" />
+                <Grid Margin="0,0,0,6">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <!-- 全部が収まらないほど狭いときは何も出さない（SystemTitleFull で本来の幅を測って比べる）。
@@ -404,12 +404,14 @@
                             <Run Text="{Binding CountText, Mode=OneWay}" FontSize="12" />
                         </TextBlock>
                     </Canvas>
-                    <TextBlock x:Name="SystemTitle" Grid.Column="0" Margin="4,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Effect="{DynamicResource EngraveEffect}"
+                    <TextBlock x:Name="SystemTitle" Grid.Column="0" Margin="4,0,0,6" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Effect="{DynamicResource EngraveEffect}"
                                DataContext="{Binding SelectedSystem}" SizeChanged="OnSystemTitleSizeChanged">
                         <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold" FontSize="17" />
                         <Run Text="{Binding CountText, Mode=OneWay}" FontSize="12" Foreground="{DynamicResource SubBrush}" />
                     </TextBlock>
-                    <Border Grid.Column="1" Style="{StaticResource SegGroup}" Margin="8,0">
+                    <!-- 1行に入らない幅や言語では、切らずに次の行へ折り返す -->
+                    <WrapPanel Grid.Column="1" MaxWidth="{Binding ActualWidth, ElementName=ListBarRuler}">
+                    <Border Style="{StaticResource SegGroup}" Margin="8,0,8,6">
                         <StackPanel Orientation="Horizontal">
                             <RadioButton GroupName="Filter" Style="{StaticResource SegButton}" Padding="12,4"
                                          IsChecked="{Binding Filter, Converter={StaticResource Equals}, ConverterParameter=All}"
@@ -423,8 +425,9 @@
                         </StackPanel>
                     </Border>
                     <!-- 並び替え：押すと並び順の一覧が開く -->
-                    <Button Grid.Column="2" Content="{Binding SortButtonText}" Click="OnSortClick" Padding="14,4" MinHeight="34" Margin="0,0,10,0" />
-                    <Button Grid.Column="3" Command="{Binding EditSystemCommand}" Content="{Binding [EditSystem], Source={x:Static s:Loc.Instance}}" Padding="14,4" MinHeight="34" />
+                    <Button Content="{Binding SortButtonText}" ToolTip="{Binding SortTip}" Click="OnSortClick" Padding="14,4" MinHeight="34" Margin="0,0,10,6" />
+                    <Button Command="{Binding EditSystemCommand}" Content="{Binding [EditSystem], Source={x:Static s:Loc.Instance}}" Padding="14,4" MinHeight="34" Margin="0,0,0,6" />
+                    </WrapPanel>
                 </Grid>
 
                 <!-- 未設定のとき -->

@@ -82,6 +82,7 @@ public partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(SelectedCountText));
             OnPropertyChanged(nameof(LaunchButtonText));
             OnPropertyChanged(nameof(SortButtonText));
+            OnPropertyChanged(nameof(SortTip));
             OnPropertyChanged(nameof(StatusColumnWidth));
             _ = ReloadAsync();
         };
@@ -120,6 +121,7 @@ public partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowPublisherColumn))]
     [NotifyPropertyChangedFor(nameof(PublisherColumnWidth))]
     [NotifyPropertyChangedFor(nameof(PublisherColumnMinWidth))]
+    [NotifyPropertyChangedFor(nameof(SortButtonText))]
     private double listWidth;
 
     /// <summary>この幅より狭い一覧では、メーカーの列を隠す</summary>
@@ -458,6 +460,7 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SortButtonText))]
+    [NotifyPropertyChangedFor(nameof(SortTip))]
     private string sort = "";
 
     /// <summary>ボタンの文言（並べ替えていれば、いまの並び順も出す）</summary>
@@ -466,7 +469,18 @@ public partial class MainViewModel : ObservableObject
         get
         {
             var opt = SortOptions.FirstOrDefault(o => o.key == Sort);
-            return opt.key == null ? Loc.T("Sort") : Loc.T("Sort") + "：" + Loc.T(opt.label);
+            return opt.key == null || ListWidth is > 0 and < ShortSortWidth ? Loc.T("Sort") : Loc.T("Sort") + "：" + Loc.T(opt.label);
+        }
+    }
+
+    /// <summary>この幅より狭い一覧では、並び替えのボタンに並び順を書かない（ToolTip で見せる）</summary>
+    public const double ShortSortWidth = 520;
+    public string? SortTip
+    {
+        get
+        {
+            var opt = SortOptions.FirstOrDefault(o => o.key == Sort);
+            return opt.key == null ? null : Loc.T(opt.label);
         }
     }
 
