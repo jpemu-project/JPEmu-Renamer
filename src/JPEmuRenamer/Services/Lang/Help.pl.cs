@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo i inne wymagaj
 ## Zmiana sposobu uruchamiania
 Kliknij grę prawym przyciskiem i wybierz „Uruchom we wbudowanym rdzeniu” albo „Uruchom w emulatorze (exe)”. Domyślny sposób ustawisz w „Ustawieniach systemu”.
 
+## Ocenianie gier
+Kliknij ☆ w kolumnie „Ocena”, aby dać grze od ★1 do ★3. Ponowne kliknięcie tej samej ★ usuwa ocenę. Możesz też kliknąć tytuł prawym przyciskiem → „Ocena”. Po wybraniu „Sortuj” → „Ocena” gry z największą liczbą ★ są na górze. Ocena zostaje także po zmianie nazwy.
+
 ## Argumenty emulatora
 | Symbol | Zastępowany przez |
 | `{rom}` | Pełna ścieżka ROM-u |

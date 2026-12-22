@@ -56,6 +56,14 @@ public partial class GameItem : ObservableObject
     [ObservableProperty]
     private bool isChecked;
 
+    /// <summary>評価の星の数（0＝なし、1〜3）。data\ratings.json に CRC ごとに保存する</summary>
+    [ObservableProperty]
+    private int rating;
+
+    /// <summary>評価を保存するときのキー（CRC32。リネームしても変わらない）。CRC が分からない行は空で、評価を付けられない</summary>
+    public string RatingKey => CrcText;
+    public bool CanRate => RatingKey.Length > 0;
+
     public bool IsOwned => Rom != null;
     public bool CanRename => Status == MatchStatus.NameDiff;
 

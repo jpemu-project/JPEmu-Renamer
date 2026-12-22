@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e altri richie
 ## Cambiare metodo di avvio
 Fai clic destro su un gioco per scegliere "Avvia con il core integrato" o "Avvia con l'emulatore". Il metodo predefinito si imposta in "Impostazioni sistema".
 
+## Votare i giochi
+Fai clic sulle ☆ della colonna «Voto» per dare a un gioco da ★1 a ★3. Fai di nuovo clic sulla stessa ★ per toglierlo. Puoi anche fare clic destro su un titolo → «Voto». Con «Ordina» → «Voto», i giochi con più ★ vengono mostrati per primi. Il voto resta anche dopo la rinomina.
+
 ## Argomenti dell'emulatore
 | Segnaposto | Sostituito con |
 | `{rom}` | Percorso completo della ROM |

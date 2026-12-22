@@ -361,6 +361,7 @@ public partial class MainViewModel : ObservableObject
         var prev = systemId != null && systemId == listSystemId ? SelectedItem : null;
         listSystemId = systemId;
         foreach (var old in Items) old.PropertyChanged -= OnItemPropertyChanged;
+        ApplyRatings(list);
         foreach (var it in list) it.PropertyChanged += OnItemPropertyChanged;
 
         Items = new ObservableCollection<GameItem>(list);
@@ -381,6 +382,39 @@ public partial class MainViewModel : ObservableObject
     private void OnItemPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(GameItem.IsChecked)) UpdateSelectedCount();
+    }
+
+    // ---------- 評価（星 1〜3） ----------
+
+    /// <summary>ゲームの評価（キーは CRC）。初めて使うときに読み込む</summary>
+    private Dictionary<string, int>? ratings;
+    private Dictionary<string, int> Ratings => ratings ??= Storage.LoadRatings();
+
+    /// <summary>一覧の各行に、保存してある評価を入れる</summary>
+    private void ApplyRatings(IEnumerable<GameItem> list)
+    {
+        foreach (var it in list)
+            it.Rating = it.CanRate && Ratings.TryGetValue(it.RatingKey, out var n) ? n : 0;
+    }
+
+    /// <summary>評価を付ける（0 で消す）。同じ CRC の行（同じゲームの複製など）もそろえて、すぐ保存する</summary>
+    public void SetRating(GameItem item, int stars)
+    {
+        if (!item.CanRate) return;
+        stars = Math.Clamp(stars, 0, 3);
+        if (stars == 0) Ratings.Remove(item.RatingKey);
+        else Ratings[item.RatingKey] = stars;
+        foreach (var it in Items)
+            if (it.CanRate && string.Equals(it.RatingKey, item.RatingKey, StringComparison.OrdinalIgnoreCase)) it.Rating = stars;
+        try { Storage.SaveRatings(Ratings); }
+        catch (Exception ex) { StatusText = ex.Message; }
+    }
+
+    /// <summary>右クリックのメニューから評価を付ける（引数は星の数。"0" で消す）</summary>
+    [RelayCommand]
+    private void SetRatingFromMenu(string? stars)
+    {
+        if (SelectedItem != null && int.TryParse(stars, out var n)) SetRating(SelectedItem, n);
     }
 
     private void UpdateSelectedCount()
@@ -405,7 +439,7 @@ public partial class MainViewModel : ObservableObject
     /// <summary>並び替えの選択肢（キー、文言のキー）</summary>
     public static readonly (string key, string label)[] SortOptions =
     {
-        ("DateOld", "SortDateOld"), ("DateNew", "SortDateNew"), ("Kana", "SortKana"),
+        ("DateOld", "SortDateOld"), ("DateNew", "SortDateNew"), ("Kana", "SortKana"), ("Rating", "SortRating"),
         ("Publisher", "SortPublisher"), ("Genre", "SortGenre"), ("Price", "SortPrice"), ("Status", "SortStatus")
     };
 
@@ -439,9 +473,9 @@ public partial class MainViewModel : ObservableObject
 
     /// <summary>
     /// 一覧の並び順。値が無いもの（発売日不明など）は最後。同じ値どうしはタイトルのあいうえお順。
-    /// DATに無いファイルは、どの並び順でも最後にまとめる。
+    /// DATに無いファイルは、どの並び順でも最後にまとめる（評価順だけは、評価を付けたものを先に出す）。
     /// </summary>
-    private sealed class ItemSorter : System.Collections.IComparer
+    public sealed class ItemSorter : System.Collections.IComparer
     {
         private readonly string key;
         public ItemSorter(string key) => this.key = key;
@@ -449,7 +483,9 @@ public partial class MainViewModel : ObservableObject
         public int Compare(object? x, object? y)
         {
             if (x is not GameItem a || y is not GameItem b) return 0;
-            int c = (a.Status == MatchStatus.NotInDat).CompareTo(b.Status == MatchStatus.NotInDat);
+            int c = key == "Rating" ? b.Rating.CompareTo(a.Rating) : 0;
+            if (c != 0) return c;
+            c = (a.Status == MatchStatus.NotInDat).CompareTo(b.Status == MatchStatus.NotInDat);
             if (c != 0) return c;
             c = key switch
             {

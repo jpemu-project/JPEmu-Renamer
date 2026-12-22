@@ -12,6 +12,7 @@
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
             <ui:InverseBoolToVisibilityConverter x:Key="InvBoolToVis" />
             <ui:EqualsConverter x:Key="Equals" />
+            <ui:StarOnConverter x:Key="StarOn" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

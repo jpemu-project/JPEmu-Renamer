@@ -269,8 +269,20 @@ public partial class MainWindow : Window
         return null;
     }
 
+    /// <summary>評価の星を押した：その数にする。同じ数をもう一度押すと消す</summary>
+    private void OnRatingStarClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Button b || b.DataContext is not GameItem g) return;
+        if (!int.TryParse(b.CommandParameter?.ToString(), out var n)) return;
+        vm.SetRating(g, g.Rating == n ? 0 : n);
+        e.Handled = true;
+    }
+
     private void OnGameDoubleClick(object sender, MouseButtonEventArgs e)
     {
+        // 評価の星を続けて押したときは、ゲームを起動しない
+        for (var o = e.OriginalSource as DependencyObject; o != null && o != sender; o = o is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D ? System.Windows.Media.VisualTreeHelper.GetParent(o) : LogicalTreeHelper.GetParent(o))
+            if (o is System.Windows.Controls.Button) return;
         if (vm.SelectedItem != null) vm.LaunchCommand.Execute(null);
     }
 

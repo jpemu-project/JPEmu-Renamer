@@ -76,6 +76,9 @@ RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダ�
 ## 起動方法を切り替える
 タイトルを右クリックすると「内蔵コアで起動」「外部exeで起動」を選べます。既定の起動方法は「機種の設定」で変えられます。外部exeを指定したときに「既定の起動方法を外部exeにしますか？」と聞かれ、「いいえ」なら内蔵コアのままです。
 
+## ゲームに評価を付ける
+一覧の「評価」にある☆を押すと、そのゲームに★1〜★3の評価を付けられます。同じ★をもう一度押すと消えます。タイトルの右クリック →「評価」からも付けられます。「並び替え」→「評価順」を選ぶと、★の多いゲームから順に並びます。評価はリネームしても消えません。
+
 ## 外部exeの引数
 | 書き方 | 置き換わる内容 |
 | `{rom}` | ROMのフルパス |
@@ -350,6 +353,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo and others nee
 
 ## Switching the launch method
 Right-click a title to choose "Launch with built-in core" or "Launch with emulator exe". The default method is set in "System settings".
+
+## Rating games
+Click the ☆ in the "Rating" column to give a game ★1 to ★3. Click the same ★ again to clear it. You can also right-click a title → "Rating". Choose "Sort" → "Rating" to list the games with the most ★ first. Ratings stay even after renaming.
 
 ## Emulator arguments
 | Placeholder | Replaced with |

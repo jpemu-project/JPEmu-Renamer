@@ -58,6 +58,9 @@ Le Famicom Disk System, le Mega-CD, la PC Engine CD-ROM², la Saturn, la Neo Geo
 ## Changer de méthode de lancement
 Faites un clic droit sur un jeu pour choisir « Lancer avec le cœur intégré » ou « Lancer avec l'émulateur ». La méthode par défaut se règle dans « Paramètres du système ».
 
+## Noter les jeux
+Cliquez sur les ☆ de la colonne « Note » pour donner de ★1 à ★3 à un jeu. Cliquez à nouveau sur la même ★ pour l'effacer. Vous pouvez aussi faire un clic droit sur un titre → « Note ». Avec « Trier » → « Note », les jeux ayant le plus de ★ s'affichent en premier. La note est conservée même après un renommage.
+
 ## Arguments de l'émulateur
 | Code | Remplacé par |
 | `{rom}` | Chemin complet de la ROM |

@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo ve diğerleri 
 ## Başlatma yöntemini değiştirme
 Bir oyuna sağ tıklayıp "Yerleşik çekirdekle başlat" veya "Emülatörle (exe) başlat"ı seçin. Varsayılan yöntem "Sistem ayarları"ndan belirlenir.
 
+## Oyunlara puan verme
+Bir oyuna ★1 ile ★3 arası puan vermek için listedeki "Puan" sütunundaki ☆ simgelerine tıklayın. Aynı ★ simgesine yeniden tıklarsanız puan silinir. Başlığa sağ tıklayıp → "Puan" ile de verebilirsiniz. "Sırala" → "Puan" ile en çok ★ alan oyunlar üstte görünür. Puan, dosya yeniden adlandırılsa da kalır.
+
 ## Emülatör argümanları
 | Yer tutucu | Şununla değiştirilir |
 | `{rom}` | ROM'un tam yolu |

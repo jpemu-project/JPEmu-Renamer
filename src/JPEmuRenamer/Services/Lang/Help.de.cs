@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo und andere bra
 ## Startart wechseln
 Klicke mit der rechten Maustaste auf ein Spiel und wähle „Mit integriertem Core starten“ oder „Mit Emulator (exe) starten“. Die Standard-Startart legst du in den „Systemeinstellungen“ fest.
 
+## Spiele bewerten
+Klicke in der Liste unter „Bewertung“ auf die ☆, um einem Spiel ★1 bis ★3 zu geben. Ein erneuter Klick auf denselben ★ entfernt die Bewertung. Du kannst auch einen Titel rechtsklicken → „Bewertung“. Mit „Sortieren“ → „Bewertung“ stehen die Spiele mit den meisten ★ oben. Die Bewertung bleibt auch nach dem Umbenennen erhalten.
+
 ## Argumente für den Emulator
 | Platzhalter | Wird ersetzt durch |
 | `{rom}` | Vollständiger ROM-Pfad |

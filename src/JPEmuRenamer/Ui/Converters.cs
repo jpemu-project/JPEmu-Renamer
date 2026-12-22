@@ -65,3 +65,11 @@ public static class BrushUtil
         }
     }
 }
+
+/// <summary>お気に入りの星：値（0〜3）が ConverterParameter（1〜3）以上なら "on"、ほかは "off"（Tag に入れて見た目を切り替える）</summary>
+public sealed class StarOnConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is int v && int.TryParse(parameter?.ToString(), out var n) && v >= n ? "on" : "off";
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}

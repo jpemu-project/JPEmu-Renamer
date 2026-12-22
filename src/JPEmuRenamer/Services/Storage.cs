@@ -495,6 +495,36 @@ public static class Storage
         return (from, to);
     }
 
+    private static string RatingsPath => System.IO.Path.Combine(DataDir, "ratings.json");
+
+    /// <summary>ゲームの評価（キーは CRC32、値は星の数 1〜3）。全機種で1つのファイル</summary>
+    public static Dictionary<string, int> LoadRatings()
+    {
+        try
+        {
+            if (File.Exists(RatingsPath))
+            {
+                var d = JsonSerializer.Deserialize<Dictionary<string, int>>(File.ReadAllText(RatingsPath), Json);
+                if (d != null)
+                    return d.Where(kv => kv.Value is >= 1 and <= 3)
+                            .ToDictionary(kv => kv.Key.ToUpperInvariant(), kv => kv.Value, StringComparer.OrdinalIgnoreCase);
+            }
+        }
+        catch
+        {
+            // 読めないときは、次の保存で上書きされる前に控えを取る
+            try { File.Copy(RatingsPath, RatingsPath + ".broken", true); } catch { }
+        }
+        return new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public static void SaveRatings(IReadOnlyDictionary<string, int> ratings)
+    {
+        Directory.CreateDirectory(DataDir);
+        var sorted = new SortedDictionary<string, int>(ratings.Where(kv => kv.Value is >= 1 and <= 3).ToDictionary(kv => kv.Key, kv => kv.Value), StringComparer.Ordinal);
+        WriteAtomic(RatingsPath, JsonSerializer.Serialize(sorted, Json));
+    }
+
     private static void WriteAtomic(string path, string content)
     {
         var tmp = path + ".tmp";

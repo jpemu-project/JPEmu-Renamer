@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo e outros preci
 ## Trocar o método de início
 Clique com o botão direito em um jogo para escolher "Iniciar com o núcleo integrado" ou "Iniciar com o emulador". O método padrão é definido em "Configurações do sistema".
 
+## Avaliar jogos
+Clique nas ☆ da coluna "Avaliação" para dar a um jogo de ★1 a ★3. Clique na mesma ★ de novo para apagar. Você também pode clicar com o botão direito em um título → "Avaliação". Com "Ordenar" → "Avaliação", os jogos com mais ★ aparecem primeiro. A avaliação continua mesmo depois de renomear.
+
 ## Argumentos do emulador
 | Marcador | Substituído por |
 | `{rom}` | Caminho completo da ROM |

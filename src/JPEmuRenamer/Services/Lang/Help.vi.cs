@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo và một số
 ## Đổi cách chạy
 Nhấp chuột phải vào game rồi chọn "Chạy bằng lõi tích hợp" hoặc "Chạy bằng trình giả lập (exe)". Cách mặc định được đặt trong "Cài đặt hệ máy".
 
+## Đánh giá trò chơi
+Bấm vào ☆ ở cột "Đánh giá" để cho trò chơi từ ★1 đến ★3. Bấm lại vào cùng ★ đó để xóa. Bạn cũng có thể nhấp chuột phải vào tên → "Đánh giá". Chọn "Sắp xếp" → "Theo đánh giá" thì trò chơi nhiều ★ nhất sẽ lên đầu. Đánh giá vẫn giữ nguyên dù đổi tên tệp.
+
 ## Tham số của trình giả lập
 | Ký hiệu | Được thay bằng |
 | `{rom}` | Đường dẫn đầy đủ của ROM |

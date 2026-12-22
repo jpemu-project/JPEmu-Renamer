@@ -89,6 +89,8 @@
     <SolidColorBrush x:Key="ListSubBrush" Color="#164E6E" />
     <SolidColorBrush x:Key="ListMutedBrush" Color="#2F6383" />
     <SolidColorBrush x:Key="ListDimBrush" Color="#5A87A2" />
+    <!-- 一覧の評価の星（付けた星の色） -->
+    <SolidColorBrush x:Key="RatingStarBrush" Color="#2E9BF0" />
     <SolidColorBrush x:Key="ListLineBrush" Color="#4D2A7FB5" />
     <SolidColorBrush x:Key="ListHeaderLineBrush" Color="#662A7FB5" />
     <SolidColorBrush x:Key="ListHoverBrush" Color="#66FFFFFF" />

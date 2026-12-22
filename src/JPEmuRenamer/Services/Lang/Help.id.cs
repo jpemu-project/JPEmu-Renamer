@@ -58,6 +58,9 @@ Famicom Disk System, Mega-CD, PC Engine CD-ROM², Saturn, Neo Geo, dan lainnya m
 ## Mengganti cara menjalankan
 Klik kanan sebuah game lalu pilih "Jalankan dengan core bawaan" atau "Jalankan dengan emulator (exe)". Cara bawaan diatur di "Pengaturan sistem".
 
+## Memberi rating game
+Klik ☆ di kolom "Rating" untuk memberi game ★1 sampai ★3. Klik ★ yang sama sekali lagi untuk menghapusnya. Bisa juga klik kanan judul → "Rating". Dengan "Urutkan" → "Rating", game dengan ★ terbanyak tampil paling atas. Rating tetap ada meski file diganti nama.
+
 ## Argumen emulator
 | Penanda | Diganti dengan |
 | `{rom}` | Jalur lengkap ROM |
