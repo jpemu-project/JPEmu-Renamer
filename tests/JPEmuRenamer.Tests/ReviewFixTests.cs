@@ -433,3 +433,66 @@ public class ScanAndMoveTests
         Assert.Equal(2, a.RomFolders.Count);
     }
 }
+
+/// <summary>読めなかったセーブを、空のセーブで上書きしないこと</summary>
+public class SaveMemoryTests
+{
+    [Fact]
+    public void Nothing_is_written_until_the_save_was_applied()
+    {
+        using var t = new TempDir();
+        var p = t.File("g.srm", new byte[] { 1, 2, 3 });
+        var m = new SaveMemory(false);
+        using (File.Open(p, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.ThrowsAny<IOException>(() => m.Read(p));
+        Assert.True(m.Write(p, new byte[] { 9, 9, 9 }, true));
+        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(p));
+
+        // 読めたあとは、今までどおり書く
+        m.Read(p);
+        var mem = new byte[4];
+        m.Apply(mem);
+        Assert.Equal(new byte[] { 1, 2, 3, 0 }, mem);
+        mem[0] = 7;
+        Assert.True(m.Write(p, mem, false));
+        Assert.Equal(mem, File.ReadAllBytes(p));
+        Assert.Single(Directory.GetFiles(t.Path));
+    }
+
+    [Fact]
+    public void A_failed_write_is_tried_again()
+    {
+        using var t = new TempDir();
+        var p = t.File("g.srm", new byte[] { 1 });
+        var m = new SaveMemory(false);
+        m.Read(p);
+        m.Apply(new byte[1]);
+        using (File.Open(p, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) Assert.False(m.Write(p, new byte[] { 2 }, false));
+        Assert.True(m.Write(p, new byte[] { 2 }, false));
+        Assert.Equal(new byte[] { 2 }, File.ReadAllBytes(p));
+    }
+
+    [Fact]
+    public void A_clock_of_another_size_is_not_used()
+    {
+        using var t = new TempDir();
+        var p = t.File("g.rtc", new byte[] { 1, 2, 3 });
+        var m = new SaveMemory(true);
+        m.Read(p);
+        var mem = new byte[8];
+        m.Apply(mem);
+        Assert.All(mem, b => Assert.Equal(0, b));
+    }
+
+    [Fact]
+    public void A_core_save_that_cannot_be_copied_is_reported()
+    {
+        using var t = new TempDir();
+        var p = t.File("ゲーム.sav", new byte[] { 1 });
+        using (File.Open(p, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.NotNull(CoreSaves.Sync(t.Path, "ゲーム", "game_1", true));
+        Assert.Single(Directory.GetFiles(t.Path));
+        Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_1", true));
+        Assert.Equal(2, Directory.GetFiles(t.Path).Length);
+    }
+}

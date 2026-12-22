@@ -259,6 +259,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "栏位 {0} 没有快速存档",
         ["MsgStateLoaded"] = "已快速读取栏位 {0}",
         ["MsgStateFailed"] = "无法快速读档",
+        ["SaveUnreadable"] = "无法读取存档，因此未启动游戏（{0}）。\n现在启动可能会丢失原有存档。请稍等后重新启动。",
+        ["SaveWriteFailed"] = "无法将存档写入文件。请检查可用空间和同步软件",
         ["MsgStateSaveFailed"] = "无法快速存档（{0}）",
         ["CoreStillClosing"] = "上一个游戏尚未完全关闭。请稍等后重新开始",
         ["GameSettingsLocked"] = "此游戏的设置文件正被其他软件使用，无法读取。\n刚才仅针对此游戏所做的更改（设置和金手指）不会保存。请稍等后重新打开再设置。",

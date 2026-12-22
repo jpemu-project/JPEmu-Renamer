@@ -259,6 +259,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "슬롯 {0}에 퀵 세이브가 없습니다",
         ["MsgStateLoaded"] = "슬롯 {0}을(를) 퀵 로드했습니다",
         ["MsgStateFailed"] = "퀵 로드하지 못했습니다",
+        ["SaveUnreadable"] = "세이브를 읽을 수 없어 게임을 시작하지 않았습니다 ({0}).\n지금 시작하면 기존 세이브가 사라질 수 있습니다. 잠시 후 다시 시작해 주세요.",
+        ["SaveWriteFailed"] = "세이브를 파일에 쓸 수 없습니다. 여유 공간과 동기화 프로그램을 확인해 주세요",
         ["MsgStateSaveFailed"] = "퀵 세이브하지 못했습니다 ({0})",
         ["CoreStillClosing"] = "이전 게임이 아직 종료되지 않았습니다. 잠시 후 다시 시작해 주세요",
         ["GameSettingsLocked"] = "다른 프로그램이 이 게임의 설정 파일을 사용 중이라 읽지 못했습니다.\n방금 이 게임에만 바꾼 내용(설정과 치트 코드)은 저장되지 않습니다. 잠시 후 다시 열어 설정해 주세요.",

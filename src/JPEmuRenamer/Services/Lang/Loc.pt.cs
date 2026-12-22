@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Nenhum salvamento rápido no espaço {0}",
         ["MsgStateLoaded"] = "Carregamento rápido do espaço {0}",
         ["MsgStateFailed"] = "Não foi possível fazer o carregamento rápido",
+        ["SaveUnreadable"] = "Não foi possível ler o save, por isso o jogo não foi iniciado ({0}).\nIniciar agora poderia apagar o save existente. Aguarde um momento e inicie de novo.",
+        ["SaveWriteFailed"] = "Não é possível gravar o save no arquivo. Verifique o espaço livre e os aplicativos de sincronização",
         ["MsgStateSaveFailed"] = "Não foi possível fazer o salvamento rápido ({0})",
         ["CoreStillClosing"] = "O jogo anterior ainda não terminou de fechar. Aguarde um momento e inicie de novo",
         ["GameSettingsLocked"] = "O arquivo de configurações deste jogo estava em uso por outro programa e não pôde ser lido.\nAs alterações feitas só para este jogo (configurações e trapaças) não serão salvas. Aguarde um momento, abra de novo e refaça-as.",

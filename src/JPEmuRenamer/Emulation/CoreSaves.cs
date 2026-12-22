@@ -15,9 +15,11 @@ public static class CoreSaves
     /// 写し先のほうが新しければ触らない。アプリが作る .srm は名前が変わらないので対象にしない。
     /// keepSource が false なら、写したあと元を消す（一時ファイルの名前のセーブを残さない）
     /// </summary>
-    public static void Sync(string saveDir, string fromName, string toName, bool keepSource)
+    /// <returns>写せなかった理由（すべて写せたら null）。起動の前に写せなかったのに始めると、空のセーブがあとで元のセーブを上書きする</returns>
+    public static Exception? Sync(string saveDir, string fromName, string toName, bool keepSource)
     {
-        if (string.Equals(fromName, toName, StringComparison.OrdinalIgnoreCase)) return;
+        if (string.Equals(fromName, toName, StringComparison.OrdinalIgnoreCase)) return null;
+        Exception? failed = null;
         try
         {
             var dirs = new List<string> { saveDir };
@@ -29,17 +31,39 @@ public static class CoreSaves
                 {
                     var name = Path.GetFileName(src);
                     if (!name.StartsWith(fromName + ".", StringComparison.OrdinalIgnoreCase)) continue;
-                    if (name.EndsWith(".srm", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (name.EndsWith(".srm", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) continue;
                     var dst = Path.Combine(dir, toName + name[fromName.Length..]);
                     try
                     {
-                        if (!File.Exists(dst) || File.GetLastWriteTimeUtc(src) > File.GetLastWriteTimeUtc(dst)) File.Copy(src, dst, true);
+                        if (!File.Exists(dst) || File.GetLastWriteTimeUtc(src) > File.GetLastWriteTimeUtc(dst)) CopyFile(src, dst);
                         if (!keepSource) File.Delete(src);
                     }
-                    catch (Exception ex) { Debug.WriteLine(ex); }
+                    catch (Exception ex) { Debug.WriteLine(ex); failed ??= ex; }
                 }
             }
         }
-        catch (Exception ex) { Debug.WriteLine(ex); }
+        catch (Exception ex) { Debug.WriteLine(ex); failed ??= ex; }
+        return failed;
+    }
+
+    /// <summary>途中で失敗しても、写し先に中途半端なセーブを残さない。ほかのソフトが使っていたら、少し待つ</summary>
+    private static void CopyFile(string src, string dst)
+    {
+        var tmp = dst + ".tmp";
+        for (int i = 1; ; i++)
+        {
+            try
+            {
+                File.Copy(src, tmp, true);
+                File.Move(tmp, dst, true);
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                try { File.Delete(tmp); } catch { }
+                if (i >= 20) throw;
+                Thread.Sleep(100);
+            }
+        }
     }
 }

@@ -258,6 +258,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "{0}. yuvada hızlı kayıt yok",
         ["MsgStateLoaded"] = "{0}. yuva hızlı yüklendi",
         ["MsgStateFailed"] = "Hızlı yükleme yapılamadı",
+        ["SaveUnreadable"] = "Kayıt okunamadığı için oyun başlatılmadı ({0}).\nŞimdi başlatmak mevcut kaydı silebilir. Biraz bekleyip yeniden başlatın.",
+        ["SaveWriteFailed"] = "Kayıt dosyaya yazılamıyor. Boş alanı ve eşitleme uygulamalarını denetleyin",
         ["MsgStateSaveFailed"] = "Hızlı kayıt yapılamadı ({0})",
         ["CoreStillClosing"] = "Önceki oyun henüz kapanmadı. Biraz bekleyip yeniden başlatın",
         ["GameSettingsLocked"] = "Bu oyunun ayar dosyası başka bir program tarafından kullanıldığı için okunamadı.\nYalnızca bu oyun için yaptığınız değişiklikler (ayarlar ve hileler) kaydedilmeyecek. Biraz bekleyip yeniden açın ve tekrar ayarlayın.",

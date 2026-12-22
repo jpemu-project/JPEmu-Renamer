@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Kein Schnellspeicherstand in Platz {0}",
         ["MsgStateLoaded"] = "Platz {0} schnellgeladen",
         ["MsgStateFailed"] = "Schnellladen fehlgeschlagen",
+        ["SaveUnreadable"] = "Der Spielstand konnte nicht gelesen werden, daher wurde das Spiel nicht gestartet ({0}).\nEin Start könnte den vorhandenen Spielstand löschen. Bitte kurz warten und erneut starten.",
+        ["SaveWriteFailed"] = "Der Spielstand kann nicht gespeichert werden. Bitte freien Speicherplatz und Synchronisierungsprogramme prüfen",
         ["MsgStateSaveFailed"] = "Schnellspeichern nicht möglich ({0})",
         ["CoreStillClosing"] = "Das vorherige Spiel ist noch nicht beendet. Bitte kurz warten und erneut starten",
         ["GameSettingsLocked"] = "Die Einstellungsdatei dieses Spiels wurde von einem anderen Programm verwendet und konnte nicht gelesen werden.\nDie Änderungen nur für dieses Spiel (Einstellungen und Cheats) werden nicht gespeichert. Bitte kurz warten, erneut öffnen und wiederholen.",

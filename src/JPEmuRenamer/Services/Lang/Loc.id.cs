@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Tidak ada simpan cepat di slot {0}",
         ["MsgStateLoaded"] = "Slot {0} dimuat cepat",
         ["MsgStateFailed"] = "Gagal memuat cepat",
+        ["SaveUnreadable"] = "Data simpanan tidak dapat dibaca, jadi gim tidak dimulai ({0}).\nMemulai sekarang bisa menghapus data simpanan yang ada. Tunggu sebentar lalu mulai lagi.",
+        ["SaveWriteFailed"] = "Data simpanan tidak dapat ditulis ke berkas. Periksa ruang kosong dan aplikasi sinkronisasi",
         ["MsgStateSaveFailed"] = "Gagal menyimpan cepat ({0})",
         ["CoreStillClosing"] = "Gim sebelumnya belum selesai ditutup. Tunggu sebentar lalu mulai lagi",
         ["GameSettingsLocked"] = "Berkas pengaturan gim ini sedang dipakai program lain dan tidak dapat dibaca.\nPerubahan khusus gim ini (pengaturan dan kode curang) tidak akan disimpan. Tunggu sebentar, buka lagi, lalu ulangi.",

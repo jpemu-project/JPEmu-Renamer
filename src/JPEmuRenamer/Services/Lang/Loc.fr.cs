@@ -258,6 +258,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Aucune sauvegarde rapide dans l’emplacement {0}",
         ["MsgStateLoaded"] = "Chargement rapide de l’emplacement {0}",
         ["MsgStateFailed"] = "Impossible de faire le chargement rapide",
+        ["SaveUnreadable"] = "La sauvegarde n’a pas pu être lue, le jeu n’a donc pas été lancé ({0}).\nLe lancer maintenant pourrait effacer la sauvegarde existante. Patientez un instant et relancez.",
+        ["SaveWriteFailed"] = "Impossible d’écrire la sauvegarde. Vérifiez l’espace libre et les logiciels de synchronisation",
         ["MsgStateSaveFailed"] = "Sauvegarde rapide impossible ({0})",
         ["CoreStillClosing"] = "Le jeu précédent n’est pas encore fermé. Patientez un instant et relancez",
         ["GameSettingsLocked"] = "Le fichier de réglages de ce jeu était utilisé par un autre programme et n’a pas pu être lu.\nLes changements propres à ce jeu (réglages et codes de triche) ne seront pas enregistrés. Patientez un instant, rouvrez-le et recommencez.",

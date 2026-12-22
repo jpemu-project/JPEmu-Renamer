@@ -80,7 +80,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public double SecondsSinceChange => sinceChange.Elapsed.TotalSeconds;
 
     // セーブ
-    private byte[]? lastSram;
+    private readonly SaveMemory sram = new(exactSize: false), rtc = new(exactSize: true);
+    private bool saveWarned;
     private readonly Stopwatch sramTimer = new();
 
     public string SaveDir { get; private set; } = "";
@@ -282,6 +283,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public static bool IsPlaying(string romPath) => Playing.Values.Any(p => string.Equals(p, romPath, StringComparison.OrdinalIgnoreCase));
 
     private string SramPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".srm");
+    /// <summary>ゲームボーイなどの時計（ポケモン金・銀など）</summary>
+    private string RtcPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".rtc");
     public string StatePath(int slot) => System.IO.Path.Combine(StateDir, RomBaseName + (slot == 0 ? ".state" : ".state" + slot));
 
     // 日本語などを含むパスを開けないコアがあるので、コアには英数字だけのパスを渡す（AsciiPaths）
@@ -440,7 +443,22 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         }
 
         // 別の名前で渡すときは、コアが ROM の名前で作るセーブ（.sav・.dsv・メモリーカードなど）を、その名前に写しておく
-        if (renamedContent && req.Preview == null) SyncCoreSaves(RomBaseName, ContentName, keepSource: true);
+        // セーブを読めないまま始めると、空のセーブで元のセーブを上書きしてしまうので、始めない
+        if (req.Preview == null)
+        {
+            Exception? unreadable = renamedContent ? SyncCoreSaves(RomBaseName, ContentName, keepSource: true) : null;
+            try
+            {
+                sram.Read(SramPath);
+                rtc.Read(RtcPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { unreadable = ex; }
+            if (unreadable != null)
+            {
+                error = Loc.F("SaveUnreadable", Loc.Error(unreadable));
+                return false;
+            }
+        }
         if (req.Preview == null) WriteDolphinCheats();
         byte[]? data = core.NeedFullpath ? null : File.ReadAllBytes(loadPath);
         if (!core.LoadGame(loadPath, data))
@@ -575,7 +593,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private bool renamedContent;
 
     /// <summary>コアが ROM の名前で作るセーブを、別の名前へ写す（CoreSaves.Sync）</summary>
-    private void SyncCoreSaves(string fromName, string toName, bool keepSource) => CoreSaves.Sync(SaveDir, fromName, toName, keepSource);
+    private Exception? SyncCoreSaves(string fromName, string toName, bool keepSource) => CoreSaves.Sync(SaveDir, fromName, toName, keepSource);
 
     /// <summary>一時ファイルの名前（ゲームごとに違う英数字。CRC を使う）</summary>
     private string ContentName => "game_" + new string(req.GameKey.Where(c => c < 0x7F && char.IsLetterOrDigit(c)).ToArray());
@@ -802,11 +820,12 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 var before = SramPath;
                 ResolveDirectories();
                 // 新しいフォルダに前からあるセーブは、このあとの保存で上書きされるので、控えを残す
-                if (!string.Equals(before, SramPath, StringComparison.OrdinalIgnoreCase) && File.Exists(SramPath))
-                {
-                    try { File.Copy(SramPath, SramPath + "." + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".bak"); }
-                    catch (Exception ex) { Debug.WriteLine(ex); }
-                }
+                if (!string.Equals(before, SramPath, StringComparison.OrdinalIgnoreCase))
+                    foreach (var f in new[] { SramPath, RtcPath }.Where(File.Exists))
+                    {
+                        try { File.Copy(f, f + "." + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".bak"); }
+                        catch (Exception ex) { Debug.WriteLine(ex); }
+                    }
             }
             ApplyRuntimeSettings();
         });
@@ -883,36 +902,19 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     private void LoadSram()
     {
-        if (core == null || !File.Exists(SramPath)) return;
-        var mem = core.Memory(Retro.MemorySaveRam);
-        if (mem.IsEmpty) return;
-        try
-        {
-            var data = File.ReadAllBytes(SramPath);
-            data.AsSpan(0, Math.Min(data.Length, mem.Length)).CopyTo(mem);
-            lastSram = mem.ToArray();
-        }
-        catch (Exception ex) { Debug.WriteLine(ex); }
+        if (core == null) return;
+        sram.Apply(core.Memory(Retro.MemorySaveRam));
+        rtc.Apply(core.Memory(Retro.MemoryRtc));
     }
 
     private void SaveSram(bool force)
     {
         if (core == null) return;
-        var mem = core.Memory(Retro.MemorySaveRam);
-        if (mem.IsEmpty) return;
-        if (!force && lastSram != null && mem.SequenceEqual(lastSram)) return;
-        // まだ一度も書き込まれていない（全部0）ならファイルを作らない
-        if (lastSram == null && !File.Exists(SramPath) && mem.IndexOfAnyExcept((byte)0) < 0) return;
-        try
-        {
-            Directory.CreateDirectory(SaveDir);
-            var data = mem.ToArray();
-            var tmp = SramPath + ".tmp";
-            File.WriteAllBytes(tmp, data);
-            File.Move(tmp, SramPath, true);
-            lastSram = data;
-        }
-        catch (Exception ex) { Debug.WriteLine(ex); }
+        bool ok = sram.Write(SramPath, core.Memory(Retro.MemorySaveRam), force);
+        ok &= rtc.Write(RtcPath, core.Memory(Retro.MemoryRtc), force);
+        // 書けないままなら、遊んでいるうちに知らせる（書けるようになるまで、保存のたびに試し直す）
+        if (!ok && !saveWarned) Message?.Invoke(Loc.T("SaveWriteFailed"));
+        saveWarned = !ok;
     }
 
     // ---------- ホットキー ----------

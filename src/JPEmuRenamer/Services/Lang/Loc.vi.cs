@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Không có bản lưu nhanh ở ô {0}",
         ["MsgStateLoaded"] = "Đã tải nhanh ô {0}",
         ["MsgStateFailed"] = "Không tải nhanh được",
+        ["SaveUnreadable"] = "Không đọc được tệp lưu nên chưa khởi động trò chơi ({0}).\nNếu bắt đầu bây giờ, dữ liệu lưu hiện có có thể bị mất. Hãy đợi một chút rồi bắt đầu lại.",
+        ["SaveWriteFailed"] = "Không thể ghi dữ liệu lưu vào tệp. Hãy kiểm tra dung lượng trống và ứng dụng đồng bộ",
         ["MsgStateSaveFailed"] = "Không thể lưu nhanh ({0})",
         ["CoreStillClosing"] = "Trò chơi trước chưa đóng xong. Hãy đợi một chút rồi bắt đầu lại",
         ["GameSettingsLocked"] = "Tệp cài đặt của trò chơi này đang được chương trình khác sử dụng nên không đọc được.\nCác thay đổi chỉ cho trò chơi này (cài đặt và mã gian lận) sẽ không được lưu. Hãy đợi một chút, mở lại rồi thiết lập lại.",

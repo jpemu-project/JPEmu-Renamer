@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Brak szybkiego zapisu w slocie {0}",
         ["MsgStateLoaded"] = "Szybko wczytano slot {0}",
         ["MsgStateFailed"] = "Nie udało się szybko wczytać",
+        ["SaveUnreadable"] = "Nie udało się odczytać zapisu, więc gra nie została uruchomiona ({0}).\nUruchomienie teraz mogłoby usunąć istniejący zapis. Odczekaj chwilę i uruchom ponownie.",
+        ["SaveWriteFailed"] = "Nie można zapisać stanu gry do pliku. Sprawdź wolne miejsce i programy do synchronizacji",
         ["MsgStateSaveFailed"] = "Szybki zapis nie powiódł się ({0})",
         ["CoreStillClosing"] = "Poprzednia gra jeszcze się nie zamknęła. Odczekaj chwilę i uruchom ponownie",
         ["GameSettingsLocked"] = "Plik ustawień tej gry był używany przez inny program i nie udało się go odczytać.\nZmiany tylko dla tej gry (ustawienia i kody) nie zostaną zapisane. Odczekaj chwilę, otwórz ją ponownie i powtórz.",

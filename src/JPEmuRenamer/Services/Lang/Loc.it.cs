@@ -257,6 +257,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Nessun salvataggio rapido nello slot {0}",
         ["MsgStateLoaded"] = "Caricamento rapido dello slot {0}",
         ["MsgStateFailed"] = "Impossibile eseguire il caricamento rapido",
+        ["SaveUnreadable"] = "Impossibile leggere il salvataggio, quindi il gioco non è stato avviato ({0}).\nAvviandolo ora si potrebbe perdere il salvataggio esistente. Attendi un attimo e riavvia.",
+        ["SaveWriteFailed"] = "Impossibile scrivere il salvataggio su file. Controlla lo spazio libero e le app di sincronizzazione",
         ["MsgStateSaveFailed"] = "Salvataggio rapido non riuscito ({0})",
         ["CoreStillClosing"] = "Il gioco precedente non si è ancora chiuso. Attendi un attimo e riavvia",
         ["GameSettingsLocked"] = "Il file delle impostazioni di questo gioco era in uso da un altro programma e non è stato letto.\nLe modifiche appena fatte solo per questo gioco (impostazioni e trucchi) non saranno salvate. Attendi un attimo, riaprilo e ripetile.",

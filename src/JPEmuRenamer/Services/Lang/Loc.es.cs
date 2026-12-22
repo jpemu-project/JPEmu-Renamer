@@ -258,6 +258,8 @@ public sealed partial class Loc
         ["MsgStateNone"] = "No hay guardado rápido en la ranura {0}",
         ["MsgStateLoaded"] = "Carga rápida de la ranura {0}",
         ["MsgStateFailed"] = "No se pudo hacer la carga rápida",
+        ["SaveUnreadable"] = "No se pudo leer la partida guardada, así que no se inició el juego ({0}).\nSi lo inicias ahora podría perderse la partida guardada. Espera un momento y vuelve a empezar.",
+        ["SaveWriteFailed"] = "No se puede escribir la partida en el archivo. Comprueba el espacio libre y las aplicaciones de sincronización",
         ["MsgStateSaveFailed"] = "No se pudo hacer el guardado rápido ({0})",
         ["CoreStillClosing"] = "El juego anterior aún no se ha cerrado. Espera un momento y vuelve a empezar",
         ["GameSettingsLocked"] = "Otro programa estaba usando el archivo de ajustes de este juego y no se pudo leer.\nLos cambios que acabas de hacer solo para este juego (ajustes y trucos) no se guardarán. Espera un momento, ábrelo de nuevo y repítelos.",
