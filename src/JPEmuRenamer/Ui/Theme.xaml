@@ -516,10 +516,33 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
-                    <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Radius10}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" />
-                    </Border>
+                    <Grid>
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Radius10}" Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+                                <!-- 中にメニューを持つ項目（評価など）は、右に › を出す -->
+                                <TextBlock x:Name="Arrow" Grid.Column="1" Text="›" Margin="14,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <!-- 中のメニュー（右に開く） -->
+                        <Popup x:Name="Sub" Placement="Right" PlacementTarget="{Binding ElementName=Bd}" HorizontalOffset="4" VerticalOffset="-6"
+                               IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                               AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                            <Border Background="{DynamicResource DialogBrush}" BorderBrush="{DynamicResource Line2Brush}" BorderThickness="1"
+                                    CornerRadius="{DynamicResource Radius14}" Padding="5"
+                                    TextElement.Foreground="{DynamicResource TextBrush}">
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                            </Border>
+                        </Popup>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Role" Value="SubmenuHeader">
+                            <Setter TargetName="Arrow" Property="Visibility" Value="Visible" />
+                        </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Panel3Brush}" />
                             <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />

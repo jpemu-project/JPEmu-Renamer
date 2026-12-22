@@ -491,7 +491,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Border Style="{StaticResource StatusDot}" HorizontalAlignment="Left" />
                                             <!-- 発売地域の国旗（設定で消せる）とタイトル -->
-                                            <DockPanel Grid.Column="1">
+                                            <DockPanel Grid.Column="1" Margin="0,0,12,0">
                                                 <Image DockPanel.Dock="Left" Source="{Binding FlagImage}" Height="12" Margin="0,0,7,0" VerticalAlignment="Center"
                                                        RenderOptions.BitmapScalingMode="HighQuality" />
                                                 <TextBlock Text="{Binding ListTitle}" Style="{StaticResource GameTitle}" FontSize="15" ToolTip="{Binding ListTitle}" />
