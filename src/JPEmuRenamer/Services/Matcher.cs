@@ -28,7 +28,10 @@ public static class Matcher
         var sheets = SheetFiles.For(roms.Select(r => r.Path));
         var romByPath = new Dictionary<string, RomFile>(StringComparer.OrdinalIgnoreCase);
         foreach (var r in roms) romByPath.TryAdd(r.Path, r);
-        bool IsHiddenTrack(RomFile r) => sheets.SheetsOf(r.Path).Any(s => !SheetFiles.IsPlaylist(s) && romByPath.ContainsKey(s));
+        bool IsHiddenTrack(RomFile r) => sheets.SheetsOf(r.Path).Any(s => !SheetFiles.IsPlaylist(s) && romByPath.ContainsKey(s))
+            // .ccd と .cue が同じ .img を使うときは、名前を変えられる .cue のほうを出す
+            || IsCcd(r.Path) && sheets.PartsOf(r.Path).SelectMany(sheets.SheetsOf).Any(s => !IsCcd(s) && !SheetFiles.IsPlaylist(s) && romByPath.ContainsKey(s));
+        static bool IsCcd(string path) => System.IO.Path.GetExtension(path).Equals(".ccd", StringComparison.OrdinalIgnoreCase);
         // .cue 自体が DAT と合わなくても（書き直してあることが多い）、中のトラックが合えばそのゲームとする
         DatEntry? FindWithTracks(RomFile r) => Find(r, byCrc, sys.HeaderMode)
             ?? (SheetFiles.IsPlaylist(r.Path) ? null : sheets.PartsOf(r.Path)
@@ -53,7 +56,7 @@ public static class Matcher
             // .m3u の中のディスクや、一覧に出ない .cue が使っているファイルは、名前を変えない。
             // .ccd は同じ名前の .img を使うので、.ccd だけの名前も変えられない
             var usedBy = sheets.SheetsOf(rom.Path).FirstOrDefault()
-                ?? (System.IO.Path.GetExtension(rom.Path).Equals(".ccd", StringComparison.OrdinalIgnoreCase) ? sheets.PartsOf(rom.Path).FirstOrDefault() : null);
+                ?? (IsCcd(rom.Path) ? sheets.PartsOf(rom.Path).FirstOrDefault() : null);
             if (usedBy != null) usedBy = System.IO.Path.GetFileName(usedBy);
             bool keep = sheets.PartsOf(rom.Path).Count > 0;
             if (d == null)

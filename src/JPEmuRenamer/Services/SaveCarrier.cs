@@ -150,13 +150,13 @@ public sealed class SaveCarrier
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    problems.Add(Path.GetFileName(src) + "：" + ex.Message);
+                    problems.Add(Path.GetFileName(src) + "：" + Loc.Error(ex));
                 }
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            problems.Add(Path.GetFileName(fromRom) + "：" + ex.Message);
+            problems.Add(Path.GetFileName(fromRom) + "：" + Loc.Error(ex));
         }
     }
 

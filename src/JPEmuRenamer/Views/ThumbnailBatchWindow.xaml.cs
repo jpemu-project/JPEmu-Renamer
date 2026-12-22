@@ -68,6 +68,12 @@ public partial class ThumbnailBatchWindow : Window
         ResultText.Text = "";
 
         int total = games.Count * kinds.Count, done = 0, got = 0, had = 0, missing = 0;
+        bool offline = false;
+        async Task<string?> Get(Models.SystemConfig sys, Models.GameItem item, string kind)
+        {
+            try { return await Thumbnails.GetAsync(sys, item, kind, cts.Token); }
+            catch (Thumbnails.OfflineException) { offline = true; return null; }
+        }
         try
         {
             foreach (var (sys, item) in games)
@@ -81,7 +87,7 @@ public partial class ThumbnailBatchWindow : Window
                         had++;
                         if (kind == kinds[0]) ShotImage.Source = Snapshots.Load(existing);
                     }
-                    else if (await Thumbnails.GetAsync(sys, item, kind, cts.Token) is string path)
+                    else if (await Get(sys, item, kind) is string path)
                     {
                         got++;
                         ShotImage.Source = Snapshots.Load(path);
@@ -91,7 +97,7 @@ public partial class ThumbnailBatchWindow : Window
                     Progress.Value = (double)done / total;
                 }
             }
-            ResultText.Text = Loc.F("ThumbBatchDone", got, had, missing);
+            ResultText.Text = Loc.F("ThumbBatchDone", got, had, missing) + (offline ? "\n" + Loc.T("ThumbOffline") : "");
         }
         catch (OperationCanceledException)
         {

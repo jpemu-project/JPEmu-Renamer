@@ -73,6 +73,14 @@ public sealed partial class Loc : INotifyPropertyChanged
     public static string T(string key) => Instance[key];
     public static string F(string key, params object[] args) => string.Format(Instance[key], args);
 
+    /// <summary>失敗の理由。.NET の説明は英語なので、よくあるものは画面の言語で出す</summary>
+    public static string Error(Exception ex) => ex is IOException ? (ex.HResult & 0xFFFF) switch
+    {
+        32 or 33 => T("ErrInUse"),
+        39 or 112 => T("ErrDiskFull"),
+        _ => ex.InnerException is IOException or UnauthorizedAccessException ? Error(ex.InnerException) : ex.Message
+    } : ex is UnauthorizedAccessException ? T("ErrDenied") : ex.Message;
+
     public static string DetectOsLanguage()
     {
         var ui = CultureInfo.CurrentUICulture;
@@ -341,6 +349,13 @@ public sealed partial class Loc : INotifyPropertyChanged
         ["MsgStateNone"] = "スロット {0} にクイックセーブがありません",
         ["MsgStateLoaded"] = "スロット {0} をクイックロードしました",
         ["MsgStateFailed"] = "クイックロードできませんでした",
+        ["MsgStateSaveFailed"] = "クイックセーブできませんでした（{0}）",
+        ["CoreStillClosing"] = "前のゲームがまだ終わっていません。少し待ってから、もう一度始めてください",
+        ["GameSettingsLocked"] = "このゲームの設定のファイルを、ほかのソフトが使っていて読めませんでした。\nいま変えた、このゲームだけの設定と改造コードは保存されません。少し待ってから、開き直して設定してください。",
+        ["ThumbOffline"] = "通信できず、取得できなかった画像があります。少し待ってから、もう一度試してください",
+        ["ErrInUse"] = "ほかのソフトが使っています",
+        ["ErrDenied"] = "使用中か、書き込みが許可されていません",
+        ["ErrDiskFull"] = "空き容量が足りません",
         ["KeptForSheet"] = "（{0} が使っているので、名前は変えません）",
         ["RenameWhilePlaying"] = "遊んでいる最中なので、名前を変えませんでした",
         ["RatingsLocked"] = "評価のファイルをほかのソフトが使っているので、保存しませんでした。少し待ってから、もう一度押してください",
@@ -837,6 +852,13 @@ public sealed partial class Loc : INotifyPropertyChanged
         ["MsgStateNone"] = "No quick save in slot {0}",
         ["MsgStateLoaded"] = "Quick loaded slot {0}",
         ["MsgStateFailed"] = "Could not quick load",
+        ["MsgStateSaveFailed"] = "Could not quick save ({0})",
+        ["CoreStillClosing"] = "The previous game has not finished closing. Wait a moment and start again",
+        ["GameSettingsLocked"] = "The settings file of this game was in use by another program and could not be read.\nThe changes you just made for this game only (settings and cheat codes) will not be saved. Wait a moment, open it again and redo them.",
+        ["ThumbOffline"] = "Some images could not be downloaded because of a connection problem. Wait a moment and try again",
+        ["ErrInUse"] = "in use by another program",
+        ["ErrDenied"] = "in use, or writing is not allowed",
+        ["ErrDiskFull"] = "not enough free space",
         ["KeptForSheet"] = "(used by {0}, so the name is kept)",
         ["RenameWhilePlaying"] = "not renamed because the game is being played",
         ["RatingsLocked"] = "The ratings file is in use by another program, so nothing was saved. Wait a moment and click again.",

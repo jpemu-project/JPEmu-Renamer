@@ -176,11 +176,13 @@ public sealed class PreviewController
         async Task Fetch()
         {
             string? found = null;
+            bool offline = false;
             try { found = await Thumbnails.GetAsync(sys, target, kind, cts.Token); }
+            catch (Thumbnails.OfflineException) { offline = true; }
             catch { }
             if (cts.IsCancellationRequested || system != sys || item != target || Options.Display != kind) return;
             image.Source = found != null ? Snapshots.Load(found) : null;
-            text.Text = image.Source != null ? "" : Loc.T("ThumbNotFound");
+            text.Text = image.Source != null ? "" : Loc.T(offline ? "ThumbOffline" : "ThumbNotFound");
         }
     }
 

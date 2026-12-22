@@ -318,10 +318,12 @@ public static class Storage
         var p = System.IO.Path.Combine(GamesDir, gameKey + ".json");
         try
         {
-            var g = LoadJson<GameOverrides>(p, 3);
-            if (g == null) return new();
-            MapPaths(g.Play, "game:" + gameKey + "|", MapLoaded);
-            return g;
+            return LoadJson<GameOverrides>(p, 3, g =>
+            {
+                Require(g.Cheats);
+                foreach (var c in g.Cheats) Require(c?.Name, c?.Code, c?.Format);
+                MapPaths(g.Play, "game:" + gameKey + "|", MapLoaded);
+            }) ?? new();
         }
         catch (FileUnavailableException)
         {
@@ -376,7 +378,8 @@ public static class Storage
     /// JSON を読む。無ければ null。壊れていれば .broken に控えを取って null。
     /// ほかのソフト（同期ソフトなど）が使っていて読めないときは、少し待って試し直し、それでも読めなければ FileUnavailableException
     /// </summary>
-    private static T? LoadJson<T>(string path, int tries = 10) where T : class
+    /// <param name="prepare">読んだあとの仕上げ。ここでの失敗も、壊れているものとして扱う（JSON としては正しくても、要る所が null のことがある）</param>
+    private static T? LoadJson<T>(string path, int tries = 10, Action<T>? prepare = null) where T : class
     {
         string text;
         for (int i = 1; ; i++)
@@ -397,9 +400,13 @@ public static class Storage
         }
         try
         {
-            if (JsonSerializer.Deserialize<T>(text, Json) is T value) return value;
+            if (JsonSerializer.Deserialize<T>(text, Json) is T value)
+            {
+                prepare?.Invoke(value);
+                return value;
+            }
         }
-        catch (Exception ex) when (ex is JsonException or NotSupportedException) { }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or NullReferenceException or ArgumentException or InvalidDataException) { }
         // 壊れているものは、次の保存で上書きされる前に控えを取る。控えを取れないうちは、空として扱わない
         try { File.WriteAllText(path + ".broken", text); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { throw new FileUnavailableException(path, ex); }
@@ -410,10 +417,30 @@ public static class Storage
     public static AppSettings LoadSettings()
     {
         // 機種は最初は空。利用者が好きな名前で作る
-        if (LoadJson<AppSettings>(SettingsPath) is not AppSettings s) return new AppSettings();
-        SetPortableRoot(s.PortableRoot);
-        MapPaths(s, MapLoaded);
-        return s;
+        var loaded = LoadJson<AppSettings>(SettingsPath, prepare: s =>
+        {
+            foreach (var c in s.Systems) Require(c?.Id, c?.Name, c?.Extensions, c?.RomFolders);
+            SetPortableRoot(s.PortableRoot);
+            MapPaths(s, MapLoaded);
+        });
+        if (loaded != null) return loaded;
+        SetPortableRoot(null);
+        return new AppSettings();
+    }
+
+    /// <summary>無くてはならない値が null なら、壊れているものとする</summary>
+    private static void Require(params object?[] values)
+    {
+        if (values.Contains(null)) throw new InvalidDataException();
+    }
+
+    private static void CheckHistory(List<RenameRun> runs)
+    {
+        foreach (var r in runs)
+        {
+            Require(r?.Records);
+            foreach (var x in r!.Records) Require(x?.From, x?.To);
+        }
     }
 
     public static void SaveSettings(AppSettings settings) => WriteAtomic(SettingsPath, SerializeStored(settings, s => MapPaths(s, MapStored)));
@@ -463,7 +490,7 @@ public static class Storage
     /// </summary>
     public static List<RenameRun> LoadHistory()
     {
-        var list = LoadJson<List<RenameRun>>(HistoryPath) ?? new();
+        var list = LoadJson<List<RenameRun>>(HistoryPath, prepare: CheckHistory) ?? new();
         lock (PendingRuns)
         {
             LoadPending();
@@ -475,7 +502,7 @@ public static class Storage
     private static void LoadPending()
     {
         if (pendingLoaded) return;
-        PendingRuns.InsertRange(0, LoadJson<List<RenameRun>>(PendingPath) ?? new());
+        PendingRuns.InsertRange(0, LoadJson<List<RenameRun>>(PendingPath, prepare: CheckHistory) ?? new());
         pendingLoaded = true;
     }
 

@@ -64,7 +64,7 @@ public static class Renamer
             catch (Exception ex)
             {
                 skipped++;
-                errors.Add(System.IO.Path.GetFileName(from) + "：" + ex.Message);
+                errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.Error(ex));
             }
         }
         return new Result(run, skipped, errors);
@@ -79,7 +79,7 @@ public static class Renamer
         try { Directory.CreateDirectory(folder); }
         catch (Exception ex)
         {
-            result.Errors.Add(folder + "：" + ex.Message);
+            result.Errors.Add(folder + "：" + Loc.Error(ex));
             return;
         }
         foreach (var from in paths)
@@ -107,7 +107,7 @@ public static class Renamer
             }
             catch (Exception ex)
             {
-                result.Errors.Add(System.IO.Path.GetFileName(from) + "：" + ex.Message);
+                result.Errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.Error(ex));
             }
         }
     }
@@ -154,7 +154,7 @@ public static class Renamer
             }
             catch (Exception ex)
             {
-                errors.Add(System.IO.Path.GetFileName(r.To) + "：" + ex.Message);
+                errors.Add(System.IO.Path.GetFileName(r.To) + "：" + Loc.Error(ex));
             }
         }
         run.Records.RemoveAll(done.Contains);

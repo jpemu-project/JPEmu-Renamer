@@ -38,7 +38,7 @@ public partial class MainViewModel
         }
         catch (Exception ex)
         {
-            Info?.Invoke(ex.Message);
+            Info?.Invoke(Loc.Error(ex));
         }
     }
 
@@ -86,7 +86,7 @@ public partial class MainViewModel
                 catch (Exception ex)
                 {
                     skipped++;
-                    errors.Add($"{Path.GetFileName(path)}: {ex.Message}");
+                    errors.Add($"{Path.GetFileName(path)}: {Loc.Error(ex)}");
                 }
             }
         });

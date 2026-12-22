@@ -318,7 +318,7 @@ public partial class MainViewModel : ObservableObject
                 if (!string.IsNullOrWhiteSpace(sys.DatPath))
                 {
                     try { dat = DatParser.Parse(sys.DatPath); }
-                    catch (Exception ex) { datError = ex.Message; }
+                    catch (Exception ex) { datError = Loc.Error(ex); }
                 }
                 List<RomFile> roms;
                 lock (ScanLock(sys.Id))
@@ -363,7 +363,7 @@ public partial class MainViewModel : ObservableObject
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            StatusText = ex.Message;
+            StatusText = Loc.Error(ex);
         }
         finally
         {
@@ -462,7 +462,7 @@ public partial class MainViewModel : ObservableObject
         foreach (var it in Items)
             if (it.CanRate && string.Equals(it.RatingKey, item.RatingKey, StringComparison.OrdinalIgnoreCase)) it.Rating = stars;
         try { Storage.SaveRatings(ratings); }
-        catch (Exception ex) { StatusText = ex.Message; }
+        catch (Exception ex) { StatusText = Loc.Error(ex); }
     }
 
     /// <summary>右クリックのメニューから評価を付ける（引数は星の数。"0" で消す）</summary>
@@ -867,7 +867,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            Info?.Invoke(ex.Message);
+            Info?.Invoke(Loc.Error(ex));
             return;
         }
         finally { SetWorking(false); }
@@ -941,7 +941,7 @@ public partial class MainViewModel : ObservableObject
             await Task.Run(() => Storage.SaveHistory(history));
         }
         // 記録を書き直せなくても、ファイルはもう戻っている。残った記録は、次に「戻せないもの」として飛ばされるだけ
-        catch (Exception ex) { errors.Add(ex.Message); }
+        catch (Exception ex) { errors.Add(Loc.Error(ex)); }
         finally { SetWorking(false); }
 
         var msg = Loc.F("UndoDone", count);

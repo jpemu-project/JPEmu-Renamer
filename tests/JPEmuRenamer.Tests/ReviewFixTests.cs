@@ -156,6 +156,57 @@ public class LockedFileTests
         Assert.Single(Storage.LoadRatings());
     }
 
+    [Theory]
+    [InlineData("{\"Systems\":null}")]
+    [InlineData("{\"Play\":null}")]
+    [InlineData("{\"Systems\":[null]}")]
+    [InlineData("{\"Systems\":[{\"Id\":\"a\",\"Name\":\"A\",\"Extensions\":null}]}")]
+    [InlineData("null")]
+    [InlineData("{")]
+    public void Broken_settings_are_kept_aside_and_the_app_can_start(string json)
+    {
+        File.Delete(Data("settings.json.broken"));
+        File.WriteAllText(Data("settings.json"), json);
+        Assert.Empty(Storage.LoadSettings().Systems);
+        Assert.Equal(json, File.ReadAllText(Data("settings.json.broken")));
+        File.WriteAllText(Data("history.json"), "[{\"Records\":null}]");
+        Assert.Empty(Storage.LoadHistory());
+        Storage.SaveHistory(new());
+        Storage.SaveSettings(new AppSettings());
+    }
+
+    [Fact]
+    public void Changes_that_cannot_be_saved_are_reported_once()
+    {
+        var g = new GameOverrides();
+        g.Cheats.Add(new CheatEntry { Name = "x", Code = "1" });
+        Storage.SaveGame("LOCKED02", g);
+        PlayContext c;
+        using (Lock(Path.Combine("games", "LOCKED02.json"))) c = new PlayContext(new AppSettings(), Roms.Sys("x"), "LOCKED02", "t", () => { });
+        int warned = 0;
+        c.Warn = _ => warned++;
+        c.Save();
+        Assert.Equal(0, warned);
+        c.Game!.Cheats.Add(new CheatEntry { Name = "y", Code = "2" });
+        c.Save();
+        c.Save();
+        Assert.Equal(1, warned);
+        Assert.Equal("x", Assert.Single(Storage.LoadGame("LOCKED02").Cheats).Name);
+        Storage.SaveGame("LOCKED02", new GameOverrides());
+    }
+
+    [Fact]
+    public void Common_errors_are_not_shown_in_raw_english()
+    {
+        Storage.SaveSettings(new AppSettings());
+        using (Lock("settings.json"))
+        {
+            var ex = Record.Exception(() => File.ReadAllText(Data("settings.json")))!;
+            Assert.Equal(Loc.T("ErrInUse"), Loc.Error(ex));
+        }
+        Assert.Equal(Loc.T("ErrDenied"), Loc.Error(new UnauthorizedAccessException()));
+    }
+
     [Fact]
     public void A_short_lock_is_waited_out()
     {
@@ -219,6 +270,22 @@ public class SheetTests
         Assert.True(File.Exists(Path.Combine(t.Path, "Game (Japan).cue")));
         Assert.True(File.Exists(Path.Combine(t.Path, "g (Track 1).bin")));
         Assert.All(SheetFiles.References(Path.Combine(t.Path, "Game (Japan).cue")), f => Assert.True(File.Exists(f)));
+    }
+
+    [Fact]
+    public void Cue_is_preferred_over_ccd_for_the_same_image()
+    {
+        using var t = new TempDir();
+        var img = Roms.Data(9);
+        t.File("g.ccd", Text("[CloneCD]"));
+        t.File("g.cue", Text("FILE \"g.img\" BINARY"));
+        t.File("g.img", img);
+        var sys = Ps2(t.Path);
+        sys.Extensions.AddRange(new[] { ".ccd", ".img" });
+
+        var item = Assert.Single(Roms.ScanAndMatch(sys, new() { Roms.Dat("Game", img, ".img") }));
+        Assert.Equal("g.cue", item.CurrentFileName);
+        Assert.True(item.CanRename);
     }
 
     [Fact]

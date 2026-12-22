@@ -53,6 +53,18 @@ public sealed class PlayContext
     public void Save()
     {
         SaveApp();
-        if (GameKey != null && Game != null) Storage.SaveGame(GameKey, Game);
+        if (GameKey == null || Game == null) return;
+        // 読めなかったゲームの設定は、上書きしないように保存しない。変えた内容が残らないことは知らせる
+        if (Game.LoadFailed && !Game.IsEmpty && !warned)
+        {
+            warned = true;
+            Warn(Loc.T("GameSettingsLocked"));
+        }
+        Storage.SaveGame(GameKey, Game);
     }
+
+    private bool warned;
+    /// <summary>保存できないことを知らせる方法</summary>
+    public Action<string> Warn { get; set; } = m =>
+        global::System.Windows.MessageBox.Show(m, "JPEmu Renamer", global::System.Windows.MessageBoxButton.OK, global::System.Windows.MessageBoxImage.Warning);
 }

@@ -274,9 +274,12 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             SaveDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JPEmuRenamer", "preview-saves");
     }
 
-    /// <summary>いま遊んでいる ROM（終わるときにセーブを書くので、その間は名前を変えない）</summary>
-    private static volatile string? playingRom;
-    public static bool IsPlaying(string romPath) => string.Equals(playingRom, romPath, StringComparison.OrdinalIgnoreCase);
+    /// <summary>
+    /// いま遊んでいる ROM（終わるときにセーブを書くので、その間は名前を変えない）。
+    /// 前のゲームが終わりきる前に次を始めることがあるので、セッションごとに持つ
+    /// </summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<EmulatorSession, string> Playing = new();
+    public static bool IsPlaying(string romPath) => Playing.Values.Any(p => string.Equals(p, romPath, StringComparison.OrdinalIgnoreCase));
 
     private string SramPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".srm");
     public string StatePath(int slot) => System.IO.Path.Combine(StateDir, RomBaseName + (slot == 0 ? ".state" : ".state" + slot));
@@ -295,7 +298,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         if (req.Preview == null)
         {
             input.Acquire();
-            playingRom = req.RomPath;
+            Playing[this] = req.RomPath;
         }
         thread = new Thread(ThreadMain) { IsBackground = true, Name = "Emulation", Priority = ThreadPriority.AboveNormal };
         thread.SetApartmentState(ApartmentState.STA);
@@ -321,7 +324,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         {
             if (!Load(out var error))
             {
-                Failed?.Invoke(error);
+                // 待っている間に閉じられただけなら、失敗ではない
+                if (error.Length > 0) Failed?.Invoke(error);
                 return;
             }
             Started?.Invoke();
@@ -339,7 +343,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             if (req.Preview == null)
             {
                 input.Release();
-                if (IsPlaying(req.RomPath)) playingRom = null;
+                Playing.TryRemove(this, out _);
             }
             Stopped?.Invoke();
         }
@@ -372,6 +376,12 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         coreSaveDir = AsciiPaths.Dir(SaveDir, "saves");
         // 前のゲームのコアが終わりきっていなければ、終わるのを待つ（同時に動かせるコアは1つ）
         for (int i = 0; i < 300 && running && LibretroCore.AnyRunning; i++) Thread.Sleep(100);
+        if (!running) return false;
+        if (LibretroCore.AnyRunning)
+        {
+            error = Loc.T("CoreStillClosing");
+            return false;
+        }
         core = new LibretroCore(dll, this);
         core.Init();
         CoreDisplayName = string.IsNullOrEmpty(core.LibraryName) ? req.CoreName : core.LibraryName;
@@ -830,18 +840,19 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             Message?.Invoke(Loc.T("MsgStateUnsupported"));
             return;
         }
+        var tmp = StatePath(slot) + ".tmp";
         try
         {
             // 途中で失敗しても前のデータが壊れないように、別の名前で書いてから入れ替える
             Directory.CreateDirectory(StateDir);
-            var tmp = StatePath(slot) + ".tmp";
             File.WriteAllBytes(tmp, data);
             File.Move(tmp, StatePath(slot), true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // ここで捕まえないと、ゲームごと止まる
-            Message?.Invoke(ex.Message);
+            try { File.Delete(tmp); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            Message?.Invoke(Loc.F("MsgStateSaveFailed", Loc.Error(ex)));
             return;
         }
         Message?.Invoke(Loc.F("MsgStateSaved", slot));
