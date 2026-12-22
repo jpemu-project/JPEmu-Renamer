@@ -257,6 +257,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Không có bản lưu nhanh ở ô {0}",
         ["MsgStateLoaded"] = "Đã tải nhanh ô {0}",
         ["MsgStateFailed"] = "Không tải nhanh được",
+        ["KeptForSheet"] = "({0} đang dùng tệp này nên giữ nguyên tên)",
+        ["RenameWhilePlaying"] = "không đổi tên vì đang chơi",
+        ["RatingsLocked"] = "Tệp đánh giá đang được chương trình khác sử dụng nên chưa lưu. Hãy đợi một chút rồi bấm lại.",
+        ["HistoryNotSaved"] = "Không thể lưu bản ghi hoàn tác vào tệp. Bạn chỉ có thể hoàn tác cho đến khi đóng ứng dụng.",
+        ["FileLocked"] = "{0} đang được chương trình khác sử dụng nên không đọc được. Hãy đợi một chút rồi thử lại.",
+        ["SettingsLocked"] = "Tệp cài đặt đang được chương trình khác (như ứng dụng đồng bộ) sử dụng nên không đọc được.\n{0}\n\nBấm OK để thử lại, hoặc Hủy để thoát mà không thay đổi gì.",
         ["MsgPaused"] = "Tạm dừng",
         ["MsgResumed"] = "Tiếp tục",
 

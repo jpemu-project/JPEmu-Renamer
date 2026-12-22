@@ -13,15 +13,7 @@ public static class RomArchiver
 {
     // 解凍・圧縮しない拡張子（複数ファイルで1本になる形式や、すでに圧縮済みの形式）
     private static readonly HashSet<string> SkipCompress = new(StringComparer.OrdinalIgnoreCase)
-        { ".zip", ".7z", ".rar", ".cue", ".bin", ".gdi", ".m3u", ".chd", ".cso", ".pbp", ".iso" };
-
-    private static readonly System.Text.Encoding ShiftJis = CreateShiftJis();
-
-    private static System.Text.Encoding CreateShiftJis()
-    {
-        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-        return System.Text.Encoding.GetEncoding(932);
-    }
+        { ".zip", ".7z", ".rar", ".cue", ".bin", ".gdi", ".ccd", ".m3u", ".chd", ".cso", ".pbp", ".iso" };
 
     public static bool CanExtract(string path) => Archives.IsArchive(path) && !Archives.IsSplitName(path);
 
@@ -35,7 +27,7 @@ public static class RomArchiver
         string tmp;
         string target;
         // 古いZIPは中のファイル名がShift-JISのことがあるので、UTF-8の印が無い名前はShift-JISとして読む
-        using (var zip = ZipFile.Open(zipPath, ZipArchiveMode.Read, ShiftJis))
+        using (var zip = Archives.OpenZip(zipPath))
         {
             var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
             if (entries.Count != 1) return null;

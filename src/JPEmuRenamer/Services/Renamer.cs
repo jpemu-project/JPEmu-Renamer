@@ -14,8 +14,10 @@ public static class Renamer
         public List<string> Moved { get; } = new();
     }
 
-    public static Result Execute(IEnumerable<GameItem> items, SystemConfig sys, bool renameInsideZip)
+    /// <param name="saves">セーブの名前も合わせる（null なら、保存先の設定が初期値のときの場所で行う）</param>
+    public static Result Execute(IEnumerable<GameItem> items, SystemConfig sys, bool renameInsideZip, SaveCarrier? saves = null)
     {
+        saves ??= new SaveCarrier(new AppSettings(), sys);
         var run = new RenameRun { SystemId = sys.Id };
         var errors = new List<string>();
         int skipped = 0;
@@ -27,6 +29,12 @@ public static class Renamer
             var to = System.IO.Path.Combine(dir, item.TargetFileName);
             try
             {
+                if (Emulation.EmulatorSession.IsPlaying(from))
+                {
+                    skipped++;
+                    errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.T("RenameWhilePlaying"));
+                    continue;
+                }
                 bool caseOnly = string.Equals(from, to, StringComparison.OrdinalIgnoreCase);
                 if (!File.Exists(from) || (!caseOnly && File.Exists(to)))
                 {
@@ -35,8 +43,11 @@ public static class Renamer
                     continue;
                 }
 
-                var record = new RenameRecord { From = from, To = to };
+                var record = new RenameRecord { From = from, To = to, GameKey = item.Rom.Crc.ToString("X8") };
                 File.Move(from, to);
+                // ファイルの名前は変わったので、このあとで何かに失敗しても、元に戻せるように記録する
+                run.Records.Add(record);
+                saves.Carry(from, to, record.GameKey, errors);
 
                 if (renameInsideZip && item.Rom.InnerName != null &&
                     System.IO.Path.GetExtension(to).Equals(".zip", StringComparison.OrdinalIgnoreCase))
@@ -49,8 +60,6 @@ public static class Renamer
                         record.InnerTo = newInner;
                     }
                 }
-
-                run.Records.Add(record);
             }
             catch (Exception ex)
             {
@@ -65,7 +74,7 @@ public static class Renamer
     /// ファイルをフォルダへ移動し、同じ実行の記録に足す（取り消しで元の場所に戻せる）。
     /// 移動先に同じ名前があるものは飛ばす
     /// </summary>
-    public static void MoveFiles(IEnumerable<string> paths, string folder, Result result)
+    public static void MoveFiles(IEnumerable<string> paths, string folder, Result result, SaveCarrier? saves = null)
     {
         try { Directory.CreateDirectory(folder); }
         catch (Exception ex)
@@ -78,7 +87,10 @@ public static class Renamer
             var to = System.IO.Path.Combine(folder, System.IO.Path.GetFileName(from));
             try
             {
-                if (!File.Exists(from)) continue;
+                if (!File.Exists(from) || Emulation.EmulatorSession.IsPlaying(from)) continue;
+                // もう移動先にあるものは動かさない（動かすと、そのたびに「 (2)」が増えていく）
+                if (Storage.IsInside(folder, from) && string.Equals(System.IO.Path.GetFullPath(System.IO.Path.GetDirectoryName(from)!).TrimEnd('\\'),
+                        System.IO.Path.GetFullPath(folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) continue;
                 // 移動先に同じ名前があるとき（別の機種で同じファイル名を移動済みなど）は、
                 // 「名前 (2).zip」のように番号を付けて移動する
                 if (File.Exists(to))
@@ -91,6 +103,7 @@ public static class Renamer
                 File.Move(from, to);
                 result.Run.Records.Add(new RenameRecord { From = from, To = to });
                 result.Moved.Add(to);
+                saves?.Carry(from, to, null, result.Errors);
             }
             catch (Exception ex)
             {
@@ -110,7 +123,7 @@ public static class Renamer
         File.Exists(to) && (!File.Exists(from) || string.Equals(from, to, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>元に戻す。戻せたものだけを記録から除き、戻せなかったものは残す</summary>
-    public static int Undo(RenameRun run, List<string> errors)
+    public static int Undo(RenameRun run, List<string> errors, SaveCarrier? saves = null)
     {
         var done = new HashSet<RenameRecord>();
         foreach (var r in Enumerable.Reverse(run.Records))
@@ -123,7 +136,13 @@ public static class Renamer
                     errors.Add(System.IO.Path.GetFileName(to));
                     continue;
                 }
+                if (Emulation.EmulatorSession.IsPlaying(to))
+                {
+                    errors.Add(System.IO.Path.GetFileName(to) + "：" + Loc.T("RenameWhilePlaying"));
+                    continue;
+                }
                 File.Move(to, from);
+                if (!string.Equals(from, to, StringComparison.Ordinal)) saves?.Carry(to, from, r.GameKey, errors);
                 if (r.InnerFrom != null && r.InnerTo != null && !RestoreZipEntry(from, r.InnerTo, r.InnerFrom))
                 {
                     // ファイル名は戻ったので、ZIPの中の名前の分だけを記録に残す
@@ -148,31 +167,53 @@ public static class Renamer
         try
         {
             // 直す相手がもう無ければ、残しても戻しようがない
-            using var zip = ZipFile.OpenRead(zipPath);
+            using var zip = Archives.OpenZip(zipPath);
             return zip.GetEntry(oldName) == null;
         }
         catch { return false; }
     }
 
-    /// <summary>ZIP内のエントリ名を変える（新しいエントリにコピーして古いものを消す）</summary>
+    /// <summary>
+    /// ZIP内のエントリ名を変える。新しい ZIP に少しずつ写し、中身を確かめてから元と入れ替える
+    /// （ZIP をその場で書き換える方法は中身を全部メモリに載せるので、2GB を超えると失敗し、空のエントリが残る）
+    /// </summary>
     private static bool RenameZipEntry(string zipPath, string oldName, string newName)
     {
+        var tmp = zipPath + ".jpemu-tmp";
         try
         {
-            using var zip = ZipFile.Open(zipPath, ZipArchiveMode.Update);
-            var old = zip.GetEntry(oldName);
-            if (old == null || zip.GetEntry(newName) != null) return false;
-            var created = zip.CreateEntry(newName, CompressionLevel.Optimal);
-            created.LastWriteTime = old.LastWriteTime;
-            using (var src = old.Open())
-            using (var dst = created.Open())
-                src.CopyTo(dst);
-            old.Delete();
+            using (var zip = Archives.OpenZip(zipPath))
+            {
+                var old = zip.GetEntry(oldName);
+                if (old == null || zip.GetEntry(newName) != null || zip.Entries.Any(e => e.IsEncrypted)) return false;
+                using (var made = ZipFile.Open(tmp, ZipArchiveMode.Create))
+                {
+                    made.Comment = zip.Comment;
+                    foreach (var e in zip.Entries)
+                    {
+                        // もともと圧縮していないものは、そのまま入れる
+                        var level = e.CompressedLength >= e.Length ? CompressionLevel.NoCompression : CompressionLevel.Optimal;
+                        var created = made.CreateEntry(e == old ? newName : e.FullName, level);
+                        created.LastWriteTime = e.LastWriteTime;
+                        created.ExternalAttributes = e.ExternalAttributes;
+                        if (e.Comment.Length > 0) created.Comment = e.Comment;
+                        using var src = e.Open();
+                        using var dst = created.Open();
+                        src.CopyTo(dst, 1 << 20);
+                    }
+                }
+                using var check = Archives.OpenZip(tmp);
+                if (check.Entries.Count != zip.Entries.Count
+                    || !check.Entries.Zip(zip.Entries).All(x => x.First.Length == x.Second.Length && x.First.Crc32 == x.Second.Crc32))
+                    throw new InvalidDataException(zipPath);
+            }
+            File.Move(tmp, zipPath, true);
             return true;
         }
         catch (Exception ex)
         {
             Debug.WriteLine(ex);
+            try { File.Delete(tmp); } catch { }
             return false;
         }
     }

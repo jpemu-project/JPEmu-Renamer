@@ -46,7 +46,10 @@ public interface IRetroHost
 /// </summary>
 public sealed unsafe class LibretroCore : IDisposable
 {
-    private static LibretroCore? current;
+    private static volatile LibretroCore? current;
+
+    /// <summary>コアが動いているか（終わるのに時間がかかるコアもある）</summary>
+    public static bool AnyRunning => current != null;
 
     private readonly IntPtr lib;
     private readonly IRetroHost host;

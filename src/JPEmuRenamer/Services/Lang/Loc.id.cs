@@ -257,6 +257,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Tidak ada simpan cepat di slot {0}",
         ["MsgStateLoaded"] = "Slot {0} dimuat cepat",
         ["MsgStateFailed"] = "Gagal memuat cepat",
+        ["KeptForSheet"] = "(dipakai oleh {0}, nama tidak diubah)",
+        ["RenameWhilePlaying"] = "nama tidak diubah karena gim sedang dimainkan",
+        ["RatingsLocked"] = "Berkas penilaian sedang dipakai program lain, jadi tidak disimpan. Tunggu sebentar lalu klik lagi.",
+        ["HistoryNotSaved"] = "Catatan untuk mengurungkan tidak dapat disimpan ke berkas. Anda hanya bisa mengurungkan sampai aplikasi ditutup.",
+        ["FileLocked"] = "{0} sedang dipakai program lain dan tidak dapat dibaca. Tunggu sebentar lalu coba lagi.",
+        ["SettingsLocked"] = "Berkas pengaturan sedang dipakai program lain (misalnya aplikasi sinkronisasi) dan tidak dapat dibaca.\n{0}\n\nTekan OK untuk mencoba lagi, atau Batal untuk keluar tanpa mengubah apa pun.",
         ["MsgPaused"] = "Dijeda",
         ["MsgResumed"] = "Dilanjutkan",
 

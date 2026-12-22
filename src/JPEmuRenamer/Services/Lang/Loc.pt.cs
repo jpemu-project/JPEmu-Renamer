@@ -257,6 +257,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Nenhum salvamento rápido no espaço {0}",
         ["MsgStateLoaded"] = "Carregamento rápido do espaço {0}",
         ["MsgStateFailed"] = "Não foi possível fazer o carregamento rápido",
+        ["KeptForSheet"] = "(usado por {0}; o nome é mantido)",
+        ["RenameWhilePlaying"] = "não renomeado porque o jogo está em execução",
+        ["RatingsLocked"] = "O arquivo de avaliações está em uso por outro programa e nada foi salvo. Aguarde um momento e clique de novo.",
+        ["HistoryNotSaved"] = "Não foi possível salvar em arquivo o registro para desfazer. Só é possível desfazer até fechar o aplicativo.",
+        ["FileLocked"] = "{0} está em uso por outro programa e não pode ser lido. Aguarde um momento e tente de novo.",
+        ["SettingsLocked"] = "O arquivo de configurações está em uso por outro programa (como um de sincronização) e não pode ser lido.\n{0}\n\nOK para tentar de novo ou Cancelar para sair sem alterar nada.",
         ["MsgPaused"] = "Pausado",
         ["MsgResumed"] = "Retomado",
 

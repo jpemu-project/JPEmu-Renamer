@@ -257,6 +257,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Brak szybkiego zapisu w slocie {0}",
         ["MsgStateLoaded"] = "Szybko wczytano slot {0}",
         ["MsgStateFailed"] = "Nie udało się szybko wczytać",
+        ["KeptForSheet"] = "(używany przez {0}, nazwa bez zmian)",
+        ["RenameWhilePlaying"] = "nie zmieniono nazwy, bo gra jest uruchomiona",
+        ["RatingsLocked"] = "Plik ocen jest używany przez inny program, więc nic nie zapisano. Odczekaj chwilę i kliknij ponownie.",
+        ["HistoryNotSaved"] = "Nie udało się zapisać do pliku danych do cofnięcia. Cofnąć można tylko do zamknięcia aplikacji.",
+        ["FileLocked"] = "Plik {0} jest używany przez inny program i nie można go odczytać. Odczekaj chwilę i spróbuj ponownie.",
+        ["SettingsLocked"] = "Plik ustawień jest używany przez inny program (np. do synchronizacji) i nie można go odczytać.\n{0}\n\nOK – spróbuj ponownie, Anuluj – zakończ bez zmian.",
         ["MsgPaused"] = "Pauza",
         ["MsgResumed"] = "Wznowiono",
 

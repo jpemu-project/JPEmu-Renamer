@@ -259,6 +259,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "欄位 {0} 沒有快速存檔",
         ["MsgStateLoaded"] = "已快速讀取欄位 {0}",
         ["MsgStateFailed"] = "無法快速讀檔",
+        ["KeptForSheet"] = "（{0} 正在使用此檔案，因此不改名）",
+        ["RenameWhilePlaying"] = "正在遊玩，未改名",
+        ["RatingsLocked"] = "評分檔案正被其他軟體使用，未儲存。請稍候再按一次",
+        ["HistoryNotSaved"] = "無法將復原記錄儲存到檔案。只能在關閉應用程式之前復原。",
+        ["FileLocked"] = "{0} 正被其他軟體使用，無法讀取。請稍後再試。",
+        ["SettingsLocked"] = "設定檔正被其他軟體（如同步軟體）使用，無法讀取。\n{0}\n\n按「確定」重試，按「取消」則不做任何變更並結束。",
         ["MsgPaused"] = "暫停",
         ["MsgResumed"] = "繼續",
 

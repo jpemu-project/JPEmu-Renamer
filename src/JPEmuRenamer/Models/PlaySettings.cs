@@ -285,6 +285,10 @@ public class GameOverrides
 
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsEmpty => Play.IsEmpty && Cheats.Count == 0;
+
+    /// <summary>ほかのソフトが使っていて読めなかった（中身が分からないので、保存しない）</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool LoadFailed { get; init; }
 }
 
 /// <summary>改造コード1つ。Code は1行に1つ（複数行のときはコアに "+" でつないで渡す）</summary>

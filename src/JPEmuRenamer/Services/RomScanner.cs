@@ -8,12 +8,17 @@ namespace JPEmuRenamer.Services;
 public static class RomScanner
 {
     public static List<RomFile> Scan(SystemConfig sys, bool subfolders, Dictionary<string, RomFile> cache,
-        IProgress<(int done, int total)>? progress, CancellationToken ct, List<string>? unreadable = null)
+        IProgress<(int done, int total)>? progress, CancellationToken ct, List<string>? unreadable = null, List<string>? unavailable = null)
     {
         var exts = new HashSet<string>(sys.Extensions, StringComparer.OrdinalIgnoreCase);
         var files = new List<string>();
-        foreach (var folder in sys.RomFolders.Where(Directory.Exists))
+        foreach (var folder in sys.RomFolders)
         {
+            if (!Directory.Exists(folder))
+            {
+                if (!string.IsNullOrWhiteSpace(folder)) unavailable?.Add(folder);
+                continue;
+            }
             try
             {
                 files.AddRange(Directory.EnumerateFiles(folder, "*", new EnumerationOptions
@@ -22,8 +27,8 @@ public static class RomScanner
                     IgnoreInaccessible = true
                 }).Where(f => exts.Contains(System.IO.Path.GetExtension(f))));
             }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            catch (IOException) { unavailable?.Add(folder); }
+            catch (UnauthorizedAccessException) { unavailable?.Add(folder); }
         }
         files = files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
@@ -35,7 +40,9 @@ public static class RomScanner
             try
             {
                 var fi = new FileInfo(path);
-                if (cache.TryGetValue(path, out var cached) && cached.Size == fi.Length && SameTime(cached.LastWriteTicks, fi.LastWriteTimeUtc.Ticks))
+                if (cache.TryGetValue(path, out var cached) && cached.Size == fi.Length && SameTime(cached.LastWriteTicks, fi.LastWriteTimeUtc.Ticks)
+                    // 2.0.1 までは、Shift-JIS の名前が読めずに「�」になっていた。それは読み直す
+                    && cached.InnerName?.Contains('\uFFFD') != true)
                 {
                     cached.LastWriteTicks = fi.LastWriteTimeUtc.Ticks;
                     result.Add(cached);
@@ -46,8 +53,8 @@ public static class RomScanner
                     if (rom != null) result.Add(rom);
                 }
             }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            catch (IOException) { unavailable?.Add(path); }
+            catch (UnauthorizedAccessException) { unavailable?.Add(path); }
             catch (InvalidDataException) { if (Archives.IsArchive(path)) unreadable?.Add(path); }
             // 壊れた・パスワード付きの 7z・RAR は飛ばす（ほかのファイルの読み込みは続ける）
             catch (Exception ex) when (Archives.IsOther(path) && ex is not OperationCanceledException) { unreadable?.Add(path); }
@@ -55,6 +62,17 @@ public static class RomScanner
             if (i % 8 == 0 || i == files.Count - 1) progress?.Report((i + 1, files.Count));
         }
         return result;
+    }
+
+    /// <summary>
+    /// 読み込みの記録（キャッシュ）に残すもの。いま見えない場所（外したドライブなど）の分は、前の記録を残す
+    /// （消すと、つなぎ直したときに全部読み直しになる）
+    /// </summary>
+    public static List<RomFile> ForCache(List<RomFile> roms, Dictionary<string, RomFile> cache, List<string> unavailable)
+    {
+        if (unavailable.Count == 0) return roms;
+        var paths = roms.Select(r => r.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return roms.Concat(cache.Where(kv => !paths.Contains(kv.Key) && unavailable.Any(u => Storage.IsInside(u, kv.Key))).Select(kv => kv.Value)).ToList();
     }
 
     /// <summary>
@@ -77,7 +95,7 @@ public static class RomScanner
         var rom = new RomFile { Path = fi.FullName, Size = fi.Length, LastWriteTicks = fi.LastWriteTimeUtc.Ticks, RomSize = fi.Length };
         if (fi.Extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
         {
-            using var zip = ZipFile.OpenRead(fi.FullName);
+            using var zip = Archives.OpenZip(fi.FullName);
             var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
             if (entries.Count == 0) return null;
             var entry = entries.Where(e => exts.Contains(System.IO.Path.GetExtension(e.Name))
@@ -106,7 +124,7 @@ public static class RomScanner
 
         if (fi.Extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
         {
-            using var zip = ZipFile.OpenRead(fi.FullName);
+            using var zip = Archives.OpenZip(fi.FullName);
             var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
             if (entries.Count == 0) return null;
             // 対象拡張子のROMを優先し、無ければ一番大きいファイル

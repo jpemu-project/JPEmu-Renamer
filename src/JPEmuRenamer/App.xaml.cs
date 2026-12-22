@@ -34,7 +34,20 @@ public partial class App : Application
             if (s is Window w && s is not PlayWindow) FitToWorkArea(w);
         }));
 
-        var settings = Storage.LoadSettings();
+        // 設定をほかのソフト（同期ソフトなど）が使っていて読めないとき、空の設定で始めると、次の保存で元の設定が消える。
+        // 読めるまで待つか、何もせずに終わる
+        Models.AppSettings? settings = null;
+        while (settings == null)
+        {
+            try { settings = Storage.LoadSettings(); }
+            catch (Storage.FileUnavailableException ex)
+            {
+                Loc.Instance.Language = "";
+                if (MessageBox.Show(Loc.F("SettingsLocked", ex.Path), "JPEmu Renamer", MessageBoxButton.OKCancel, MessageBoxImage.Warning) == MessageBoxResult.OK) continue;
+                Shutdown();
+                return;
+            }
+        }
         Ui.ThemeManager.Apply(settings.Theme);
         var vm = new MainViewModel(settings);
         var window = new MainWindow(vm);

@@ -28,15 +28,22 @@ public partial class GameItem : ObservableObject
 
     private readonly string title;
 
-    public GameItem(MatchStatus status, string title, DatEntry? dat, RomFile? rom, string targetFileName)
+    /// <param name="usedBy">このファイルを使っているシート（.m3u など）。あれば名前を変えない</param>
+    /// <param name="keepInPlace">ほかのファイルと組なので、別のフォルダへ移したり圧縮したりしない</param>
+    public GameItem(MatchStatus status, string title, DatEntry? dat, RomFile? rom, string targetFileName, string? usedBy = null, bool keepInPlace = false)
     {
+        UsedBy = usedBy;
+        KeepInPlace = keepInPlace || usedBy != null;
         Status = status;
         this.title = title;
         Dat = dat;
         Rom = rom;
         TargetFileName = targetFileName;
-        isChecked = status == MatchStatus.NameDiff;
+        isChecked = CanRename;
     }
+
+    public string? UsedBy { get; }
+    public bool KeepInPlace { get; }
 
     public MatchStatus Status { get; }
     /// <summary>表示名（照合済みはDATの名前、未照合はファイル名）</summary>
@@ -65,7 +72,7 @@ public partial class GameItem : ObservableObject
     public bool CanRate => RatingKey.Length > 0;
 
     public bool IsOwned => Rom != null;
-    public bool CanRename => Status == MatchStatus.NameDiff;
+    public bool CanRename => Status == MatchStatus.NameDiff && UsedBy == null;
 
     public string Publisher => Dat?.Publisher ?? "";
     public string Genre => Dat?.Genre ?? "";
@@ -80,7 +87,7 @@ public partial class GameItem : ObservableObject
     public string FormatText => Rom != null ? System.IO.Path.GetExtension(Rom.Path).TrimStart('.').ToUpperInvariant() : "";
     public string TargetText => Status switch
     {
-        MatchStatus.NameDiff => TargetFileName,
+        MatchStatus.NameDiff => UsedBy == null ? TargetFileName : Loc.F("KeptForSheet", UsedBy),
         MatchStatus.Match => Loc.T("NoChange"),
         MatchStatus.Duplicate => TargetFileName + " " + Loc.T("AlreadyExists"),
         // 手元に無いタイトルは、どのタイトルかが分かるようにDATの名前を出す

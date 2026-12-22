@@ -258,6 +258,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "No hay guardado rápido en la ranura {0}",
         ["MsgStateLoaded"] = "Carga rápida de la ranura {0}",
         ["MsgStateFailed"] = "No se pudo hacer la carga rápida",
+        ["KeptForSheet"] = "(lo usa {0}; se conserva el nombre)",
+        ["RenameWhilePlaying"] = "no se renombró porque el juego está en marcha",
+        ["RatingsLocked"] = "Otro programa está usando el archivo de valoraciones y no se guardó nada. Espera un momento y vuelve a pulsar.",
+        ["HistoryNotSaved"] = "No se pudo guardar en un archivo el registro para deshacer. Solo podrás deshacer hasta que cierres la aplicación.",
+        ["FileLocked"] = "Otro programa está usando {0} y no se puede leer. Espera un momento e inténtalo de nuevo.",
+        ["SettingsLocked"] = "Otro programa (por ejemplo, de sincronización) está usando el archivo de ajustes y no se puede leer.\n{0}\n\nAceptar para reintentar o Cancelar para salir sin cambiar nada.",
         ["MsgPaused"] = "En pausa",
         ["MsgResumed"] = "Reanudado",
 

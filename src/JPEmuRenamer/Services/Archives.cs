@@ -21,12 +21,43 @@ public static class Archives
 
     public static bool IsArchive(string path) => IsZip(path) || IsOther(path);
 
-    private static readonly System.Text.Encoding ShiftJis = CreateShiftJis();
+    /// <summary>
+    /// ZIP の中の名前の読み方。UTF-8 として正しければ UTF-8、そうでなければ Shift-JIS として読む
+    /// （.NET は、読み方を指定すると名前の「UTF-8 の印」を見ないので、Shift-JIS だけを指定すると UTF-8 の名前が化ける）
+    /// </summary>
+    public static readonly System.Text.Encoding NameEncoding = new Utf8OrShiftJis();
 
-    private static System.Text.Encoding CreateShiftJis()
+    /// <summary>
+    /// ZIP を読む。中の名前の読み方をアプリ全体でそろえるため、ZIP はいつもここから開く
+    /// （読み込みで覚えた名前を、解凍や名前の変更で探すので、読み方が違うと見つからない）
+    /// </summary>
+    public static ZipArchive OpenZip(string path) => ZipFile.Open(path, ZipArchiveMode.Read, NameEncoding);
+
+    private sealed class Utf8OrShiftJis : System.Text.Encoding
     {
-        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-        return System.Text.Encoding.GetEncoding(932);
+        private static readonly System.Text.UTF8Encoding Utf8 = new(false, true);
+        private readonly System.Text.Encoding shiftJis;
+
+        // 書くときは UTF-8（Shift-JIS に無い文字が化けないように）
+        public Utf8OrShiftJis() : base(65001)
+        {
+            RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+            shiftJis = GetEncoding(932);
+        }
+
+        private System.Text.Encoding For(byte[] bytes, int index, int count)
+        {
+            try { Utf8.GetCharCount(bytes, index, count); return Utf8; }
+            catch (System.Text.DecoderFallbackException) { return shiftJis; }
+        }
+
+        public override int GetByteCount(char[] chars, int index, int count) => UTF8.GetByteCount(chars, index, count);
+        public override int GetBytes(char[] chars, int charIndex, int charCount, byte[] bytes, int byteIndex) => UTF8.GetBytes(chars, charIndex, charCount, bytes, byteIndex);
+        public override int GetCharCount(byte[] bytes, int index, int count) => For(bytes, index, count).GetCharCount(bytes, index, count);
+        public override int GetChars(byte[] bytes, int byteIndex, int byteCount, char[] chars, int charIndex) =>
+            For(bytes, byteIndex, byteCount).GetChars(bytes, byteIndex, byteCount, chars, charIndex);
+        public override int GetMaxByteCount(int charCount) => UTF8.GetMaxByteCount(charCount);
+        public override int GetMaxCharCount(int byteCount) => UTF8.GetMaxCharCount(byteCount);
     }
 
     /// <summary>扱わない圧縮ファイル（分割したもの・パスワード付き）。読めないものと同じく、一覧に出さずに数だけ知らせる</summary>
@@ -45,7 +76,7 @@ public static class Archives
     {
         if (IsZip(path))
         {
-            using var zip = ZipFile.Open(path, ZipArchiveMode.Read, ShiftJis);
+            using var zip = OpenZip(path);
             return zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name))
                               .Select(e => new Entry(e.FullName, e.Length, e.Crc32)).ToList();
         }
@@ -73,7 +104,7 @@ public static class Archives
     {
         if (IsZip(path))
         {
-            using var zip = ZipFile.Open(path, ZipArchiveMode.Read, ShiftJis);
+            using var zip = OpenZip(path);
             var e = zip.GetEntry(entryName) ?? zip.Entries.First(x => x.FullName == entryName);
             using var s = e.Open();
             read(s);

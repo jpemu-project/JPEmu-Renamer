@@ -258,6 +258,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Aucune sauvegarde rapide dans l’emplacement {0}",
         ["MsgStateLoaded"] = "Chargement rapide de l’emplacement {0}",
         ["MsgStateFailed"] = "Impossible de faire le chargement rapide",
+        ["KeptForSheet"] = "(utilisé par {0}, le nom est conservé)",
+        ["RenameWhilePlaying"] = "non renommé, car le jeu est en cours",
+        ["RatingsLocked"] = "Le fichier des notes est utilisé par un autre programme : rien n’a été enregistré. Patientez un instant et cliquez à nouveau.",
+        ["HistoryNotSaved"] = "L’historique d’annulation n’a pas pu être enregistré. L’annulation n’est possible que jusqu’à la fermeture de l’application.",
+        ["FileLocked"] = "{0} est utilisé par un autre programme et ne peut pas être lu. Patientez un instant et réessayez.",
+        ["SettingsLocked"] = "Le fichier de réglages est utilisé par un autre programme (synchronisation, etc.) et ne peut pas être lu.\n{0}\n\nOK pour réessayer, Annuler pour quitter sans rien modifier.",
         ["MsgPaused"] = "En pause",
         ["MsgResumed"] = "Reprise",
 

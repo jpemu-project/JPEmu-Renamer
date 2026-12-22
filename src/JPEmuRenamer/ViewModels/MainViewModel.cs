@@ -238,8 +238,9 @@ public partial class MainViewModel : ObservableObject
                     lock (ScanLock(sys.Id))
                     {
                         var cache = Storage.LoadCache(sys.Id);
-                        roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None);
-                        Storage.SaveCache(sys.Id, roms);
+                        var unavailable = new List<string>();
+                        roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, null, unavailable);
+                        Storage.SaveCache(sys.Id, RomScanner.ForCache(roms, cache, unavailable));
                     }
                     var matched = Matcher.Match(dat, roms, sys);
                     // あいうえお順の読みを、画面に出す前に裏で求めておく
@@ -297,14 +298,14 @@ public partial class MainViewModel : ObservableObject
         NeedsSetup = string.IsNullOrWhiteSpace(sys.DatPath) && sys.RomFolders.Count == 0;
         if (NeedsSetup)
         {
-            // 前の機種の読み込みは、切り替えたあとは IsBusy を戻さないので、ここで戻す
-            IsBusy = false;
+            // 前の機種の読み込みは、切り替えたあとは戻さないので、ここで戻す
+            SetLoading(false);
             SetItems(new List<GameItem>());
             StatusText = Loc.T("Ready");
             return;
         }
 
-        IsBusy = true;
+        SetLoading(true);
         var progress = ScanProgress(sysItem);
 
         try
@@ -325,8 +326,9 @@ public partial class MainViewModel : ObservableObject
                     var cache = Storage.LoadCache(sys.Id);
                     // 別の機種に切り替えても読み込みは最後まで続け、キャッシュと左の一覧の本数を更新する
                     // （途中で捨てると、本数が空のままになり、次に開いたときに最初から読み直しになる）
-                    roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, unreadable);
-                    Storage.SaveCache(sys.Id, roms);
+                    var unavailable = new List<string>();
+                    roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, unreadable, unavailable);
+                    Storage.SaveCache(sys.Id, RomScanner.ForCache(roms, cache, unavailable));
                 }
                 var matched = Matcher.Match(dat, roms, sys);
                 // あいうえお順の読みを、画面に出す前に裏で求めておく
@@ -353,7 +355,7 @@ public partial class MainViewModel : ObservableObject
 
             StatusText = datError != null
                 ? Loc.F("DatError", datError)
-                : Loc.F("Loaded", sys.Name, OwnedCount, list.Count(i => i.Status == MatchStatus.NameDiff), MissingCount);
+                : Loc.F("Loaded", sys.Name, OwnedCount, list.Count(i => i.CanRename), MissingCount);
             // 壊れた・パスワード付きなどで読めなかった圧縮ファイルは一覧に出ないので、数だけ知らせる
             if (datError == null && unreadable.Count > 0)
                 StatusText += "　" + Loc.F("ArchivesUnreadable", unreadable.Count, string.Join(" / ", unreadable.Take(3).Select(System.IO.Path.GetFileName)) + (unreadable.Count > 3 ? " …" : ""));
@@ -365,8 +367,25 @@ public partial class MainViewModel : ObservableObject
         }
         finally
         {
-            if (loadCts == cts) IsBusy = false;
+            if (loadCts == cts) SetLoading(false);
         }
+    }
+
+    // 読み込みと、リネームなどの作業は重なることがある（作業の途中で機種を切り替えたとき）。
+    // 片方が終わっただけで「作業中」を外すと、作業の途中でもう一度リネームできてしまうので、別々に数える
+    private bool loading;
+    private int working;
+
+    private void SetLoading(bool on)
+    {
+        loading = on;
+        IsBusy = loading || working > 0;
+    }
+
+    private void SetWorking(bool on)
+    {
+        working += on ? 1 : -1;
+        IsBusy = loading || working > 0;
     }
 
     /// <summary>今の一覧がどの機種のものか（同じ機種の読み直しのときだけ選択を引き継ぐ）</summary>
@@ -405,25 +424,44 @@ public partial class MainViewModel : ObservableObject
 
     /// <summary>ゲームの評価（キーは CRC）。初めて使うときに読み込む</summary>
     private Dictionary<string, int>? ratings;
-    private Dictionary<string, int> Ratings => ratings ??= Storage.LoadRatings();
+
+    /// <summary>評価を読み込んであるか（無ければ読む）。ほかのソフトが使っていて読めないときは false（次の機会に読み直す）</summary>
+    private bool TryLoadRatings()
+    {
+        if (ratings != null) return true;
+        try { ratings = Storage.LoadRatings(); }
+        catch (Storage.FileUnavailableException) { return false; }
+        // 読めなかった間に出した行にも入れる
+        foreach (var it in Items) ApplyRating(it);
+        return true;
+    }
+
+    private void ApplyRating(GameItem it) =>
+        it.Rating = ratings != null && it.CanRate && ratings.TryGetValue(it.RatingKey, out var n) ? n : 0;
 
     /// <summary>一覧の各行に、保存してある評価を入れる</summary>
     private void ApplyRatings(IEnumerable<GameItem> list)
     {
-        foreach (var it in list)
-            it.Rating = it.CanRate && Ratings.TryGetValue(it.RatingKey, out var n) ? n : 0;
+        TryLoadRatings();
+        foreach (var it in list) ApplyRating(it);
     }
 
     /// <summary>評価を付ける（0 で消す）。同じ CRC の行（同じゲームの複製など）もそろえて、すぐ保存する</summary>
     public void SetRating(GameItem item, int stars)
     {
         if (!item.CanRate) return;
+        // 前の評価を読めないまま保存すると、付けてあった評価が消えてしまう
+        if (!TryLoadRatings())
+        {
+            StatusText = Loc.T("RatingsLocked");
+            return;
+        }
         stars = Math.Clamp(stars, 0, 3);
-        if (stars == 0) Ratings.Remove(item.RatingKey);
-        else Ratings[item.RatingKey] = stars;
+        if (stars == 0) ratings!.Remove(item.RatingKey);
+        else ratings![item.RatingKey] = stars;
         foreach (var it in Items)
             if (it.CanRate && string.Equals(it.RatingKey, item.RatingKey, StringComparison.OrdinalIgnoreCase)) it.Rating = stars;
-        try { Storage.SaveRatings(Ratings); }
+        try { Storage.SaveRatings(ratings); }
         catch (Exception ex) { StatusText = ex.Message; }
     }
 
@@ -678,7 +716,7 @@ public partial class MainViewModel : ObservableObject
     {
         var display = CoreCatalog.Get(coreName)?.DisplayName ?? coreName;
         var before = StatusText;
-        IsBusy = true;
+        SetWorking(true);
         try
         {
             var progress = new Progress<double>(p => StatusText = Loc.F("CoreDownloading", display, (int)(p * 100)));
@@ -695,7 +733,7 @@ public partial class MainViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            SetWorking(false);
         }
     }
 
@@ -801,7 +839,8 @@ public partial class MainViewModel : ObservableObject
         // それも一緒に行う（取り消しで元の場所に戻る）
         bool move = sys.MoveUnknown && !string.IsNullOrWhiteSpace(sys.UnknownFolder);
         List<string> Paths(MatchStatus st) => move
-            ? Items.Where(i => i.Status == st && i.Rom != null && !Matcher.IsRpgMakerData(i.Rom.Path)).Select(i => i.Rom!.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList()
+            ? Items.Where(i => i.Status == st && i.Rom != null && !i.KeepInPlace && !Matcher.IsRpgMakerData(i.Rom.Path)
+                               && !Matcher.IsInUnknownFolder(sys, i.Rom.Path)).Select(i => i.Rom!.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList()
             : new List<string>();
         var notInDat = Paths(MatchStatus.NotInDat);
         var duplicates = Paths(MatchStatus.Duplicate);
@@ -812,24 +851,30 @@ public partial class MainViewModel : ObservableObject
             : Loc.F("ConfirmRename", targets.Count);
         if (Confirm?.Invoke(question) != true) return;
 
-        IsBusy = true;
         bool insideZip = settings.RenameInsideZip;
-        var result = await Task.Run(() =>
+        Renamer.Result result;
+        bool recorded = true;
+        SetWorking(true);
+        try
         {
-            var r = Renamer.Execute(targets, sys, insideZip);
-            if (unknown.Count > 0) Renamer.MoveFiles(unknown, sys.UnknownFolder, r);
-            return r;
-        });
-        if (result.Run.Records.Count > 0)
-        {
-            var history = Storage.LoadHistory();
-            history.Add(result.Run);
-            Storage.SaveHistory(history);
+            (result, recorded) = await Task.Run(() =>
+            {
+                var saves = new SaveCarrier(settings, sys);
+                var r = Renamer.Execute(targets, sys, insideZip, saves);
+                if (unknown.Count > 0) Renamer.MoveFiles(unknown, sys.UnknownFolder, r, saves);
+                return (r, r.Run.Records.Count == 0 || Storage.AddHistory(r.Run));
+            });
         }
-        IsBusy = false;
+        catch (Exception ex)
+        {
+            Info?.Invoke(ex.Message);
+            return;
+        }
+        finally { SetWorking(false); }
 
         var msg = Loc.F("RenameDone", result.Run.Records.Count - result.Moved.Count, result.Skipped);
         if (result.Moved.Count > 0) msg += "\n" + Loc.F("UnknownMoved", result.Moved.Count);
+        if (!recorded) msg += "\n" + Loc.T("HistoryNotSaved");
         if (result.Errors.Count > 0) msg += "\n\n" + string.Join("\n", result.Errors.Take(10));
         Info?.Invoke(msg);
         await ReloadAsync();
@@ -866,24 +911,38 @@ public partial class MainViewModel : ObservableObject
     private async Task Undo()
     {
         if (IsBusy) return;
-        var history = Storage.LoadHistory();
+        List<RenameRun> history;
+        try { history = Storage.LoadHistory(); }
+        catch (Storage.FileUnavailableException ex)
+        {
+            Info?.Invoke(Loc.F("FileLocked", System.IO.Path.GetFileName(ex.Path)));
+            return;
+        }
         if (history.Count == 0)
         {
             Info?.Invoke(Loc.T("NothingToUndo"));
             return;
         }
         // いちばん新しい回から、いま戻せるものを選ぶ（外したドライブの記録が残っていても、ほかの回は戻せるように）
-        IsBusy = true;
-        var last = await Task.Run(() => history.LastOrDefault(Renamer.CanUndoAny)) ?? history[^1];
-        IsBusy = false;
+        SetWorking(true);
+        RenameRun last;
+        try { last = await Task.Run(() => history.LastOrDefault(Renamer.CanUndoAny)) ?? history[^1]; }
+        finally { SetWorking(false); }
         if (Confirm?.Invoke(Loc.F("ConfirmUndo", last.At.ToString("yyyy/MM/dd HH:mm"), last.Records.Count)) != true) return;
 
-        IsBusy = true;
         var errors = new List<string>();
-        int count = await Task.Run(() => Renamer.Undo(last, errors));
-        if (last.Records.Count == 0) history.Remove(last);
-        Storage.SaveHistory(history);
-        IsBusy = false;
+        int count = 0;
+        var system = settings.Systems.FirstOrDefault(s => s.Id == last.SystemId);
+        SetWorking(true);
+        try
+        {
+            count = await Task.Run(() => Renamer.Undo(last, errors, system != null ? new SaveCarrier(settings, system) : null));
+            if (last.Records.Count == 0) history.Remove(last);
+            await Task.Run(() => Storage.SaveHistory(history));
+        }
+        // 記録を書き直せなくても、ファイルはもう戻っている。残った記録は、次に「戻せないもの」として飛ばされるだけ
+        catch (Exception ex) { errors.Add(ex.Message); }
+        finally { SetWorking(false); }
 
         var msg = Loc.F("UndoDone", count);
         if (last.Records.Count > 0) msg += "\n" + Loc.F("UndoKept", last.Records.Count);
@@ -958,9 +1017,10 @@ public partial class MainViewModel : ObservableObject
 
         var updated = result.Value.config;
         var idx = settings.Systems.FindIndex(s => s.Id == updated.Id);
-        if (idx >= 0) settings.Systems[idx] = updated;
+        // 遊ぶ画面が同じ設定を持っているので、入れ替えずに中身を替える（入れ替えると、遊びながら変えた設定が保存されない）
+        if (idx >= 0) settings.Systems[idx].CopyFrom(updated);
         Save();
-        current.Update(updated);
+        current.Update(idx >= 0 ? settings.Systems[idx] : updated);
         OnPropertyChanged(nameof(LaunchButtonText));
         _ = LoadAsync(current);
     }

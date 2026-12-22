@@ -52,7 +52,7 @@ public partial class MainViewModel
     {
         var sys = SelectedSystem?.Config;
         if (sys == null || IsBusy) return;
-        var targets = Items.Where(i => i.Rom != null).Select(i => i.Rom!.Path).Distinct()
+        var targets = Items.Where(i => i.Rom != null && !i.KeepInPlace).Select(i => i.Rom!.Path).Distinct()
             .Where(p => extract ? RomArchiver.CanExtract(p) : RomArchiver.CanCompress(p))
             .ToList();
         if (targets.Count == 0)
@@ -66,7 +66,7 @@ public partial class MainViewModel
         if (rars > 0) question += "\n\n" + Loc.F("ConfirmExtractRar", rars);
         if (Confirm?.Invoke(question) != true) return;
 
-        IsBusy = true;
+        SetWorking(true);
         int done = 0, skipped = 0, n = 0;
         var newExts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var errors = new List<string>();
@@ -98,7 +98,7 @@ public partial class MainViewModel
             sys.Extensions.AddRange(missing.Select(e => e.ToLowerInvariant()));
             Save();
         }
-        IsBusy = false;
+        SetWorking(false);
 
         var msg = Loc.F(extract ? "ExtractDone" : "CompressDone", done, skipped);
         if (missing.Count > 0) msg += "\n" + Loc.F("ExtensionsAdded", string.Join(", ", missing));

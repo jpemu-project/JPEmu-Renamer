@@ -257,6 +257,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "Kein Schnellspeicherstand in Platz {0}",
         ["MsgStateLoaded"] = "Platz {0} schnellgeladen",
         ["MsgStateFailed"] = "Schnellladen fehlgeschlagen",
+        ["KeptForSheet"] = "(wird von {0} verwendet, Name bleibt)",
+        ["RenameWhilePlaying"] = "nicht umbenannt, weil das Spiel gerade läuft",
+        ["RatingsLocked"] = "Die Bewertungsdatei wird von einem anderen Programm verwendet, nichts wurde gespeichert. Bitte kurz warten und erneut klicken.",
+        ["HistoryNotSaved"] = "Der Eintrag zum Rückgängigmachen konnte nicht gespeichert werden. Rückgängig machen geht nur, bis du die App schließt.",
+        ["FileLocked"] = "{0} wird von einem anderen Programm verwendet und kann nicht gelesen werden. Bitte kurz warten und erneut versuchen.",
+        ["SettingsLocked"] = "Die Einstellungsdatei wird von einem anderen Programm (z. B. zur Synchronisierung) verwendet und kann nicht gelesen werden.\n{0}\n\nOK: erneut versuchen. Abbrechen: beenden, ohne etwas zu ändern.",
         ["MsgPaused"] = "Pause",
         ["MsgResumed"] = "Fortgesetzt",
 

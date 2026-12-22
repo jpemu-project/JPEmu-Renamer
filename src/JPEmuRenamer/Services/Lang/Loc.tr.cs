@@ -258,6 +258,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "{0}. yuvada hızlı kayıt yok",
         ["MsgStateLoaded"] = "{0}. yuva hızlı yüklendi",
         ["MsgStateFailed"] = "Hızlı yükleme yapılamadı",
+        ["KeptForSheet"] = "({0} kullanıyor, ad değiştirilmez)",
+        ["RenameWhilePlaying"] = "oyun oynandığı için adı değiştirilmedi",
+        ["RatingsLocked"] = "Puan dosyası başka bir program tarafından kullanılıyor, kaydedilmedi. Biraz bekleyip yeniden tıklayın.",
+        ["HistoryNotSaved"] = "Geri alma kaydı dosyaya kaydedilemedi. Yalnızca uygulamayı kapatana kadar geri alabilirsiniz.",
+        ["FileLocked"] = "{0} başka bir program tarafından kullanılıyor ve okunamıyor. Biraz bekleyip yeniden deneyin.",
+        ["SettingsLocked"] = "Ayar dosyası başka bir program (eşitleme uygulaması gibi) tarafından kullanılıyor ve okunamıyor.\n{0}\n\nYeniden denemek için Tamam'a, hiçbir şeyi değiştirmeden çıkmak için İptal'e basın.",
         ["MsgPaused"] = "Duraklatıldı",
         ["MsgResumed"] = "Devam ediyor",
 

@@ -259,6 +259,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "슬롯 {0}에 퀵 세이브가 없습니다",
         ["MsgStateLoaded"] = "슬롯 {0}을(를) 퀵 로드했습니다",
         ["MsgStateFailed"] = "퀵 로드하지 못했습니다",
+        ["KeptForSheet"] = "({0}에서 사용 중이므로 이름을 바꾸지 않습니다)",
+        ["RenameWhilePlaying"] = "플레이 중이라 이름을 바꾸지 않았습니다",
+        ["RatingsLocked"] = "다른 프로그램이 평가 파일을 사용 중이라 저장하지 않았습니다. 잠시 후 다시 눌러 주세요",
+        ["HistoryNotSaved"] = "되돌리기 기록을 파일에 저장하지 못했습니다. 앱을 닫기 전까지만 되돌릴 수 있습니다.",
+        ["FileLocked"] = "다른 프로그램이 {0}을(를) 사용 중이라 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.",
+        ["SettingsLocked"] = "다른 프로그램(동기화 프로그램 등)이 설정 파일을 사용 중이라 읽을 수 없습니다.\n{0}\n\n\"확인\"을 누르면 다시 시도하고, \"취소\"를 누르면 아무것도 바꾸지 않고 종료합니다.",
         ["MsgPaused"] = "일시정지",
         ["MsgResumed"] = "재개",
 

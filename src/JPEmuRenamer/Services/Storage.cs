@@ -315,22 +315,24 @@ public static class Storage
     /// <summary>ゲーム単位の上書き設定（キーはROMのCRC32。リネームしても変わらない）</summary>
     public static GameOverrides LoadGame(string gameKey)
     {
+        var p = System.IO.Path.Combine(GamesDir, gameKey + ".json");
         try
         {
-            var p = System.IO.Path.Combine(GamesDir, gameKey + ".json");
-            if (File.Exists(p))
-            {
-                var g = JsonSerializer.Deserialize<GameOverrides>(File.ReadAllText(p), Json) ?? new();
-                MapPaths(g.Play, "game:" + gameKey + "|", MapLoaded);
-                return g;
-            }
+            var g = LoadJson<GameOverrides>(p, 3);
+            if (g == null) return new();
+            MapPaths(g.Play, "game:" + gameKey + "|", MapLoaded);
+            return g;
         }
-        catch { }
-        return new();
+        catch (FileUnavailableException)
+        {
+            // 中身が分からないまま保存すると、設定と改造コードが消えるので、このあとの保存はしない
+            return new() { LoadFailed = true };
+        }
     }
 
     public static void SaveGame(string gameKey, GameOverrides game)
     {
+        if (game.LoadFailed) return;
         var p = System.IO.Path.Combine(GamesDir, gameKey + ".json");
         if (game.IsEmpty)
         {
@@ -364,28 +366,54 @@ public static class Storage
         catch { }
     }
 
-    public static AppSettings LoadSettings()
+    /// <summary>ファイルはあるが、いまは読めない（ほかのソフトが使っているなど）。壊れているのとは違うので、空として扱ってはいけない</summary>
+    public sealed class FileUnavailableException(string path, Exception inner) : IOException(inner.Message, inner)
     {
-        try
+        public string Path { get; } = path;
+    }
+
+    /// <summary>
+    /// JSON を読む。無ければ null。壊れていれば .broken に控えを取って null。
+    /// ほかのソフト（同期ソフトなど）が使っていて読めないときは、少し待って試し直し、それでも読めなければ FileUnavailableException
+    /// </summary>
+    private static T? LoadJson<T>(string path, int tries = 10) where T : class
+    {
+        string text;
+        for (int i = 1; ; i++)
         {
-            if (File.Exists(SettingsPath))
+            try
             {
-                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsPath), Json);
-                if (s != null)
-                {
-                    SetPortableRoot(s.PortableRoot);
-                    MapPaths(s, MapLoaded);
-                    return s;
-                }
+                using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                using var reader = new StreamReader(fs);
+                text = reader.ReadToEnd();
+                break;
+            }
+            catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return null; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                if (i >= tries) throw new FileUnavailableException(path, ex);
+                Thread.Sleep(100);
             }
         }
-        catch
+        try
         {
-            // 壊れた設定はバックアップして初期化
-            try { File.Copy(SettingsPath, SettingsPath + ".broken", true); } catch { }
+            if (JsonSerializer.Deserialize<T>(text, Json) is T value) return value;
         }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException) { }
+        // 壊れているものは、次の保存で上書きされる前に控えを取る。控えを取れないうちは、空として扱わない
+        try { File.WriteAllText(path + ".broken", text); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { throw new FileUnavailableException(path, ex); }
+        return null;
+    }
+
+    /// <summary>設定を読む。ほかのソフトが使っていて読めないときは FileUnavailableException（空の設定で始めると、次の保存で消えてしまうため）</summary>
+    public static AppSettings LoadSettings()
+    {
         // 機種は最初は空。利用者が好きな名前で作る
-        return new AppSettings();
+        if (LoadJson<AppSettings>(SettingsPath) is not AppSettings s) return new AppSettings();
+        SetPortableRoot(s.PortableRoot);
+        MapPaths(s, MapLoaded);
+        return s;
     }
 
     public static void SaveSettings(AppSettings settings) => WriteAtomic(SettingsPath, SerializeStored(settings, s => MapPaths(s, MapStored)));
@@ -424,27 +452,48 @@ public static class Storage
         try { File.Delete(System.IO.Path.Combine(CacheDir, systemId + ".json")); } catch { }
     }
 
-    /// <summary>リネームの記録。パスは保存されたままの形で返す（使う直前に ResolveRecord で今の場所にする）</summary>
+    // history.json に書けなかった記録。次に書けたときに合わせる（元に戻せなくならないように、別のファイルにも残す）
+    private static readonly List<RenameRun> PendingRuns = new();
+    private static bool pendingLoaded;
+    private static string PendingPath => System.IO.Path.Combine(DataDir, "history.pending.json");
+
+    /// <summary>
+    /// リネームの記録。パスは保存されたままの形で返す（使う直前に ResolveRecord で今の場所にする）。
+    /// ほかのソフトが使っていて読めないときは FileUnavailableException
+    /// </summary>
     public static List<RenameRun> LoadHistory()
     {
-        try
+        var list = LoadJson<List<RenameRun>>(HistoryPath) ?? new();
+        lock (PendingRuns)
         {
-            if (File.Exists(HistoryPath))
-                return JsonSerializer.Deserialize<List<RenameRun>>(File.ReadAllText(HistoryPath), Json) ?? new();
+            LoadPending();
+            list.AddRange(PendingRuns);
         }
-        catch
-        {
-            // 読めない記録は、次の保存で上書きされる前に控えを取る
-            try { File.Copy(HistoryPath, HistoryPath + ".broken", true); } catch { }
-        }
-        return new();
+        return list;
+    }
+
+    private static void LoadPending()
+    {
+        if (pendingLoaded) return;
+        PendingRuns.InsertRange(0, LoadJson<List<RenameRun>>(PendingPath) ?? new());
+        pendingLoaded = true;
     }
 
     public static void SaveHistory(List<RenameRun> runs)
     {
         // 直近50回分だけ残す
         var keep = runs.Count > 50 ? runs.Skip(runs.Count - 50).ToList() : runs;
-        WriteAtomic(HistoryPath, SerializeStored(keep, list =>
+        WriteHistory(HistoryPath, keep);
+        // LoadHistory で合わせた分も書けたので、別に残していたものは要らない
+        lock (PendingRuns)
+        {
+            PendingRuns.Clear();
+            try { File.Delete(PendingPath); } catch { }
+        }
+    }
+
+    private static void WriteHistory(string path, List<RenameRun> runs) =>
+        WriteAtomic(path, SerializeStored(runs, list =>
         {
             foreach (var r in list.SelectMany(run => run.Records))
             {
@@ -452,6 +501,34 @@ public static class Storage
                 r.To = ToStoredPath(r.To);
             }
         }));
+
+    /// <summary>
+    /// 記録を1回分足す。history.json に書けなければ、別のファイルに残して次の機会に合わせる。
+    /// どちらにも書けなかったとき（元に戻せるのは、アプリを閉じるまで）だけ false
+    /// </summary>
+    public static bool AddHistory(RenameRun run)
+    {
+        try
+        {
+            var all = LoadHistory();
+            all.Add(run);
+            SaveHistory(all);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            lock (PendingRuns)
+            {
+                PendingRuns.Add(run);
+                try
+                {
+                    LoadPending();
+                    WriteHistory(PendingPath, PendingRuns);
+                    return true;
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
+            }
+        }
     }
 
     /// <summary>
@@ -497,25 +574,16 @@ public static class Storage
 
     private static string RatingsPath => System.IO.Path.Combine(DataDir, "ratings.json");
 
-    /// <summary>ゲームの評価（キーは CRC32、値は星の数 1〜3）。全機種で1つのファイル</summary>
+    /// <summary>
+    /// ゲームの評価（キーは CRC32、値は星の数 1〜3）。全機種で1つのファイル。
+    /// ほかのソフトが使っていて読めないときは FileUnavailableException（空のまま保存すると、付けた評価が消えるため）
+    /// </summary>
     public static Dictionary<string, int> LoadRatings()
     {
-        try
-        {
-            if (File.Exists(RatingsPath))
-            {
-                var d = JsonSerializer.Deserialize<Dictionary<string, int>>(File.ReadAllText(RatingsPath), Json);
-                if (d != null)
-                    return d.Where(kv => kv.Value is >= 1 and <= 3)
-                            .ToDictionary(kv => kv.Key.ToUpperInvariant(), kv => kv.Value, StringComparer.OrdinalIgnoreCase);
-            }
-        }
-        catch
-        {
-            // 読めないときは、次の保存で上書きされる前に控えを取る
-            try { File.Copy(RatingsPath, RatingsPath + ".broken", true); } catch { }
-        }
-        return new(StringComparer.OrdinalIgnoreCase);
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (key, stars) in LoadJson<Dictionary<string, int>>(RatingsPath, 3) ?? new())
+            if (stars is >= 1 and <= 3) result[key.ToUpperInvariant()] = stars;
+        return result;
     }
 
     public static void SaveRatings(IReadOnlyDictionary<string, int> ratings)
@@ -528,7 +596,19 @@ public static class Storage
     private static void WriteAtomic(string path, string content)
     {
         var tmp = path + ".tmp";
-        File.WriteAllText(tmp, content);
-        File.Move(tmp, path, true);
+        // 同期ソフトなどが一瞬だけつかんでいることがあるので、少し待って試し直す
+        for (int i = 1; ; i++)
+        {
+            try
+            {
+                File.WriteAllText(tmp, content);
+                File.Move(tmp, path, true);
+                return;
+            }
+            catch (Exception ex) when (i < 4 && (ex is IOException or UnauthorizedAccessException))
+            {
+                Thread.Sleep(50);
+            }
+        }
     }
 }

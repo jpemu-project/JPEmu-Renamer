@@ -259,6 +259,12 @@ public sealed partial class Loc
         ["MsgStateNone"] = "栏位 {0} 没有快速存档",
         ["MsgStateLoaded"] = "已快速读取栏位 {0}",
         ["MsgStateFailed"] = "无法快速读档",
+        ["KeptForSheet"] = "（{0} 正在使用此文件，因此不改名）",
+        ["RenameWhilePlaying"] = "正在游玩，未改名",
+        ["RatingsLocked"] = "评分文件正被其他软件使用，未保存。请稍等后再点一次",
+        ["HistoryNotSaved"] = "无法将撤销记录保存到文件。只能在关闭应用之前撤销。",
+        ["FileLocked"] = "{0} 正被其他软件使用，无法读取。请稍后再试。",
+        ["SettingsLocked"] = "设置文件正被其他软件（如同步软件）使用，无法读取。\n{0}\n\n按“确定”重试，按“取消”则不作任何更改并退出。",
         ["MsgPaused"] = "暂停",
         ["MsgResumed"] = "继续",
 

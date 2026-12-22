@@ -23,22 +23,46 @@ public static class Matcher
         var matchedTitles = new HashSet<string>(StringComparer.Ordinal);
         var takenTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        // 複数のファイルで1本になるゲーム：.cue などと、その中で使っているトラック（.bin など）が両方あるときは、
+        // 1つのゲームとして .cue の行だけを出す（トラックの名前を変えたり動かしたりすると、読み込めなくなる）
+        var sheets = SheetFiles.For(roms.Select(r => r.Path));
+        var romByPath = new Dictionary<string, RomFile>(StringComparer.OrdinalIgnoreCase);
+        foreach (var r in roms) romByPath.TryAdd(r.Path, r);
+        bool IsHiddenTrack(RomFile r) => sheets.SheetsOf(r.Path).Any(s => !SheetFiles.IsPlaylist(s) && romByPath.ContainsKey(s));
+        // .cue 自体が DAT と合わなくても（書き直してあることが多い）、中のトラックが合えばそのゲームとする
+        DatEntry? FindWithTracks(RomFile r) => Find(r, byCrc, sys.HeaderMode)
+            ?? (SheetFiles.IsPlaylist(r.Path) ? null : sheets.PartsOf(r.Path)
+                .Select(p => romByPath.TryGetValue(p, out var part) ? Find(part, byCrc, sys.HeaderMode) : null)
+                .FirstOrDefault(d => d != null));
+        // 移動先のフォルダが ROM フォルダの中にあるとき、移したもののほうを重複とみなす（本物と入れ替わらないように）
+        bool IsMovedAway(RomFile r) => IsInUnknownFolder(sys, r.Path);
+
         // 既に正しい名前になっているファイルを先に確定させ、重複判定で優先する
         var ordered = roms
-            .Select(r => (rom: r, dat: Find(r, byCrc, sys.HeaderMode)))
-            .OrderBy(x => x.dat != null && IsAlreadyNamed(x.rom, x.dat) ? 0 : 1)
+            .Where(r => !IsHiddenTrack(r))
+            .Select(r => (rom: r, dat: FindWithTracks(r)))
+            .OrderBy(x => IsMovedAway(x.rom) ? 1 : 0)
+            .ThenBy(x => x.dat != null && IsAlreadyNamed(x.rom, x.dat) ? 0 : 1)
+            // 組のファイルが DAT の同じゲームに合うときは、シートのほうをそのゲームとする
+            .ThenBy(x => sheets.PartsOf(x.rom.Path).Count > 0 ? 0 : 1)
             .ThenBy(x => x.rom.Path, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         foreach (var (rom, d) in ordered)
         {
+            // .m3u の中のディスクや、一覧に出ない .cue が使っているファイルは、名前を変えない。
+            // .ccd は同じ名前の .img を使うので、.ccd だけの名前も変えられない
+            var usedBy = sheets.SheetsOf(rom.Path).FirstOrDefault()
+                ?? (System.IO.Path.GetExtension(rom.Path).Equals(".ccd", StringComparison.OrdinalIgnoreCase) ? sheets.PartsOf(rom.Path).FirstOrDefault() : null);
+            if (usedBy != null) usedBy = System.IO.Path.GetFileName(usedBy);
+            bool keep = sheets.PartsOf(rom.Path).Count > 0;
             if (d == null)
             {
                 // RPGツクールのゲームはフォルダごとに RPG_RT.ldb があるので、フォルダの名前を出す
                 var shown = IsRpgMakerData(rom.Path)
                     ? System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(rom.Path)) ?? System.IO.Path.GetFileName(rom.Path)
                     : System.IO.Path.GetFileName(rom.Path);
-                items.Add(new GameItem(MatchStatus.NotInDat, shown, null, rom, ""));
+                items.Add(new GameItem(MatchStatus.NotInDat, shown, null, rom, "", usedBy, keep));
                 continue;
             }
 
@@ -49,22 +73,22 @@ public static class Matcher
 
             if (sys.DisplayRenameOnly)
             {
-                items.Add(new GameItem(MatchStatus.Match, d.Title, d, rom, target));
+                items.Add(new GameItem(MatchStatus.Match, d.Title, d, rom, target, usedBy, keep));
             }
             else if (IsAlreadyNamed(rom, d))
             {
                 takenTargets.Add(targetFull);
-                items.Add(new GameItem(firstForTitle ? MatchStatus.Match : MatchStatus.Duplicate, d.Title, d, rom, target));
+                items.Add(new GameItem(firstForTitle ? MatchStatus.Match : MatchStatus.Duplicate, d.Title, d, rom, target, usedBy, keep));
             }
             else if (!firstForTitle || takenTargets.Contains(targetFull) ||
                      (File.Exists(targetFull) && !SamePath(targetFull, rom.Path)))
             {
-                items.Add(new GameItem(MatchStatus.Duplicate, d.Title, d, rom, target));
+                items.Add(new GameItem(MatchStatus.Duplicate, d.Title, d, rom, target, usedBy, keep));
             }
             else
             {
                 takenTargets.Add(targetFull);
-                items.Add(new GameItem(MatchStatus.NameDiff, d.Title, d, rom, target));
+                items.Add(new GameItem(MatchStatus.NameDiff, d.Title, d, rom, target, usedBy, keep));
             }
         }
 
@@ -84,6 +108,14 @@ public static class Matcher
             .ThenBy(i => i.Title, StringComparer.CurrentCulture)
             .ToList();
     }
+
+    /// <summary>
+    /// 「DATに無いファイル」の移動先が ROM フォルダの中にあり、もうそこへ移してあるファイルか。
+    /// （ROM フォルダのほうが移動先の中にあるときは、まだ移していないので false）
+    /// </summary>
+    public static bool IsInUnknownFolder(SystemConfig sys, string path) =>
+        !string.IsNullOrWhiteSpace(sys.UnknownFolder) && Storage.IsInside(sys.UnknownFolder, path)
+        && sys.RomFolders.Any(f => Storage.IsInside(f, sys.UnknownFolder));
 
     private static DatEntry? Find(RomFile rom, Dictionary<uint, DatEntry> byCrc, string headerMode)
     {

@@ -268,29 +268,15 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     private void ResolveDirectories()
     {
-        string sysName = Sanitize(req.System.Name);
-        string game = Sanitize(RomBaseName);
-        string Apply(string? configured, string fallback)
-        {
-            var root = string.IsNullOrWhiteSpace(configured) ? fallback : configured!;
-            return settings.FolderMode switch
-            {
-                "Shared" => root,
-                "PerGame" => System.IO.Path.Combine(root, sysName, game),
-                _ => System.IO.Path.Combine(root, sysName)
-            };
-        }
-        SaveDir = settings.SaveNextToRom == true
-            ? System.IO.Path.GetDirectoryName(req.RomPath) ?? Storage.DefaultSaveDir
-            : Apply(settings.SaveDir, Storage.DefaultSaveDir);
+        (SaveDir, StateDir, ScreenshotDir) = SaveFolders.Resolve(settings, req.System.Name, req.RomPath);
         // プレビューでは本物のセーブに触れないよう、コアが書き込むセーブも一時フォルダに向ける
         if (req.Preview != null)
             SaveDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JPEmuRenamer", "preview-saves");
-        StateDir = Apply(settings.StateDir, Storage.DefaultStateDir);
-        ScreenshotDir = Apply(settings.ScreenshotDir, Storage.DefaultScreenshotDir);
     }
 
-    private static string Sanitize(string s) => Matcher.SafeFileName(s);
+    /// <summary>いま遊んでいる ROM（終わるときにセーブを書くので、その間は名前を変えない）</summary>
+    private static volatile string? playingRom;
+    public static bool IsPlaying(string romPath) => string.Equals(playingRom, romPath, StringComparison.OrdinalIgnoreCase);
 
     private string SramPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".srm");
     public string StatePath(int slot) => System.IO.Path.Combine(StateDir, RomBaseName + (slot == 0 ? ".state" : ".state" + slot));
@@ -306,7 +292,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     {
         CleanupStaleTemp();
         running = true;
-        if (req.Preview == null) input.Acquire();
+        if (req.Preview == null)
+        {
+            input.Acquire();
+            playingRom = req.RomPath;
+        }
         thread = new Thread(ThreadMain) { IsBackground = true, Name = "Emulation", Priority = ThreadPriority.AboveNormal };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
@@ -346,7 +336,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         {
             Unload();
             timeEndPeriod(1);
-            if (req.Preview == null) input.Release();
+            if (req.Preview == null)
+            {
+                input.Release();
+                if (IsPlaying(req.RomPath)) playingRom = null;
+            }
             Stopped?.Invoke();
         }
     }
@@ -376,6 +370,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
         coreSystemDir = AsciiPaths.Dir(req.BiosDir, "system");
         coreSaveDir = AsciiPaths.Dir(SaveDir, "saves");
+        // 前のゲームのコアが終わりきっていなければ、終わるのを待つ（同時に動かせるコアは1つ）
+        for (int i = 0; i < 300 && running && LibretroCore.AnyRunning; i++) Thread.Sleep(100);
         core = new LibretroCore(dll, this);
         core.Init();
         CoreDisplayName = string.IsNullOrEmpty(core.LibraryName) ? req.CoreName : core.LibraryName;
@@ -387,7 +383,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         if (isZip && !core.ValidExtensions.Contains("zip"))
         {
             // 古いZIPは中のファイル名がShift-JISのことがあるので、UTF-8の印が無い名前はShift-JISとして読む
-            using var zip = ZipFile.Open(req.RomPath, ZipArchiveMode.Read, ShiftJis);
+            using var zip = Archives.OpenZip(req.RomPath);
             var entry = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name))
                                    .OrderByDescending(e => core.ValidExtensions.Contains(System.IO.Path.GetExtension(e.Name).TrimStart('.')))
                                    .ThenByDescending(e => e.FullName == req.InnerName)
@@ -519,14 +515,6 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     }
 
     private bool AnyDolphinIni() => Directory.Exists(System.IO.Path.Combine(coreSaveDir ?? SaveDir, "User", "GameSettings"));
-
-    private static readonly System.Text.Encoding ShiftJis = CreateShiftJis();
-
-    private static System.Text.Encoding CreateShiftJis()
-    {
-        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-        return System.Text.Encoding.GetEncoding(932);
-    }
 
     /// <summary>前回までに消せなかった一時フォルダ（異常終了したときなど）を消す</summary>
     private static void CleanupStaleTemp()
@@ -801,7 +789,14 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 old.FolderMode != copy.FolderMode || old.SaveNextToRom != copy.SaveNextToRom)
             {
                 SaveSram(force: true);
+                var before = SramPath;
                 ResolveDirectories();
+                // 新しいフォルダに前からあるセーブは、このあとの保存で上書きされるので、控えを残す
+                if (!string.Equals(before, SramPath, StringComparison.OrdinalIgnoreCase) && File.Exists(SramPath))
+                {
+                    try { File.Copy(SramPath, SramPath + "." + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".bak"); }
+                    catch (Exception ex) { Debug.WriteLine(ex); }
+                }
             }
             ApplyRuntimeSettings();
         });

@@ -130,6 +130,16 @@ public static class Thumbnails
 
     // ---------- CRC → 英語名（libretro-database の DAT） ----------
 
+    /// <summary>
+    /// 通信の失敗。「画像が無い」とは分けて扱う（失敗を「無い」と覚えると、つながるようになっても取りに行かない）
+    /// </summary>
+    private sealed class OfflineException : Exception { }
+
+    // 失敗したあと、しばらくは聞き直さない（つながらないときや回数の制限中に、ゲームの数だけ待たされないように）
+    private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(1);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> FailedAt = new();
+    private static bool FailedRecently(string what) => FailedAt.TryGetValue(what, out var at) && DateTime.UtcNow - at < RetryAfter;
+
     private static readonly Dictionary<string, Dictionary<uint, string>> Indexes = new();
     private static readonly SemaphoreSlim IndexLock = new(1, 1);
 
@@ -143,9 +153,16 @@ public static class Thumbnails
             var map = new Dictionary<uint, string>();
             if (!File.Exists(file))
             {
+                if (FailedRecently("index|" + db)) throw new OfflineException();
                 foreach (var dir in new[] { "metadat/no-intro", "dat" })
                 {
-                    var text = await GetStringAsync($"https://raw.githubusercontent.com/libretro/libretro-database/master/{dir}/{Uri.EscapeDataString(db)}.dat", ct);
+                    string? text;
+                    try { text = await GetStringAsync($"https://raw.githubusercontent.com/libretro/libretro-database/master/{dir}/{Uri.EscapeDataString(db)}.dat", ct); }
+                    catch (OfflineException)
+                    {
+                        FailedAt["index|" + db] = DateTime.UtcNow;
+                        throw;
+                    }
                     if (text == null) continue;
                     ParseDat(text, map);
                     if (map.Count > 0) break;
@@ -191,9 +208,20 @@ public static class Thumbnails
         lock (Trees) if (Trees.TryGetValue(db, out var t)) return t;
         var file = Path.Combine(RootDir, SafeName(db), "files.txt");
         var result = new Dictionary<string, List<string>>();
+        bool failed = false;
         if (!File.Exists(file) || File.GetLastWriteTimeUtc(file) < DateTime.UtcNow.AddDays(-30))
         {
-            var json = await GetStringAsync($"https://api.github.com/repos/libretro-thumbnails/{RepoName(db)}/git/trees/master?recursive=1", ct);
+            string? json = null;
+            failed = FailedRecently("tree|" + db);
+            if (!failed)
+            {
+                try { json = await GetStringAsync($"https://api.github.com/repos/libretro-thumbnails/{RepoName(db)}/git/trees/master?recursive=1", ct); }
+                catch (OfflineException)
+                {
+                    failed = true;
+                    FailedAt["tree|" + db] = DateTime.UtcNow;
+                }
+            }
             if (json != null)
             {
                 try
@@ -219,7 +247,8 @@ public static class Thumbnails
             }
         }
         var final = result.Count > 0 ? result : null;
-        lock (Trees) Trees[db] = final;
+        // 通信に失敗して一覧が無いときは、覚えずに次の機会に取り直す
+        if (final != null || !failed) lock (Trees) Trees[db] = final;
         return final;
     }
 
@@ -275,7 +304,7 @@ public static class Thumbnails
         : item.Dat?.SetName is { Length: > 0 } set ? "set:" + set
         : item.Rom != null ? "file:" + Path.GetFileName(item.Rom.Path) : null;
 
-    /// <summary>画像を探して、保存した場所を返す（見つからなければ null）</summary>
+    /// <summary>画像を探して、保存した場所を返す（見つからない・つながらないなら null）</summary>
     public static async Task<string?> GetAsync(SystemConfig sys, GameItem item, string kind, CancellationToken ct)
     {
         if (Cached(sys, item, kind) is string hit) return hit;
@@ -283,24 +312,41 @@ public static class Thumbnails
         if (key == null) return null;
         foreach (var db in DatabasesFor(sys))
         {
-            var miss = db + "|" + kind + "|" + key;
-            lock (NotFound) if (NotFound.Contains(miss)) continue;
-            var names = await NamesAsync(sys, item, db, ct);
-            if (names.Count == 0) { lock (NotFound) NotFound.Add(miss); continue; }
-            var tree = await TreeAsync(db, ct);
-            var name = Pick(names, tree == null ? null : tree.GetValueOrDefault(Folder(kind)) ?? new List<string>());
-            if (name == null) { lock (NotFound) NotFound.Add(miss); continue; }
-            var data = await GetBytesAsync($"https://raw.githubusercontent.com/libretro-thumbnails/{RepoName(db)}/master/{Folder(kind)}/{Uri.EscapeDataString(name)}.png", ct)
-                       ?? await GetBytesAsync($"https://thumbnails.libretro.com/{Uri.EscapeDataString(db)}/{Folder(kind)}/{Uri.EscapeDataString(name)}.png", ct);
-            if (data == null || data.Length < 8 || data[0] != 0x89) { lock (NotFound) NotFound.Add(miss); continue; }
-            var dir = Path.Combine(RootDir, SafeName(db), Folder(kind));
-            Directory.CreateDirectory(dir);
-            var path = Path.Combine(dir, name + ".png");
-            await File.WriteAllBytesAsync(path, data, ct);
-            await File.AppendAllTextAsync(Path.Combine(dir, "_games.tsv"), key + "\t" + name + Environment.NewLine, ct);
-            return path;
+            try { if (await FetchAsync(sys, item, kind, db, key, ct) is string path) return path; }
+            catch (OfflineException) { }
         }
         return null;
+    }
+
+    private static async Task<string?> FetchAsync(SystemConfig sys, GameItem item, string kind, string db, string key, CancellationToken ct)
+    {
+        var miss = db + "|" + kind + "|" + key;
+        lock (NotFound) if (NotFound.Contains(miss)) return null;
+        string? Missing()
+        {
+            lock (NotFound) NotFound.Add(miss);
+            return null;
+        }
+        var names = await NamesAsync(sys, item, db, ct);
+        if (names.Count == 0) return Missing();
+        var tree = await TreeAsync(db, ct);
+        var name = Pick(names, tree == null ? null : tree.GetValueOrDefault(Folder(kind)) ?? new List<string>());
+        if (name == null) return Missing();
+        byte[]? data = null;
+        bool firstFailed = false;
+        try { data = await GetBytesAsync($"https://raw.githubusercontent.com/libretro-thumbnails/{RepoName(db)}/master/{Folder(kind)}/{Uri.EscapeDataString(name)}.png", ct); }
+        catch (OfflineException) { firstFailed = true; }
+        data ??= await GetBytesAsync($"https://thumbnails.libretro.com/{Uri.EscapeDataString(db)}/{Folder(kind)}/{Uri.EscapeDataString(name)}.png", ct);
+        if (data == null && firstFailed) return null;
+        if (data == null || data.Length < 8 || data[0] != 0x89)
+            // ファイルの一覧を取れず、名前を推測しただけのときは「無い」と決めない
+            return FailedRecently("tree|" + db) ? null : Missing();
+        var dir = Path.Combine(RootDir, SafeName(db), Folder(kind));
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, name + ".png");
+        await File.WriteAllBytesAsync(path, data, ct);
+        await File.AppendAllTextAsync(Path.Combine(dir, "_games.tsv"), key + "\t" + name + Environment.NewLine, ct);
+        return path;
     }
 
     private static readonly HttpClient Http = CreateHttp();
@@ -312,25 +358,20 @@ public static class Thumbnails
         return h;
     }
 
-    private static async Task<string?> GetStringAsync(string url, CancellationToken ct)
-    {
-        try
-        {
-            using var r = await Http.GetAsync(url, ct);
-            return r.IsSuccessStatusCode ? await r.Content.ReadAsStringAsync(ct) : null;
-        }
-        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
-        catch { return null; }
-    }
+    private static async Task<string?> GetStringAsync(string url, CancellationToken ct) =>
+        await GetBytesAsync(url, ct) is byte[] b ? System.Text.Encoding.UTF8.GetString(b) : null;
 
+    /// <summary>取ってくる。配布元に無ければ null、つながらない・制限中などで分からなければ OfflineException</summary>
     private static async Task<byte[]?> GetBytesAsync(string url, CancellationToken ct)
     {
         try
         {
             using var r = await Http.GetAsync(url, ct);
-            return r.IsSuccessStatusCode ? await r.Content.ReadAsByteArrayAsync(ct) : null;
+            if (r.IsSuccessStatusCode) return await r.Content.ReadAsByteArrayAsync(ct);
+            if (r.StatusCode is System.Net.HttpStatusCode.NotFound or System.Net.HttpStatusCode.Gone) return null;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
-        catch { return null; }
+        catch { }
+        throw new OfflineException();
     }
 }

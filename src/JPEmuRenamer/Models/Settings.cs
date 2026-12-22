@@ -125,6 +125,16 @@ public class SystemConfig
         c.Play = Play.Clone();
         return c;
     }
+
+    /// <summary>
+    /// 編集した内容を取り込む。遊ぶ画面などがこの設定を持ったまま動いているので、入れ物は替えずに中身だけを替える
+    /// </summary>
+    public void CopyFrom(SystemConfig other)
+    {
+        var c = other.Clone();
+        foreach (var p in typeof(SystemConfig).GetProperties())
+            if (p.CanRead && p.CanWrite) p.SetValue(this, p.GetValue(c));
+    }
 }
 
 /// <summary>DATの1エントリ（1タイトル×1CRC）</summary>
@@ -192,4 +202,6 @@ public class RenameRecord
     /// <summary>ZIP内エントリ名の変更（変更しなかった場合は null）</summary>
     public string? InnerFrom { get; set; }
     public string? InnerTo { get; set; }
+    /// <summary>ゲームごとの設定のキー（CRC）。元に戻すときに、セーブの置き場所を決めるのに使う（2.0.1 までの記録には無い）</summary>
+    public string? GameKey { get; set; }
 }
