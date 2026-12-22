@@ -462,8 +462,8 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="22" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="0.33*" MinWidth="100" MaxWidth="145" />
-                                        <ColumnDefinition Width="62" />
+                                        <ColumnDefinition Width="0.3*" MinWidth="96" MaxWidth="128" />
+                                        <ColumnDefinition Width="84" />
                                         <ColumnDefinition Width="{Binding StatusColumnWidth}" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="1" Text="{Binding [ColTitle], Source={x:Static s:Loc.Instance}}" />
@@ -485,8 +485,8 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="22" />
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="0.33*" MinWidth="100" MaxWidth="145" />
-                                                <ColumnDefinition Width="62" />
+                                                <ColumnDefinition Width="0.3*" MinWidth="96" MaxWidth="128" />
+                                                <ColumnDefinition Width="84" />
                                                 <ColumnDefinition Width="{Binding DataContext.StatusColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                                             </Grid.ColumnDefinitions>
                                             <Border Style="{StaticResource StatusDot}" HorizontalAlignment="Left" />
