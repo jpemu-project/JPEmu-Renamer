@@ -9,7 +9,7 @@
     <AssemblyName>JPEmuRenamer</AssemblyName>
     <RootNamespace>JPEmuRenamer</RootNamespace>
     <Product>JPEmu Renamer</Product>
-    <Version>2.0.1</Version>
+    <Version>2.0.2</Version>
     <Copyright>JPEmu Renamer contributors / GPL-3.0-or-later</Copyright>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
