@@ -27,6 +27,26 @@ public sealed class SaveCarrier
         ".zip", ".7z", ".rar", ".cue", ".bin", ".img", ".sub", ".ccd", ".iso", ".gdi", ".m3u", ".chd", ".cso", ".pbp", ".raw", ".wav", ".tmp"
     };
 
+    /// <summary>ROM と一緒に置いてあることが多い、セーブではないもの</summary>
+    private static readonly HashSet<string> OtherExtensions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ".txt", ".nfo", ".htm", ".html", ".pdf", ".xml", ".dat", ".cht", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".mp4", ".ips", ".bps", ".ups"
+    };
+
+    /// <summary>
+    /// セーブを ROM と同じフォルダに置いているとき、ROM やその付属のファイルなど、セーブではないものか。
+    /// クイックセーブもアプリが ROM の名前で扱うので、コアには渡さない
+    /// </summary>
+    public static bool IsNotCoreSave(string file, string romPath, SystemConfig sys)
+    {
+        if (string.Equals(file, romPath, NoCase) || IsState(file)) return true;
+        var ext = Path.GetExtension(file);
+        var romDir = Path.GetDirectoryName(romPath) ?? "";
+        return string.Equals(Path.GetDirectoryName(file), romDir, NoCase)
+            && !SaveExtensions.Contains(ext)
+            && (RomExtensions.Contains(ext) || OtherExtensions.Contains(ext) || sys.Extensions.Contains(ext, StringComparer.OrdinalIgnoreCase));
+    }
+
     private readonly AppSettings app;
     private readonly SystemConfig sys;
     private readonly HashSet<string> sysExtensions;

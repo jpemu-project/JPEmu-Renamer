@@ -473,6 +473,39 @@ public class SaveMemoryTests
     }
 
     [Fact]
+    public void Progress_that_cannot_be_written_at_the_end_is_kept_aside()
+    {
+        using var t = new TempDir();
+        var p = t.File("g.srm", new byte[] { 1 });
+        var m = new SaveMemory(false);
+        m.Read(p);
+        m.Apply(new byte[1]);
+        using (File.Open(p, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            // 変わっていなければ、控えは増やさない
+            Assert.False(m.Write(p, new byte[] { 1 }, true));
+            Assert.Empty(Directory.GetFiles(t.Path, "*.bak"));
+            Assert.False(m.Write(p, new byte[] { 2 }, true));
+        }
+        Assert.Equal(new byte[] { 1 }, File.ReadAllBytes(p));
+        Assert.Equal(new byte[] { 2 }, File.ReadAllBytes(Assert.Single(Directory.GetFiles(t.Path, "g.srm.*.bak"))));
+    }
+
+    [Fact]
+    public void Roms_next_to_the_saves_are_not_copied()
+    {
+        using var t = new TempDir();
+        var sys = Roms.Sys(t.Path);
+        var rom = t.File("ゲーム.zip", new byte[] { 1 });
+        foreach (var n in new[] { "ゲーム.nes", "ゲーム.cue", "ゲーム.bin", "ゲーム.txt", "ゲーム.state1", "ゲーム.sav", "ゲーム.0.mcr", "ゲーム.xyz" }) t.File(n, new byte[] { 2 });
+        Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_1", true, f => SaveCarrier.IsNotCoreSave(f, rom, sys)));
+        Assert.Equal(new[] { "game_1.0.mcr", "game_1.sav", "game_1.xyz" }, Directory.GetFiles(t.Path, "game_1*").Select(Path.GetFileName).Order(StringComparer.Ordinal));
+        // ROM を使えなくても、写すセーブが無ければ失敗にならない
+        using (File.Open(rom, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Assert.Null(CoreSaves.Sync(t.Path, "ゲーム", "game_2", true, f => SaveCarrier.IsNotCoreSave(f, rom, sys)));
+    }
+
+    [Fact]
     public void A_clock_of_another_size_is_not_used()
     {
         using var t = new TempDir();
@@ -482,6 +515,10 @@ public class SaveMemoryTests
         var mem = new byte[8];
         m.Apply(mem);
         Assert.All(mem, b => Assert.Equal(0, b));
+        mem[0] = 5;
+        Assert.True(m.Write(p, mem, false));
+        Assert.Equal(mem, File.ReadAllBytes(p));
+        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Assert.Single(Directory.GetFiles(t.Path, "*.bak"))));
     }
 
     [Fact]

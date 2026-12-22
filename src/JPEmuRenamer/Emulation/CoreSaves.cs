@@ -16,7 +16,8 @@ public static class CoreSaves
     /// keepSource が false なら、写したあと元を消す（一時ファイルの名前のセーブを残さない）
     /// </summary>
     /// <returns>写せなかった理由（すべて写せたら null）。起動の前に写せなかったのに始めると、空のセーブがあとで元のセーブを上書きする</returns>
-    public static Exception? Sync(string saveDir, string fromName, string toName, bool keepSource)
+    /// <param name="skip">セーブではないので触らないファイル（セーブを ROM と同じフォルダに置くとき、ROM 自身も名前が合ってしまう）</param>
+    public static Exception? Sync(string saveDir, string fromName, string toName, bool keepSource, Func<string, bool>? skip = null)
     {
         if (string.Equals(fromName, toName, StringComparison.OrdinalIgnoreCase)) return null;
         Exception? failed = null;
@@ -32,6 +33,7 @@ public static class CoreSaves
                     var name = Path.GetFileName(src);
                     if (!name.StartsWith(fromName + ".", StringComparison.OrdinalIgnoreCase)) continue;
                     if (name.EndsWith(".srm", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (skip?.Invoke(src) == true) continue;
                     var dst = Path.Combine(dir, toName + name[fromName.Length..]);
                     try
                     {
