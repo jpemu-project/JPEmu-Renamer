@@ -106,7 +106,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 
 - Klawisze z Alt, np. szybki zapis (`Alt+F2`) i szybkie wczytanie (`Alt+F3`), nadal działają. Inne skróty są dostępne w menu. Pad nadal działa jako joystick.
 - W systemach Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh i MS-DOS kliknij ekran gry, aby używać myszy w grze. Otwórz menu klawiszem F12 lub przełącz się na inne okno, aby ją zwolnić.
-- Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
+- Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień nośnik” w menu zmienia dysk.
 - Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
 # Menu w grze
 `F1` (lub Back+Start jednocześnie na padzie) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.

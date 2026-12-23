@@ -480,7 +480,7 @@ public sealed partial class Loc
         ["SortDateOld"] = "Fecha de lanzamiento (antiguos)",
         ["SortDateNew"] = "Fecha de lanzamiento (recientes)",
         ["SortKana"] = "Título (A-Z)",
-        ["SortPublisher"] = "Editor",
+        ["SortPublisher"] = "Editora",
         ["SortGenre"] = "Género",
         ["SortPrice"] = "Precio",
         ["SortStatus"] = "Estado",

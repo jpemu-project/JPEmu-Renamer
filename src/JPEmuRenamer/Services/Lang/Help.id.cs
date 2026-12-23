@@ -209,7 +209,7 @@ Buka "Pengaturan" → "Unduh / perbarui core bawaan".
 # Cara kerja penggantian nama
 Aplikasi menghitung CRC32 (sidik jari isi file) setiap ROM dan membandingkannya dengan file DAT (daftar judul dan CRC32). Hanya file yang cocok yang diganti namanya menjadi nama yang benar dari DAT, apa pun namanya sekarang.
 
-> Anda selalu memeriksa daftar sebelum mengganti nama, dan "Batalkan" mengembalikan seluruh proses setelahnya.
+> Anda selalu memeriksa daftar sebelum mengganti nama, dan "Urungkan" mengembalikan seluruh proses setelahnya.
 
 # Persiapan
 ## Mendapatkan file DAT
@@ -259,10 +259,10 @@ Jika "Pengaturan" → "Ganti juga nama ROM di dalam file ZIP" aktif, ROM di dala
 ## Karakter yang tidak diizinkan Windows
 `\` `/` `:` `*` `?` `"` `<` `>` `|` diganti dengan karakter lebar penuh.
 
-# Batalkan
-"Batalkan" di bawah tab "Ganti nama" mengembalikan seluruh proses terakhir. Tekan lagi untuk mengembalikan proses sebelumnya (hingga 50 terakhir).
+# Urungkan
+"Urungkan" di bawah tab "Ganti nama" mengembalikan seluruh proses terakhir. Tekan lagi untuk mengembalikan proses sebelumnya (hingga 50 terakhir).
 
-> "Batalkan" selalu mengembalikan proses terbaru, apa pun sistemnya. Konfirmasi menampilkan tanggal dan jumlah filenya.
+> "Urungkan" selalu mengembalikan proses terbaru, apa pun sistemnya. Konfirmasi menampilkan tanggal dan jumlah filenya.
 
 # Fitur praktis
 | Fitur | Cara pakai |

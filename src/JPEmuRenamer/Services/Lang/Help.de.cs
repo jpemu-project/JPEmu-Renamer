@@ -106,7 +106,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 
 - Tasten mit Alt, etwa Schnellspeichern (`Alt+F2`) und Schnellladen (`Alt+F3`), funktionieren weiterhin. Andere Tastenkürzel findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
 - Bei Amiga, X68000, PC-9801, FM TOWNS, Atari ST, Macintosh und MS-DOS klickst du auf das Spielbild, um die Maus im Spiel zu verwenden. Mit F12 (Menü) oder beim Wechsel zu einem anderen Fenster wird sie freigegeben.
-- Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Diskette wechseln“ im Menü wechselst du die Diskette.
+- Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Disk wechseln“ im Menü wechselst du die Diskette.
 - Lege BIOS-Dateien (ROM) mit den in den Systemeinstellungen angezeigten Namen direkt in den BIOS-Ordner. Unterordner sind nicht nötig.
 # Spielmenü
 `F1` (oder Back+Start gleichzeitig am Gamepad) öffnet das Menü und pausiert das Spiel. Mit `↑` `↓` wählen, mit `Enter` (A) bestätigen, mit `Esc` (B) schließen.

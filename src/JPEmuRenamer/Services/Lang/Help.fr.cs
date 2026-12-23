@@ -43,7 +43,7 @@ Ces systèmes utilisent le cœur openMSX. Le MSX2+ fonctionne avec le C-BIOS gra
 Activez « Se connecter à internet (jeu en ligne) » dans « Paramètres du système » pour utiliser d'anciennes fonctions en ligne grâce à des serveurs communautaires.
 - Nintendo DS : se connecte à un serveur qui remplace la Nintendo Wi-Fi Connection. Utilise le cœur melonDS DS.
 - Dreamcast : utilise DCNet, un service internet pour la Dreamcast.
-- PSP : le mode ad hoc passe par un serveur en ligne (socom.cc). Les autres joueurs doivent avoir le même réglage.
+- PSP : le mode ad hoc passe par un serveur en ligne (socom.cc). Les autres joueurs doivent avoir le même paramètre.
 Le fonctionnement dépend du jeu et du serveur. Votre adresse IP est communiquée aux autres joueurs et au serveur. Si le pare-feu Windows le demande, choisissez « Autoriser ».
 
 ## Systèmes nécessitant un BIOS
@@ -117,7 +117,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 | Changer d'emplacement | Passe d'un emplacement à l'autre |
 | Capture d'écran | Enregistre l'écran du jeu en PNG |
 | Plein écran / fenêtre | Change l'affichage |
-| Paramètres de jeu… | Modifiez les réglages en jouant ; ils s'appliquent tout de suite |
+| Paramètres de jeu… | Modifiez les paramètres en jouant ; ils s'appliquent tout de suite |
 | Réinitialiser | Réinitialise le jeu |
 | Quitter vers le lanceur | Termine le jeu |
 
@@ -141,19 +141,19 @@ Les ROM, DAT et BIOS placés hors du dossier de l'exe peuvent aussi être emport
 Ouvrez-les avec le bouton « Paramètres de jeu » de l'onglet Jouer, le clic droit sur un jeu, le menu en jeu ou les « Paramètres » de l'application.
 
 ## Tous, système et jeu
-Les réglages s'empilent dans l'ordre « Tous → Système → Jeu ». Choisissez en haut le niveau à modifier. Un niveau supérieur peut remplacer la valeur du niveau inférieur. Les réglages remplacés affichent ●, et ↺ annule le remplacement. Par exemple : fenêtre pour tout, plein écran pour un seul jeu.
+Les paramètres s'empilent dans l'ordre « Tous → Système → Jeu ». Choisissez en haut le niveau à modifier. Un niveau supérieur peut remplacer la valeur du niveau inférieur. Les paramètres remplacés affichent ●, et ↺ annule le remplacement. Par exemple : fenêtre pour tout, plein écran pour un seul jeu.
 
 ## Onglet Essentiel
 | Catégorie | Description |
 | Manette et clavier | Commandes du joueur 1. Cliquez sur un élément, puis appuyez sur un bouton ou une touche (`Échap` annule, `Suppr` efface) |
-| Emplacements de sauvegarde | Dossiers des sauvegardes, sauvegardes rapides et captures |
+| Dossiers de sauvegarde | Dossiers des sauvegardes, sauvegardes rapides et captures |
 | Vidéo | Fenêtre/plein écran, taille de la fenêtre (1x/2x/3x/adapter), format d'image |
 | Audio | Volume, muet, périphérique de sortie |
 
 ## Onglet Avancé
 | Catégorie | Description |
 | Manette et clavier | Joueurs 1 à 4, turbo et vitesse du turbo, zone morte des sticks, raccourcis. Les combinaisons de touches (ex. : `Alt+Entrée`) sont possibles |
-| Emplacements de sauvegarde | Sous-dossiers (aucun/par système/par jeu), sauvegardes à côté de la ROM, nombre d'emplacements, dossier BIOS |
+| Dossiers de sauvegarde | Sous-dossiers (aucun/par système/par jeu), sauvegardes à côté de la ROM, nombre d'emplacements, dossier BIOS |
 | Vidéo | Résolution et fréquence en plein écran, mise à l'échelle entière, filtrage, shaders (lignes de balayage/CRT), synchro verticale |
 | Audio | Fréquence d'échantillonnage, mode de sortie (WASAPI partagé/exclusif), latence, correction de synchro audio |
 | Options du cœur | Options propres au cœur (ex. : palette NES, format d'image, overclocking). Elles apparaissent après avoir lancé une fois un jeu avec ce cœur |

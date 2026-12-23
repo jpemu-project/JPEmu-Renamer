@@ -483,6 +483,6 @@ public sealed partial class Loc
         ["SortPublisher"] = "Издатель",
         ["SortGenre"] = "Жанр",
         ["SortPrice"] = "Цена",
-        ["SortStatus"] = "Состояние",
+        ["SortStatus"] = "Статус",
     };
 }
