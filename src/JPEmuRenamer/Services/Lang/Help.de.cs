@@ -84,7 +84,7 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 
 ## Tastenkürzel
 | Aktion | Taste | Controller |
-| Menü | `F1` | Back+Start-Taste |
+| Menü | `F1` | Back+Start gleichzeitig drücken |
 | Vorspulen (halten) | `Tab` | |
 | Schnellspeichern | `Alt+F2` | |
 | Schnellladen | `Alt+F3` | |
@@ -101,7 +101,7 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur direkt an das Spiel (für Eingaben in BASIC und für Spiele mit Tastatursteuerung).
 
 | Aktion | Taste |
-| Menü | `F12` (Back+Start-Taste am Gamepad) |
+| Menü | `F12` (am Gamepad Back+Start gleichzeitig) |
 | Vollbild umschalten | `F11` |
 
 - Tasten mit Alt, etwa Schnellspeichern (`Alt+F2`) und Schnellladen (`Alt+F3`), funktionieren weiterhin. Andere Tastenkürzel findest du im Menü. Ein Gamepad funktioniert weiterhin als Joystick.
@@ -109,7 +109,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 - Für Spiele mit mehreren Disketten erstelle eine `.m3u`-Datei mit einem Dateinamen pro Zeile und starte sie; mit „Diskette wechseln“ im Menü wechselst du die Diskette.
 - Lege BIOS-Dateien (ROM) mit den in den Systemeinstellungen angezeigten Namen direkt in den BIOS-Ordner. Unterordner sind nicht nötig.
 # Spielmenü
-`F1` (oder die Back+Start-Taste) öffnet das Menü und pausiert das Spiel. Mit `↑` `↓` wählen, mit `Enter` (A) bestätigen, mit `Esc` (B) schließen.
+`F1` (oder Back+Start gleichzeitig am Gamepad) öffnet das Menü und pausiert das Spiel. Mit `↑` `↓` wählen, mit `Enter` (A) bestätigen, mit `Esc` (B) schließen.
 
 | Eintrag | Beschreibung |
 | Weiterspielen | Schließt das Menü |
@@ -135,6 +135,7 @@ Sichern genau den aktuellen Moment. `Alt+F2` sichert, `Alt+F3` lädt, `F6` / `F7
 | Screenshots | `screenshots\<System>` im Einstellungsordner |
 
 Der Einstellungsordner ist `data` neben der exe, sodass du den ganzen Ordner auf einem USB-Stick mitnehmen kannst (`%APPDATA%\JPEmuRenamer` nur, wenn der Ordner der exe nicht beschreibbar ist). Die Orte lassen sich in den „Spieleinstellungen“ ändern.
+Auch ROMs, DATs und BIOS außerhalb des Ordners der exe lassen sich mitnehmen: Wähle in den „Einstellungen“ unter „Basisordner für die Mitnahme“ einen Ordner, der den Ordner der exe enthält (z. B. den, in dem alles liegt). Orte darin werden dann relativ zur exe gespeichert. So funktioniert alles weiter, wenn du den ganzen Ordner auf einen USB-Stick kopierst, und bereits eingelesene ROMs werden nicht neu eingelesen.
 
 # Spieleinstellungen
 Öffne sie über den Knopf „Spieleinstellungen“ auf dem Reiter Spielen, per Rechtsklick auf ein Spiel, über das Spielmenü oder über die „Einstellungen“ der App.
@@ -153,7 +154,7 @@ Einstellungen werden in der Reihenfolge „Alle → System → Spiel“ überein
 | Bereich | Beschreibung |
 | Controller & Tastatur | Spieler 1–4, Turbo und Tempo, Stick-Totzone, Tastenkürzel. Tastenkombinationen (z. B. `Alt+Enter`) sind möglich |
 | Speicherorte | Unterordner (keine/pro System/pro Spiel), Spielstände neben dem ROM, Anzahl der Plätze, BIOS-Ordner |
-| Video | Vollbild-Auflösung und Bildrate, ganzzahlige Skalierung, Filterung, Shader (Scanlines/CRT), V-Sync |
+| Video | Vollbild-Auflösung und Bildwiederholrate, ganzzahlige Skalierung, Filterung, Shader (Scanlines/CRT), V-Sync |
 | Audio | Abtastrate, Ausgabemodus (WASAPI geteilt/exklusiv), Latenz, Audio-Synchronkorrektur |
 | Core-Optionen | Eigene Optionen des Cores (z. B. NES-Palette, Seitenverhältnis, Übertaktung). Erscheinen, nachdem einmal ein Spiel mit diesem Core gestartet wurde |
 

@@ -84,7 +84,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 
 ## Raccourcis
 | Action | Touche | Manette |
-| Menu | `F1` | Bouton Back+Start |
+| Menu | `F1` | Back+Start en même temps |
 | Avance rapide (maintenir) | `Tab` | |
 | Sauvegarde rapide | `Alt+F2` | |
 | Chargement rapide | `Alt+F3` | |
@@ -101,7 +101,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le clavier est envoyé directement au jeu (pour taper en BASIC et pour les jeux au clavier).
 
 | Action | Touche |
-| Menu | `F12` (bouton Back+Start de la manette) |
+| Menu | `F12` (Back+Start en même temps sur la manette) |
 | Plein écran | `F11` |
 
 - Les touches combinées avec Alt, comme la sauvegarde rapide (`Alt+F2`) et le chargement rapide (`Alt+F3`), fonctionnent toujours. Utilisez le menu pour les autres raccourcis. La manette fonctionne toujours comme joystick.
@@ -109,7 +109,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 - Pour les jeux à plusieurs disques, créez un fichier `.m3u` listant un nom de fichier de disque par ligne et lancez-le ; « Changer de disque » dans le menu change de disque.
 - Placez les fichiers BIOS (ROM) directement dans le dossier BIOS, avec les noms indiqués dans les paramètres du système. Aucun sous-dossier n'est nécessaire.
 # Menu en jeu
-`F1` (ou le bouton Back+Start de la manette) ouvre le menu et met le jeu en pause. Utilisez `↑` `↓` pour choisir, `Entrée` (A) pour valider et `Échap` (B) pour fermer.
+`F1` (ou Back+Start en même temps sur la manette) ouvre le menu et met le jeu en pause. Utilisez `↑` `↓` pour choisir, `Entrée` (A) pour valider et `Échap` (B) pour fermer.
 
 | Élément | Description |
 | Reprendre | Ferme le menu |
@@ -135,6 +135,7 @@ Enregistrent l'instant exact du jeu. `Alt+F2` sauvegarde, `Alt+F3` charge, `F6` 
 | Captures d'écran | `screenshots\<système>` dans le dossier des paramètres |
 
 Le dossier des paramètres est `data` à côté de l'exe : vous pouvez emporter tout le dossier sur une clé USB (`%APPDATA%\JPEmuRenamer` seulement si le dossier de l'exe n'est pas accessible en écriture). Les dossiers se modifient dans « Paramètres de jeu ».
+Les ROM, DAT et BIOS placés hors du dossier de l'exe peuvent aussi être emportés : dans « Paramètres », choisissez comme « Dossier de base portable » un dossier qui contient celui de l'exe (par exemple celui où tout est rangé). Les emplacements qu'il contient sont alors enregistrés par rapport à l'exe : tout fonctionne encore après la copie du dossier entier sur une clé USB, et les ROM déjà lues ne sont pas relues.
 
 # Paramètres de jeu
 Ouvrez-les avec le bouton « Paramètres de jeu » de l'onglet Jouer, le clic droit sur un jeu, le menu en jeu ou les « Paramètres » de l'application.

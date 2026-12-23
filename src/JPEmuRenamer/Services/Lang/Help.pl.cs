@@ -84,7 +84,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 
 ## Skróty
 | Czynność | Klawisz | Kontroler |
-| Menu | `F1` | Przycisk Back+Start |
+| Menu | `F1` | Back+Start jednocześnie |
 | Przewijanie (przytrzymaj) | `Tab` | |
 | Szybki zapis | `Alt+F2` | |
 | Szybkie wczytanie | `Alt+F3` | |
@@ -101,7 +101,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawiatura trafia bezpośrednio do gry (do pisania w BASIC i gier sterowanych klawiaturą).
 
 | Działanie | Klawisz |
-| Menu | `F12` (przycisk Back+Start na padzie) |
+| Menu | `F12` (na padzie Back+Start jednocześnie) |
 | Pełny ekran | `F11` |
 
 - Klawisze z Alt, np. szybki zapis (`Alt+F2`) i szybkie wczytanie (`Alt+F3`), nadal działają. Inne skróty są dostępne w menu. Pad nadal działa jako joystick.
@@ -109,7 +109,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 - Dla gier na kilku dyskach utwórz plik `.m3u` z jedną nazwą pliku dysku w każdym wierszu i uruchom go; opcja „Zmień dysk” w menu zmienia dysk.
 - Umieść pliki BIOS (ROM) bezpośrednio w folderze BIOS pod nazwami podanymi w ustawieniach systemu. Podfoldery nie są potrzebne.
 # Menu w grze
-`F1` (lub przycisk Back+Start) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.
+`F1` (lub Back+Start jednocześnie na padzie) otwiera menu i wstrzymuje grę. `↑` `↓` – wybór, `Enter` (A) – zatwierdzenie, `Esc` (B) – zamknięcie.
 
 | Pozycja | Opis |
 | Wróć do gry | Zamyka menu |
@@ -135,6 +135,7 @@ Zapisują dokładny moment gry. `Alt+F2` zapisuje, `Alt+F3` wczytuje, `F6` / `F7
 | Zrzuty ekranu | `screenshots\<system>` w folderze ustawień |
 
 Folder ustawień to `data` obok pliku exe, więc cały folder można nosić na pendrivie USB (`%APPDATA%\JPEmuRenamer` tylko wtedy, gdy do folderu exe nie da się zapisywać). Lokalizacje zmienisz w „Ustawieniach gry”.
+Można też przenosić ROM-y, DAT-y i BIOS spoza folderu exe: w „Ustawieniach” wybierz jako „Folder bazowy do przenoszenia” folder zawierający folder exe (np. ten, w którym trzymasz wszystko). Lokalizacje w jego wnętrzu są wtedy zapisywane względem exe, więc wszystko działa także po skopiowaniu całego folderu na pendrive, a wczytane już ROM-y nie są czytane ponownie.
 
 # Ustawienia gry
 Otworzysz je przyciskiem „Ustawienia gry” na karcie Graj, prawym kliknięciem na grze, z menu w grze lub z „Ustawień” aplikacji.

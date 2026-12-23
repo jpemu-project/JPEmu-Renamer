@@ -84,7 +84,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 
 ## Scorciatoie
 | Azione | Tasto | Controller |
-| Menu | `F1` | Tasto Back+Start |
+| Menu | `F1` | Back+Start insieme |
 | Avanti veloce (tenere premuto) | `Tab` | |
 | Salvataggio rapido | `Alt+F2` | |
 | Caricamento rapido | `Alt+F3` | |
@@ -101,7 +101,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va direttamente al gioco (per scrivere in BASIC e per i giochi controllati da tastiera).
 
 | Azione | Tasto |
-| Menu | `F12` (tasto Back+Start sul controller) |
+| Menu | `F12` (Back+Start insieme sul controller) |
 | Schermo intero | `F11` |
 
 - I tasti combinati con Alt, come il salvataggio rapido (`Alt+F2`) e il caricamento rapido (`Alt+F3`), funzionano ancora. Usa il menu per le altre scorciatoie. Il controller funziona ancora come joystick.
@@ -109,7 +109,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 - Per i giochi con più dischi, crea un file `.m3u` con un nome di file disco per riga e avvialo; "Cambia disco" nel menu cambia disco.
 - Metti i file BIOS (ROM) direttamente nella cartella BIOS con i nomi indicati nelle impostazioni del sistema. Non servono sottocartelle.
 # Menu di gioco
-`F1` (o il tasto Back+Start del controller) apre il menu e mette in pausa il gioco. Usa `↑` `↓` per scegliere, `Invio` (A) per confermare ed `Esc` (B) per chiudere.
+`F1` (o Back+Start insieme sul controller) apre il menu e mette in pausa il gioco. Usa `↑` `↓` per scegliere, `Invio` (A) per confermare ed `Esc` (B) per chiudere.
 
 | Voce | Descrizione |
 | Riprendi | Chiude il menu |
@@ -135,6 +135,7 @@ Salvano l'istante esatto del gioco. `Alt+F2` salva, `Alt+F3` carica, `F6` / `F7`
 | Screenshot | `screenshots\<sistema>` nella cartella delle impostazioni |
 
 La cartella delle impostazioni è `data` accanto all'exe, così puoi portare l'intera cartella su una chiavetta USB (`%APPDATA%\JPEmuRenamer` solo se la cartella dell'exe non è scrivibile). I percorsi si cambiano in "Impostazioni di gioco".
+Puoi portare con te anche ROM, DAT e BIOS che si trovano fuori dalla cartella dell'exe: in "Impostazioni" scegli come "Cartella base portatile" una cartella che contiene quella dell'exe (ad esempio quella in cui tieni tutto). Le posizioni al suo interno vengono salvate in modo relativo all'exe, così tutto funziona anche dopo aver copiato l'intera cartella su una chiavetta USB, e le ROM già lette non vengono rilette.
 
 # Impostazioni di gioco
 Puoi aprirle dal pulsante "Impostazioni di gioco" della scheda Gioca, dal clic destro su un gioco, dal menu di gioco o dalle "Impostazioni" dell'app.

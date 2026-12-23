@@ -334,7 +334,7 @@ public sealed partial class Loc
         ["BiosNoteRomFolder"] = "może też leżeć w folderze z ROM-ami",
         ["BiosNoteBlueMsx"] = "skopiuj ten folder z pakietu blueMSX bez zmian",
         ["BiosNoteTos"] = "zmień nazwę odpowiedniego TOS na tos.img",
-        ["BiosNoteArcadeBoard"] = "potrzebny tylko do gier na tej płycie",
+        ["BiosNoteArcadeBoard"] = "potrzebny tylko do gier na tej płycie głównej (PCB)",
         ["BiosNotePs2"] = "umieść w tym folderze; dowolna nazwa pliku",
         ["BiosNoteTurboR"] = "Umieść ROM-y systemowe MSX turbo R (FS-A1GT) w tym folderze; nazwy plików dowolne. Bez nich uruchomi się MSX2+ z darmowym C-BIOS",
         ["BiosNoteRtp"] = "RTP (pakiet uruchomieniowy). Potrzebny tylko grom, które go używają; wrzuć zawartość bez zmian",

@@ -84,7 +84,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 
 ## Phím tắt
 | Thao tác | Phím | Tay cầm |
-| Menu | `F1` | Nút Back+Start |
+| Menu | `F1` | Nhấn cùng lúc Back+Start |
 | Tua nhanh (giữ) | `Tab` | |
 | Lưu nhanh | `Alt+F2` | |
 | Tải nhanh | `Alt+F3` | |
@@ -101,7 +101,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím được gửi thẳng vào trò chơi (để gõ trong BASIC và cho các trò chơi điều khiển bằng bàn phím).
 
 | Thao tác | Phím |
-| Menu | `F12` (nút Back+Start trên tay cầm) |
+| Menu | `F12` (nhấn cùng lúc Back+Start trên tay cầm) |
 | Toàn màn hình | `F11` |
 
 - Các phím kết hợp với Alt, như lưu nhanh (`Alt+F2`) và tải nhanh (`Alt+F3`), vẫn dùng được. Dùng menu cho các phím tắt khác. Tay cầm vẫn dùng như cần điều khiển.
@@ -109,7 +109,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 - Với trò chơi có hai đĩa trở lên, hãy tạo tệp `.m3u` ghi mỗi dòng một tên tệp đĩa rồi mở tệp đó; "Đổi đĩa" trong menu sẽ đổi đĩa.
 - Đặt tệp BIOS (ROM) trực tiếp vào thư mục BIOS với đúng tên hiển thị trong cài đặt hệ máy. Không cần thư mục con.
 # Menu trong game
-`F1` (hoặc nút Back+Start trên tay cầm) mở menu và tạm dừng game. Dùng `↑` `↓` để chọn, `Enter` (A) để xác nhận và `Esc` (B) để đóng.
+`F1` (hoặc nhấn cùng lúc Back+Start trên tay cầm) mở menu và tạm dừng game. Dùng `↑` `↓` để chọn, `Enter` (A) để xác nhận và `Esc` (B) để đóng.
 
 | Mục | Mô tả |
 | Quay lại game | Đóng menu |
@@ -135,6 +135,7 @@ Lưu đúng khoảnh khắc hiện tại của game. `Alt+F2` để lưu, `Alt+F
 | Ảnh chụp màn hình | `screenshots\<hệ máy>` trong thư mục cài đặt |
 
 Thư mục cài đặt là `data` cạnh tệp exe, nên bạn có thể mang cả thư mục trong USB (chỉ dùng `%APPDATA%\JPEmuRenamer` khi không ghi được vào thư mục của exe). Có thể đổi vị trí trong "Cài đặt chơi".
+ROM, DAT và BIOS nằm ngoài thư mục của exe cũng mang theo được: trong "Cài đặt", ở mục "Thư mục gốc để mang theo", hãy chọn thư mục chứa thư mục của exe (ví dụ thư mục đựng tất cả). Vị trí bên trong sẽ được lưu theo đường dẫn tương đối với exe, nên vẫn dùng được sau khi chép nguyên thư mục vào USB, và các ROM đã đọc không phải đọc lại.
 
 # Cài đặt chơi
 Mở bằng nút "Cài đặt chơi" ở thẻ Chơi, nhấp chuột phải vào game, từ menu trong game hoặc từ "Cài đặt" của ứng dụng.

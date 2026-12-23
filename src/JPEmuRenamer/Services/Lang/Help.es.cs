@@ -84,7 +84,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 
 ## Atajos
 | Acción | Tecla | Mando |
-| Menú | `F1` | Botón Back+Start |
+| Menú | `F1` | Back+Start a la vez |
 | Avance rápido (mantener) | `Tab` | |
 | Guardado rápido | `Alt+F2` | |
 | Carga rápida | `Alt+F3` | |
@@ -101,7 +101,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va directamente al juego (para escribir en BASIC y para juegos que se controlan con el teclado).
 
 | Acción | Tecla |
-| Menú | `F12` (botón Back+Start en el mando) |
+| Menú | `F12` (Back+Start a la vez en el mando) |
 | Pantalla completa | `F11` |
 
 - Las teclas combinadas con Alt, como el guardado rápido (`Alt+F2`) y la carga rápida (`Alt+F3`), siguen funcionando. Usa el menú para los demás atajos. El mando sigue funcionando como joystick.
@@ -109,7 +109,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 - Para juegos con varios discos, crea un archivo `.m3u` con un nombre de archivo de disco por línea y ábrelo; "Cambiar disco" en el menú cambia de disco.
 - Coloca los archivos BIOS (ROM) directamente en la carpeta BIOS con los nombres que se muestran en los ajustes del sistema. No hacen falta subcarpetas.
 # Menú del juego
-`F1` (o el botón Back+Start del mando) abre el menú y pausa el juego. Usa `↑` `↓` para elegir, `Intro` (A) para aceptar y `Esc` (B) para cerrar.
+`F1` (o Back+Start a la vez en el mando) abre el menú y pausa el juego. Usa `↑` `↓` para elegir, `Intro` (A) para aceptar y `Esc` (B) para cerrar.
 
 | Opción | Descripción |
 | Volver al juego | Cierra el menú |
@@ -135,6 +135,7 @@ Guardan el instante exacto del juego. `Alt+F2` guarda, `Alt+F3` carga y `F6` / `
 | Capturas de pantalla | `screenshots\<sistema>` en la carpeta de ajustes |
 
 La carpeta de ajustes es `data` junto al exe, así que puedes llevar toda la carpeta en una memoria USB (`%APPDATA%\JPEmuRenamer` solo si no se puede escribir en la carpeta del exe). Las ubicaciones se cambian en "Ajustes de juego".
+También puedes llevarte las ROM, los DAT y las BIOS que estén fuera de la carpeta del exe: en "Ajustes", elige como "Carpeta base portátil" una carpeta que contenga la del exe (por ejemplo, la que lo guarda todo). Las ubicaciones dentro de ella se guardan en relación con el exe, así que todo sigue funcionando si copias la carpeta entera a una memoria USB, y las ROM ya leídas no se vuelven a leer.
 
 # Ajustes de juego
 Ábrelos con el botón "Ajustes de juego" de la pestaña Jugar, con clic derecho en un juego, desde el menú del juego o desde los "Ajustes" de la aplicación.

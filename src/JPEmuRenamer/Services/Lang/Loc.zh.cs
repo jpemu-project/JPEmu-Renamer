@@ -208,7 +208,7 @@ public sealed partial class Loc
         ["SupportDevTip"] = "通过捐赠支持 JPEmu Renamer 的开发（将在浏览器中打开捐赠页面）",
         ["ListSeparator"] = "、",
         ["Icon_cart"] = "家用卡带机",
-        ["Icon_diskcard"] = "磁碟机",
+        ["Icon_diskcard"] = "磁盘卡",
         ["Icon_disc"] = "光盘机",
         ["Icon_handV"] = "竖握掌机",
         ["Icon_handH"] = "横握掌机",

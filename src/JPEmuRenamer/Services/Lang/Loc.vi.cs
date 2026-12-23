@@ -21,7 +21,7 @@ public sealed partial class Loc
         ["ColRating"] = "Đánh giá",
         ["SortRating"] = "Theo đánh giá",
         ["MenuRating"] = "Đánh giá",
-        ["RatingNone"] = "Không đánh giá",
+        ["RatingNone"] = "Chưa đánh giá",
         ["ColStatus"] = "Trạng thái",
         ["ColCurrent"] = "Tên tệp hiện tại",
         ["ColTarget"] = "→ Tên trong DAT",

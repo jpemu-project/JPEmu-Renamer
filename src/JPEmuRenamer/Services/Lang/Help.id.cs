@@ -84,7 +84,7 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 
 ## Pintasan
 | Aksi | Tombol | Kontroler |
-| Menu | `F1` | Tombol Back+Start |
+| Menu | `F1` | Tekan Back+Start bersamaan |
 | Percepat (tahan) | `Tab` | |
 | Simpan cepat | `Alt+F2` | |
 | Muat cepat | `Alt+F3` | |
@@ -101,7 +101,7 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard langsung dikirim ke game (untuk mengetik di BASIC dan game yang dikendalikan dengan keyboard).
 
 | Aksi | Tombol |
-| Menu | `F12` (tombol Back+Start pada gamepad) |
+| Menu | `F12` (tekan Back+Start bersamaan pada gamepad) |
 | Layar penuh | `F11` |
 
 - Tombol yang dikombinasikan dengan Alt, seperti simpan cepat (`Alt+F2`) dan muat cepat (`Alt+F3`), tetap berfungsi. Gunakan menu untuk hotkey lain. Gamepad tetap berfungsi sebagai joystick.
@@ -109,7 +109,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 - Untuk game dengan dua disk atau lebih, buat file `.m3u` yang berisi satu nama file disk per baris lalu jalankan; "Ganti disk" di menu mengganti disk.
 - Letakkan file BIOS (ROM) langsung di folder BIOS dengan nama yang ditampilkan di pengaturan sistem. Tidak perlu subfolder.
 # Menu dalam game
-`F1` (atau tombol Back+Start di kontroler) membuka menu dan menjeda game. Gunakan `↑` `↓` untuk memilih, `Enter` (A) untuk konfirmasi, dan `Esc` (B) untuk menutup.
+`F1` (atau tekan Back+Start bersamaan di kontroler) membuka menu dan menjeda game. Gunakan `↑` `↓` untuk memilih, `Enter` (A) untuk konfirmasi, dan `Esc` (B) untuk menutup.
 
 | Item | Keterangan |
 | Lanjutkan | Menutup menu |
@@ -135,6 +135,7 @@ Menyimpan saat persis di dalam game. `Alt+F2` menyimpan, `Alt+F3` memuat, `F6` /
 | Tangkapan layar | `screenshots\<sistem>` di folder pengaturan |
 
 Folder pengaturan adalah `data` di sebelah exe, jadi seluruh folder bisa dibawa di flashdisk USB (`%APPDATA%\JPEmuRenamer` hanya dipakai jika folder exe tidak bisa ditulisi). Lokasi bisa diubah di "Pengaturan permainan".
+ROM, DAT, dan BIOS di luar folder exe juga bisa dibawa: di "Pengaturan", pilih "Folder dasar portabel" yang berisi folder exe (misalnya folder yang memuat semuanya). Lokasi di dalamnya lalu disimpan relatif terhadap exe, sehingga tetap berfungsi setelah seluruh folder disalin ke flashdisk USB, dan ROM yang sudah dibaca tidak dibaca ulang.
 
 # Pengaturan permainan
 Buka lewat tombol "Pengaturan permainan" di tab Main, klik kanan pada game, menu dalam game, atau "Pengaturan" aplikasi.

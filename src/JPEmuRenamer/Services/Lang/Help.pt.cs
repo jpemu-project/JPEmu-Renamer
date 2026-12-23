@@ -84,7 +84,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 
 ## Atalhos
 | Ação | Tecla | Controle |
-| Menu | `F1` | Botão Back+Start |
+| Menu | `F1` | Back+Start ao mesmo tempo |
 | Avanço rápido (segurar) | `Tab` | |
 | Salvamento rápido | `Alt+F2` | |
 | Carregamento rápido | `Alt+F3` | |
@@ -101,7 +101,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai direto para o jogo (para digitar em BASIC e para jogos controlados pelo teclado).
 
 | Ação | Tecla |
-| Menu | `F12` (botão Back+Start no controle) |
+| Menu | `F12` (Back+Start ao mesmo tempo no controle) |
 | Tela cheia | `F11` |
 
 - As teclas combinadas com Alt, como o salvamento rápido (`Alt+F2`) e o carregamento rápido (`Alt+F3`), continuam funcionando. Use o menu para os outros atalhos. O controle continua funcionando como joystick.
@@ -109,7 +109,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 - Para jogos com dois ou mais discos, crie um arquivo `.m3u` com um nome de arquivo de disco por linha e abra-o; "Trocar disco" no menu troca o disco.
 - Coloque os arquivos de BIOS (ROM) diretamente na pasta BIOS, com os nomes mostrados nas configurações do sistema. Não são necessárias subpastas.
 # Menu do jogo
-`F1` (ou o botão Back+Start do controle) abre o menu e pausa o jogo. Use `↑` `↓` para escolher, `Enter` (A) para confirmar e `Esc` (B) para fechar.
+`F1` (ou Back+Start ao mesmo tempo no controle) abre o menu e pausa o jogo. Use `↑` `↓` para escolher, `Enter` (A) para confirmar e `Esc` (B) para fechar.
 
 | Item | Descrição |
 | Voltar ao jogo | Fecha o menu |
@@ -135,6 +135,7 @@ Salvam o momento exato do jogo. `Alt+F2` salva, `Alt+F3` carrega e `F6` / `F7` t
 | Capturas de tela | `screenshots\<sistema>` na pasta de configurações |
 
 A pasta de configurações é `data` ao lado do exe, então você pode levar a pasta inteira num pendrive USB (`%APPDATA%\JPEmuRenamer` só se a pasta do exe não permitir gravação). Os locais podem ser alterados em "Configurações de jogo".
+ROMs, DATs e BIOS fora da pasta do exe também podem ser levados: em "Configurações", escolha como "Pasta base portátil" uma pasta que contenha a do exe (por exemplo, a que guarda tudo). Os locais dentro dela são salvos em relação ao exe, então tudo continua funcionando depois de copiar a pasta inteira para um pen drive, e as ROMs já lidas não são lidas de novo.
 
 # Configurações de jogo
 Abra pelo botão "Configurações de jogo" da aba Jogar, clicando com o botão direito em um jogo, pelo menu do jogo ou pelas "Configurações" do aplicativo.
