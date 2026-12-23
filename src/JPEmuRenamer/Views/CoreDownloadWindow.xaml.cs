@@ -56,10 +56,11 @@ public partial class CoreDownloadWindow : Window
     private void BuildRows()
     {
         CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(230) });
-        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(80) });
-        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+        // 画面を狭くしたときは、機種の列だけでなく全部の列を少しずつ縮める
+        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(230, GridUnitType.Star), MaxWidth = 230 });
+        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(260, GridUnitType.Star) });
+        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(80, GridUnitType.Star), MinWidth = 78, MaxWidth = 80 });
+        CoreGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150, GridUnitType.Star), MinWidth = 112, MaxWidth = 150 });
 
         var muted = (Brush)FindResource("MutedBrush");
         void Header(int col, string text)
@@ -89,6 +90,7 @@ public partial class CoreDownloadWindow : Window
             var name = new TextBlock
             {
                 Text = core.ToString(),
+                TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center,
                 FontWeight = registeredDefaults.Contains(core.Name) ? FontWeights.SemiBold : FontWeights.Normal,
                 Margin = new Thickness(4, 0, 8, 0)
@@ -100,7 +102,7 @@ public partial class CoreDownloadWindow : Window
                 FontSize = 12.5,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(4, 0, 8, 0)
+                Margin = new Thickness(4, 3, 8, 3)
             };
             var size = new TextBlock { Text = "…", Foreground = muted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 8, 0) };
             var status = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 0, 4, 0) };
@@ -261,6 +263,8 @@ public partial class CoreDownloadWindow : Window
         CancelButton.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
         DownloadButton.IsEnabled = !busy;
         UpdateAllButton.IsEnabled = !busy;
+        // 中止ボタンが出る間は場所をゆずる（狭い画面でも進み具合が見えるように）
+        UpdateAllButton.Visibility = busy ? Visibility.Collapsed : Visibility.Visible;
         foreach (var b in new[] { SelectRegistered, SelectMissing, SelectUpdates, SelectAll, SelectNone }) b.IsEnabled = !busy;
         foreach (var r in rows) r.Check.IsEnabled = !busy;
     }
