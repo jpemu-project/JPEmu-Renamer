@@ -303,7 +303,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             input.Acquire();
             Playing[this] = req.RomPath;
         }
-        thread = new Thread(ThreadMain) { IsBackground = true, Name = "Emulation", Priority = ThreadPriority.AboveNormal };
+        thread = new Thread(ThreadMain, CallbackBridge.StackSize) { IsBackground = true, Name = "Emulation", Priority = ThreadPriority.AboveNormal };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
     }

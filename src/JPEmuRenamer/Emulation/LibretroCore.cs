@@ -130,6 +130,7 @@ public sealed unsafe class LibretroCore : IDisposable
             throw;
         }
         current = this;
+        CallbackBridge.Attach();
     }
 
     private IntPtr Export(string name) =>
@@ -144,7 +145,7 @@ public sealed unsafe class LibretroCore : IDisposable
         corePathPtr = Utf8(CorePath);
 
         // RetroArch と同じ順番にする（retro_init の中で準備したものに、あとからコールバックを渡すコアがある）
-        setEnvironment(&EnvironmentCallback);
+        setEnvironment((delegate* unmanaged[Cdecl]<uint, void*, byte>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<uint, void*, byte>)&EnvironmentCallback));
 
         RetroSystemInfo info;
         getSystemInfo(&info);
@@ -157,11 +158,11 @@ public sealed unsafe class LibretroCore : IDisposable
         init();
         initialized = true;
 
-        setVideoRefresh(&VideoRefreshCallback);
-        setAudioSample(&AudioSampleCallback);
-        setAudioSampleBatch(&AudioSampleBatchCallback);
-        setInputPoll(&InputPollCallback);
-        setInputState(&InputStateCallback);
+        setVideoRefresh((delegate* unmanaged[Cdecl]<void*, uint, uint, nuint, void>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<void*, uint, uint, nuint, void>)&VideoRefreshCallback));
+        setAudioSample((delegate* unmanaged[Cdecl]<short, short, void>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<short, short, void>)&AudioSampleCallback));
+        setAudioSampleBatch((delegate* unmanaged[Cdecl]<short*, nuint, nuint>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<short*, nuint, nuint>)&AudioSampleBatchCallback));
+        setInputPoll((delegate* unmanaged[Cdecl]<void>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<void>)&InputPollCallback));
+        setInputState((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, short>)CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<uint, uint, uint, uint, short>)&InputStateCallback));
     }
 
     /// <summary>ゲームを読み込む。data が null のときはパスだけを渡す（need_fullpath のコア）</summary>
@@ -283,6 +284,7 @@ public sealed unsafe class LibretroCore : IDisposable
             Debug.WriteLine(ex);
         }
         gameLoaded = initialized = false;
+        if (current == this) CallbackBridge.Detach();
         if (current == this) current = null;
         try { NativeLibrary.Free(lib); } catch { }
         foreach (var p in allocations) Marshal.FreeHGlobal(p);
@@ -305,6 +307,7 @@ public sealed unsafe class LibretroCore : IDisposable
     private readonly List<IntPtr> utf8Allocations = new();
 
     // ---------- コールバック（コアから呼ばれる） ----------
+    // コアに渡すときは、必ず CallbackBridge.Wrap を通す（引数は4つまで）
 
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
     private static byte EnvironmentCallback(uint cmd, void* data)
@@ -508,10 +511,10 @@ public sealed unsafe class LibretroCore : IDisposable
                 *(uint*)data = 0;
                 return true;
             case Retro.GetLogInterface:
-                *(IntPtr*)data = (IntPtr)(delegate* unmanaged[Cdecl]<int, byte*, void>)&LogCallback;
+                *(IntPtr*)data = CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<int, byte*, void>)&LogCallback);
                 return true;
             case Retro.GetRumbleInterface:
-                *(IntPtr*)data = (IntPtr)(delegate* unmanaged[Cdecl]<uint, int, ushort, byte>)&RumbleCallback;
+                *(IntPtr*)data = CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<uint, int, ushort, byte>)&RumbleCallback);
                 return true;
             case Retro.GetLanguage:
                 // libretro の言語番号（コアのメニューやゲームの言語選択に使われる）
@@ -582,8 +585,8 @@ public sealed unsafe class LibretroCore : IDisposable
             {
                 var hw = (RetroHwRenderCallback*)data;
                 if (!host.OnHwRender(ref *hw)) return false;
-                hw->GetCurrentFramebuffer = (IntPtr)(delegate* unmanaged[Cdecl]<nuint>)&HwGetCurrentFramebufferCallback;
-                hw->GetProcAddress = (IntPtr)(delegate* unmanaged[Cdecl]<byte*, IntPtr>)&HwGetProcAddressCallback;
+                hw->GetCurrentFramebuffer = CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<nuint>)&HwGetCurrentFramebufferCallback);
+                hw->GetProcAddress = CallbackBridge.Wrap((delegate* unmanaged[Cdecl]<byte*, IntPtr>)&HwGetProcAddressCallback);
                 return true;
             }
             default:
