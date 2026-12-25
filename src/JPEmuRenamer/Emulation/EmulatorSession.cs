@@ -393,7 +393,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         // 多くのコアは日本語を含むパスを開けないため、一時ファイルは英数字だけの名前にする
         string loadPath = req.RomPath;
         bool isZip = System.IO.Path.GetExtension(req.RomPath).Equals(".zip", StringComparison.OrdinalIgnoreCase);
-        if (isZip && !core.ValidExtensions.Contains("zip"))
+        if (isZip && (!core.ValidExtensions.Contains("zip") || WadInZip(req.RomPath)))
         {
             // 古いZIPは中のファイル名がShift-JISのことがあるので、UTF-8の印が無い名前はShift-JISとして読む
             using var zip = Archives.OpenZip(req.RomPath);
@@ -409,6 +409,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             loadPath = TempContentPath(System.IO.Path.GetExtension(entry.Name));
             renamedContent = true;
             entry.ExtractToFile(loadPath, true);
+            LinkDoomIwads(loadPath);
         }
         else if (Archives.IsOther(req.RomPath) && !core.ValidExtensions.Contains(System.IO.Path.GetExtension(req.RomPath).TrimStart('.').ToLowerInvariant()))
         {
@@ -432,10 +433,15 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 error = Loc.F("ArchiveBroken", System.IO.Path.GetFileName(req.RomPath));
                 return false;
             }
+            LinkDoomIwads(loadPath);
         }
-        else if (!AsciiPaths.IsAscii(req.RomPath) && FolderContentPath(req.RomPath) is string inFolder)
+        else if (!AsciiPaths.IsAscii(req.RomPath) && FolderContentPath(ScummVmContent(req.RomPath)) is string inFolder)
         {
             loadPath = inFolder;
+        }
+        else if (req.CoreName == "scummvm" && AsciiPaths.IsAscii(ScummVmContent(req.RomPath)))
+        {
+            loadPath = ScummVmContent(req.RomPath);
         }
         else if (!AsciiPaths.IsAscii(req.RomPath))
         {
@@ -444,6 +450,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             var work = TempDir();
             loadPath = AsciiPaths.Sheet(req.RomPath, work, ContentName) ?? AsciiPaths.File(req.RomPath, work, ContentName);
             renamedContent = true;
+            LinkDoomIwads(loadPath);
         }
 
         // 別の名前で渡すときは、コアが ROM の名前で作るセーブ（.sav・.dsv・メモリーカードなど）を、その名前に写しておく
@@ -552,9 +559,63 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// フォルダの中のほかのファイルも使うゲームは、ファイルだけを別の場所に置くと動かないので、フォルダごと別名で渡す（要らない・できなければ null）
     /// </summary>
     private string? FolderContentPath(string romPath) =>
-        Matcher.IsBoundToFolder(romPath) || req.CoreName == "prboom"
+        Matcher.IsBoundToFolder(romPath) || req.CoreName is "prboom" or "scummvm"
             ? AsciiPaths.InFolder(romPath, Matcher.IsQuakeData(romPath) ? 1 : 0)
             : null;
+
+    /// <summary>
+    /// 中が空の .scummvm は、コアが「ゲームの番号が書いていない」と断る。同じフォルダのほかのファイルを渡すと、ゲームの種類を自動で見分けてくれる。
+    /// 名前に日本語がある .scummvm も、そのまま渡すとコアごと落ちるので、同じようにする
+    /// </summary>
+    public static string ScummVmContent(string path)
+    {
+        if (!path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase)) return path;
+        try
+        {
+            if (AsciiPaths.IsAscii(System.IO.Path.GetFileName(path))
+                && (new FileInfo(path).Length > 1024 || !string.IsNullOrWhiteSpace(File.ReadAllText(path)))) return path;
+            return Directory.EnumerateFiles(System.IO.Path.GetDirectoryName(path)!)
+                       .Where(f => !f.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase))
+                       .OrderByDescending(AsciiPaths.IsAscii).ThenBy(f => f, StringComparer.OrdinalIgnoreCase)
+                       .FirstOrDefault() ?? path;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return path; }
+    }
+
+    /// <summary>
+    /// Doom の WAD が入った ZIP か。PrBoom は ZIP を開けるが、読めるのは pk3 と同じ作りのものだけで、WAD を入れただけの ZIP は開けない
+    /// </summary>
+    private bool WadInZip(string zipPath)
+    {
+        if (req.CoreName != "prboom") return false;
+        using var zip = Archives.OpenZip(zipPath);
+        return zip.Entries.Any(e => e.Name.EndsWith("wad", StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>圧縮ファイルから取り出した追加データの WAD のために、同じフォルダにあった本体の WAD（doom2.wad など）を隣に並べる</summary>
+    private void LinkDoomIwads(string extracted)
+    {
+        if (req.CoreName != "prboom") return;
+        var work = System.IO.Path.GetDirectoryName(extracted)!;
+        foreach (var wad in Directory.EnumerateFiles(System.IO.Path.GetDirectoryName(req.RomPath)!, "*.wad"))
+        {
+            var dst = System.IO.Path.Combine(work, System.IO.Path.GetFileName(wad));
+            if (!IsIwad(wad) || File.Exists(dst)) continue;
+            try { AsciiPaths.LinkOrCopy(wad, dst); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Debug.WriteLine(ex); }
+        }
+    }
+
+    private static bool IsIwad(string path)
+    {
+        try
+        {
+            using var f = File.OpenRead(path);
+            Span<byte> head = stackalloc byte[4];
+            return f.ReadAtLeast(head, 4, throwOnEndOfStream: false) == 4 && head.SequenceEqual("IWAD"u8);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+    }
 
     /// <summary>前回までに消せなかった一時フォルダ（異常終了したときなど）を消す</summary>
     private static void CleanupStaleTemp()

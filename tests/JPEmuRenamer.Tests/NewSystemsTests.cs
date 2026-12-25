@@ -65,4 +65,22 @@ public class NewSystemsTests
         Assert.Equal(Roms.Data(1), File.ReadAllBytes(path!));
         Assert.True(File.Exists(Path.Combine(Path.GetDirectoryName(path)!, "pak1.pak")));
     }
+
+    [Fact]
+    public void Empty_scummvm_file_passes_a_game_file_so_that_the_core_detects_the_game()
+    {
+        using var t = new TempDir();
+        var empty = t.File(@"a\game.scummvm", Array.Empty<byte>());
+        Assert.Equal(empty, EmulatorSession.ScummVmContent(empty)); // ほかに何も無い
+        var disk = t.File(@"a\MYSTHOUS.DSK", Roms.Data(1));
+        t.File(@"a\あ.txt", Roms.Data(2));
+        Assert.Equal(disk, EmulatorSession.ScummVmContent(empty));
+
+        var withId = t.File(@"a\id.scummvm", "hires1\n"u8.ToArray());
+        Assert.Equal(withId, EmulatorSession.ScummVmContent(withId));
+
+        // 日本語の名前の .scummvm は、番号が書いてあっても自動の見分けにまかせる
+        var japanese = t.File(@"a\ゲーム.scummvm", "hires1\n"u8.ToArray());
+        Assert.Equal(disk, EmulatorSession.ScummVmContent(japanese));
+    }
 }
