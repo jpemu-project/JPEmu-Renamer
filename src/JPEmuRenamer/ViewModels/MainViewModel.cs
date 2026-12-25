@@ -222,40 +222,55 @@ public partial class MainViewModel : ObservableObject
     /// <summary>起動時に、選んでいない機種も所有／未所有の数を数えて左の一覧に出す</summary>
     private async Task CountOtherSystemsAsync()
     {
-        bool subfolders = settings.ScanSubfolders;
         foreach (var item in Systems.ToList())
         {
             if (item.Counted || item == SelectedSystem) continue;
-            var sys = item.Config.Clone();
-            if (string.IsNullOrWhiteSpace(sys.DatPath) && sys.RomFolders.Count == 0) continue;
-            var progress = ScanProgress(item);
-            try
-            {
-                var list = await Task.Run(() =>
-                {
-                    var dat = string.IsNullOrWhiteSpace(sys.DatPath) ? new List<DatEntry>() : DatParser.Parse(sys.DatPath);
-                    List<RomFile> roms;
-                    lock (ScanLock(sys.Id))
-                    {
-                        var cache = Storage.LoadCache(sys.Id);
-                        var unavailable = new List<string>();
-                        roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, null, unavailable);
-                        Storage.SaveCache(sys.Id, RomScanner.ForCache(roms, cache, unavailable));
-                    }
-                    var matched = Matcher.Match(dat, roms, sys);
-                    // あいうえお順の読みを、画面に出す前に裏で求めておく
-                    JapaneseReading.Prefetch(matched.Select(i => i.Title));
-                    return matched;
-                });
-                // 数えている間にその機種を開いた場合は、そちらの結果を使う
-                if (item.Counted) continue;
-                var (owned, missing) = Counts(list);
-                item.OwnedCount = owned;
-                item.MissingCount = missing;
-                item.Counted = true;
-            }
-            catch { /* DATが読めないなどは、その機種を開いたときに表示する */ }
+            await CountAsync(item);
         }
+    }
+
+    /// <summary>
+    /// リネームや取り消しをした機種が、いま選んでいる機種と違うときに、その機種の本数を数え直す
+    /// （選んでいる機種は読み直すが、ほかの機種の本数と王冠は、前のまま残ってしまうため）
+    /// </summary>
+    private async Task RecountAsync(string systemId)
+    {
+        var item = Systems.FirstOrDefault(s => s.Config.Id == systemId);
+        if (item == null || item == SelectedSystem) return;
+        item.Counted = false;
+        await CountAsync(item);
+    }
+
+    /// <summary>選んでいない機種の、所有／未所有の数を裏で数える</summary>
+    private async Task CountAsync(SystemItem item)
+    {
+        bool subfolders = settings.ScanSubfolders;
+        var sys = item.Config.Clone();
+        if (string.IsNullOrWhiteSpace(sys.DatPath) && sys.RomFolders.Count == 0) return;
+        var progress = ScanProgress(item);
+        try
+        {
+            var list = await Task.Run(() =>
+            {
+                var dat = string.IsNullOrWhiteSpace(sys.DatPath) ? new List<DatEntry>() : DatParser.Parse(sys.DatPath);
+                List<RomFile> roms;
+                lock (ScanLock(sys.Id))
+                {
+                    var cache = Storage.LoadCache(sys.Id);
+                    var unavailable = new List<string>();
+                    roms = RomScanner.Scan(sys, subfolders, cache, progress, CancellationToken.None, null, unavailable);
+                    Storage.SaveCache(sys.Id, RomScanner.ForCache(roms, cache, unavailable));
+                }
+                var matched = Matcher.Match(dat, roms, sys);
+                // あいうえお順の読みを、画面に出す前に裏で求めておく
+                JapaneseReading.Prefetch(matched.Select(i => i.Title));
+                return matched;
+            });
+            // 数えている間にその機種を開いた場合は、そちらの結果を使う
+            if (item.Counted) return;
+            item.SetCounts(list);
+        }
+        catch { /* DATが読めないなどは、その機種を開いたときに表示する */ }
     }
 
     /// <summary>
@@ -267,10 +282,6 @@ public partial class MainViewModel : ObservableObject
         {
             if (SelectedSystem == item && IsBusy) StatusText = Loc.F("Scanning", p.done, p.total);
         });
-
-    private static (int owned, int missing) Counts(List<GameItem> list) =>
-        (list.Where(i => i.IsOwned && i.Dat != null).Select(i => i.Dat!.Title).Distinct().Count(),
-         list.Count(i => i.Status == MatchStatus.Missing));
 
     partial void OnSelectedSystemChanged(SystemItem? value)
     {
@@ -339,19 +350,11 @@ public partial class MainViewModel : ObservableObject
             if (ct.IsCancellationRequested)
             {
                 // 切り替え後に終わった分は、一覧には出さず本数だけ更新する
-                if (datError == null)
-                {
-                    var (owned, missing) = Counts(list);
-                    sysItem.OwnedCount = owned;
-                    sysItem.MissingCount = missing;
-                    sysItem.Counted = true;
-                }
+                if (datError == null) sysItem.SetCounts(list);
                 return;
             }
             SetItems(list, sys.Id);
-            sysItem.OwnedCount = OwnedCount;
-            sysItem.MissingCount = MissingCount;
-            sysItem.Counted = true;
+            sysItem.SetCounts(list);
 
             StatusText = datError != null
                 ? Loc.F("DatError", datError)
@@ -406,7 +409,7 @@ public partial class MainViewModel : ObservableObject
         ItemsView = view;
         ApplySort();
 
-        (OwnedCount, MissingCount) = Counts(list);
+        (OwnedCount, MissingCount) = SystemItem.Count(list);
         // 起動直後や機種を切り替えたときは何も選ばない（選んでいないゲームの自動プレビューが始まらないように）
         SelectedItem = prev == null ? null
             : list.FirstOrDefault(i => FilterItem(i) && i.Title == prev.Title &&
@@ -878,6 +881,7 @@ public partial class MainViewModel : ObservableObject
         if (result.Errors.Count > 0) msg += "\n\n" + string.Join("\n", result.Errors.Take(10));
         Info?.Invoke(msg);
         await ReloadAsync();
+        await RecountAsync(sys.Id);
     }
 
     /// <summary>リネームのときに、DATに無いファイルを移動する（機種ごと）</summary>
@@ -949,6 +953,7 @@ public partial class MainViewModel : ObservableObject
         if (errors.Count > 0) msg += "\n\n" + string.Join("\n", errors.Take(10));
         Info?.Invoke(msg);
         await ReloadAsync();
+        await RecountAsync(last.SystemId);
     }
 
     /// <summary>

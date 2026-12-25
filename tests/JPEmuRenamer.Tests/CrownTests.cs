@@ -1,0 +1,128 @@
+// JPEmu Renamer - SPDX-License-Identifier: GPL-3.0-or-later
+using System.Windows.Threading;
+using JPEmuRenamer.Models;
+using JPEmuRenamer.Services;
+using JPEmuRenamer.ViewModels;
+
+namespace JPEmuRenamer.Tests;
+
+/// <summary>左の一覧の王冠：未所有も未リネームも0本の機種にだけ付く</summary>
+public class CrownTests
+{
+    private static SystemItem Item(SystemConfig sys, List<DatEntry> dat)
+    {
+        var item = new SystemItem(sys);
+        item.SetCounts(Roms.ScanAndMatch(sys, dat));
+        return item;
+    }
+
+    [Fact]
+    public void A_file_waiting_to_be_renamed_takes_the_crown_away()
+    {
+        using var t = new TempDir();
+        t.File("Mario.nes", Roms.Data(1));
+        var old = t.File("old name.nes", Roms.Data(2));
+        var dat = new List<DatEntry> { Roms.Dat("Mario", Roms.Data(1)), Roms.Dat("Zelda", Roms.Data(2)) };
+
+        var item = Item(Roms.Sys(t.Path), dat);
+        Assert.Equal((2, 0, 1), (item.OwnedCount, item.MissingCount, item.RenameCount));
+        Assert.False(item.IsComplete);
+
+        File.Move(old, Path.Combine(t.Path, "Zelda.nes"));
+        Assert.True(Item(Roms.Sys(t.Path), dat).IsComplete);
+    }
+
+    [Fact]
+    public void Files_that_cannot_be_renamed_do_not_take_the_crown_away()
+    {
+        using var t = new TempDir();
+        t.File("Mario.nes", Roms.Data(1));
+        t.File("Mario copy.nes", Roms.Data(1)); // 重複
+        t.File("unknown.nes", Roms.Data(9));    // DATに無い
+        Assert.True(Item(Roms.Sys(t.Path), new() { Roms.Dat("Mario", Roms.Data(1)) }).IsComplete);
+
+        // ファイル名を変えない機種（アーケード。ファイル名とDATのセット名で照合する）
+        var sys = Roms.Sys(t.Path);
+        sys.DisplayRenameOnly = true;
+        DatEntry Set(string set, string title) => new() { SetName = set, Title = title };
+        Assert.True(Item(sys, new() { Set("Mario", "Another Title"), Set("unknown", "Other") }).IsComplete);
+    }
+
+    [Fact]
+    public void The_crown_is_never_shown_while_the_counts_are_being_set()
+    {
+        using var t = new TempDir();
+        t.File("old name.nes", Roms.Data(2));
+        var item = new SystemItem(Roms.Sys(t.Path));
+        bool shown = false;
+        item.PropertyChanged += (_, _) => shown |= item.IsComplete;
+        item.SetCounts(Roms.ScanAndMatch(item.Config, new() { Roms.Dat("Zelda", Roms.Data(2)) }));
+        Assert.False(shown);
+    }
+
+    [Fact]
+    public void Rename_and_undo_update_the_crown_even_when_another_system_is_open() => OnUiThread(async () =>
+    {
+        using var t = new TempDir();
+        SystemConfig Sys(string id, string file, string title, int seed)
+        {
+            t.File($"{id}/{file}", Roms.Data(seed));
+            var dat = t.File($"{id}.dat", System.Text.Encoding.UTF8.GetBytes(
+                $"<?xml version=\"1.0\"?><datafile><game name=\"{title}\"><rom name=\"{title}.nes\" size=\"256\" crc=\"{Roms.Crc(Roms.Data(seed)):X8}\"/></game></datafile>"));
+            return new() { Id = id, Name = id, Extensions = new() { ".nes" }, RomFolders = new() { Path.Combine(t.Path, id) }, DatPath = dat };
+        }
+        var historyBefore = Storage.LoadHistory();
+        var settings = new AppSettings { Systems = new() { Sys("crown-a", "old.nes", "Zelda", 2), Sys("crown-b", "Mario.nes", "Mario", 1) }, LastSystemId = "crown-a", BiosDir = Path.Combine(t.Path, "bios") };
+        try
+        {
+            var vm = new MainViewModel(settings) { Confirm = _ => true, Info = _ => { } };
+            var (a, b) = (vm.Systems[0], vm.Systems[1]);
+            vm.Start();
+            await Until(() => a.Counted && b.Counted && !vm.IsBusy);
+            Assert.False(a.IsComplete);
+            Assert.True(b.IsComplete);
+
+            await vm.RunRenameCommand.ExecuteAsync(null);
+            Assert.True(File.Exists(Path.Combine(t.Path, "crown-a", "Zelda.nes")));
+            Assert.True(a.IsComplete);
+
+            // 別の機種を開いたまま、元に戻す
+            vm.SelectedSystem = b;
+            await Until(() => !vm.IsBusy);
+            await vm.UndoCommand.ExecuteAsync(null);
+            Assert.True(File.Exists(Path.Combine(t.Path, "crown-a", "old.nes")));
+            Assert.True(a.Counted);
+            Assert.False(a.IsComplete);
+            Assert.True(b.IsComplete);
+        }
+        finally { Storage.SaveHistory(historyBefore); }
+    });
+
+    private static async Task Until(Func<bool> done)
+    {
+        for (int i = 0; i < 500 && !done(); i++) await Task.Delay(20);
+        Assert.True(done());
+    }
+
+    /// <summary>画面と同じように、1つのスレッドで順に動かす</summary>
+    private static void OnUiThread(Func<Task> body)
+    {
+        Exception? error = null;
+        var th = new Thread(() =>
+        {
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+            var d = Dispatcher.CurrentDispatcher;
+            d.InvokeAsync(async () =>
+            {
+                try { await body(); }
+                catch (Exception ex) { error = ex; }
+                finally { d.BeginInvokeShutdown(DispatcherPriority.Background); }
+            });
+            Dispatcher.Run();
+        });
+        th.SetApartmentState(ApartmentState.STA);
+        th.Start();
+        th.Join();
+        if (error != null) throw new Xunit.Sdk.XunitException(error.ToString());
+    }
+}
