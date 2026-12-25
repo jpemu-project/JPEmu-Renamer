@@ -42,7 +42,7 @@ JPEmu Renamer は、自分で吸い出したROMを管理し、そのまま遊べ
 | ハード名 | 一覧に表示する名前 |
 | アイコン | 機種一覧のアイコン（色はテーマに合わせて変わります）。自作の画像（PNG/ICO/JPG）も使えます |
 | アーケード | 「ファイル名は変えず、表示名だけDATの名前にする」機種は、ROMセットのZIPの名前（例：sf2.zip）でDATと照合します。未所有には、クローン（地域違い・版違い）を除いた親のゲームだけを出します |
-| 外部エミュレーター | PS3・PS Vita・Xbox・Xbox 360 は内蔵コアでは動きません。RPCS3・Vita3K・xemu・Xenia などを自分で用意し、「外部exe」に指定してください（候補から選ぶと引数が入ります） |
+| 外部エミュレーター | PS Vita・Xbox・Xbox 360 は内蔵コアでは動きません。Vita3K・xemu・Xenia などを自分で用意し、「外部exe」に指定してください（候補から選ぶと引数が入ります） |
 | DATファイル | リネームに使うタイトル一覧（OfflineList / No-Intro形式）。遊ぶだけなら空でもかまいません |
 | ROMフォルダ | ROMを置いたフォルダ。複数あるときは `;` で区切ります |
 | 対象拡張子 | 読み込むファイルの拡張子（例：`.nes;.zip`） |
@@ -67,6 +67,12 @@ RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダ�
 - 対応するファイルは `.wua`・`.wud`・`.wux`・`.iso`・`.rpx` です。`.rpx` は、`code`・`content`・`meta` の入ったゲームのフォルダをそのまま置き、「サブフォルダの中のROMも読み込む」をオンにしてください。
 - 暗号化されたゲームには鍵が必要です。BIOSフォルダの `Cemu\keys.txt` に書くか、ゲームと同じ名前の `.key` ファイルを隣に置いてください。
 - 外部の Cemu で遊ぶときは、「既定の起動方法」を外部exeにします。
+
+## PS3
+内蔵コア（RPCS3）で遊べます。OpenGL 4.5 に対応したグラフィックが必要で、Wii U よりさらに重いので、性能の高いパソコン向けです。クイックセーブと自動プレビューは使えません。
+- 本体ソフト `PS3UPDAT.PUP` が必要です。プレイステーションの公式サイトからダウンロードし、BIOSフォルダに置いてください。初めての起動では本体ソフトを入れるので、時間がかかります。
+- 対応するゲームは、`.iso`、`.pkg`、フォルダ形式です。フォルダ形式は、ゲームのフォルダ（`PS3_DISC.SFB` か `PARAM.SFO` のあるフォルダ）をそのまま置き、「サブフォルダの中のROMも読み込む」をオンにしてください。
+- 暗号化された `.iso` は、同じ名前の `.dkey` か `.key` ファイルを隣に置いてください。`.pkg` のゲームのライセンス（`.rap`）も隣に置きます。
 
 ## MSX2+・MSX turbo R
 コアは openMSX を使います。MSX2+ は、無料の BIOS（C-BIOS）で動くので、BIOS は要りません。turbo R は、本物の本体ROM（FS-A1GT）を BIOSフォルダの `openmsx\share\systemroms` に入れてください（ファイル名は自由）。無いと、C-BIOS の MSX2+ で起動します。
@@ -334,7 +340,7 @@ Choose a system on the left and open "System settings" at the top right. Add sys
 | System name | Name shown in the list |
 | Icon | Icon in the system list (its color follows the theme). Custom images (PNG/ICO/JPG) are supported |
 | Arcade | Systems set to "Keep file names; show DAT names only" match DAT entries by ROM set ZIP name (e.g. sf2.zip). Missing games list only parent sets, not clones (regional or revised versions) |
-| External emulators | PS3, PS Vita, Xbox and Xbox 360 do not run on built-in cores. Get an emulator such as RPCS3, Vita3K, xemu or Xenia yourself and set it as the external exe (choosing a preset fills in the arguments) |
+| External emulators | PS Vita, Xbox and Xbox 360 do not run on built-in cores. Get an emulator such as Vita3K, xemu or Xenia yourself and set it as the external exe (choosing a preset fills in the arguments) |
 | DAT file | Title list used for renaming (OfflineList / No-Intro format). Optional if you only play |
 | ROM folders | Folders containing ROMs. Separate several with `;` |
 | Extensions | Extensions to read (e.g. `.nes;.zip`) |
@@ -359,6 +365,12 @@ Wii U games run on the built-in core (Cemu). It needs graphics with OpenGL 4.5 a
 - Supported files are `.wua`, `.wud`, `.wux`, `.iso` and `.rpx`. For `.rpx`, keep the whole game folder (with `code`, `content` and `meta`) and turn on "Scan subfolders".
 - Encrypted games need a key. Write it in `Cemu\keys.txt` in the BIOS folder, or put a `.key` file with the same name next to the game.
 - To use Cemu itself instead, set the default launch method to the emulator exe.
+
+## PS3
+PS3 games run on the built-in core (RPCS3). It needs graphics with OpenGL 4.5 and an even more powerful PC than Wii U. Quick save and the automatic preview are not available.
+- The system software `PS3UPDAT.PUP` is required. Download it from the official PlayStation site and put it in the BIOS folder. It is installed at the first launch, which takes a while.
+- Supported games are `.iso`, `.pkg` and game folders. For a folder, keep the whole game folder (the one with `PS3_DISC.SFB` or `PARAM.SFO`) and turn on "Scan subfolders".
+- For an encrypted `.iso`, put a `.dkey` or `.key` file with the same name next to it. Put the licence (`.rap`) of a `.pkg` game next to it as well.
 
 ## MSX2+ and MSX turbo R
 These use the openMSX core. MSX2+ runs on the free C-BIOS, so no BIOS is needed. For turbo R, put the real system ROMs (FS-A1GT) in `openmsx\share\systemroms` in the BIOS folder (any file names). Without them, the C-BIOS MSX2+ starts instead.

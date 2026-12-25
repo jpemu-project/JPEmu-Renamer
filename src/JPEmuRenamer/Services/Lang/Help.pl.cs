@@ -24,7 +24,7 @@ Wybierz system po lewej i otwórz „Ustawienia systemu” w prawym górnym rogu
 | Nazwa systemu | Nazwa na liście |
 | Ikona | Ikona na liście systemów (kolor zgodny z motywem). Można użyć własnych obrazów (PNG/ICO/JPG) |
 | Automaty | Systemy z opcją „Zachowaj nazwy plików” są porównywane z DAT po nazwie pliku ZIP zestawu (np. sf2.zip). Brakujące gry pokazują tylko zestawy główne, bez klonów (wersji regionalnych lub poprawionych) |
-| Emulatory zewnętrzne | PS3, PS Vita, Xbox i Xbox 360 nie działają na wbudowanych rdzeniach. Zdobądź samodzielnie emulator, np. RPCS3, Vita3K, xemu lub Xenia, i ustaw go jako zewnętrzny exe (szablon wpisze argumenty) |
+| Emulatory zewnętrzne | PS Vita, Xbox i Xbox 360 nie działają na wbudowanych rdzeniach. Zdobądź samodzielnie emulator, np. Vita3K, xemu lub Xenia, i ustaw go jako zewnętrzny exe (szablon wpisze argumenty) |
 | Plik DAT | Lista gier do zmiany nazw (format OfflineList / No-Intro). Niepotrzebna, jeśli tylko grasz |
 | Foldery ROM | Foldery z ROM-ami. Kilka oddziel `;` |
 | Rozszerzenia | Odczytywane rozszerzenia (np. `.nes;.zip`) |
@@ -49,6 +49,12 @@ Gry Wii U działają na wbudowanym rdzeniu (Cemu). Potrzebna jest grafika z Open
 - Obsługiwane pliki: `.wua`, `.wud`, `.wux`, `.iso` i `.rpx`. W przypadku `.rpx` zachowaj cały folder gry (z `code`, `content` i `meta`) i włącz „Odczytuj też podfoldery”.
 - Zaszyfrowane gry wymagają klucza: wpisz go w `Cemu\keys.txt` w folderze BIOS albo umieść obok gry plik `.key` o tej samej nazwie.
 - Aby używać samego Cemu, ustaw domyślny sposób uruchamiania na zewnętrzny exe.
+
+## PS3
+Gry PS3 działają na wbudowanym rdzeniu (RPCS3). Potrzebna jest grafika z OpenGL 4.5 i komputer jeszcze wydajniejszy niż dla Wii U. Szybki zapis i automatyczny podgląd nie są dostępne.
+- Wymagane jest oprogramowanie systemowe `PS3UPDAT.PUP`. Pobierz je z oficjalnej strony PlayStation i umieść w folderze BIOS. Instaluje się przy pierwszym uruchomieniu, co chwilę trwa.
+- Obsługiwane są `.iso`, `.pkg` i foldery gier. Zachowaj cały folder gry (ten z `PS3_DISC.SFB` lub `PARAM.SFO`) i włącz „Odczytuj też podfoldery”.
+- Obok zaszyfrowanego `.iso` umieść plik `.dkey` lub `.key` o tej samej nazwie. Licencję (`.rap`) gry `.pkg` także umieść obok.
 
 ## MSX2+ i MSX turbo R
 Używają rdzenia openMSX. MSX2+ działa z darmowym C-BIOS, więc BIOS nie jest potrzebny. Dla turbo R umieść prawdziwe ROM-y systemowe (FS-A1GT) w `openmsx\share\systemroms` w folderze BIOS (dowolne nazwy plików). Bez nich uruchomi się MSX2+ z C-BIOS.

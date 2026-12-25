@@ -125,7 +125,10 @@ public sealed class PreviewController
     }
 
     private bool CanRun() =>
-        ShowsPreview && Options.Enabled && active && suspendCount == 0 && playTab && system != null && item?.Rom != null && !ShowingOwnShot;
+        ShowsPreview && Options.Enabled && active && suspendCount == 0 && playTab && system != null && item?.Rom != null && !ShowingOwnShot && !TooHeavy(system);
+
+    /// <summary>自動プレビューに向かないコアか（PS3 は、起動するだけで本体ソフトやゲームを入れ始め、途中で止めると壊れる）</summary>
+    private static bool TooHeavy(SystemConfig sys) => CoreCatalog.CoreNameFor(sys) == "rpcs3";
 
     /// <summary>TV に自動プレビューを出すか（ほかはパッケージなどの画像）</summary>
     private bool ShowsPreview => Options.Display is not (Thumbnails.Boxart or Thumbnails.Title or Thumbnails.Snap);
@@ -238,6 +241,7 @@ public sealed class PreviewController
         }
         if (item == null || system == null) text.Text = "";
         else if (item.Rom == null) text.Text = Loc.T("PreviewMissing");
+        else if (TooHeavy(system)) text.Text = Loc.T("PreviewFailed");
         else if (!Options.Enabled) text.Text = Loc.T("PreviewOff");
         else if (!CoreCatalog.IsInstalled(CoreCatalog.CoreNameFor(system))) text.Text = Loc.T("PreviewNoCore");
         else text.Text = Loc.T("PreviewWaiting");

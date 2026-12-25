@@ -47,6 +47,7 @@ public static class Renamer
                 File.Move(from, to);
                 // ファイルの名前は変わったので、このあとで何かに失敗しても、元に戻せるように記録する
                 run.Records.Add(record);
+                DiscKeys.Carry(from, to, errors);
                 saves.Carry(from, to, record.GameKey, errors);
 
                 if (renameInsideZip && item.Rom.InnerName != null &&
@@ -103,6 +104,7 @@ public static class Renamer
                 File.Move(from, to);
                 result.Run.Records.Add(new RenameRecord { From = from, To = to });
                 result.Moved.Add(to);
+                DiscKeys.Carry(from, to, result.Errors);
                 saves?.Carry(from, to, null, result.Errors);
             }
             catch (Exception ex)
@@ -142,6 +144,7 @@ public static class Renamer
                     continue;
                 }
                 File.Move(to, from);
+                DiscKeys.Carry(to, from, errors);
                 if (!string.Equals(from, to, StringComparison.Ordinal)) saves?.Carry(to, from, r.GameKey, errors);
                 if (r.InnerFrom != null && r.InnerTo != null && !RestoreZipEntry(from, r.InnerTo, r.InnerFrom))
                 {
@@ -224,6 +227,8 @@ public static class Launcher
 {
     public static void LaunchExternal(SystemConfig sys, string romPath)
     {
+        // 外部の RPCS3 には、しるしのファイルではなく、ゲームのフォルダを渡す
+        if (Ps3Folder.IsMarker(romPath)) romPath = Ps3Folder.GameDir(romPath);
         var args = (sys.EmulatorArgs ?? "\"{rom}\"")
             .Replace("{rom}", romPath)
             .Replace("{romdir}", System.IO.Path.GetDirectoryName(romPath) ?? "")

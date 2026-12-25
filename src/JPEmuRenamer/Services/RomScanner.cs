@@ -25,7 +25,7 @@ public static class RomScanner
                 {
                     RecurseSubdirectories = subfolders,
                     IgnoreInaccessible = true
-                }).Where(f => exts.Contains(System.IO.Path.GetExtension(f)) && !SaveCarrier.IsSaveArchive(f)));
+                }).Where(f => exts.Contains(System.IO.Path.GetExtension(f)) && !SaveCarrier.IsSaveArchive(f) && Ps3Folder.IsListed(f)));
             }
             catch (IOException) { unavailable?.Add(folder); }
             catch (UnauthorizedAccessException) { unavailable?.Add(folder); }
@@ -155,6 +155,12 @@ public static class RomScanner
         {
             using var s = new FileStream(fi.FullName, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16);
             (rom.Crc, rom.CrcNoHeader) = Crc(s);
+            // PS3_DISC.SFB は中身が同じゲームがあるので、ゲームの情報（PARAM.SFO）で区別する（設定・評価・セーブを混ぜない）
+            if (fi.Extension.Equals(".sfb", StringComparison.OrdinalIgnoreCase) && Ps3Folder.SfoOf(fi.FullName) is string sfo)
+            {
+                using var info = new FileStream(sfo, FileMode.Open, FileAccess.Read, FileShare.Read);
+                (rom.Crc, rom.CrcNoHeader) = Crc(info);
+            }
             rom.RomSize = fi.Length;
         }
         return rom;

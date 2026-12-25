@@ -334,7 +334,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             Started?.Invoke();
             RunLoop();
             // 読み込みは成功と答えたのに、1コマも映さずに自分で終わったとき（Cemu で開けないファイルなど）
-            if (shutdownByCore && !anyVideo && req.Preview == null) Failed?.Invoke(Loc.F("LoadGameFailed", CoreDisplayName));
+            if ((bootFailed || shutdownByCore && !anyVideo) && req.Preview == null) Failed?.Invoke(Loc.F("LoadGameFailed", CoreDisplayName));
         }
         catch (Exception ex)
         {
@@ -436,6 +436,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 return false;
             }
             LinkDoomIwads(loadPath);
+        }
+        else if (req.CoreName == "rpcs3")
+        {
+            // 日本語のパスをそのまま読める。鍵（.dkey）やライセンス（.rap）を隣で探すので、別の場所に移さない
+            loadPath = req.RomPath;
         }
         else if (!AsciiPaths.IsAscii(req.RomPath) && FolderContentPath(ScummVmContent(req.RomPath)) is string inFolder)
         {
@@ -1158,6 +1163,13 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     }
 
     private bool shutdownByCore, anyVideo;
+    private volatile bool bootFailed;
+
+    public void OnBootFailed()
+    {
+        bootFailed = true;
+        running = false;
+    }
 
     public void OnShutdown()
     {

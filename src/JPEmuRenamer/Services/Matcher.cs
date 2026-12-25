@@ -17,11 +17,11 @@ public static class Matcher
     public static bool IsWiiUProgram(string path) => path.EndsWith(".rpx", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// 同じフォルダにあるほかのファイルと一緒でないと遊べないファイルか（RPGツクール・Quake・ScummVM・Wii U の rpx）。
+    /// 同じフォルダにあるほかのファイルと一緒でないと遊べないファイルか（RPGツクール・Quake・ScummVM・Wii U の rpx・PS3 のフォルダ）。
     /// 圧縮したり、「DATに無いファイル」として別のフォルダへ移したりしない
     /// </summary>
     public static bool IsBoundToFolder(string path) =>
-        IsRpgMakerData(path) || IsQuakeData(path) || IsWiiUProgram(path) || path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase);
+        IsRpgMakerData(path) || IsQuakeData(path) || IsWiiUProgram(path) || Ps3Folder.IsMarker(path) || path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>DATに無いファイルの、一覧に出す名前</summary>
     public static string NameInList(string path)
@@ -30,6 +30,7 @@ public static class Matcher
         var dir = System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path)) ?? "";
         // RPGツクールのゲームはフォルダごとに RPG_RT.ldb があるので、フォルダの名前を出す
         if (IsRpgMakerData(path)) return dir.Length > 0 ? dir : file;
+        if (Ps3Folder.IsMarker(path)) return Ps3Folder.Name(path);
         // Quake はどのゲームも pak0.pak なので、フォルダの名前（id1・hipnotic など）も出す
         return IsQuakeData(path) && dir.Length > 0 ? dir + " - " + file : file;
     }

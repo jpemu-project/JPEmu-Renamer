@@ -24,7 +24,7 @@ Scegli un sistema a sinistra e apri "Impostazioni sistema" in alto a destra. Agg
 | Nome del sistema | Nome mostrato nell'elenco |
 | Icona | Icona nell'elenco dei sistemi (il colore segue il tema). Sono supportate immagini personalizzate (PNG/ICO/JPG) |
 | Arcade | I sistemi con «Mantieni i nomi file» vengono confrontati con il DAT tramite il nome dello ZIP del set (es. sf2.zip). Tra i giochi mancanti compaiono solo i set principali, non i cloni (versioni regionali o riviste) |
-| Emulatori esterni | PS3, PS Vita, Xbox e Xbox 360 non funzionano con i core integrati. Procurati un emulatore come RPCS3, Vita3K, xemu o Xenia e impostalo come exe esterno (il modello compila gli argomenti) |
+| Emulatori esterni | PS Vita, Xbox e Xbox 360 non funzionano con i core integrati. Procurati un emulatore come Vita3K, xemu o Xenia e impostalo come exe esterno (il modello compila gli argomenti) |
 | File DAT | Elenco dei giochi usato per rinominare (formato OfflineList / No-Intro). Facoltativo se vuoi solo giocare |
 | Cartelle ROM | Cartelle che contengono le ROM. Separale con `;` |
 | Estensioni | Estensioni da leggere (es. `.nes;.zip`) |
@@ -49,6 +49,12 @@ I giochi Wii U funzionano con il core integrato (Cemu). Servono una grafica con 
 - File supportati: `.wua`, `.wud`, `.wux`, `.iso` e `.rpx`. Per `.rpx`, lascia intera la cartella del gioco (con `code`, `content` e `meta`) e attiva "Leggi anche le sottocartelle".
 - I giochi cifrati richiedono una chiave: scrivila in `Cemu\keys.txt` nella cartella BIOS, oppure metti un file `.key` con lo stesso nome accanto al gioco.
 - Per usare Cemu stesso, imposta il metodo di avvio predefinito sull'exe esterno.
+
+## PS3
+I giochi PS3 funzionano con il core integrato (RPCS3). Servono una grafica con OpenGL 4.5 e un PC ancora più potente che per Wii U. Salvataggio rapido e anteprima automatica non sono disponibili.
+- Serve il software di sistema `PS3UPDAT.PUP`. Scaricalo dal sito ufficiale PlayStation e mettilo nella cartella BIOS. Viene installato al primo avvio, che richiede tempo.
+- Sono supportati `.iso`, `.pkg` e cartelle di gioco. Lascia intera la cartella (quella con `PS3_DISC.SFB` o `PARAM.SFO`) e attiva "Leggi anche le sottocartelle".
+- Per un `.iso` cifrato, metti accanto un file `.dkey` o `.key` con lo stesso nome. Anche la licenza (`.rap`) di un gioco `.pkg` va messa accanto.
 
 ## MSX2+ e MSX turbo R
 Usano il core openMSX. L'MSX2+ funziona con il C-BIOS gratuito, quindi non serve un BIOS. Per il turbo R, metti le ROM di sistema vere (FS-A1GT) in `openmsx\share\systemroms` nella cartella BIOS (nomi file liberi). Senza, si avvia l'MSX2+ con C-BIOS.

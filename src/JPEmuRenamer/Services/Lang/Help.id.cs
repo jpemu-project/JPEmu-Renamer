@@ -24,7 +24,7 @@ Pilih sistem di kiri lalu buka "Pengaturan sistem" di kanan atas. Tambahkan sist
 | Nama sistem | Nama yang tampil di daftar |
 | Ikon | Ikon di daftar sistem (warnanya mengikuti tema). Gambar sendiri (PNG/ICO/JPG) juga bisa |
 | Arkade | Sistem dengan "Pertahankan nama file" dicocokkan dengan DAT memakai nama ZIP set ROM (mis. sf2.zip). Daftar game yang belum dimiliki hanya menampilkan set induk, tanpa klon (versi wilayah atau revisi) |
-| Emulator eksternal | PS3, PS Vita, Xbox, dan Xbox 360 tidak berjalan di core bawaan. Siapkan sendiri emulator seperti RPCS3, Vita3K, xemu, atau Xenia lalu atur sebagai exe eksternal (templat mengisi argumennya) |
+| Emulator eksternal | PS Vita, Xbox, dan Xbox 360 tidak berjalan di core bawaan. Siapkan sendiri emulator seperti Vita3K, xemu, atau Xenia lalu atur sebagai exe eksternal (templat mengisi argumennya) |
 | File DAT | Daftar game untuk penggantian nama (format OfflineList / No-Intro). Tidak perlu jika hanya bermain |
 | Folder ROM | Folder berisi ROM. Pisahkan dengan `;` jika lebih dari satu |
 | Ekstensi | Ekstensi yang dibaca (mis. `.nes;.zip`) |
@@ -49,6 +49,12 @@ Game Wii U berjalan di core bawaan (Cemu). Butuh grafis dengan OpenGL 4.5 dan PC
 - File yang didukung: `.wua`, `.wud`, `.wux`, `.iso`, dan `.rpx`. Untuk `.rpx`, biarkan folder game utuh (berisi `code`, `content`, dan `meta`) dan nyalakan "Baca juga subfolder".
 - Game terenkripsi butuh kunci: tulis di `Cemu\keys.txt` dalam folder BIOS, atau taruh file `.key` dengan nama yang sama di samping game.
 - Untuk memakai Cemu sendiri, ubah cara menjalankan bawaan ke exe eksternal.
+
+## PS3
+Game PS3 berjalan di core bawaan (RPCS3). Butuh grafis dengan OpenGL 4.5 dan PC yang lebih kuat lagi daripada untuk Wii U. Simpan cepat dan pratinjau otomatis tidak tersedia.
+- Perangkat lunak sistem `PS3UPDAT.PUP` diperlukan. Unduh dari situs resmi PlayStation dan taruh di folder BIOS. Pemasangannya terjadi saat pertama kali dijalankan dan butuh waktu.
+- Yang didukung: `.iso`, `.pkg`, dan folder game. Biarkan folder game utuh (yang berisi `PS3_DISC.SFB` atau `PARAM.SFO`) dan nyalakan "Baca juga subfolder".
+- Untuk `.iso` terenkripsi, taruh file `.dkey` atau `.key` dengan nama yang sama di sampingnya. Lisensi (`.rap`) game `.pkg` juga ditaruh di sampingnya.
 
 ## MSX2+ dan MSX turbo R
 Keduanya memakai core openMSX. MSX2+ berjalan dengan C-BIOS gratis, jadi tidak perlu BIOS. Untuk turbo R, taruh ROM sistem asli (FS-A1GT) di `openmsx\share\systemroms` di folder BIOS (nama file bebas). Tanpanya, MSX2+ dengan C-BIOS yang berjalan.

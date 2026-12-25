@@ -24,7 +24,7 @@ Chọn hệ máy bên trái rồi mở "Cài đặt hệ máy" ở góc trên b�
 | Tên hệ máy | Tên hiển thị trong danh sách |
 | Biểu tượng | Biểu tượng trong danh sách hệ máy (màu theo giao diện). Có thể dùng ảnh riêng (PNG/ICO/JPG) |
 | Arcade | Hệ máy bật "Giữ tên tệp" được đối chiếu với DAT theo tên ZIP của bộ ROM (ví dụ sf2.zip). Danh sách còn thiếu chỉ hiện bộ gốc, không có bản sao (phiên bản theo vùng hoặc bản sửa) |
-| Trình giả lập ngoài | PS3, PS Vita, Xbox và Xbox 360 không chạy bằng lõi tích hợp. Hãy tự chuẩn bị trình giả lập như RPCS3, Vita3K, xemu hoặc Xenia và đặt làm exe ngoài (chọn mẫu sẽ điền sẵn tham số) |
+| Trình giả lập ngoài | PS Vita, Xbox và Xbox 360 không chạy bằng lõi tích hợp. Hãy tự chuẩn bị trình giả lập như Vita3K, xemu hoặc Xenia và đặt làm exe ngoài (chọn mẫu sẽ điền sẵn tham số) |
 | Tệp DAT | Danh sách game dùng để đổi tên (định dạng OfflineList / No-Intro). Không cần nếu chỉ chơi |
 | Thư mục ROM | Thư mục chứa ROM. Nếu nhiều thì cách nhau bằng `;` |
 | Phần mở rộng | Phần mở rộng sẽ đọc (ví dụ `.nes;.zip`) |
@@ -49,6 +49,12 @@ Game Wii U chạy bằng lõi tích hợp (Cemu). Cần card đồ họa hỗ tr
 - Các tệp được hỗ trợ: `.wua`, `.wud`, `.wux`, `.iso` và `.rpx`. Với `.rpx`, hãy giữ nguyên cả thư mục game (có `code`, `content` và `meta`) và bật "Đọc cả thư mục con".
 - Game mã hóa cần khóa: ghi vào `Cemu\keys.txt` trong thư mục BIOS, hoặc đặt tệp `.key` cùng tên bên cạnh game.
 - Để dùng chính Cemu, hãy đổi cách chạy mặc định sang exe ngoài.
+
+## PS3
+Game PS3 chạy bằng lõi tích hợp (RPCS3). Cần card đồ họa hỗ trợ OpenGL 4.5 và máy tính còn mạnh hơn so với Wii U. Không dùng được lưu nhanh và xem trước tự động.
+- Cần phần mềm hệ thống `PS3UPDAT.PUP`. Hãy tải từ trang chính thức của PlayStation và đặt vào thư mục BIOS. Phần mềm được cài ở lần chạy đầu tiên nên sẽ mất một lúc.
+- Hỗ trợ `.iso`, `.pkg` và thư mục game. Hãy giữ nguyên cả thư mục game (có `PS3_DISC.SFB` hoặc `PARAM.SFO`) và bật "Đọc cả thư mục con".
+- Với `.iso` mã hóa, hãy đặt tệp `.dkey` hoặc `.key` cùng tên bên cạnh. Giấy phép (`.rap`) của game `.pkg` cũng đặt bên cạnh.
 
 ## MSX2+ và MSX turbo R
 Hai hệ này dùng lõi openMSX. MSX2+ chạy bằng C-BIOS miễn phí nên không cần BIOS. Với turbo R, hãy đặt ROM hệ thống thật (FS-A1GT) vào `openmsx\share\systemroms` trong thư mục BIOS (tên tệp tùy ý). Nếu không có, MSX2+ bằng C-BIOS sẽ khởi động thay thế.

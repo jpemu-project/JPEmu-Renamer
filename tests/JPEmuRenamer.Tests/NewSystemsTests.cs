@@ -96,7 +96,7 @@ public class NewSystemsTests
 
         // 外部のエミュレーターで起動する設定になるのは、内蔵コアが無い機種だけ
         var external = SystemPresets.All.Where(p => p.ExternalArgs != null && !CoreCatalog.HasCoreFor(p.Name)).Select(p => p.Name);
-        Assert.Equal(new[] { "PS Vita", "Xbox", "Xbox 360", "プレイステーション3" }, external.OrderBy(n => n, StringComparer.Ordinal));
+        Assert.Equal(new[] { "PS Vita", "Xbox", "Xbox 360" }, external.OrderBy(n => n, StringComparer.Ordinal));
     }
 
     [Fact]
@@ -110,5 +110,75 @@ public class NewSystemsTests
 
         Assert.True(AsciiPaths.IsAscii(path!));
         Assert.True(File.Exists(Path.Combine(Path.GetDirectoryName(path)!, "..", "content", "data.bin")));
+    }
+
+    /// <summary>TITLE だけが入った PARAM.SFO</summary>
+    private static byte[] Sfo(string title)
+    {
+        var text = System.Text.Encoding.UTF8.GetBytes(title + "\0");
+        var b = new List<byte> { 0, (byte)'P', (byte)'S', (byte)'F', 1, 1, 0, 0 };
+        void U32(int v) => b.AddRange(BitConverter.GetBytes(v));
+        U32(36); U32(44); U32(1);
+        b.AddRange(new byte[] { 0, 0, 4, 2 }); U32(text.Length); U32(text.Length); U32(0);
+        b.AddRange(System.Text.Encoding.ASCII.GetBytes("TITLE\0\0\0"));
+        b.AddRange(text);
+        return b.ToArray();
+    }
+
+    [Fact]
+    public void Ps3_folder_games_are_listed_once_each_with_their_title()
+    {
+        using var t = new TempDir();
+        foreach (var (dir, title) in new[] { ("ディスク1", "ゲーム\nその1"), ("ディスク2", "ゲームその2") })
+        {
+            t.File(dir + @"\PS3_DISC.SFB", Roms.Data(1));
+            t.File(dir + @"\PS3_GAME\PARAM.SFO", Sfo(title));
+            t.File(dir + @"\PS3_GAME\USRDIR\EBOOT.BIN", Roms.Data(2));
+        }
+        t.File(@"NPJB00001\PARAM.SFO", Sfo("ダウンロード版"));
+        t.File(@"NPJB00001\USRDIR\EBOOT.BIN", Roms.Data(3));
+        t.File(@"セーブ\PARAM.SFO", Sfo("セーブデータ"));
+        t.File(@"壊れた\PARAM.SFO", Roms.Data(4));
+        t.File(@"壊れた\USRDIR\EBOOT.BIN", Roms.Data(4));
+
+        var sys = new SystemConfig { Name = "プレイステーション3", Extensions = new() { ".iso", ".sfb", ".sfo", ".pkg" }, RomFolders = new() { t.Path } };
+        var roms = RomScanner.Scan(sys, true, new(), null, CancellationToken.None);
+
+        Assert.Equal(4, roms.Select(r => r.Crc).Distinct().Count());
+        Assert.Equal(new[] { "ゲーム その1", "ゲームその2", "ダウンロード版", "壊れた" },
+            Matcher.Match(new(), roms, sys).Select(i => i.Title).OrderBy(x => x, StringComparer.Ordinal));
+        Assert.All(roms, r => Assert.False(RomArchiver.CanCompress(r.Path)));
+    }
+
+    [Fact]
+    public void Ps3_system_software_is_needed_until_it_is_installed()
+    {
+        using var t = new TempDir();
+        var sys = new SystemConfig { Name = "プレイステーション3", Extensions = new() { ".iso" } };
+        Assert.Equal("rpcs3", CoreCatalog.CoreNameFor(sys));
+        Assert.Equal("opengl", CoreCatalog.DefaultCoreOption(sys, "rpcs3", "rpcs3_renderer"));
+        Assert.Equal("PS3UPDAT.PUP", CoreCatalog.MissingBios(sys, t.Path));
+
+        t.File(@"rpcs3\dev_flash\vsh\etc\version.txt", Roms.Data(1));
+        Assert.Null(CoreCatalog.MissingBios(sys, t.Path));
+    }
+
+    [Fact]
+    public void Disc_keys_follow_the_game_and_never_overwrite()
+    {
+        using var t = new TempDir();
+        var iso = t.File("a.iso", Roms.Data(1));
+        t.File("a.dkey", Roms.Data(2));
+        t.File("a.key", Roms.Data(3));
+        var other = t.File("b.key", Roms.Data(4));
+        var before = File.ReadAllBytes(other);
+        var errors = new List<string>();
+
+        DiscKeys.Carry(iso, Path.Combine(t.Path, "b.iso"), errors);
+
+        Assert.True(File.Exists(Path.Combine(t.Path, "b.dkey")));
+        Assert.True(File.Exists(Path.Combine(t.Path, "a.key")));
+        Assert.Equal(before, File.ReadAllBytes(other));
+        Assert.Single(errors);
     }
 }

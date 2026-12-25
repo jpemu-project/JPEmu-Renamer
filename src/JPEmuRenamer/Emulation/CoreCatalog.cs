@@ -148,6 +148,7 @@ public static class CoreCatalog
         new("odin", "Odin", true),
         new("dice", "DICE"),
         new("cemu", "Cemu", true),
+        new("rpcs3", "RPCS3", true),
         new("funacan", "Funacan"),
     }.ToDictionary(c => c.Name);
 
@@ -331,8 +332,8 @@ public static class CoreCatalog
         ["Dingoo A320"] = (new[] { "dingooemu" }, ""),
         // 暗号化されたゲームには Cemu\keys.txt が要る（コアがひな形を作る）
         ["Wii U"] = (new[] { "cemu" }, "Cemu\\keys.txt?"),
+        ["プレイステーション3"] = (new[] { "rpcs3" }, "PS3UPDAT.PUP"),
         // ---- 内蔵コアでは動かない機種（外部のエミュレーターで起動する）。候補のコアは無い ----
-        ["プレイステーション3"] = (Array.Empty<string>(), ""),
         ["PS Vita"] = (Array.Empty<string>(), ""),
         ["Xbox"] = (Array.Empty<string>(), ""),
         ["Xbox 360"] = (Array.Empty<string>(), ""),
@@ -480,7 +481,16 @@ public static class CoreCatalog
         ["セガ ST-V"] = ("kronos", new() { ["kronos_stv_favorite_region"] = "JP" }),
         // Cemu の初めの設定は Vulkan。このアプリが用意できるのは OpenGL だけ
         ["Wii U"] = ("cemu", new() { ["cemu_gpu_api"] = "OpenGL" }),
+        // RPCS3 も同じ
+        ["プレイステーション3"] = ("rpcs3", new() { ["rpcs3_renderer"] = "opengl" }),
         ["スーパーゲームボーイ"] = ("mgba", new() { ["mgba_gb_model"] = "Super Game Boy", ["mgba_sgb_borders"] = "ON" }),
+    };
+
+    public static string Ps3Language(string appLanguage) => appLanguage switch
+    {
+        "ja" => "japanese", "fr" => "french", "de" => "german", "it" => "italian", "es" => "spanish",
+        "zh" => "chinese_simp", "zh-Hant" => "chinese_trad", "ko" => "korean", "pt" => "portuguese", "ru" => "russian",
+        _ => "english",
     };
 
     public static string CemuLanguage(string appLanguage) => appLanguage switch
@@ -498,6 +508,10 @@ public static class CoreCatalog
     {
         // Wii U の本体の言語は、アプリの表示の言語に合わせる（無い言語は英語）
         if (key == "cemu_console_language") return CemuLanguage(Loc.Instance.Language);
+        // PS3 も同じ。日本語のときは、本体の地域と決定ボタン（○）も日本に合わせる
+        if (key == "rpcs3_language") return Ps3Language(Loc.Instance.Language);
+        if (Loc.Instance.Language == "ja" && key == "rpcs3_license_area") return "jp";
+        if (Loc.Instance.Language == "ja" && key == "rpcs3_enter_button") return "circle";
         var name = SystemKey(sys);
         if (name != null && OnlineOptions.TryGetValue(name, out var n) && string.Equals(n.core, coreName, StringComparison.OrdinalIgnoreCase)
             && n.on.ContainsKey(key))

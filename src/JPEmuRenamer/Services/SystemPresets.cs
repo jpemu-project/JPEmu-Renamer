@@ -5,7 +5,7 @@ namespace JPEmuRenamer.Services;
 
 /// <summary>
 /// 機種追加時の候補（拡張子・アイコン・色を自動で入れる）。日本語以外の表示では英語名を使う。
-/// ExternalArgs は、外部のエミュレーターで起動するときの引数。内蔵コアが無い機種（PS3 など）は、はじめから外部で起動する設定にする
+/// ExternalArgs は、外部のエミュレーターで起動するときの引数。内蔵コアが無い機種（PS Vita など）は、はじめから外部で起動する設定にする
 /// </summary>
 public record SystemPreset(string Name, string NameEn, string Extensions, string Icon, string Color, bool DisplayRenameOnly = false,
     string? ExternalArgs = null)
@@ -66,7 +66,7 @@ public static class SystemPresets
         new("ポケットステーション", "PocketStation", ".gme;.mcd;.mcr;.mcs;.pss;.bin;.zip;.7z;.rar", "handV", "#B8C2D1"),
         new("プレイステーション2", "PlayStation 2", ".iso;.chd;.cso;.zso;.cue;.bin;.gz;.m3u", "disc", "#5B9BFF"),
         new("PSP", "PSP", ".iso;.cso;.pbp;.chd", "handH", "#5B9BFF"),
-        new("プレイステーション3", "PlayStation 3", ".iso;.pkg", "disc", "#5B9BFF", ExternalArgs: "--no-gui \"{rom}\""),
+        new("プレイステーション3", "PlayStation 3", ".iso;.sfb;.sfo;.pkg", "disc", "#5B9BFF", ExternalArgs: "--no-gui \"{rom}\""),
         new("PS Vita", "PlayStation Vita", ".vpk;.zip;.7z;.rar", "handH", "#5B9BFF", ExternalArgs: "\"{rom}\""),
         // SNK
         new("ネオジオ", "Neo Geo", ".zip", "arcade", "#FF8A5B", true),

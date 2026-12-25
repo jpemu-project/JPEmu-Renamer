@@ -37,6 +37,8 @@ public interface IRetroHost
     IntPtr HwGetCurrentFramebuffer();
     IntPtr HwGetProcAddress(string name);
     void OnShutdown();
+    /// <summary>読み込みは成功と答えたコアが、あとからゲームを始められなかった</summary>
+    void OnBootFailed();
 }
 
 /// <summary>
@@ -384,6 +386,9 @@ public sealed unsafe class LibretroCore : IDisposable
         {
             var s = Marshal.PtrToStringUTF8((IntPtr)fmt);
             if (!string.IsNullOrEmpty(s)) Debug.Write("[core] " + s);
+            Trace?.Invoke($"log{level} {s}");
+            // RPCS3 は、始められなくても成功と答え、黒い画面のまま動き続ける。記録（書式のまま届く）で知る
+            if (s?.StartsWith("RPCS3: booting %s failed", StringComparison.Ordinal) == true) current?.host.OnBootFailed();
         }
         catch { }
     }

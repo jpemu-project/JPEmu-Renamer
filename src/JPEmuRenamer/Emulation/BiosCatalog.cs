@@ -122,6 +122,8 @@ public static class BiosCatalog
         ["RPGツクール 2000・2003"] = new[] { new Entry(null, new BiosFile("rtp/2000", false, Array.Empty<string>(), "BiosNoteRtp", Folder: true)), new Entry(null, new BiosFile("rtp/2003", false, Array.Empty<string>(), "BiosNoteRtp", Folder: true)) },
         ["TV-Computer"] = new[] { Opt("ep128emu/roms/tvc22_sys.rom"), Opt("ep128emu/roms/tvc22_ext.rom") },
         ["Galaksija"] = new[] { Opt("galaksija/ROM1.BIN"), Opt("galaksija/ROM2.BIN"), Opt("galaksija/CHRGEN.BIN") },
+        // 初めて起動するときに、コアが rpcs3\dev_flash へ入れる。入れたあとは PUP が無くても動く
+        ["プレイステーション3"] = new[] { On("rpcs3", F("PS3UPDAT.PUP")) },
         ["プレイステーション2"] = new[] { On("pcsx2", Dir("pcsx2/bios", "BiosNotePs2", anyFile: true)) },
     };
 
@@ -165,6 +167,7 @@ public static class BiosCatalog
             return FindIpl(biosDir, core) is var (ipl, _)
                 ? new BiosLocation(ipl, f.FileName, !string.Equals(System.IO.Path.GetFileName(ipl), f.FileName, StringComparison.OrdinalIgnoreCase))
                 : null;
+        if (f.Path == "PS3UPDAT.PUP" && Ps3Installed(biosDir) is string installed) return new BiosLocation(installed, f.FileName, false);
         var dirs = new List<string> { biosDir };
         if (!string.IsNullOrEmpty(core)) dirs.Add(System.IO.Path.Combine(biosDir, core));
         dirs.Add(System.IO.Path.Combine(biosDir, "melonDS DS"));
@@ -187,6 +190,13 @@ public static class BiosCatalog
         }
         if (f.Folder) return null;
         return BiosHashes.FindByContent(f.AllPaths, dirs.Take(2)) is var (path, matched) ? new BiosLocation(path, matched, true) : null;
+    }
+
+    /// <summary>PS3 の本体ソフトが、もう入っているか（入れ終わったときにある、版の番号のファイル）</summary>
+    private static string? Ps3Installed(string biosDir)
+    {
+        var version = System.IO.Path.Combine(biosDir, "rpcs3", "dev_flash", "vsh", "etc", "version.txt");
+        return FileExists(version) ? version : null;
     }
 
     /// <summary>無いと起動できないBIOSのうち、見つからないもの（ファイル名を「 / 」でつなぐ。そろっていれば null）</summary>
