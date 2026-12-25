@@ -36,6 +36,14 @@ Pilih sistem di kiri lalu buka "Pengaturan sistem" di kanan atas. Tambahkan sist
 Taruh folder tiap game (yang berisi `RPG_RT.ldb`) di dalam folder ROM dan nyalakan "Pengaturan" → "Baca juga subfolder". Daftar menampilkan nama foldernya. Game yang dijadikan ZIP juga bisa.
 Untuk game yang memakai RTP (paket runtime), taruh isinya di `rtp\2000` atau `rtp\2003` di folder BIOS. `RPG_RT.ldb` tidak pernah diganti namanya atau dipindahkan sebagai file yang tidak ada di DAT.
 
+## ScummVM, Doom, dan Quake
+Taruh folder tiap game di dalam folder ROM dan nyalakan "Baca juga subfolder" seperti di atas.
+- ScummVM: buat file kosong bernama `nama game.scummvm` di dalam folder game. File ini muncul di daftar, dan core mengenali gamenya.
+- Doom: gunakan file `.wad`. Taruh WAD tambahan di folder yang sama dengan WAD utama (misalnya `doom2.wad`).
+- Quake: biarkan folder `id1` yang berisi `pak0.pak` apa adanya, jangan ganti namanya.
+
+File `.scummvm` dan `.pak` tidak pernah dikompres atau dipindahkan sebagai file yang tidak ada di DAT.
+
 ## MSX2+ dan MSX turbo R
 Keduanya memakai core openMSX. MSX2+ berjalan dengan C-BIOS gratis, jadi tidak perlu BIOS. Untuk turbo R, taruh ROM sistem asli (FS-A1GT) di `openmsx\share\systemroms` di folder BIOS (nama file bebas). Tanpanya, MSX2+ dengan C-BIOS yang berjalan.
 

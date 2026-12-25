@@ -36,6 +36,14 @@ JPEmu Renamer 是一款启动器，可以管理你自己提取的 ROM 并直接�
 请把每个游戏的文件夹（含有 `RPG_RT.ldb` 的文件夹）放到 ROM 文件夹中，并打开“设置”→“也读取子文件夹中的 ROM”。列表中会显示文件夹名称。也可以把游戏打包成 ZIP 放入。
 使用 RTP（运行时包）的游戏，请把 RTP 的内容放到 BIOS 文件夹的 `rtp\2000` 或 `rtp\2003` 中。`RPG_RT.ldb` 不会被重命名，也不会当作 DAT 中没有的文件移动。
 
+## ScummVM、Doom、Quake
+把每个游戏的文件夹放进 ROM 文件夹，并像上面那样开启读取子文件夹。
+- ScummVM：在游戏文件夹里新建一个名为 `游戏名.scummvm` 的空文件。列表中会显示这个文件，游戏种类由核心识别。
+- Doom：使用 `.wad` 文件。附加的 WAD 请放在主 WAD（如 `doom2.wad`）所在的文件夹。
+- Quake：把装有 `pak0.pak` 的 `id1` 文件夹原样放入，不要改名。
+
+`.scummvm` 和 `.pak` 不会被压缩，也不会作为 DAT 中没有的文件被移动。
+
 ## MSX2+ / MSX turbo R
 核心使用 openMSX。MSX2+ 可用免费 BIOS（C-BIOS）运行，因此不需要 BIOS。turbo R 请把真实的主机 ROM（FS-A1GT）放到 BIOS 文件夹的 `openmsx\share\systemroms` 中（文件名不限）。没有时会以 C-BIOS 的 MSX2+ 启动。
 

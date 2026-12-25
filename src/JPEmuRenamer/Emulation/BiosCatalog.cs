@@ -96,6 +96,8 @@ public static class BiosCatalog
         ["NAOMI"] = new[] { F("dc/naomi.zip") },
         ["NAOMI 2"] = new[] { F("dc/naomi2.zip") },
         ["アトミスウェイブ"] = new[] { F("dc/awbios.zip") },
+        ["セガ Hikaru"] = new[] { N(F("odin/hikaru.zip"), "BiosNoteRomFolder"), N(F("odin/mie.zip"), "BiosNoteRomFolder") },
+        ["Super A'Can"] = new[] { F("funacan/internal_68k.bin"), F("funacan/internal_6502_1.bin"), F("funacan/internal_6502_2.bin"), F("funacan/umc6650.bin") },
         ["アーケード"] = new[] { N(Opt("neogeo.zip", "fbneo/neogeo.zip"), "BiosNoteArcadeBoard"), N(Opt("pgm.zip", "fbneo/pgm.zip"), "BiosNoteArcadeBoard") },
         ["Atari ST"] = new[] { F("tos.img") },
         ["Atari STE"] = new[] { N(F("tos.img"), "BiosNoteTos") },
@@ -191,7 +193,7 @@ public static class BiosCatalog
     public static string? Missing(SystemConfig sys, string biosDir)
     {
         var core = CoreCatalog.CoreNameFor(sys);
-        var extra = CoreCatalog.SystemKeyOf(sys) is "ネオジオ" or "アーケード" ? sys.RomFolders : null;
+        var extra = CoreCatalog.SystemKeyOf(sys) is "ネオジオ" or "アーケード" or "セガ Hikaru" ? sys.RomFolders : null;
         var missing = Entries(sys, core)
             .Where(e => e.Strict && e.File.Required && !Found(e.File, biosDir, core, extra))
             .Select(e => e.File.Folder ? e.File.Path.Replace('/', '\\') + "\\" : e.File.FileName)

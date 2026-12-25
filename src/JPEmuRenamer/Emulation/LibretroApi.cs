@@ -223,3 +223,11 @@ public struct RetroGameInfoExt
     public byte FileInArchive;
     public byte Persistent;
 }
+
+/// <summary>コアに1コマの時間を知らせる関数（retro_frame_time_callback）</summary>
+[StructLayout(LayoutKind.Sequential)]
+public struct RetroFrameTimeCallback
+{
+    public IntPtr Callback;
+    public long Reference;
+}

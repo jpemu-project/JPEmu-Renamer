@@ -54,6 +54,14 @@ JPEmu Renamer は、自分で吸い出したROMを管理し、そのまま遊べ
 ゲームのフォルダ（`RPG_RT.ldb` があるフォルダ）を、ゲームごとに ROM フォルダの中へ置き、「設定」→「サブフォルダの中のROMも読み込む」をオンにしてください。一覧にはフォルダの名前が出ます。ゲームを ZIP に固めて置くこともできます。
 RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダの `rtp\2000` か `rtp\2003` に RTP の中身を入れてください。`RPG_RT.ldb` は、名前を変えたり、DATに無いファイルとして移動したりしません。
 
+## ScummVM・Doom・Quake
+ゲームのフォルダを ROM フォルダの中へ置き、上と同じように「サブフォルダの中のROMも読み込む」をオンにしてください。
+- ScummVM：ゲームのフォルダの中に、`ゲーム名.scummvm` という空のファイルを作ってください。一覧にはこのファイルが出て、ゲームの種類はコアが見分けます。
+- Doom：`.wad` のファイルを置きます。追加データの WAD は、本体の WAD（`doom2.wad` など）と同じフォルダに入れてください。
+- Quake：`pak0.pak` の入った `id1` フォルダを、名前を変えずにそのまま置いてください。
+
+`.scummvm` と `.pak` は、DATに無いファイルとして移動したり、圧縮したりしません。
+
 ## MSX2+・MSX turbo R
 コアは openMSX を使います。MSX2+ は、無料の BIOS（C-BIOS）で動くので、BIOS は要りません。turbo R は、本物の本体ROM（FS-A1GT）を BIOSフォルダの `openmsx\share\systemroms` に入れてください（ファイル名は自由）。無いと、C-BIOS の MSX2+ で起動します。
 
@@ -331,6 +339,14 @@ Choose a system on the left and open "System settings" at the top right. Add sys
 ## RPG Maker 2000 / 2003 games
 Put each game's folder (the one with `RPG_RT.ldb`) inside a ROM folder and turn on "Settings" → "Scan subfolders". The list shows the folder names. Zipped games also work.
 For games that use the RTP (run-time package), put its contents in `rtp\2000` or `rtp\2003` in the BIOS folder. `RPG_RT.ldb` is never renamed or moved as a file that is not in the DAT.
+
+## ScummVM, Doom and Quake
+Put each game's folder inside a ROM folder and turn on "Scan subfolders" as above.
+- ScummVM: create an empty file named `game name.scummvm` inside the game's folder. This file appears in the list, and the core identifies the game.
+- Doom: use the `.wad` files. Put add-on WADs in the same folder as the main WAD (such as `doom2.wad`).
+- Quake: keep the `id1` folder with `pak0.pak` as it is, without renaming it.
+
+`.scummvm` and `.pak` files are never compressed or moved as files that are not in the DAT.
 
 ## MSX2+ and MSX turbo R
 These use the openMSX core. MSX2+ runs on the free C-BIOS, so no BIOS is needed. For turbo R, put the real system ROMs (FS-A1GT) in `openmsx\share\systemroms` in the BIOS folder (any file names). Without them, the C-BIOS MSX2+ starts instead.

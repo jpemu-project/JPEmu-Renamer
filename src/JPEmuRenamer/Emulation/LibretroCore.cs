@@ -57,7 +57,7 @@ public sealed unsafe class LibretroCore : IDisposable
     private readonly Dictionary<string, IntPtr> variableValues = new();
     private readonly List<CoreOption> options = new();
     private IntPtr systemDirPtr, saveDirPtr, corePathPtr;
-    private bool initialized, gameLoaded;
+    private bool initialized, gameLoaded, gameLoadedOnce;
 
     private readonly delegate* unmanaged[Cdecl]<delegate* unmanaged[Cdecl]<uint, void*, byte>, void> setEnvironment;
     private readonly delegate* unmanaged[Cdecl]<delegate* unmanaged[Cdecl]<void*, uint, uint, nuint, void>, void> setVideoRefresh;
@@ -184,7 +184,7 @@ public sealed unsafe class LibretroCore : IDisposable
         ok = loadGame(&gi) != 0;
         Trace?.Invoke($"load_game {(ok ? "ok" : "failed")}: {path} data={data?.Length ?? -1} exts={string.Join("|", ValidExtensions)} fullpath={NeedFullpath}");
         if (!ok) return false;
-        gameLoaded = true;
+        gameLoaded = gameLoadedOnce = true;
 
         RetroSystemAvInfo av;
         getSystemAvInfo(&av);
@@ -225,7 +225,16 @@ public sealed unsafe class LibretroCore : IDisposable
         diskSetEject(0);
         return ok;
     }
-    public void Run() => run();
+    /// <summary>1コマの時間（マイクロ秒）を知らせる関数。コアが SET_FRAME_TIME_CALLBACK で渡してきたとき（TIC-80 など）だけある</summary>
+    private delegate* unmanaged[Cdecl]<long, void> frameTime;
+    private long frameTimeReference;
+
+    public void Run()
+    {
+        if (frameTime != null) frameTime(frameTimeReference > 0 ? frameTimeReference : (long)(1_000_000 / (AvInfo.Timing.Fps > 0 ? AvInfo.Timing.Fps : 60)));
+        run();
+    }
+
     public void Reset() => reset();
 
     /// <summary>改造コードを全部消してから、渡されたものだけを順に設定する（RetroArch と同じやり方）。エミュレーションのスレッドで呼ぶ</summary>
@@ -277,7 +286,8 @@ public sealed unsafe class LibretroCore : IDisposable
         try
         {
             if (gameLoaded) unloadGame();
-            if (initialized) deinit();
+            // TyrQuake は、ゲームを読み込めなかったあとの retro_deinit で異常終了する（アプリごと落ちる）ので、呼ばずに外す
+            if (initialized && (gameLoadedOnce || !System.IO.Path.GetFileName(CorePath).StartsWith("tyrquake", StringComparison.OrdinalIgnoreCase))) deinit();
         }
         catch (Exception ex)
         {
@@ -453,6 +463,13 @@ public sealed unsafe class LibretroCore : IDisposable
             case Retro.SetMinimumAudioLatency:
             case Retro.SetCoreOptionsUpdateDisplayCallback:
                 return true;
+            case Retro.SetFrameTimeCallback:
+            {
+                var cb = (RetroFrameTimeCallback*)data;
+                frameTime = cb == null ? null : (delegate* unmanaged[Cdecl]<long, void>)cb->Callback;
+                frameTimeReference = cb == null ? 0 : cb->Reference;
+                return true;
+            }
             case Retro.GetSystemDirectory:
                 *(IntPtr*)data = systemDirPtr;
                 return true;

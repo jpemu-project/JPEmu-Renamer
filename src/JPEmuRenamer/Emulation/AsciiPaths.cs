@@ -117,6 +117,27 @@ public static class AsciiPaths
         return dst;
     }
 
+    /// <summary>
+    /// ほかのファイルと同じフォルダにあることが大事なファイル（RPGツクール・Quake・ScummVM・Doom）を、フォルダごと英数字だけのパスにする。
+    /// levels は、名前を変えずに残す上のフォルダの数（Quake は id1 という名前が要るので 1）。できなければ null
+    /// </summary>
+    public static string? InFolder(string src, int levels)
+    {
+        var parts = new List<string> { Path.GetFileName(src) };
+        var dir = Path.GetDirectoryName(Path.GetFullPath(src));
+        for (int i = 0; i < levels && dir != null; i++)
+        {
+            parts.Insert(0, Path.GetFileName(dir));
+            dir = Path.GetDirectoryName(dir);
+        }
+        if (dir == null) return null;
+        var root = Dir(dir, "game");
+        if (!IsAscii(root)) return null;
+        var path = Path.Combine(parts.Prepend(root).ToArray());
+        if (IsAscii(path)) return path;
+        return ShortPath(path) is string s && IsAscii(s) ? s : null;
+    }
+
     /// <summary>同じドライブならハードリンク（すぐ終わり、容量も使わない）、だめならコピー</summary>
     public static void LinkOrCopy(string src, string dst)
     {

@@ -36,6 +36,14 @@ Chọn hệ máy bên trái rồi mở "Cài đặt hệ máy" ở góc trên b�
 Đặt thư mục của từng game (thư mục có `RPG_RT.ldb`) vào trong thư mục ROM và bật "Cài đặt" → "Đọc cả thư mục con". Danh sách sẽ hiện tên thư mục. Game nén thành ZIP cũng dùng được.
 Với game dùng RTP (gói chạy), hãy đặt nội dung của nó vào `rtp\2000` hoặc `rtp\2003` trong thư mục BIOS. `RPG_RT.ldb` không bao giờ bị đổi tên hay bị di chuyển như tệp không có trong DAT.
 
+## ScummVM, Doom và Quake
+Đặt thư mục của từng game vào trong thư mục ROM và bật "Đọc cả thư mục con" như ở trên.
+- ScummVM: tạo một tệp trống tên `tên game.scummvm` trong thư mục của game. Tệp này sẽ hiện trong danh sách và core sẽ tự nhận ra game.
+- Doom: dùng các tệp `.wad`. Đặt WAD bổ sung vào cùng thư mục với WAD chính (như `doom2.wad`).
+- Quake: giữ nguyên thư mục `id1` chứa `pak0.pak`, không đổi tên.
+
+Các tệp `.scummvm` và `.pak` không bao giờ bị nén hay bị di chuyển như tệp không có trong DAT.
+
 ## MSX2+ và MSX turbo R
 Hai hệ này dùng lõi openMSX. MSX2+ chạy bằng C-BIOS miễn phí nên không cần BIOS. Với turbo R, hãy đặt ROM hệ thống thật (FS-A1GT) vào `openmsx\share\systemroms` trong thư mục BIOS (tên tệp tùy ý). Nếu không có, MSX2+ bằng C-BIOS sẽ khởi động thay thế.
 

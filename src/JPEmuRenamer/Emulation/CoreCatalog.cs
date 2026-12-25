@@ -137,6 +137,17 @@ public static class CoreCatalog
         new("squirreljme", "SquirrelJME"),
         new("dirksimple", "DirkSimple"),
         new("dingooemu", "DingooEmu"),
+        // 2026-12-25 に追加（ゲームエンジン・仮想のゲーム機など）
+        new("scummvm", "ScummVM"),
+        new("prboom", "PrBoom"),
+        new("tyrquake", "TyrQuake"),
+        new("tic80", "TIC-80"),
+        new("wasm4", "WASM-4"),
+        new("vircon32", "Vircon32", true),
+        new("lowresnx", "LowRes NX"),
+        new("odin", "Odin", true),
+        new("dice", "DICE"),
+        new("funacan", "Funacan"),
     }.ToDictionary(c => c.Name);
 
     /// <summary>キーボードをそのままゲームに送るコア（パソコン系）。このときキーボードのホットキーは F11（全画面）と F12（メニュー）だけ</summary>
@@ -144,13 +155,13 @@ public static class CoreCatalog
     {
         "fmsx", "bluemsx", "quasi88", "np2kai", "px68k", "x1", "fuse", "vice_x64", "puae", "cap32", "atari800", "geartowns",
         "hatari", "vice_x128", "vice_xvic", "vice_xplus4", "vice_xpet", "vice_xcbm2", "81", "theodore", "minivmac", "bk", "dosbox_pure",
-        "applewin", "ep128emu_core", "m2000", "b2", "x16emu", "vice_xcbm5x0", "galaksija", "virtualxt", "mojozork"
+        "applewin", "ep128emu_core", "m2000", "b2", "x16emu", "vice_xcbm5x0", "galaksija", "virtualxt", "mojozork", "scummvm"
     };
 
     public static bool UsesKeyboard(string coreName) => KeyboardCores.Contains(coreName);
 
     /// <summary>マウスで操作するゲームが多いコア。ゲーム画面をクリックすると、マウスをゲームに渡す</summary>
-    private static readonly HashSet<string> MouseCores = new(StringComparer.OrdinalIgnoreCase) { "puae", "px68k", "np2kai", "geartowns", "hatari", "minivmac", "dosbox_pure", "virtualxt" };
+    private static readonly HashSet<string> MouseCores = new(StringComparer.OrdinalIgnoreCase) { "puae", "px68k", "np2kai", "geartowns", "hatari", "minivmac", "dosbox_pure", "virtualxt", "scummvm" };
 
     public static bool UsesMouse(string coreName) => MouseCores.Contains(coreName);
 
@@ -300,6 +311,17 @@ public static class CoreCatalog
         ["TV-Computer"] = (new[] { "ep128emu_core" }, "ep128emu\\roms\\tvc22_sys.rom / tvc22_ext.rom?"),
         ["CBM-500"] = (new[] { "vice_xcbm5x0" }, ""),
         ["GameTank"] = (new[] { "gametank" }, ""),
+        // ---- 2026-12-25 に追加（ゲームエンジン・仮想のゲーム機など） ----
+        ["ScummVM"] = (new[] { "scummvm" }, ""),
+        ["Doom"] = (new[] { "prboom" }, ""),
+        ["Quake"] = (new[] { "tyrquake" }, ""),
+        ["TIC-80"] = (new[] { "tic80" }, ""),
+        ["WASM-4"] = (new[] { "wasm4" }, ""),
+        ["Vircon32"] = (new[] { "vircon32" }, ""),
+        ["LowRes NX"] = (new[] { "lowresnx" }, ""),
+        ["セガ Hikaru"] = (new[] { "odin" }, "odin\\hikaru.zip / mie.zip"),
+        ["DICE（初期のアーケード）"] = (new[] { "dice" }, ""),
+        ["Super A'Can"] = (new[] { "funacan" }, "funacan\\internal_68k.bin / internal_6502_1.bin / internal_6502_2.bin / umc6650.bin"),
         ["Galaksija"] = (new[] { "galaksija" }, "galaksija\\ROM1.BIN / ROM2.BIN / CHRGEN.BIN?"),
         ["PC/XT"] = (new[] { "virtualxt" }, ""),
         ["Z-Machine"] = (new[] { "mojozork" }, ""),
@@ -342,6 +364,8 @@ public static class CoreCatalog
         (".hex", "Arduboy"), (".arduboy", "Arduboy"), (".ch8", "CHIP-8"), (".sc8", "CHIP-8"), (".xo8", "CHIP-8"),
         (".ssd", "BBC Micro"), (".dsd", "BBC Micro"), (".pfi", "P/ECE"), (".myv", "マイビジョン"),
         (".gcm", "ゲームキューブ"), (".gcz", "ゲームキューブ"), (".wbfs", "Wii"), (".wad", "Wii"), (".zso", "プレイステーション2"),
+        (".scummvm", "ScummVM"), (".iwad", "Doom"), (".pwad", "Doom"), (".pak", "Quake"), (".tic", "TIC-80"), (".wasm", "WASM-4"),
+        (".v32", "Vircon32"), (".nx", "LowRes NX"),
     };
 
     /// <summary>手で登録したコア（コアの一覧の画面に出すもの）</summary>
@@ -528,13 +552,15 @@ public static class CoreCatalog
 
     /// <summary>
     /// コアが動くのに必要な部品（libretro 公式の配布サイトの assets/system にあるもの）。
-    /// コアの名前 → （BIOSフォルダの中の、これが無ければ取ってくるフォルダ, 配布サイトのZIPの名前）
+    /// コアの名前 → （BIOSフォルダの中の、これが無ければ取ってくるフォルダかファイル, 配布サイトのZIPの名前）
     /// </summary>
     private static readonly Dictionary<string, (string check, string zip)> CoreAssets = new(StringComparer.OrdinalIgnoreCase)
     {
         ["ppsspp"] = ("PPSSPP", "PPSSPP"),
         ["dolphin"] = ("dolphin-emu\\Sys", "Dolphin"),
         ["pcsx2"] = ("pcsx2\\resources", "LRPS2"),
+        ["scummvm"] = ("scummvm\\extra", "ScummVM"),
+        ["prboom"] = ("prboom.wad", "PrBoom"),
     };
 
     /// <summary>部品を配布サイトから取ってくるコアか</summary>
@@ -542,13 +568,13 @@ public static class CoreCatalog
 
     /// <summary>このコアに必要な部品が、まだ BIOSフォルダに無いか（あれば取ってくる必要がある）</summary>
     public static bool NeedsCoreAssets(string coreName, string systemDir) =>
-        CoreAssets.TryGetValue(coreName, out var asset) && !Directory.Exists(System.IO.Path.Combine(systemDir, asset.check));
+        CoreAssets.TryGetValue(coreName, out var asset) && !System.IO.Path.Exists(System.IO.Path.Combine(systemDir, asset.check));
 
     /// <summary>このコアに必要な部品が BIOSフォルダに無ければ、配布サイトから取ってきて展開する（無い・要らないときは何もしない）</summary>
     public static async Task EnsureCoreAssetsAsync(string coreName, string systemDir, CancellationToken ct)
     {
         if (!CoreAssets.TryGetValue(coreName, out var asset)) return;
-        if (Directory.Exists(System.IO.Path.Combine(systemDir, asset.check))) return;
+        if (System.IO.Path.Exists(System.IO.Path.Combine(systemDir, asset.check))) return;
         Directory.CreateDirectory(systemDir);
         var tmpZip = System.IO.Path.Combine(systemDir, asset.zip + ".download");
         var tmpDir = System.IO.Path.Combine(systemDir, asset.zip + ".extract");

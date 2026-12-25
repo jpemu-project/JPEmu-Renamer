@@ -842,7 +842,7 @@ public partial class MainViewModel : ObservableObject
         // それも一緒に行う（取り消しで元の場所に戻る）
         bool move = sys.MoveUnknown && !string.IsNullOrWhiteSpace(sys.UnknownFolder);
         List<string> Paths(MatchStatus st) => move
-            ? Items.Where(i => i.Status == st && i.Rom != null && !i.KeepInPlace && !Matcher.IsRpgMakerData(i.Rom.Path)
+            ? Items.Where(i => i.Status == st && i.Rom != null && !i.KeepInPlace && !Matcher.IsBoundToFolder(i.Rom.Path)
                                && !Matcher.IsInUnknownFolder(sys, i.Rom.Path)).Select(i => i.Rom!.Path).Distinct(StringComparer.OrdinalIgnoreCase).ToList()
             : new List<string>();
         var notInDat = Paths(MatchStatus.NotInDat);

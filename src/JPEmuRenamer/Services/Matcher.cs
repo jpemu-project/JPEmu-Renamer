@@ -10,6 +10,27 @@ public static class Matcher
     public static bool IsRpgMakerData(string path) =>
         string.Equals(System.IO.Path.GetFileName(path), "RPG_RT.ldb", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>Quake のデータ（id1\pak0.pak など）か。コアはフォルダの名前とファイルの名前で探す</summary>
+    public static bool IsQuakeData(string path) => path.EndsWith(".pak", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 同じフォルダにあるほかのファイルと一緒でないと遊べないファイルか（RPGツクール・Quake・ScummVM）。
+    /// 圧縮したり、「DATに無いファイル」として別のフォルダへ移したりしない
+    /// </summary>
+    public static bool IsBoundToFolder(string path) =>
+        IsRpgMakerData(path) || IsQuakeData(path) || path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>DATに無いファイルの、一覧に出す名前</summary>
+    public static string NameInList(string path)
+    {
+        var file = System.IO.Path.GetFileName(path);
+        var dir = System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path)) ?? "";
+        // RPGツクールのゲームはフォルダごとに RPG_RT.ldb があるので、フォルダの名前を出す
+        if (IsRpgMakerData(path)) return dir.Length > 0 ? dir : file;
+        // Quake はどのゲームも pak0.pak なので、フォルダの名前（id1・hipnotic など）も出す
+        return IsQuakeData(path) && dir.Length > 0 ? dir + " - " + file : file;
+    }
+
     public static List<GameItem> Match(List<DatEntry> dat, List<RomFile> roms, SystemConfig sys)
     {
         // アーケード（ファイル名を変えない機種）は、ZIPの名前とDATのセット名で照合する
@@ -61,11 +82,7 @@ public static class Matcher
             bool keep = sheets.PartsOf(rom.Path).Count > 0;
             if (d == null)
             {
-                // RPGツクールのゲームはフォルダごとに RPG_RT.ldb があるので、フォルダの名前を出す
-                var shown = IsRpgMakerData(rom.Path)
-                    ? System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(rom.Path)) ?? System.IO.Path.GetFileName(rom.Path)
-                    : System.IO.Path.GetFileName(rom.Path);
-                items.Add(new GameItem(MatchStatus.NotInDat, shown, null, rom, "", usedBy, keep));
+                items.Add(new GameItem(MatchStatus.NotInDat, NameInList(rom.Path), null, rom, "", usedBy, keep));
                 continue;
             }
 

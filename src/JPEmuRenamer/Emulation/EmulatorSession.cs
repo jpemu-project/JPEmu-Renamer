@@ -433,6 +433,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 return false;
             }
         }
+        else if (!AsciiPaths.IsAscii(req.RomPath) && FolderContentPath(req.RomPath) is string inFolder)
+        {
+            loadPath = inFolder;
+        }
         else if (!AsciiPaths.IsAscii(req.RomPath))
         {
             // CD のシートは、中のトラックのファイルもいっしょに英数字の名前で並べる。
@@ -543,6 +547,14 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     }
 
     private bool AnyDolphinIni() => Directory.Exists(System.IO.Path.Combine(coreSaveDir ?? SaveDir, "User", "GameSettings"));
+
+    /// <summary>
+    /// フォルダの中のほかのファイルも使うゲームは、ファイルだけを別の場所に置くと動かないので、フォルダごと別名で渡す（要らない・できなければ null）
+    /// </summary>
+    private string? FolderContentPath(string romPath) =>
+        Matcher.IsBoundToFolder(romPath) || req.CoreName == "prboom"
+            ? AsciiPaths.InFolder(romPath, Matcher.IsQuakeData(romPath) ? 1 : 0)
+            : null;
 
     /// <summary>前回までに消せなかった一時フォルダ（異常終了したときなど）を消す</summary>
     private static void CleanupStaleTemp()

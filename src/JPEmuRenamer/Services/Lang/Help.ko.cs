@@ -36,6 +36,14 @@ JPEmu Renamer는 직접 추출한 ROM을 관리하고 그대로 플레이할 수
 게임 폴더(`RPG_RT.ldb`가 있는 폴더)를 게임마다 ROM 폴더 안에 넣고, "설정" → "하위 폴더의 ROM도 읽기"를 켜세요. 목록에는 폴더 이름이 표시됩니다. 게임을 ZIP으로 묶어 두어도 됩니다.
 RTP(런타임 패키지)를 쓰는 게임은 BIOS 폴더의 `rtp\2000` 또는 `rtp\2003`에 RTP 내용을 넣으세요. `RPG_RT.ldb`는 이름을 바꾸거나 DAT에 없는 파일로 이동하지 않습니다.
 
+## ScummVM·Doom·Quake
+게임 폴더를 ROM 폴더 안에 넣고, 위와 같이 "하위 폴더의 ROM도 읽기"를 켜세요.
+- ScummVM: 게임 폴더 안에 `게임 이름.scummvm`이라는 빈 파일을 만드세요. 목록에는 이 파일이 나오고, 게임 종류는 코어가 알아냅니다.
+- Doom: `.wad` 파일을 사용합니다. 추가 WAD는 본편 WAD(`doom2.wad` 등)와 같은 폴더에 넣으세요.
+- Quake: `pak0.pak`이 들어 있는 `id1` 폴더를 이름을 바꾸지 말고 그대로 넣으세요.
+
+`.scummvm`과 `.pak`은 압축하거나 DAT에 없는 파일로 옮기지 않습니다.
+
 ## MSX2+·MSX turbo R
 코어는 openMSX를 사용합니다. MSX2+는 무료 BIOS(C-BIOS)로 동작하므로 BIOS가 필요 없습니다. turbo R은 실제 본체 ROM(FS-A1GT)을 BIOS 폴더의 `openmsx\share\systemroms`에 넣으세요(파일 이름은 자유). 없으면 C-BIOS의 MSX2+로 실행됩니다.
 

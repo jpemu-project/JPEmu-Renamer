@@ -36,6 +36,14 @@ Wähle links ein System und öffne oben rechts die „Systemeinstellungen“. Mi
 Lege den Ordner jedes Spiels (den mit `RPG_RT.ldb`) in einen ROM-Ordner und schalte „Einstellungen“ → „Auch Unterordner lesen“ ein. Die Liste zeigt die Ordnernamen. Gezippte Spiele gehen auch.
 Für Spiele, die das RTP (Laufzeitpaket) nutzen, lege dessen Inhalt in `rtp\2000` oder `rtp\2003` im BIOS-Ordner. `RPG_RT.ldb` wird nie umbenannt oder als Datei, die nicht im DAT steht, verschoben.
 
+## ScummVM, Doom und Quake
+Lege den Ordner jedes Spiels in einen ROM-Ordner und schalte wie oben „Auch Unterordner lesen“ ein.
+- ScummVM: Erstelle im Ordner des Spiels eine leere Datei namens `Spielname.scummvm`. Sie erscheint in der Liste, und der Core erkennt das Spiel.
+- Doom: Verwende die `.wad`-Dateien. Zusatz-WADs gehören in denselben Ordner wie die Haupt-WAD (z. B. `doom2.wad`).
+- Quake: Lass den Ordner `id1` mit `pak0.pak` unverändert und benenne ihn nicht um.
+
+`.scummvm`- und `.pak`-Dateien werden nie komprimiert oder als Dateien, die nicht in der DAT stehen, verschoben.
+
 ## MSX2+ und MSX turbo R
 Diese Systeme nutzen den Core openMSX. MSX2+ läuft mit dem freien C-BIOS, ein BIOS ist also nicht nötig. Für turbo R lege die echten System-ROMs (FS-A1GT) in `openmsx\share\systemroms` im BIOS-Ordner (Dateinamen beliebig). Ohne sie startet stattdessen das C-BIOS-MSX2+.
 

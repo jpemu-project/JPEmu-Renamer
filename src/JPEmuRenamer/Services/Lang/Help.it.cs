@@ -36,6 +36,14 @@ Scegli un sistema a sinistra e apri "Impostazioni sistema" in alto a destra. Agg
 Metti la cartella di ogni gioco (quella con `RPG_RT.ldb`) dentro una cartella delle ROM e attiva "Impostazioni" → "Leggi anche le sottocartelle". L'elenco mostra i nomi delle cartelle. Funzionano anche i giochi compressi in ZIP.
 Per i giochi che usano l'RTP (pacchetto di runtime), metti il suo contenuto in `rtp\2000` o `rtp\2003` nella cartella BIOS. `RPG_RT.ldb` non viene mai rinominato né spostato come file non presente nel DAT.
 
+## ScummVM, Doom e Quake
+Metti la cartella di ogni gioco dentro una cartella delle ROM e attiva "Leggi anche le sottocartelle", come sopra.
+- ScummVM: crea un file vuoto chiamato `nome del gioco.scummvm` nella cartella del gioco. Questo file appare nell'elenco e il core riconosce il gioco.
+- Doom: usa i file `.wad`. Metti i WAD aggiuntivi nella stessa cartella del WAD principale (ad esempio `doom2.wad`).
+- Quake: lascia la cartella `id1` con `pak0.pak` così com'è, senza rinominarla.
+
+I file `.scummvm` e `.pak` non vengono mai compressi né spostati come file assenti dal DAT.
+
 ## MSX2+ e MSX turbo R
 Usano il core openMSX. L'MSX2+ funziona con il C-BIOS gratuito, quindi non serve un BIOS. Per il turbo R, metti le ROM di sistema vere (FS-A1GT) in `openmsx\share\systemroms` nella cartella BIOS (nomi file liberi). Senza, si avvia l'MSX2+ con C-BIOS.
 

@@ -36,6 +36,14 @@ Soldan bir sistem seçin ve sağ üstteki "Sistem ayarları"nı açın. "+ Siste
 Her oyunun klasörünü (`RPG_RT.ldb` bulunan klasör) bir ROM klasörüne koyun ve "Ayarlar" → "Alt klasörleri de oku"yu açın. Listede klasör adları gösterilir. ZIP'e sıkıştırılmış oyunlar da çalışır.
 RTP (çalışma zamanı paketi) kullanan oyunlar için içeriğini BIOS klasöründeki `rtp\2000` veya `rtp\2003` içine koyun. `RPG_RT.ldb` asla yeniden adlandırılmaz ve DAT'ta olmayan dosya olarak taşınmaz.
 
+## ScummVM, Doom ve Quake
+Her oyunun klasörünü bir ROM klasörüne koyun ve yukarıdaki gibi "Alt klasörleri de oku"yu açın.
+- ScummVM: Oyunun klasöründe `oyun adı.scummvm` adlı boş bir dosya oluşturun. Listede bu dosya görünür ve oyunu çekirdek tanır.
+- Doom: `.wad` dosyalarını kullanın. Ek WAD dosyalarını ana WAD ile (ör. `doom2.wad`) aynı klasöre koyun.
+- Quake: `pak0.pak` içeren `id1` klasörünü adını değiştirmeden olduğu gibi bırakın.
+
+`.scummvm` ve `.pak` dosyaları asla sıkıştırılmaz ve DAT'ta olmayan dosya olarak taşınmaz.
+
 ## MSX2+ ve MSX turbo R
 Bunlar openMSX çekirdeğini kullanır. MSX2+ ücretsiz C-BIOS ile çalışır, bu yüzden BIOS gerekmez. turbo R için gerçek sistem ROM'larını (FS-A1GT) BIOS klasöründeki `openmsx\share\systemroms` içine koyun (dosya adı serbest). Bunlar yoksa C-BIOS ile MSX2+ başlar.
 

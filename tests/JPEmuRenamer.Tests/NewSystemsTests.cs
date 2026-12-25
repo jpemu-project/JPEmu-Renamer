@@ -1,0 +1,68 @@
+// JPEmu Renamer - SPDX-License-Identifier: GPL-3.0-or-later
+using JPEmuRenamer.Emulation;
+using JPEmuRenamer.Models;
+using JPEmuRenamer.Services;
+using JPEmuRenamer.Ui;
+
+namespace JPEmuRenamer.Tests;
+
+/// <summary>機種の登録もれと、フォルダごと扱うゲーム（ScummVM・Quake・Doom）</summary>
+public class NewSystemsTests
+{
+    [Fact]
+    public void Every_preset_has_a_picture_and_a_known_core()
+    {
+        Assert.Empty(SystemPresets.All.Where(p => MachineIcons.Get(p.Name) == null).Select(p => p.Name));
+        Assert.Empty(SystemPresets.All.GroupBy(p => p.Name).Where(g => g.Count() > 1).Select(g => g.Key));
+    }
+
+    [Theory]
+    [InlineData("ScummVM", "scummvm")]
+    [InlineData("Doom", "prboom")]
+    [InlineData("Quake", "tyrquake")]
+    [InlineData("TIC-80", "tic80")]
+    [InlineData("WASM-4", "wasm4")]
+    [InlineData("Vircon32", "vircon32")]
+    [InlineData("LowRes NX", "lowresnx")]
+    [InlineData("セガ Hikaru", "odin")]
+    [InlineData("DICE（初期のアーケード）", "dice")]
+    [InlineData("Super A'Can", "funacan")]
+    public void New_system_starts_with_its_core(string name, string core)
+    {
+        var p = Assert.Single(SystemPresets.All, x => x.Name == name);
+        foreach (var shown in new[] { p.Name, p.NameEn })
+        {
+            var sys = new SystemConfig { Name = shown, Extensions = p.Extensions.Split(';').ToList() };
+            Assert.Equal(core, CoreCatalog.CoreNameFor(sys));
+        }
+        Assert.NotNull(CoreCatalog.Get(core));
+    }
+
+    [Theory]
+    [InlineData(@"C:\g\id1\pak0.pak", true, "id1 - pak0.pak")]
+    [InlineData(@"C:\g\Monkey\monkey.scummvm", true, "monkey.scummvm")]
+    [InlineData(@"C:\g\ゆめ\RPG_RT.ldb", true, "ゆめ")]
+    [InlineData(@"C:\g\doom2.wad", false, "doom2.wad")]
+    public void Files_that_need_their_folder_are_not_compressed(string path, bool bound, string shown)
+    {
+        Assert.Equal(bound, Matcher.IsBoundToFolder(path));
+        Assert.Equal(!bound, RomArchiver.CanCompress(path));
+        Assert.Equal(shown, Matcher.NameInList(path));
+    }
+
+    [Fact]
+    public void Folder_games_in_a_japanese_folder_keep_their_names_and_neighbours()
+    {
+        using var t = new TempDir();
+        var pak = t.File(@"クエイク\id1\pak0.pak", Roms.Data(1));
+        t.File(@"クエイク\id1\pak1.pak", Roms.Data(2));
+
+        var path = AsciiPaths.InFolder(pak, 1);
+
+        Assert.NotNull(path);
+        Assert.True(AsciiPaths.IsAscii(path!));
+        Assert.EndsWith(@"\id1\pak0.pak", path);
+        Assert.Equal(Roms.Data(1), File.ReadAllBytes(path!));
+        Assert.True(File.Exists(Path.Combine(Path.GetDirectoryName(path)!, "pak1.pak")));
+    }
+}

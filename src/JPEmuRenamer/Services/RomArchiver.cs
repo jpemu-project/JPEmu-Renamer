@@ -17,7 +17,7 @@ public static class RomArchiver
 
     public static bool CanExtract(string path) => Archives.IsArchive(path) && !Archives.IsSplitName(path);
 
-    public static bool CanCompress(string path) => !Matcher.IsRpgMakerData(path) && !SkipCompress.Contains(Path.GetExtension(path));
+    public static bool CanCompress(string path) => !Matcher.IsBoundToFolder(path) && !SkipCompress.Contains(Path.GetExtension(path));
 
     /// <summary>ZIPを同じフォルダに解凍する。できたファイルのパス（飛ばしたときは null）</summary>
     public static string? Extract(string zipPath)

@@ -54,6 +54,7 @@ public static class SystemPresets
         new("NAOMI", "Sega NAOMI", ".zip;.7z", "arcade", "#B8C2D1", true),
         new("NAOMI 2", "Sega NAOMI 2", ".zip;.7z", "arcade", "#8B9CFF", true),
         new("Model 3", "Sega Model 3", ".zip", "arcade", "#7CC96A", true),
+        new("セガ Hikaru", "Sega Hikaru", ".zip;.7z", "arcade", "#F06B70", true),
         new("セガ ST-V", "Sega ST-V (Titan)", ".zip", "arcade", "#B8C2D1", true),
         // NEC・ハドソン
         new("PCエンジン", "PC Engine / TurboGrafx-16", ".pce;.zip;.7z;.rar", "cart", "#FF8A5B"),
@@ -76,8 +77,10 @@ public static class SystemPresets
         new("ワンダースワン", "WonderSwan", ".ws;.zip;.7z;.rar", "handH", "#B8C2D1"),
         new("ワンダースワンカラー", "WonderSwan Color", ".wsc;.zip;.7z;.rar", "handH", "#4FC3D9"),
         new("プレイディア", "Playdia", ".cue;.iso;.bin;.zip;.7z;.rar", "disc", "#F5A524"),
+        new("Super A'Can", "Super A'Can", ".bin;.rom;.zip;.7z;.rar", "cart", "#A78BFA"),
         // アーケード
         new("アーケード", "Arcade", ".zip;.7z", "arcade", "#F5A524", true),
+        new("DICE（初期のアーケード）", "DICE (early arcade)", ".zip", "arcade", "#B8C2D1", true),
         new("CPS1", "CPS-1 / CP System", ".zip;.7z", "arcade", "#F06B70", true),
         new("CPS2", "CPS-2 / CP System II", ".zip;.7z", "arcade", "#5B9BFF", true),
         new("CPS3", "CPS-3 / CP System III", ".zip;.7z", "arcade", "#A78BFA", true),
@@ -170,6 +173,14 @@ public static class SystemPresets
         new("RPGツクール 2000・2003", "RPG Maker 2000 and 2003", ".ldb;.zip;.lzh;.easyrpg", "pc", "#F5A524"),
         new("CHIP-8", "CHIP-8", ".ch8;.sc8;.xo8;.zip;.7z;.rar", "pc", "#7CC96A"),
         new("Z-Machine", "Z-Machine / Infocom", ".z1;.z3;.z5;.z8;.dat", "pc", "#E8D35C"),
+        // 昔のパソコンのゲーム（ゲームのデータを読むエンジン）と、ゲーム制作用の仮想のゲーム機
+        new("ScummVM", "ScummVM", ".scummvm", "pc", "#7CC96A"),
+        new("Doom", "Doom", ".wad;.iwad;.pwad;.pk3;.zip;.7z;.rar", "pc", "#F06B70"),
+        new("Quake", "Quake", ".pak", "pc", "#F5A524"),
+        new("TIC-80", "TIC-80", ".tic;.zip;.7z;.rar", "pad", "#5B9BFF"),
+        new("WASM-4", "WASM-4", ".wasm;.zip;.7z;.rar", "pad", "#7CC96A"),
+        new("Vircon32", "Vircon32", ".v32;.zip;.7z;.rar", "cart", "#A78BFA"),
+        new("LowRes NX", "LowRes NX", ".nx;.zip;.7z;.rar", "handH", "#4FC3D9"),
         new("その他", "Other", ".zip", "pad", "#E8D35C"),
     };
 
