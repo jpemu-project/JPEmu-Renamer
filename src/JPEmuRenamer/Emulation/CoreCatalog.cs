@@ -147,6 +147,7 @@ public static class CoreCatalog
         new("lowresnx", "LowRes NX"),
         new("odin", "Odin", true),
         new("dice", "DICE"),
+        new("cemu", "Cemu", true),
         new("funacan", "Funacan"),
     }.ToDictionary(c => c.Name);
 
@@ -328,12 +329,13 @@ public static class CoreCatalog
         ["Java の携帯ゲーム"] = (new[] { "squirreljme" }, ""),
         ["レーザーディスク"] = (new[] { "dirksimple" }, ""),
         ["Dingoo A320"] = (new[] { "dingooemu" }, ""),
+        // 暗号化されたゲームには Cemu\keys.txt が要る（コアがひな形を作る）
+        ["Wii U"] = (new[] { "cemu" }, "Cemu\\keys.txt?"),
         // ---- 内蔵コアでは動かない機種（外部のエミュレーターで起動する）。候補のコアは無い ----
         ["プレイステーション3"] = (Array.Empty<string>(), ""),
         ["PS Vita"] = (Array.Empty<string>(), ""),
         ["Xbox"] = (Array.Empty<string>(), ""),
         ["Xbox 360"] = (Array.Empty<string>(), ""),
-        ["Wii U"] = (Array.Empty<string>(), ""),
         ["プレイステーション2"] = (new[] { "pcsx2", "play" }, "pcsx2\\bios\\（PS2 のBIOS。ファイル名は自由。Play! では不要）"),
     };
 
@@ -366,6 +368,7 @@ public static class CoreCatalog
         (".gcm", "ゲームキューブ"), (".gcz", "ゲームキューブ"), (".wbfs", "Wii"), (".wad", "Wii"), (".zso", "プレイステーション2"),
         (".scummvm", "ScummVM"), (".iwad", "Doom"), (".pwad", "Doom"), (".pak", "Quake"), (".tic", "TIC-80"), (".wasm", "WASM-4"),
         (".v32", "Vircon32"), (".nx", "LowRes NX"),
+        (".wud", "Wii U"), (".wux", "Wii U"), (".wua", "Wii U"), (".rpx", "Wii U"),
     };
 
     /// <summary>手で登録したコア（コアの一覧の画面に出すもの）</summary>
@@ -475,12 +478,26 @@ public static class CoreCatalog
         ["MSX2+"] = ("openmsx", new() { ["openmsx_machine"] = "C-BIOS_MSX2+_JP" }),
         ["MSX turboR"] = ("openmsx", new() { ["openmsx_machine"] = "Panasonic_FS-A1GT" }),
         ["セガ ST-V"] = ("kronos", new() { ["kronos_stv_favorite_region"] = "JP" }),
+        // Cemu の初めの設定は Vulkan。このアプリが用意できるのは OpenGL だけ
+        ["Wii U"] = ("cemu", new() { ["cemu_gpu_api"] = "OpenGL" }),
         ["スーパーゲームボーイ"] = ("mgba", new() { ["mgba_gb_model"] = "Super Game Boy", ["mgba_sgb_borders"] = "ON" }),
     };
+
+    public static string CemuLanguage(string appLanguage) => appLanguage switch
+    {
+        "ja" => "Japanese", "fr" => "French", "de" => "German", "it" => "Italian", "es" => "Spanish",
+        "zh" => "Chinese", "zh-Hant" => "Taiwanese", "ko" => "Korean", "pt" => "Portuguese", "ru" => "Russian",
+        _ => "English",
+    };
+
+    /// <summary>内蔵コアで遊べる機種（候補の日本語名）か</summary>
+    public static bool HasCoreFor(string japaneseName) => BySystem.TryGetValue(japaneseName, out var s) && s.cores.Length > 0;
 
     /// <summary>この機種とコアの組み合わせでの、設定の初期値（決まっていなければ null）</summary>
     public static string? DefaultCoreOption(SystemConfig sys, string coreName, string key)
     {
+        // Wii U の本体の言語は、アプリの表示の言語に合わせる（無い言語は英語）
+        if (key == "cemu_console_language") return CemuLanguage(Loc.Instance.Language);
         var name = SystemKey(sys);
         if (name != null && OnlineOptions.TryGetValue(name, out var n) && string.Equals(n.core, coreName, StringComparison.OrdinalIgnoreCase)
             && n.on.ContainsKey(key))

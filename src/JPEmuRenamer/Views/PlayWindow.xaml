@@ -12,7 +12,7 @@
 
         <!-- 読み込み中・エラー -->
         <StackPanel x:Name="StatusPanel" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560">
-            <TextBlock x:Name="StatusText" Foreground="{DynamicResource SubBrush}" FontSize="16" TextWrapping="Wrap" TextAlignment="Center" />
+            <TextBlock x:Name="StatusText" Foreground="#D5D9E2" FontSize="16" TextWrapping="Wrap" TextAlignment="Center" />
             <Button x:Name="StatusClose" Margin="0,18,0,0" HorizontalAlignment="Center" MinWidth="120" Visibility="Collapsed" Click="OnStatusClose" />
         </StackPanel>
 

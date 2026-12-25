@@ -24,7 +24,7 @@ Wähle links ein System und öffne oben rechts die „Systemeinstellungen“. Mi
 | Systemname | Name in der Liste |
 | Symbol | Symbol in der Systemliste (die Farbe folgt dem Design). Eigene Bilder (PNG/ICO/JPG) sind möglich |
 | Arcade | Systeme mit „Dateinamen behalten, nur DAT-Namen anzeigen“ werden über den ZIP-Namen des ROM-Sets (z. B. sf2.zip) mit dem DAT abgeglichen. Fehlende Spiele zeigen nur Hauptsets, keine Klone (Regional- oder Revisionsfassungen) |
-| Externe Emulatoren | PS3, PS Vita, Xbox, Xbox 360 und Wii U laufen nicht mit integrierten Cores. Besorge dir selbst einen Emulator wie RPCS3, Vita3K, xemu, Xenia oder Cemu und lege ihn als externe exe fest (eine Vorlage trägt die Argumente ein) |
+| Externe Emulatoren | PS3, PS Vita, Xbox und Xbox 360 laufen nicht mit integrierten Cores. Besorge dir selbst einen Emulator wie RPCS3, Vita3K, xemu oder Xenia und lege ihn als externe exe fest (eine Vorlage trägt die Argumente ein) |
 | DAT-Datei | Spieleliste zum Umbenennen (OfflineList / No-Intro-Format). Zum reinen Spielen nicht nötig |
 | ROM-Ordner | Ordner mit den ROMs. Mehrere mit `;` trennen |
 | Dateiendungen | Zu lesende Endungen (z. B. `.nes;.zip`) |
@@ -43,6 +43,12 @@ Lege den Ordner jedes Spiels in einen ROM-Ordner und schalte wie oben „Auch Un
 - Quake: Lass den Ordner `id1` mit `pak0.pak` unverändert und benenne ihn nicht um.
 
 `.scummvm`- und `.pak`-Dateien werden nie komprimiert oder als Dateien, die nicht in der DAT stehen, verschoben.
+
+## Wii U
+Wii-U-Spiele laufen mit dem integrierten Core (Cemu). Nötig sind eine Grafik mit OpenGL 4.5 und ein leistungsstarker PC. Schnellspeichern geht nicht.
+- Unterstützt werden `.wua`, `.wud`, `.wux`, `.iso` und `.rpx`. Bei `.rpx` lass den ganzen Spielordner (mit `code`, `content` und `meta`) unverändert und schalte „Auch Unterordner lesen“ ein.
+- Verschlüsselte Spiele brauchen einen Schlüssel: Trage ihn in `Cemu\keys.txt` im BIOS-Ordner ein oder lege eine gleichnamige `.key`-Datei neben das Spiel.
+- Für das eigenständige Cemu stelle die Standard-Startart auf die externe exe.
 
 ## MSX2+ und MSX turbo R
 Diese Systeme nutzen den Core openMSX. MSX2+ läuft mit dem freien C-BIOS, ein BIOS ist also nicht nötig. Für turbo R lege die echten System-ROMs (FS-A1GT) in `openmsx\share\systemroms` im BIOS-Ordner (Dateinamen beliebig). Ohne sie startet stattdessen das C-BIOS-MSX2+.

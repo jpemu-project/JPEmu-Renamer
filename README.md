@@ -9,7 +9,7 @@ A free, portable Windows emulator launcher that manages, renames (by CRC32 again
 
 ## 最新版（2.0）でできること
 
-- **148機種**に対応（ScummVM・Doom・Quake などの昔のパソコンのゲーム、TIC-80・WASM-4・Vircon32・LowRes NX、アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V・Hikaru・DICE、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360・Wii U は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは7種類（昔の Windows 風の「クラシック」を含む）
+- **148機種**に対応（ScummVM・Doom・Quake などの昔のパソコンのゲーム、TIC-80・WASM-4・Vircon32・LowRes NX、アーケードのCPS1〜3・NAOMI・アトミスウェイブ・Model 3・ST-V・Hikaru・DICE、RPGツクール2000/2003のゲーム、MSX2+・MSX turbo R を含む。PS3・PS Vita・Xbox・Xbox 360 は外部エミュレーターで起動。ファミコンからプレイステーション2・ゲームキューブ・Wii・Wii U・ドリームキャスト・PSP、アタリ・3DO・PC-FX、MSX・PC-8801・PC-9801・X68000・FM TOWNS などのパソコンまで）。表示は**16言語**、テーマは7種類（昔の Windows 風の「クラシック」を含む）
 - **BIOS**：exe と同じフォルダの `bios` に入れるだけ。名前が違っても中身で見分けて使い、機種の設定で必要なファイルとあるかどうかを確認できる
 - **パッケージ・タイトル・ゲーム画面**：TVの下のボタンで、自動プレビューのかわりにパッケージなどの画像を表示。画像は libretro の画像集から ROM の CRC で探して自動で取ってくる（所有している ROM の分をまとめて取ることも可）
 - **インターネットにつなぐ**：DS・ドリームキャスト・PSP の機種の設定に、有志が運営するサーバーを使うネット機能の切り替えを用意（遊べるかはゲームとサーバーによる）

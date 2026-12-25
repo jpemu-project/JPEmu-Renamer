@@ -24,7 +24,7 @@ Soldan bir sistem seçin ve sağ üstteki "Sistem ayarları"nı açın. "+ Siste
 | Sistem adı | Listede görünen ad |
 | Simge | Sistem listesindeki simge (rengi temaya uyar). Kendi resimleriniz (PNG/ICO/JPG) de kullanılabilir |
 | Atari salonu | "Dosya adlarını koru" ayarlı sistemler DAT ile ROM setinin ZIP adına göre (ör. sf2.zip) eşleştirilir. Eksik oyunlarda klonlar (bölge veya revizyon sürümleri) değil, yalnızca ana setler gösterilir |
-| Harici emülatörler | PS3, PS Vita, Xbox, Xbox 360 ve Wii U yerleşik çekirdeklerle çalışmaz. RPCS3, Vita3K, xemu, Xenia veya Cemu gibi bir emülatörü kendiniz edinip harici exe olarak ayarlayın (şablon argümanları doldurur) |
+| Harici emülatörler | PS3, PS Vita, Xbox ve Xbox 360 yerleşik çekirdeklerle çalışmaz. RPCS3, Vita3K, xemu veya Xenia gibi bir emülatörü kendiniz edinip harici exe olarak ayarlayın (şablon argümanları doldurur) |
 | DAT dosyası | Yeniden adlandırma için oyun listesi (OfflineList / No-Intro biçimi). Yalnızca oynayacaksanız gerekmez |
 | ROM klasörleri | ROM'ların bulunduğu klasörler. Birden çoksa `;` ile ayırın |
 | Uzantılar | Okunacak uzantılar (ör. `.nes;.zip`) |
@@ -43,6 +43,12 @@ Her oyunun klasörünü bir ROM klasörüne koyun ve yukarıdaki gibi "Alt klas�
 - Quake: `pak0.pak` içeren `id1` klasörünü adını değiştirmeden olduğu gibi bırakın.
 
 `.scummvm` ve `.pak` dosyaları asla sıkıştırılmaz ve DAT'ta olmayan dosya olarak taşınmaz.
+
+## Wii U
+Wii U oyunları yerleşik çekirdekle (Cemu) çalışır. OpenGL 4.5 destekli bir grafik kartı ve güçlü bir bilgisayar gerekir. Hızlı kayıt kullanılamaz.
+- Desteklenen dosyalar: `.wua`, `.wud`, `.wux`, `.iso` ve `.rpx`. `.rpx` için oyun klasörünün tamamını (`code`, `content` ve `meta` ile) olduğu gibi bırakın ve "Alt klasörleri de oku"yu açın.
+- Şifreli oyunlar anahtar ister: BIOS klasöründeki `Cemu\keys.txt` dosyasına yazın veya oyunun yanına aynı adlı bir `.key` dosyası koyun.
+- Cemu'nun kendisini kullanmak için varsayılan başlatma yöntemini harici exe yapın.
 
 ## MSX2+ ve MSX turbo R
 Bunlar openMSX çekirdeğini kullanır. MSX2+ ücretsiz C-BIOS ile çalışır, bu yüzden BIOS gerekmez. turbo R için gerçek sistem ROM'larını (FS-A1GT) BIOS klasöründeki `openmsx\share\systemroms` içine koyun (dosya adı serbest). Bunlar yoksa C-BIOS ile MSX2+ başlar.

@@ -43,6 +43,7 @@ public class NewSystemsTests
     [InlineData(@"C:\g\Monkey\monkey.scummvm", true, "monkey.scummvm")]
     [InlineData(@"C:\g\ゆめ\RPG_RT.ldb", true, "ゆめ")]
     [InlineData(@"C:\g\doom2.wad", false, "doom2.wad")]
+    [InlineData(@"C:\g\Game\code\game.rpx", true, "game.rpx")]
     public void Files_that_need_their_folder_are_not_compressed(string path, bool bound, string shown)
     {
         Assert.Equal(bound, Matcher.IsBoundToFolder(path));
@@ -82,5 +83,32 @@ public class NewSystemsTests
         // 日本語の名前の .scummvm は、番号が書いてあっても自動の見分けにまかせる
         var japanese = t.File(@"a\ゲーム.scummvm", "hires1\n"u8.ToArray());
         Assert.Equal(disk, EmulatorSession.ScummVmContent(japanese));
+    }
+
+    [Fact]
+    public void Wii_u_uses_the_built_in_core_with_opengl_and_the_others_stay_external()
+    {
+        var sys = new SystemConfig { Name = "Wii U", Extensions = new() { ".wua" } };
+        Assert.Equal("cemu", CoreCatalog.CoreNameFor(sys));
+        Assert.Equal("OpenGL", CoreCatalog.DefaultCoreOption(sys, "cemu", "cemu_gpu_api"));
+        Assert.Equal("Japanese", CoreCatalog.CemuLanguage("ja"));
+        Assert.Equal("English", CoreCatalog.CemuLanguage("pl"));
+
+        // 外部のエミュレーターで起動する設定になるのは、内蔵コアが無い機種だけ
+        var external = SystemPresets.All.Where(p => p.ExternalArgs != null && !CoreCatalog.HasCoreFor(p.Name)).Select(p => p.Name);
+        Assert.Equal(new[] { "PS Vita", "Xbox", "Xbox 360", "プレイステーション3" }, external.OrderBy(n => n, StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void Wii_u_game_folder_in_a_japanese_path_keeps_its_content_folder()
+    {
+        using var t = new TempDir();
+        var rpx = t.File(@"ゲーム\code\game.rpx", Roms.Data(1));
+        t.File(@"ゲーム\content\data.bin", Roms.Data(2));
+
+        var path = AsciiPaths.InFolder(rpx, 1);
+
+        Assert.True(AsciiPaths.IsAscii(path!));
+        Assert.True(File.Exists(Path.Combine(Path.GetDirectoryName(path)!, "..", "content", "data.bin")));
     }
 }

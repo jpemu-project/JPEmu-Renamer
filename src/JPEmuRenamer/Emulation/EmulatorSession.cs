@@ -333,6 +333,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             }
             Started?.Invoke();
             RunLoop();
+            // 読み込みは成功と答えたのに、1コマも映さずに自分で終わったとき（Cemu で開けないファイルなど）
+            if (shutdownByCore && !anyVideo && req.Preview == null) Failed?.Invoke(Loc.F("LoadGameFailed", CoreDisplayName));
         }
         catch (Exception ex)
         {
@@ -451,6 +453,9 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             loadPath = AsciiPaths.Sheet(req.RomPath, work, ContentName) ?? AsciiPaths.File(req.RomPath, work, ContentName);
             renamedContent = true;
             LinkDoomIwads(loadPath);
+            // Wii U の暗号化されたディスクの鍵（ゲームと同じ名前の .key）
+            var discKey = System.IO.Path.ChangeExtension(req.RomPath, ".key");
+            if (req.CoreName == "cemu" && File.Exists(discKey)) AsciiPaths.LinkOrCopy(discKey, System.IO.Path.ChangeExtension(loadPath, ".key"));
         }
 
         // 別の名前で渡すときは、コアが ROM の名前で作るセーブ（.sav・.dsv・メモリーカードなど）を、その名前に写しておく
@@ -560,7 +565,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// </summary>
     private string? FolderContentPath(string romPath) =>
         Matcher.IsBoundToFolder(romPath) || req.CoreName is "prboom" or "scummvm"
-            ? AsciiPaths.InFolder(romPath, Matcher.IsQuakeData(romPath) ? 1 : 0)
+            ? AsciiPaths.InFolder(romPath, Matcher.IsQuakeData(romPath) || Matcher.IsWiiUProgram(romPath) ? 1 : 0)
             : null;
 
     /// <summary>
@@ -1062,6 +1067,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public void OnVideo(IntPtr data, uint width, uint height, nuint pitch)
     {
         if (data == IntPtr.Zero || width == 0 || height == 0) return; // 前のフレームをそのまま使う
+        anyVideo = true;
         if (!publishFrames) return; // プレビューで冒頭を飛ばしている間は変換もしない
         int w = (int)width, h = (int)height;
         if (backBuffer.Length < w * h) backBuffer = new int[w * h];
@@ -1151,7 +1157,13 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         if (!string.IsNullOrWhiteSpace(text)) Message?.Invoke(text);
     }
 
-    public void OnShutdown() => running = false;
+    private bool shutdownByCore, anyVideo;
+
+    public void OnShutdown()
+    {
+        shutdownByCore = true;
+        running = false;
+    }
 
     // ---------- 音声 ----------
 

@@ -24,7 +24,7 @@ Elige un sistema a la izquierda y abre "Ajustes del sistema" arriba a la derecha
 | Nombre del sistema | Nombre que aparece en la lista |
 | Icono | Icono de la lista de sistemas (el color sigue el tema). Se admiten imágenes propias (PNG/ICO/JPG) |
 | Arcade | Los sistemas con «Mantener los nombres de archivo» se comparan con el DAT por el nombre del ZIP del set (p. ej. sf2.zip). En los juegos que faltan solo aparecen los sets principales, no los clones (versiones regionales o revisadas) |
-| Emuladores externos | PS3, PS Vita, Xbox, Xbox 360 y Wii U no funcionan con núcleos integrados. Consigue tú mismo un emulador como RPCS3, Vita3K, xemu, Xenia o Cemu y elígelo como exe externo (la plantilla rellena los argumentos) |
+| Emuladores externos | PS3, PS Vita, Xbox y Xbox 360 no funcionan con núcleos integrados. Consigue tú mismo un emulador como RPCS3, Vita3K, xemu o Xenia y elígelo como exe externo (la plantilla rellena los argumentos) |
 | Archivo DAT | Lista de juegos usada para renombrar (formato OfflineList / No-Intro). Opcional si solo vas a jugar |
 | Carpetas de ROM | Carpetas que contienen las ROM. Sepáralas con `;` |
 | Extensiones | Extensiones que se leen (p. ej., `.nes;.zip`) |
@@ -43,6 +43,12 @@ Pon la carpeta de cada juego dentro de una carpeta de ROM y activa "Leer tambié
 - Quake: deja la carpeta `id1` con `pak0.pak` tal cual, sin cambiarle el nombre.
 
 Los archivos `.scummvm` y `.pak` nunca se comprimen ni se mueven como archivos que no están en el DAT.
+
+## Wii U
+Los juegos de Wii U funcionan con el núcleo integrado (Cemu). Necesita gráficos con OpenGL 4.5 y un PC potente. El guardado rápido no está disponible.
+- Archivos compatibles: `.wua`, `.wud`, `.wux`, `.iso` y `.rpx`. Con `.rpx`, deja la carpeta completa del juego (con `code`, `content` y `meta`) y activa "Leer también las subcarpetas".
+- Los juegos cifrados necesitan una clave: escríbela en `Cemu\keys.txt` de la carpeta BIOS o pon un archivo `.key` con el mismo nombre junto al juego.
+- Para usar el propio Cemu, cambia la forma de inicio predeterminada al exe externo.
 
 ## MSX2+ y MSX turbo R
 Usan el núcleo openMSX. MSX2+ funciona con el C-BIOS gratuito, así que no hace falta BIOS. Para turbo R, coloca las ROM de sistema reales (FS-A1GT) en `openmsx\share\systemroms` dentro de la carpeta BIOS (cualquier nombre sirve). Sin ellas, se inicia el MSX2+ con C-BIOS.

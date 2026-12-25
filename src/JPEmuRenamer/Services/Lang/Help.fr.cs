@@ -24,7 +24,7 @@ Choisissez un système à gauche et ouvrez « Paramètres du système » en haut
 | Nom du système | Nom affiché dans la liste |
 | Icône | Icône dans la liste des systèmes (sa couleur suit le thème). Les images personnalisées (PNG/ICO/JPG) sont acceptées |
 | Arcade | Les systèmes réglés sur « Garder les noms de fichier » sont comparés au DAT par le nom du ZIP du set (ex. sf2.zip). Les jeux manquants ne montrent que les sets parents, pas les clones (versions régionales ou révisées) |
-| Émulateurs externes | PS3, PS Vita, Xbox, Xbox 360 et Wii U ne fonctionnent pas avec les cœurs intégrés. Procurez-vous un émulateur comme RPCS3, Vita3K, xemu, Xenia ou Cemu et choisissez-le comme exe externe (le modèle remplit les arguments) |
+| Émulateurs externes | PS3, PS Vita, Xbox et Xbox 360 ne fonctionnent pas avec les cœurs intégrés. Procurez-vous un émulateur comme RPCS3, Vita3K, xemu ou Xenia et choisissez-le comme exe externe (le modèle remplit les arguments) |
 | Fichier DAT | Liste de jeux utilisée pour renommer (format OfflineList / No-Intro). Facultatif si vous voulez seulement jouer |
 | Dossiers de ROM | Dossiers contenant les ROM. Séparez-les par `;` |
 | Extensions | Extensions à lire (ex. : `.nes;.zip`) |
@@ -43,6 +43,12 @@ Placez le dossier de chaque jeu dans un dossier de ROM et activez « Lire aussi 
 - Quake : gardez le dossier `id1` contenant `pak0.pak` tel quel, sans le renommer.
 
 Les fichiers `.scummvm` et `.pak` ne sont jamais compressés ni déplacés comme fichiers absents du DAT.
+
+## Wii U
+Les jeux Wii U fonctionnent avec le cœur intégré (Cemu). Il faut une carte graphique compatible OpenGL 4.5 et un PC puissant. La sauvegarde rapide n'est pas disponible.
+- Fichiers pris en charge : `.wua`, `.wud`, `.wux`, `.iso` et `.rpx`. Pour `.rpx`, gardez le dossier complet du jeu (avec `code`, `content` et `meta`) et activez « Lire aussi les sous-dossiers ».
+- Les jeux chiffrés nécessitent une clé : inscrivez-la dans `Cemu\keys.txt` du dossier BIOS, ou placez un fichier `.key` du même nom à côté du jeu.
+- Pour utiliser Cemu lui-même, réglez la méthode de lancement par défaut sur l'exe externe.
 
 ## MSX2+ et MSX turbo R
 Ces systèmes utilisent le cœur openMSX. Le MSX2+ fonctionne avec le C-BIOS gratuit, aucun BIOS n'est donc nécessaire. Pour le turbo R, placez les vraies ROM système (FS-A1GT) dans `openmsx\share\systemroms` dans le dossier BIOS (noms de fichiers libres). Sans elles, c'est le MSX2+ avec C-BIOS qui démarre.

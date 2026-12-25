@@ -24,7 +24,7 @@ JPEmu Renamer 會整理你自己傾印的 ROM，並讓你立刻遊玩——使�
 | 主機名稱 | 清單中顯示的名稱 |
 | 圖示 | 主機清單中的圖示（顏色隨主題變化）。也可使用自訂圖片（PNG/ICO/JPG） |
 | 街機 | 設為「保留檔名」的主機，會以 ROM 組的 ZIP 名稱（例如 sf2.zip）與 DAT 比對。未擁有清單只顯示母組，不含分支版本（地區版或修訂版） |
-| 外部模擬器 | PS3、PS Vita、Xbox、Xbox 360、Wii U 無法用內建核心執行。請自行準備 RPCS3、Vita3K、xemu、Xenia、Cemu 等模擬器，並設為「模擬器（exe）」（選擇範本會自動填入參數） |
+| 外部模擬器 | PS3、PS Vita、Xbox、Xbox 360 無法用內建核心執行。請自行準備 RPCS3、Vita3K、xemu、Xenia 等模擬器，並設為「模擬器（exe）」（選擇範本會自動填入參數） |
 | DAT 檔 | 重新命名用的遊戲清單（OfflineList / No-Intro 格式）。只遊玩的話可以不設定 |
 | ROM 資料夾 | 存放 ROM 的資料夾。多個時以 `;` 分隔 |
 | 副檔名 | 要讀取的副檔名（例如 `.nes;.zip`） |
@@ -43,6 +43,12 @@ JPEmu Renamer 會整理你自己傾印的 ROM，並讓你立刻遊玩——使�
 - Quake：把裝有 `pak0.pak` 的 `id1` 資料夾原樣放入，不要改名。
 
 `.scummvm` 和 `.pak` 不會被壓縮，也不會當作 DAT 中沒有的檔案移動。
+
+## Wii U
+Wii U 遊戲可用內建核心（Cemu）執行。需要支援 OpenGL 4.5 的顯示卡和效能較高的電腦。不能使用快速存檔。
+- 支援的檔案：`.wua`、`.wud`、`.wux`、`.iso`、`.rpx`。`.rpx` 請原樣放入整個遊戲資料夾（含 `code`、`content`、`meta`），並開啟讀取子資料夾。
+- 加密的遊戲需要金鑰：寫在 BIOS 資料夾的 `Cemu\keys.txt` 中，或在遊戲旁邊放一個同名的 `.key` 檔案。
+- 想用外部的 Cemu 時，請把預設啟動方式改為外部模擬器。
 
 ## MSX2+・MSX turbo R
 核心使用 openMSX。MSX2+ 可用免費 BIOS（C-BIOS）執行，因此不需要 BIOS。turbo R 請把真實的主機 ROM（FS-A1GT）放到 BIOS 資料夾的 `openmsx\share\systemroms` 中（檔名不限）。沒有時會以 C-BIOS 的 MSX2+ 啟動。

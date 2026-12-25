@@ -5,7 +5,7 @@ namespace JPEmuRenamer.Services;
 
 /// <summary>
 /// 機種追加時の候補（拡張子・アイコン・色を自動で入れる）。日本語以外の表示では英語名を使う。
-/// ExternalArgs がある機種は、内蔵コアでは動かないので、外部のエミュレーターで起動する（そのときの引数）
+/// ExternalArgs は、外部のエミュレーターで起動するときの引数。内蔵コアが無い機種（PS3 など）は、はじめから外部で起動する設定にする
 /// </summary>
 public record SystemPreset(string Name, string NameEn, string Extensions, string Icon, string Color, bool DisplayRenameOnly = false,
     string? ExternalArgs = null)

@@ -24,7 +24,7 @@ Wybierz system po lewej i otwórz „Ustawienia systemu” w prawym górnym rogu
 | Nazwa systemu | Nazwa na liście |
 | Ikona | Ikona na liście systemów (kolor zgodny z motywem). Można użyć własnych obrazów (PNG/ICO/JPG) |
 | Automaty | Systemy z opcją „Zachowaj nazwy plików” są porównywane z DAT po nazwie pliku ZIP zestawu (np. sf2.zip). Brakujące gry pokazują tylko zestawy główne, bez klonów (wersji regionalnych lub poprawionych) |
-| Emulatory zewnętrzne | PS3, PS Vita, Xbox, Xbox 360 i Wii U nie działają na wbudowanych rdzeniach. Zdobądź samodzielnie emulator, np. RPCS3, Vita3K, xemu, Xenia lub Cemu, i ustaw go jako zewnętrzny exe (szablon wpisze argumenty) |
+| Emulatory zewnętrzne | PS3, PS Vita, Xbox i Xbox 360 nie działają na wbudowanych rdzeniach. Zdobądź samodzielnie emulator, np. RPCS3, Vita3K, xemu lub Xenia, i ustaw go jako zewnętrzny exe (szablon wpisze argumenty) |
 | Plik DAT | Lista gier do zmiany nazw (format OfflineList / No-Intro). Niepotrzebna, jeśli tylko grasz |
 | Foldery ROM | Foldery z ROM-ami. Kilka oddziel `;` |
 | Rozszerzenia | Odczytywane rozszerzenia (np. `.nes;.zip`) |
@@ -43,6 +43,12 @@ Umieść folder każdej gry w folderze z ROM-ami i włącz „Odczytuj też podf
 - Quake: pozostaw folder `id1` z plikiem `pak0.pak` bez zmian i nie zmieniaj jego nazwy.
 
 Pliki `.scummvm` i `.pak` nigdy nie są kompresowane ani przenoszone jako pliki spoza DAT.
+
+## Wii U
+Gry Wii U działają na wbudowanym rdzeniu (Cemu). Potrzebna jest grafika z OpenGL 4.5 i wydajny komputer. Szybki zapis nie jest dostępny.
+- Obsługiwane pliki: `.wua`, `.wud`, `.wux`, `.iso` i `.rpx`. W przypadku `.rpx` zachowaj cały folder gry (z `code`, `content` i `meta`) i włącz „Odczytuj też podfoldery”.
+- Zaszyfrowane gry wymagają klucza: wpisz go w `Cemu\keys.txt` w folderze BIOS albo umieść obok gry plik `.key` o tej samej nazwie.
+- Aby używać samego Cemu, ustaw domyślny sposób uruchamiania na zewnętrzny exe.
 
 ## MSX2+ i MSX turbo R
 Używają rdzenia openMSX. MSX2+ działa z darmowym C-BIOS, więc BIOS nie jest potrzebny. Dla turbo R umieść prawdziwe ROM-y systemowe (FS-A1GT) w `openmsx\share\systemroms` w folderze BIOS (dowolne nazwy plików). Bez nich uruchomi się MSX2+ z C-BIOS.

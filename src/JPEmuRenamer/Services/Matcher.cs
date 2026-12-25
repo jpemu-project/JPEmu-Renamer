@@ -13,12 +13,15 @@ public static class Matcher
     /// <summary>Quake のデータ（id1\pak0.pak など）か。コアはフォルダの名前とファイルの名前で探す</summary>
     public static bool IsQuakeData(string path) => path.EndsWith(".pak", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>Wii U のプログラム（code\*.rpx）か。隣の content・meta フォルダと一緒に使う</summary>
+    public static bool IsWiiUProgram(string path) => path.EndsWith(".rpx", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>
-    /// 同じフォルダにあるほかのファイルと一緒でないと遊べないファイルか（RPGツクール・Quake・ScummVM）。
+    /// 同じフォルダにあるほかのファイルと一緒でないと遊べないファイルか（RPGツクール・Quake・ScummVM・Wii U の rpx）。
     /// 圧縮したり、「DATに無いファイル」として別のフォルダへ移したりしない
     /// </summary>
     public static bool IsBoundToFolder(string path) =>
-        IsRpgMakerData(path) || IsQuakeData(path) || path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase);
+        IsRpgMakerData(path) || IsQuakeData(path) || IsWiiUProgram(path) || path.EndsWith(".scummvm", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>DATに無いファイルの、一覧に出す名前</summary>
     public static string NameInList(string path)

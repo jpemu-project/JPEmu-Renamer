@@ -42,7 +42,7 @@ JPEmu Renamer は、自分で吸い出したROMを管理し、そのまま遊べ
 | ハード名 | 一覧に表示する名前 |
 | アイコン | 機種一覧のアイコン（色はテーマに合わせて変わります）。自作の画像（PNG/ICO/JPG）も使えます |
 | アーケード | 「ファイル名は変えず、表示名だけDATの名前にする」機種は、ROMセットのZIPの名前（例：sf2.zip）でDATと照合します。未所有には、クローン（地域違い・版違い）を除いた親のゲームだけを出します |
-| 外部エミュレーター | PS3・PS Vita・Xbox・Xbox 360・Wii U は内蔵コアでは動きません。RPCS3・Vita3K・xemu・Xenia・Cemu などを自分で用意し、「外部exe」に指定してください（候補から選ぶと引数が入ります） |
+| 外部エミュレーター | PS3・PS Vita・Xbox・Xbox 360 は内蔵コアでは動きません。RPCS3・Vita3K・xemu・Xenia などを自分で用意し、「外部exe」に指定してください（候補から選ぶと引数が入ります） |
 | DATファイル | リネームに使うタイトル一覧（OfflineList / No-Intro形式）。遊ぶだけなら空でもかまいません |
 | ROMフォルダ | ROMを置いたフォルダ。複数あるときは `;` で区切ります |
 | 対象拡張子 | 読み込むファイルの拡張子（例：`.nes;.zip`） |
@@ -61,6 +61,12 @@ RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダ�
 - Quake：`pak0.pak` の入った `id1` フォルダを、名前を変えずにそのまま置いてください。
 
 `.scummvm` と `.pak` は、DATに無いファイルとして移動したり、圧縮したりしません。
+
+## Wii U
+内蔵コア（Cemu）で遊べます。OpenGL 4.5 に対応したグラフィックが必要で、とても重いので、性能の高いパソコン向けです。クイックセーブは使えません。
+- 対応するファイルは `.wua`・`.wud`・`.wux`・`.iso`・`.rpx` です。`.rpx` は、`code`・`content`・`meta` の入ったゲームのフォルダをそのまま置き、「サブフォルダの中のROMも読み込む」をオンにしてください。
+- 暗号化されたゲームには鍵が必要です。BIOSフォルダの `Cemu\keys.txt` に書くか、ゲームと同じ名前の `.key` ファイルを隣に置いてください。
+- 外部の Cemu で遊ぶときは、「既定の起動方法」を外部exeにします。
 
 ## MSX2+・MSX turbo R
 コアは openMSX を使います。MSX2+ は、無料の BIOS（C-BIOS）で動くので、BIOS は要りません。turbo R は、本物の本体ROM（FS-A1GT）を BIOSフォルダの `openmsx\share\systemroms` に入れてください（ファイル名は自由）。無いと、C-BIOS の MSX2+ で起動します。
@@ -328,7 +334,7 @@ Choose a system on the left and open "System settings" at the top right. Add sys
 | System name | Name shown in the list |
 | Icon | Icon in the system list (its color follows the theme). Custom images (PNG/ICO/JPG) are supported |
 | Arcade | Systems set to "Keep file names; show DAT names only" match DAT entries by ROM set ZIP name (e.g. sf2.zip). Missing games list only parent sets, not clones (regional or revised versions) |
-| External emulators | PS3, PS Vita, Xbox, Xbox 360 and Wii U do not run on built-in cores. Get an emulator such as RPCS3, Vita3K, xemu, Xenia or Cemu yourself and set it as the external exe (choosing a preset fills in the arguments) |
+| External emulators | PS3, PS Vita, Xbox and Xbox 360 do not run on built-in cores. Get an emulator such as RPCS3, Vita3K, xemu or Xenia yourself and set it as the external exe (choosing a preset fills in the arguments) |
 | DAT file | Title list used for renaming (OfflineList / No-Intro format). Optional if you only play |
 | ROM folders | Folders containing ROMs. Separate several with `;` |
 | Extensions | Extensions to read (e.g. `.nes;.zip`) |
@@ -347,6 +353,12 @@ Put each game's folder inside a ROM folder and turn on "Scan subfolders" as abov
 - Quake: keep the `id1` folder with `pak0.pak` as it is, without renaming it.
 
 `.scummvm` and `.pak` files are never compressed or moved as files that are not in the DAT.
+
+## Wii U
+Wii U games run on the built-in core (Cemu). It needs graphics with OpenGL 4.5 and a powerful PC. Quick save is not available.
+- Supported files are `.wua`, `.wud`, `.wux`, `.iso` and `.rpx`. For `.rpx`, keep the whole game folder (with `code`, `content` and `meta`) and turn on "Scan subfolders".
+- Encrypted games need a key. Write it in `Cemu\keys.txt` in the BIOS folder, or put a `.key` file with the same name next to the game.
+- To use Cemu itself instead, set the default launch method to the emulator exe.
 
 ## MSX2+ and MSX turbo R
 These use the openMSX core. MSX2+ runs on the free C-BIOS, so no BIOS is needed. For turbo R, put the real system ROMs (FS-A1GT) in `openmsx\share\systemroms` in the BIOS folder (any file names). Without them, the C-BIOS MSX2+ starts instead.
