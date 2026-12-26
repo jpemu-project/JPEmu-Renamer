@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(adsız)",
         ["CheatRaw"] = "Raw (adres ve değer)",
         ["CheatNeedCode"] = "Bir kod girin.",
+        ["CheatUnreadable"] = "Bu çekirdek aşağıdaki satırları okuyamıyor, bu yüzden etkili olmayacaklar.\n\"XX\" gibi yer tutucular kalıp kalmadığını ve eksik hane olup olmadığını kontrol edin.\n\n{0}\n\nYine de kaydedilsin mi?",
         ["CheatNeedRom"] = "Sahip olduğunuz oyunlarda (ROM) kullanılabilir.",
         ["CheatNeedCore"] = "Yerleşik çekirdekle oynanan sistemlerde kullanılabilir (harici emülatörde değil).",
         ["CheatNoCore"] = "Bu oyunun çekirdeği ({0}) hile kodlarını desteklemiyor.",

@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(không tên)",
         ["CheatRaw"] = "Raw (địa chỉ và giá trị)",
         ["CheatNeedCode"] = "Hãy nhập mã.",
+        ["CheatUnreadable"] = "Lõi này không đọc được các dòng sau nên chúng sẽ không có tác dụng.\nHãy kiểm tra xem còn ký tự như \"XX\" hoặc thiếu chữ số không.\n\n{0}\n\nVẫn lưu chứ?",
         ["CheatNeedRom"] = "Dùng được cho game bạn sở hữu (ROM).",
         ["CheatNeedCore"] = "Dùng được cho hệ máy chơi bằng lõi tích hợp (không dùng với trình giả lập ngoài).",
         ["CheatNoCore"] = "Lõi dùng cho game này ({0}) không hỗ trợ mã gian lận.",

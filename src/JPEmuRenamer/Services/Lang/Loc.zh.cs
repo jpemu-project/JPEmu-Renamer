@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "（未命名）",
         ["CheatRaw"] = "Raw（地址和数值）",
         ["CheatNeedCode"] = "请输入代码。",
+        ["CheatUnreadable"] = "此核心无法读取以下各行，因此不会生效。\n请确认是否还留有“XX”等字符，以及位数是否足够。\n\n{0}\n\n仍要保存吗？",
         ["CheatNeedRom"] = "可用于您拥有的游戏（ROM）。",
         ["CheatNeedCore"] = "可用于使用内置核心游玩的机种（外部模拟器不可用）。",
         ["CheatNoCore"] = "此游戏使用的核心（{0}）不支持金手指。",

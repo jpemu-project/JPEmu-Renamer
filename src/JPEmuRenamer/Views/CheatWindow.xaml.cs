@@ -121,6 +121,17 @@ public partial class CheatWindow : Window
             ErrorText.Text = Loc.T("CheatNeedCode");
             return;
         }
+        // 読めない行（XX が残っている・桁が足りないなど）は効かないので、入れる前に知らせる
+        var bad = CheatSupport.UnreadableLines(coreName, CodeBox.Text);
+        if (bad.Count > 0)
+        {
+            var shown = string.Join("\n", bad.Take(8)) + (bad.Count > 8 ? "\n…" : "");
+            if (MessageBox.Show(this, Loc.F("CheatUnreadable", shown), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+            {
+                CodeBox.Focus();
+                return;
+            }
+        }
         var code = string.Join(Environment.NewLine, lines);
         if (editing != null)
         {

@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(sin nombre)",
         ["CheatRaw"] = "Raw (dirección y valor)",
         ["CheatNeedCode"] = "Escribe un código.",
+        ["CheatUnreadable"] = "Este núcleo no puede leer las siguientes líneas, así que no tendrán efecto.\nComprueba si quedan marcadores como «XX» o si faltan dígitos.\n\n{0}\n\n¿Guardar de todos modos?",
         ["CheatNeedRom"] = "Disponible para juegos que tienes (ROM).",
         ["CheatNeedCore"] = "Disponible para sistemas que se juegan con un núcleo integrado (no con un emulador externo).",
         ["CheatNoCore"] = "El núcleo de este juego ({0}) no admite trucos.",

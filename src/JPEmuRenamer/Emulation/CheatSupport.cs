@@ -1,4 +1,5 @@
 // JPEmu Renamer - SPDX-License-Identifier: GPL-3.0-or-later
+using System.Text;
 using System.Text.RegularExpressions;
 using JPEmuRenamer.Models;
 
@@ -91,18 +92,113 @@ public static class CheatSupport
     public static List<string> Lines(string text) =>
         (text ?? "").Replace("\r", "").Split('\n').Select(l => Regex.Replace(l.Trim(), @"\s+", " ")).Where(l => l.Length > 0).ToList();
 
-    /// <summary>コアに渡す文字列。ふつうは1つのコードの行を "+" でつなぐ（libretro の決まり）。読めないコアには1行ずつ渡す</summary>
+    /// <summary>コアに渡す文字列。ふつうは1つのコードの行を "+" でつなぐ（libretro の決まり）。読めないコアには1つずつ渡す</summary>
     public static IEnumerable<string> ForCore(string coreName, CheatEntry entry)
     {
-        var lines = Lines(entry.Code);
-        if (lines.Count == 0) yield break;
-        // Dolphin は、ゲームの INI に書いたコードと文字が完全に同じものだけを ON にする
-        if (string.Equals(coreName, "dolphin", StringComparison.OrdinalIgnoreCase)) lines = lines.Select(DolphinLine).ToList();
+        var codes = Lines(entry.Code).SelectMany(l => Parse(coreName, l).Codes).ToList();
+        if (codes.Count == 0) yield break;
         if (Cores.TryGetValue(coreName, out var i) && i.SplitLines)
-            foreach (var l in lines) yield return l;
+            foreach (var c in codes) yield return c;
         else
-            yield return string.Join("+", lines);
+            yield return string.Join("+", codes);
     }
+
+    /// <summary>そのコアでは読めない形の行（追加するときに知らせる）。形を確かめられないコアでは空</summary>
+    public static List<string> UnreadableLines(string coreName, string text) =>
+        Lines(text).Where(l => !Parse(coreName, l).Readable).ToList();
+
+    // 1行の中のコードの形と、コアが読める形への直し方。
+    // 番地と値の間の空白は、たいていのコアで区切りとみなされて両方とも捨てられる（2026-12 に各コアのソースで確認）。
+    // 逆に GameShark などの「8桁 4桁」は空白が要る。上から順に試すので、長い形を先に書く
+    private static (Regex, string)[] Rules(params (string Pattern, string Replace)[] rules) =>
+        rules.Select(r => (new Regex(@"\G(?:" + r.Pattern.Replace("h", "[0-9A-F]") + @")(?![0-9A-Z:?=\-])", RegexOptions.CultureInvariant), r.Replace)).ToArray();
+
+    private static readonly (Regex, string)[] NesRules = Rules(
+        (@"(h{4})\?(h{2}):(h{2})", "$1?$2:$3"),
+        (@"(h{4})[ :](h{2})", "$1:$2"),
+        (@"(h{6}) (h{2})", "$1$2"),
+        (@"(h{4}) (h{4})", "$1$2"),
+        (@"(h{8})", "$1"),
+        (@"([APZLGITYEOXUKSVN]{8}|[APZLGITYEOXUKSVN]{6})", "$1"));
+
+    private static readonly (Regex, string)[] SnesRules = Rules(
+        (@"(h{6}=h{2}\?h{2})", "$1"),
+        (@"(h{6})[ :=](h{2})", "$1$2"),
+        (@"(7[EF]h{2}) (h{4})", "$1$2"),
+        (@"(h{4}-h{4})", "$1"),
+        (@"(h{14}|h{8})", "$1"));
+
+    private static readonly (Regex, string)[] GameBoyRules = Rules(
+        (@"(h{3})[ \-](h{3})[ \-](h{3})", "$1-$2-$3"),
+        (@"(h{3})[ \-](h{3})", "$1-$2"),
+        (@"(h{2}) ?(h{2}) ?(h{2}) ?(h{2})", "$1$2$3$4"));
+
+    private static readonly (Regex, string)[] Hex8And4Or8 = Rules(
+        (@"(h{8})[ :]?(h{8}|h{4})", "$1 $2"));
+
+    private static readonly (Regex, string)[] Hex8And4 = Rules((@"(h{8})[ :]?(h{4})", "$1 $2"));
+
+    private static readonly (Regex, string)[] Hex8And8 = Rules((@"(h{8})[ :]?(h{8})", "$1 $2"));
+
+    // メガドライブと、マスターシステム・ゲームギアの両方
+    private static readonly (Regex, string)[] SegaRules = Rules(
+        (@"(h{3})[ \-](h{3})[ \-](h{3})", "$1-$2-$3"),
+        (@"(h{3})[ \-](h{3})", "$1-$2"),
+        (@"(00[C-F]h)(h{2}) (h{2})", "$1-$2$3"),
+        (@"(h{6})[ :](h{4}|h{2})", "$1:$2"),
+        (@"(h{4})[ :](h{2})", "$1:$2"),
+        (@"([0-9A-Z]{4})[ \-]([0-9A-Z]{4})", "$1-$2"));
+
+    private static readonly Dictionary<string, (Regex, string)[]> LineRules = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["mesen"] = NesRules, ["fceumm"] = NesRules, ["nestopia"] = NesRules,
+        ["snes9x"] = SnesRules, ["bsnes"] = SnesRules, ["mesen-s"] = SnesRules,
+        ["gambatte"] = GameBoyRules,
+        ["mgba"] = Hex8And4Or8.Concat(GameBoyRules).ToArray(),
+        ["gpsp"] = Hex8And4Or8,
+        ["mupen64plus_next"] = Hex8And4, ["parallel_n64"] = Hex8And4,
+        ["pcsx_rearmed"] = Hex8And4Or8, ["swanstation"] = Hex8And4Or8,
+        ["melonds"] = Hex8And8, ["desmume"] = Hex8And8, ["melondsds"] = Hex8And8,
+        ["genesis_plus_gx"] = SegaRules, ["picodrive"] = SegaRules,
+        ["mednafen_saturn"] = Hex8And4, ["yabause"] = Hex8And4, ["kronos"] = Hex8And4,
+        ["mednafen_pce_fast"] = Rules((@"(h{6})[ :](h{2})", "$1:$2")),
+        ["mednafen_supergrafx"] = Rules((@"(h{6})[ :](h{2})", "$1:$2")),
+        ["mednafen_wswan"] = Rules((@"(h{1,5})[ :](h{2})", "$1:$2")),
+    };
+
+    /// <summary>
+    /// 1行を、コアが読める形のコードに分ける。行の後ろの注釈（※ や全角の文字、かっこ、# など）は落とす。
+    /// 入力された文字（表示と保存）は変えない
+    /// </summary>
+    private static (List<string> Codes, bool Readable) Parse(string coreName, string line)
+    {
+        // Dolphin は、ゲームの INI に書いたコードと文字が完全に同じものだけを ON にする
+        if (string.Equals(coreName, "dolphin", StringComparison.OrdinalIgnoreCase)) return (new() { DolphinLine(line) }, true);
+        // CWCheat・MCF・POK などは、空白にも注釈にも意味があるのでそのまま渡す
+        if (!LineRules.TryGetValue(coreName ?? "", out var rules)) return (new() { line }, true);
+
+        var text = line.Normalize(NormalizationForm.FormKC).ToUpperInvariant();   // 全角の英数字・空白・コロンも読む
+        var codes = new List<string>();
+        int pos = 0;
+        while (true)
+        {
+            while (pos < text.Length && (char.IsWhiteSpace(text[pos]) || text[pos] is '+' or ',' or ';')) pos++;
+            if (pos >= text.Length || IsNote(text, pos)) break;
+            var (match, replace) = rules.Select(r => (Match: r.Item1.Match(text, pos), r.Item2)).FirstOrDefault(r => r.Match.Success);
+            if (match == null)
+            {
+                // 読めないものを渡すと、続きのコードまで巻き込むコアがある（mupen64plus は数字の組がずれ、picodrive は残りを捨てる）
+                return (codes, false);
+            }
+            codes.Add(match.Result(replace));
+            pos = match.Index + match.Length;
+        }
+        // コードが1つも無い行は、説明だけの行なら知らせない。「所持金 7E3EA29F」のように後ろにコードがあれば知らせる
+        return (codes, codes.Count > 0 || !Regex.IsMatch(text, "[0-9A-F]{4}"));
+    }
+
+    private static bool IsNote(string text, int pos) =>
+        text[pos] > '\u007E' || text[pos] is '(' or '#' or '*' or '[' || string.CompareOrdinal(text, pos, "//", 0, 2) == 0;
 
     /// <summary>Dolphin の書き方（"XXXXXXXX YYYYYYYY" の大文字）にそろえる</summary>
     public static string DolphinLine(string line)
@@ -119,7 +215,8 @@ public static class CheatSupport
         var formats = FormatsFor(coreName);
         var lines = Lines(text);
         if (lines.Count == 0 || formats.Count == 0) return Raw;
-        var l = lines[0].ToUpperInvariant();
+        // 空白入りや注釈つきでも、コアに渡す形で判定する
+        var l = (lines.SelectMany(x => Parse(coreName, x).Codes).FirstOrDefault() ?? lines[0]).ToUpperInvariant();
         string guess = Guess(coreName.ToLowerInvariant(), l);
         return formats.Contains(guess) ? guess : Raw;
     }

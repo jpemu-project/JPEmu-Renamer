@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(이름 없음)",
         ["CheatRaw"] = "Raw (주소와 값)",
         ["CheatNeedCode"] = "코드를 입력하세요.",
+        ["CheatUnreadable"] = "다음 줄은 이 코어가 읽을 수 없는 형식이라 적용되지 않습니다.\n\"XX\" 같은 문자가 남아 있지 않은지, 자릿수가 맞는지 확인하세요.\n\n{0}\n\n그래도 저장할까요?",
         ["CheatNeedRom"] = "가지고 있는 게임(ROM)에서 사용할 수 있습니다.",
         ["CheatNeedCore"] = "내장 코어로 플레이하는 기종에서 사용할 수 있습니다(외부 에뮬레이터는 불가).",
         ["CheatNoCore"] = "이 게임에 사용하는 코어({0})는 치트 코드를 지원하지 않습니다.",

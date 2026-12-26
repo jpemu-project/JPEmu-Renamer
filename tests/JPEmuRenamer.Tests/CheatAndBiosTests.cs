@@ -42,6 +42,63 @@ public class CheatTests
         Assert.Empty(CheatSupport.ForCore("snes9x", new CheatEntry { Code = "  \n " }));
     }
 
+    [Theory]
+    [InlineData("snes9x", "7E3EA2 9F", "7E3EA29F")]
+    [InlineData("snes9x", "7E3EA2:9F", "7E3EA29F")]
+    [InlineData("snes9x", "７Ｅ３ＥＡ２　９Ｆ", "7E3EA29F")]
+    [InlineData("snes9x", "7E3EA29F ※XOR26", "7E3EA29F")]
+    [InlineData("snes9x", "7E3EA2 9F 所持金\n7E3EA3 86 (max)", "7E3EA29F+7E3EA386")]
+    [InlineData("snes9x", "7E3EA2 9F 7E3EA3 86", "7E3EA29F+7E3EA386")]
+    [InlineData("snes9x", "C2AB-6DA4", "C2AB-6DA4")]
+    [InlineData("snes9x", "7E2351 XX(FF)\n7E2351 FF", "7E2351FF")]
+    [InlineData("fceumm", "0075 09", "0075:09")]
+    [InlineData("mesen", "0075FF 09", "0075FF09")]
+    [InlineData("nestopia", "SXIOPO AEKPTZGA", "SXIOPO+AEKPTZGA")]
+    [InlineData("fceumm", "0075?FF:09", "0075?FF:09")]
+    [InlineData("gambatte", "01FF C2D0", "01FFC2D0")]
+    [InlineData("gambatte", "01 FF C2D0", "01FFC2D0")]
+    [InlineData("gambatte", "00A-17B-C49", "00A-17B-C49")]
+    [InlineData("mgba", "32000123 00A5", "32000123 00A5")]
+    [InlineData("mgba", "3200012300A5", "32000123 00A5")]
+    [InlineData("mgba", "01FF C2D0", "01FFC2D0")]
+    [InlineData("genesis_plus_gx", "FFF4A3 0063", "FFF4A3:0063")]
+    [InlineData("genesis_plus_gx", "00C123 A5", "00C1-23A5")]
+    [InlineData("picodrive", "AJBT AA4L", "AJBT-AA4L")]
+    [InlineData("mednafen_pce_fast", "1F0045 09", "1F0045:09")]
+    [InlineData("mednafen_wswan", "0A3C0 09", "0A3C0:09")]
+    [InlineData("mupen64plus_next", "8009C6E4 03E7 残機\n8009C6E4 XXXX\n8009C6E5 0063", "8009C6E4 03E7+8009C6E5 0063")]
+    [InlineData("pcsx_rearmed", "8009C6E4 03E7", "8009C6E4 03E7")]
+    [InlineData("melondsds", "0209F4C8 000003E7", "0209F4C8 000003E7")]
+    [InlineData("ppsspp", "_C0 無限 HP\n_L 0x2089F4C8 0x000003E7", "_C0 無限 HP+_L 0x2089F4C8 0x000003E7")]
+    public void Codes_are_sent_in_the_form_the_core_reads(string core, string code, string expected) =>
+        Assert.Equal(new[] { expected }, CheatSupport.ForCore(core, new CheatEntry { Code = code }));
+
+    [Fact]
+    public void Cores_that_take_one_code_at_a_time_get_them_split() =>
+        Assert.Equal(new[] { "7E3EA29F", "7E3EA386" }, CheatSupport.ForCore("mesen-s", new CheatEntry { Code = "7E3EA2 9F 7E3EA3 86" }));
+
+    [Fact]
+    public void Lines_the_core_cannot_read_are_reported()
+    {
+        Assert.Equal(new[] { "7E2351 XX(FF)", "7E235 FF", "所持金 7E3EA29F" },
+            CheatSupport.UnreadableLines("snes9x", "7E2351 XX(FF)\n7E3EA2 9F\n7E235 FF\n※戦闘中のみ\n所持金 7E3EA29F\n7E3EA29F ※XOR26"));
+        Assert.Equal(new[] { "8009C6E4 03" }, CheatSupport.UnreadableLines("mupen64plus_next", "8009C6E4 03\n8009C6E4 03E7"));
+        Assert.Empty(CheatSupport.UnreadableLines("ppsspp", "_C0 Name\n_L 0x2089F4C8 0x000003E7"));
+        Assert.Equal("Pro Action Replay", CheatSupport.Detect("snes9x", "7E3EA2 9F"));
+    }
+
+    // 形式ごとの例は、自分で「読めない」と言わないこと
+    [Fact]
+    public void Examples_are_readable()
+    {
+        foreach (var core in new[] { "mesen", "snes9x", "bsnes", "gambatte", "mgba", "gpsp", "mupen64plus_next", "pcsx_rearmed", "melonds", "genesis_plus_gx", "mednafen_saturn", "kronos", "mednafen_pce_fast", "mednafen_wswan" })
+            foreach (var f in CheatSupport.FormatsFor(core))
+            {
+                var ex = CheatSupport.Example(core, f);
+                if (ex.Length > 0 && !ex.Contains("XXXX")) Assert.Empty(CheatSupport.UnreadableLines(core, ex));
+            }
+    }
+
     [Fact]
     public void Dolphin_lines_are_normalised()
     {

@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(ohne Namen)",
         ["CheatRaw"] = "Raw (Adresse und Wert)",
         ["CheatNeedCode"] = "Bitte einen Code eingeben.",
+        ["CheatUnreadable"] = "Dieser Core kann die folgenden Zeilen nicht lesen, sie haben daher keine Wirkung.\nPrüfe, ob noch Platzhalter wie „XX“ enthalten sind oder Stellen fehlen.\n\n{0}\n\nTrotzdem speichern?",
         ["CheatNeedRom"] = "Für Spiele, die du besitzt (ROM).",
         ["CheatNeedCore"] = "Für Systeme, die mit einem integrierten Core gespielt werden (nicht mit einem externen Emulator).",
         ["CheatNoCore"] = "Der Core dieses Spiels ({0}) unterstützt keine Cheatcodes.",

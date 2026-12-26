@@ -549,7 +549,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         var codes = cheats.Where(c => c.Enabled).SelectMany(c => CheatSupport.ForCore(req.CoreName, c)).ToList();
         try { core.ApplyCheats(codes); }
         catch (Exception ex) { Message?.Invoke(Loc.F("CheatApplyFailed", ex.Message)); return; }
-        if (notify || codes.Count > 0) Message?.Invoke(Loc.F("CheatApplied", cheats.Count(c => c.Enabled)));
+        if (notify || codes.Count > 0) Message?.Invoke(Loc.F("CheatApplied", cheats.Count(c => c.Enabled && CheatSupport.ForCore(req.CoreName, c).Any())));
     }
 
     /// <summary>Dolphin は、ゲームの INI に書いたコードしか ON にできないので、先に書いておく</summary>

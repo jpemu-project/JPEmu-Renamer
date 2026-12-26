@@ -106,6 +106,7 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(tanpa nama)",
         ["CheatRaw"] = "Raw (alamat dan nilai)",
         ["CheatNeedCode"] = "Masukkan kode.",
+        ["CheatUnreadable"] = "Core ini tidak dapat membaca baris berikut, jadi tidak akan berpengaruh.\nPeriksa apakah masih ada tanda seperti \"XX\" atau digit yang kurang.\n\n{0}\n\nTetap simpan?",
         ["CheatNeedRom"] = "Tersedia untuk game yang Anda miliki (ROM).",
         ["CheatNeedCore"] = "Tersedia untuk sistem yang dimainkan dengan core bawaan (bukan emulator eksternal).",
         ["CheatNoCore"] = "Core yang dipakai game ini ({0}) tidak mendukung kode curang.",
