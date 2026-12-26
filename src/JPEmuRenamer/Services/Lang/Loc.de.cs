@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Auch belegt für: {0}",
         ["IconUnreadable"] = "Das eigene Symbolbild konnte nicht gelesen werden. Prüfe den Speicherort oder leere das Feld.\n{0}",
         ["SnapBatchNoPicture"] = "Es erschien rechtzeitig kein Bild",
-        ["MsgRotateHint"] = "Bei Hochkantspielen dreht SELECT den Bildschirm",
         ["PressPadCombo"] = "Drücke eine Pad-Taste (oder zwei zugleich)…",
         ["CheatUnreadable"] = "Dieser Core kann die folgenden Zeilen nicht lesen, sie haben daher keine Wirkung.\nPrüfe, ob noch Platzhalter wie „XX“ enthalten sind oder Stellen fehlen.\n\n{0}\n\nTrotzdem speichern?",
         ["CheatNeedRom"] = "Für Spiele, die du besitzt (ROM).",

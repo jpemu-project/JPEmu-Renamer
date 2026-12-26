@@ -75,8 +75,6 @@ public partial class PlayWindow : Window
         var msg = Loc.F("MsgStarted", session.CoreDisplayName);
         if (session.KeyboardMode) msg += "\n" + Loc.T("MsgKeyboardMode");
         if (session.MouseMode) msg += "\n" + Loc.T("MsgMouseHint");
-        // ワンダースワンの縦画面のゲームは、向きを自分で変える
-        if (session.Request.CoreName == "mednafen_wswan") msg += "\n" + Loc.T("MsgRotateHint");
         ShowOsd(msg);
     }
 

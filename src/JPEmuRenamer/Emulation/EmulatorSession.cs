@@ -60,6 +60,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private long frameSerial;
 
     // 入力
+    /// <summary>縦に持って遊ぶワンダースワンのゲームか（向きを自分で選んでいなければ、縦で始める）</summary>
+    private bool portraitCartridge;
     private readonly ushort[] padMask = new ushort[4];
     private readonly short[,] analog = new short[4, 4];
     private readonly Dictionary<string, bool> hotkeyPrev = new();
@@ -499,6 +501,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         }
         if (req.Preview == null) WriteDolphinCheats();
         byte[]? data = core.NeedFullpath ? null : File.ReadAllBytes(loadPath);
+        portraitCartridge = req.CoreName == "mednafen_wswan" && WonderSwan.IsPortrait(loadPath);
         if (!core.LoadGame(loadPath, data))
         {
             error = useHw && gl == null ? Loc.T("HwNotSupported") : Loc.F("LoadGameFailed", CoreDisplayName);
@@ -1338,6 +1341,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public string? GetOptionValue(string key) =>
         AnyCheatOn && CheatSupport.RequiredOption(req.CoreName, key) is string forced ? forced :
         settings.CoreOptions != null && settings.CoreOptions.TryGetValue(key, out var v) ? v
+        : portraitCartridge && key == WonderSwan.RotateOption ? "portrait"
         : CoreCatalog.DefaultCoreOption(req.System, req.CoreName, key);
 
     public bool ConsumeOptionsChanged()

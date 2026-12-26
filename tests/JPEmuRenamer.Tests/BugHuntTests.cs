@@ -203,4 +203,21 @@ public class ScreenshotTests
         var names = Enumerable.Range(0, 4).Select(_ => { var p = Snapshots.NewScreenshotPath(t.Path, "g"); File.WriteAllText(p, ""); return p; }).ToList();
         Assert.Equal(4, names.Distinct().Count());
     }
+
+    [Fact]
+    public void Vertical_wonderswan_games_are_recognized()
+    {
+        using var t = new TempDir();
+        bool Portrait(byte first, byte flags, int size = 64)
+        {
+            var b = new byte[size];
+            if (size >= 16) { b[^16] = first; b[^4] = flags; }
+            return WonderSwan.IsPortrait(t.File("a.ws", b));
+        }
+        Assert.True(Portrait(0xEA, 0x05));
+        Assert.False(Portrait(0xEA, 0x04));
+        Assert.False(Portrait(0x00, 0x05));
+        Assert.False(Portrait(0, 0, 8));
+        Assert.False(WonderSwan.IsPortrait(Path.Combine(t.Path, "none.ws")));
+    }
 }

@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "与其他操作重复：{0}",
         ["IconUnreadable"] = "无法读取自定义图标的图片。请确认位置，或清空此栏。\n{0}",
         ["SnapBatchNoPicture"] = "在规定时间内没有出现画面",
-        ["MsgRotateHint"] = "竖屏游戏可按 SELECT 键旋转画面",
         ["PressPadCombo"] = "请按手柄按钮（也可同时按两个）…",
         ["CheatUnreadable"] = "此核心无法读取以下各行，因此不会生效。\n请确认是否还留有“XX”等字符，以及位数是否足够。\n\n{0}\n\n仍要保存吗？",
         ["CheatNeedRom"] = "可用于您拥有的游戏（ROM）。",

@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "다른 조작과 겹칩니다: {0}",
         ["IconUnreadable"] = "직접 만든 아이콘 이미지를 읽을 수 없습니다. 위치를 확인하거나 칸을 비워 주세요.\n{0}",
         ["SnapBatchNoPicture"] = "시간 안에 화면이 나오지 않았습니다",
-        ["MsgRotateHint"] = "세로 화면 게임은 SELECT 버튼으로 방향을 바꿀 수 있습니다",
         ["PressPadCombo"] = "패드 버튼을 누르세요(두 개 동시도 가능)…",
         ["CheatUnreadable"] = "다음 줄은 이 코어가 읽을 수 없는 형식이라 적용되지 않습니다.\n\"XX\" 같은 문자가 남아 있지 않은지, 자릿수가 맞는지 확인하세요.\n\n{0}\n\n그래도 저장할까요?",
         ["CheatNeedRom"] = "가지고 있는 게임(ROM)에서 사용할 수 있습니다.",

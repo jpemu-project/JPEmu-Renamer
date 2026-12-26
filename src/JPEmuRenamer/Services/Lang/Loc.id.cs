@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Juga dipakai untuk: {0}",
         ["IconUnreadable"] = "Gambar ikon buatan sendiri tidak dapat dibaca. Periksa lokasinya atau kosongkan kolom ini.\n{0}",
         ["SnapBatchNoPicture"] = "Gambar tidak muncul tepat waktu",
-        ["MsgRotateHint"] = "Untuk game vertikal, tekan SELECT untuk memutar layar",
         ["PressPadCombo"] = "Tekan tombol gamepad (atau dua sekaligus)…",
         ["CheatUnreadable"] = "Core ini tidak dapat membaca baris berikut, jadi tidak akan berpengaruh.\nPeriksa apakah masih ada tanda seperti \"XX\" atau digit yang kurang.\n\n{0}\n\nTetap simpan?",
         ["CheatNeedRom"] = "Tersedia untuk game yang Anda miliki (ROM).",

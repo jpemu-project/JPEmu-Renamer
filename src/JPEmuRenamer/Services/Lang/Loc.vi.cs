@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Cũng được gán cho: {0}",
         ["IconUnreadable"] = "Không đọc được ảnh biểu tượng tự tạo. Hãy kiểm tra vị trí hoặc để trống ô này.\n{0}",
         ["SnapBatchNoPicture"] = "Không có hình xuất hiện kịp thời",
-        ["MsgRotateHint"] = "Với game màn hình dọc, nhấn SELECT để xoay màn hình",
         ["PressPadCombo"] = "Nhấn một nút trên tay cầm (hoặc hai nút cùng lúc)…",
         ["CheatUnreadable"] = "Lõi này không đọc được các dòng sau nên chúng sẽ không có tác dụng.\nHãy kiểm tra xem còn ký tự như \"XX\" hoặc thiếu chữ số không.\n\n{0}\n\nVẫn lưu chứ?",
         ["CheatNeedRom"] = "Dùng được cho game bạn sở hữu (ROM).",

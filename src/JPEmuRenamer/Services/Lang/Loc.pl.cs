@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Przypisane też do: {0}",
         ["IconUnreadable"] = "Nie można odczytać obrazu własnej ikony. Sprawdź położenie pliku lub wyczyść pole.\n{0}",
         ["SnapBatchNoPicture"] = "Obraz nie pojawił się na czas",
-        ["MsgRotateHint"] = "W grach pionowych SELECT obraca ekran",
         ["PressPadCombo"] = "Naciśnij przycisk pada (lub dwa naraz)…",
         ["CheatUnreadable"] = "Ten rdzeń nie może odczytać poniższych wierszy, więc nie zadziałają.\nSprawdź, czy nie zostały znaki takie jak „XX” i czy nie brakuje cyfr.\n\n{0}\n\nZapisać mimo to?",
         ["CheatNeedRom"] = "Dostępne dla posiadanych gier (ROM).",

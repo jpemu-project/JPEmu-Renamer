@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Também atribuído a: {0}",
         ["IconUnreadable"] = "Não foi possível ler a imagem do ícone personalizado. Verifique o local ou limpe o campo.\n{0}",
         ["SnapBatchNoPicture"] = "Nenhuma imagem apareceu a tempo",
-        ["MsgRotateHint"] = "Em jogos verticais, pressione SELECT para girar a tela",
         ["PressPadCombo"] = "Pressione um botão do controle (ou dois juntos)…",
         ["CheatUnreadable"] = "Este núcleo não consegue ler as linhas abaixo, por isso elas não terão efeito.\nVerifique se restaram marcadores como \"XX\" ou se faltam dígitos.\n\n{0}\n\nSalvar mesmo assim?",
         ["CheatNeedRom"] = "Disponível para jogos que você possui (ROM).",

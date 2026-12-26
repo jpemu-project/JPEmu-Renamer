@@ -112,7 +112,6 @@ public sealed partial class Loc
         ["BindingConflict"] = "Şuna da atanmış: {0}",
         ["IconUnreadable"] = "Özel simge görüntüsü okunamadı. Konumunu denetle veya alanı boşalt.\n{0}",
         ["SnapBatchNoPicture"] = "Görüntü zamanında gelmedi",
-        ["MsgRotateHint"] = "Dikey oyunlarda SELECT ekranı döndürür",
         ["PressPadCombo"] = "Bir gamepad düğmesine (veya ikisine birden) bas…",
         ["CheatUnreadable"] = "Bu çekirdek aşağıdaki satırları okuyamıyor, bu yüzden etkili olmayacaklar.\n\"XX\" gibi yer tutucular kalıp kalmadığını ve eksik hane olup olmadığını kontrol edin.\n\n{0}\n\nYine de kaydedilsin mi?",
         ["CheatNeedRom"] = "Sahip olduğunuz oyunlarda (ROM) kullanılabilir.",
