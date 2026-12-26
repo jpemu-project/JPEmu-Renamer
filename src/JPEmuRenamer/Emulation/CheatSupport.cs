@@ -20,7 +20,6 @@ public static class CheatSupport
     public const string CodeBreaker = "CodeBreaker";
     public const string CWCheat = "CWCheat";
     public const string Gecko = "Gecko";
-    public const string GoldFinger = "GoldFinger";
     public const string Mcf = "blueMSX MCF";
     public const string Pok = "POK";
     public const string Raw = "Raw";
@@ -35,7 +34,7 @@ public static class CheatSupport
         ["mesen"] = new(new[] { GameGenie, ProActionReplay }),
         ["fceumm"] = new(new[] { GameGenie, ProActionReplay }),
         ["nestopia"] = new(new[] { GameGenie, ProActionReplay }),
-        ["snes9x"] = new(new[] { GameGenie, ProActionReplay, GoldFinger }),
+        ["snes9x"] = new(new[] { GameGenie, ProActionReplay }),   // GoldFinger は今の Snes9x では読めない
         ["bsnes"] = new(new[] { GameGenie, ProActionReplay }, SplitLines: true),
         ["mesen-s"] = new(new[] { GameGenie, ProActionReplay }, SplitLines: true),
         ["mupen64plus_next"] = new(new[] { GameShark }),
@@ -191,7 +190,7 @@ public static class CheatSupport
         (@"(h{6})[ :=](h{2})", "$1$2"),
         (@"(7[EF]h{2}) (h{4})", "$1$2"),
         (@"(h{4}-h{4})", "$1"),
-        (@"(h{14}|h{8})", "$1"));
+        (@"(h{8})", "$1"));
 
     private static readonly (Regex, string)[] GameBoyRules = Rules(
         (@"(h{3})[ \-](h{3})[ \-](h{3})", "$1-$2-$3"),
@@ -300,7 +299,6 @@ public static class CheatSupport
             case "snes9x" or "bsnes" or "mesen-s":
                 if (Regex.IsMatch(l, @"^[0-9A-F]{4}-[0-9A-F]{4}$")) return GameGenie;
                 if (Regex.IsMatch(l, @"^[0-9A-F]{8}$")) return ProActionReplay;
-                if (Regex.IsMatch(l, @"^[0-9A-F]{14}$")) return GoldFinger;
                 return Raw;
             case "gambatte":
                 if (Regex.IsMatch(l, @"^[0-9A-F]{3}-[0-9A-F]{3}(-[0-9A-F]{3})?$")) return GameGenie;
@@ -352,8 +350,13 @@ public static class CheatSupport
     }
 
     /// <summary>形式ごとの書き方の例（入力欄の下に出す）</summary>
-    public static string Example(string coreName, string format) => (coreName.ToLowerInvariant(), format) switch
+    /// <param name="systemKey">機種（CoreCatalog.SystemKeyOf）。同じコアでも機種で書き方が違うものに使う</param>
+    public static string Example(string coreName, string format, string? systemKey = null) => (coreName.ToLowerInvariant(), format) switch
     {
+        // マスターシステムの仲間は、メガドライブと書き方が違う（メガドライブの形では読めない）
+        ("genesis_plus_gx" or "picodrive", GameGenie) when IsMasterSystemFamily(systemKey) => "3A1-0BF-E66",
+        ("genesis_plus_gx" or "picodrive", ProActionReplay) when IsMasterSystemFamily(systemKey) => "00C0-DE05",
+        ("genesis_plus_gx" or "picodrive", Raw) when IsMasterSystemFamily(systemKey) => "C0DE:05",
         ("mesen" or "fceumm" or "nestopia", GameGenie) => "SXIOPO",
         ("mesen" or "fceumm" or "nestopia", ProActionReplay) => "0075FF09",
         ("mesen" or "fceumm" or "nestopia", Raw) => "0075:09",
@@ -374,11 +377,13 @@ public static class CheatSupport
         (_, ActionReplay) => "0209F4C8 000003E7",
         (_, Gecko) => "04XXXXXX YYYYYYYY",
         (_, CWCheat) => "_L 0x2089F4C8 0x000003E7",
-        (_, GoldFinger) => "XXXXXXXXXXXXXX",
         (_, Mcf) => "0,49152,99",
         (_, Pok) => "M 0 32768 99 0",
         ("mednafen_pce_fast" or "mednafen_supergrafx", Raw) => "1F0045:09",
         ("mednafen_wswan", Raw) => "0A3C0:09",
         _ => ""
     };
+
+    private static bool IsMasterSystemFamily(string? systemKey) =>
+        systemKey is "マスターシステム" or "ゲームギア" or "SG-1000" or "SC-3000";
 }

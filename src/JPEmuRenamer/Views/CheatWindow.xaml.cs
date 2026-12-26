@@ -80,7 +80,7 @@ public partial class CheatWindow : Window
 
     private void UpdateExample()
     {
-        var ex = CheatSupport.Example(coreName, SelectedFormat);
+        var ex = CheatSupport.Example(coreName, SelectedFormat, context.System != null ? CoreCatalog.SystemKeyOf(context.System) : null);
         ExampleText.Text = ex.Length > 0 ? Loc.F("CheatExample", ex) : "";
     }
 

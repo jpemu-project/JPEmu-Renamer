@@ -134,6 +134,33 @@ public class CheatTests
             }
     }
 
+    [Theory]
+    [InlineData("マスターシステム", "3A1-0BF-E66", "00C0-DE05", "C0DE:05")]
+    [InlineData("ゲームギア", "3A1-0BF-E66", "00C0-DE05", "C0DE:05")]
+    [InlineData("SG-1000", "3A1-0BF-E66", "00C0-DE05", "C0DE:05")]
+    [InlineData("SC-3000", "3A1-0BF-E66", "00C0-DE05", "C0DE:05")]
+    [InlineData("メガドライブ", "AJBT-AA4L", "FFF4A3:0063", "")]
+    public void Sega_examples_follow_the_system(string system, string gameGenie, string actionReplay, string raw)
+    {
+        Assert.Equal(system, CoreCatalog.SystemKeyOf(new SystemConfig { Name = system }));
+        var expected = new[] { (CheatSupport.GameGenie, gameGenie), (CheatSupport.ProActionReplay, actionReplay), (CheatSupport.Raw, raw) };
+        foreach (var (format, example) in expected)
+        {
+            Assert.Equal(example, CheatSupport.Example("genesis_plus_gx", format, system));
+            if (example.Length == 0) continue;
+            Assert.Empty(CheatSupport.UnreadableLines("genesis_plus_gx", example));
+            Assert.Equal(format, CheatSupport.Detect("genesis_plus_gx", example));
+            Assert.Equal(new[] { example }, CheatSupport.ForCore("genesis_plus_gx", new CheatEntry { Code = example }));
+        }
+    }
+
+    [Fact]
+    public void GoldFinger_is_gone_because_the_core_cannot_read_it()
+    {
+        Assert.DoesNotContain("GoldFinger", CheatSupport.FormatsFor("snes9x"));
+        Assert.Single(CheatSupport.UnreadableLines("snes9x", "0123456789ABCD"));
+    }
+
     [Fact]
     public void Dolphin_lines_are_normalised()
     {
