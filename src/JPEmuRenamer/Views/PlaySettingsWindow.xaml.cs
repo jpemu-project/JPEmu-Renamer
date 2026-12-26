@@ -29,6 +29,7 @@ public partial class PlaySettingsWindow : Window
     // 入力の割り当て待ち
     private readonly DispatcherTimer captureTimer = new() { Interval = TimeSpan.FromMilliseconds(20) };
     private InputManager.Capture? capture;
+    private bool captureCombo;
     private Button? captureButton;
     private bool captureKeys;
     private Action<InputBinding?>? captureDone;
@@ -512,8 +513,8 @@ public partial class PlaySettingsWindow : Window
             {
                 var map = EffectiveInput.Players.ElementAtOrDefault(player) ?? new PlayerMap();
                 var list = map.Buttons.GetValueOrDefault(c) ?? new List<InputBinding>();
-                if (captureButton != padBtn) padBtn.Content = Describe(list.Where(b => !IsKey(b)));
-                if (captureButton != keyBtn) keyBtn.Content = Describe(list.Where(IsKey));
+                if (captureButton != padBtn) Show(padBtn, list.Where(b => !IsKey(b)), player + "/" + c);
+                if (captureButton != keyBtn) Show(keyBtn, list.Where(IsKey), player + "/" + c);
                 if (turbo != null) turbo.IsChecked = map.Turbo.Contains(c);
             }));
             row++;
@@ -557,13 +558,13 @@ public partial class PlaySettingsWindow : Window
             grid.Children.Add(padBtn);
             grid.Children.Add(keyBtn);
             string h = hk;
-            padBtn.Click += (_, _) => StartCapture(padBtn, false, b => SetHotkey(h, false, b));
+            padBtn.Click += (_, _) => StartCapture(padBtn, false, b => SetHotkey(h, false, b), combo: true);
             keyBtn.Click += (_, _) => StartCapture(keyBtn, true, b => SetHotkey(h, true, b));
             rows.Add(("Detail", () =>
             {
                 var list = EffectiveInput.Hotkeys.GetValueOrDefault(h) ?? new List<InputBinding>();
-                if (captureButton != padBtn) padBtn.Content = Describe(list.Where(b => !IsKey(b)));
-                if (captureButton != keyBtn) keyBtn.Content = Describe(list.Where(IsKey));
+                if (captureButton != padBtn) Show(padBtn, list.Where(b => !IsKey(b)), "hk/" + h);
+                if (captureButton != keyBtn) Show(keyBtn, list.Where(IsKey), "hk/" + h);
             }));
             row++;
         }
@@ -577,6 +578,22 @@ public partial class PlaySettingsWindow : Window
         MinHeight = 30,
         HorizontalContentAlignment = HorizontalAlignment.Left
     };
+
+    /// <summary>割り当てをボタンに書く。ほかの操作と同じ割り当てなら ⚠ を付け、どれと重なっているかをツールチップに出す</summary>
+    private void Show(Button button, IEnumerable<InputBinding> list, string self)
+    {
+        var own = list.ToList();
+        var input = EffectiveInput;
+        // パッドはプレイヤーごとに別のものなので、同じプレイヤーの中だけで比べる（ホットキーは1人目のパッド）。キーは全員で共通
+        var all = input.Players.SelectMany((m, i) => m.Buttons.Select(kv => (Id: i + "/" + kv.Key, Player: i,
+                Name: Loc.F("PlayerN", i + 1) + " " + Loc.T("Ctl" + kv.Key), List: kv.Value)))
+            .Concat(input.Hotkeys.Select(kv => (Id: "hk/" + kv.Key, Player: 0, Name: Loc.T("Hk" + kv.Key), List: kv.Value))).ToList();
+        int player = all.FirstOrDefault(x => x.Id == self).Player;
+        var same = all.Where(x => x.Id != self && x.List.Any(b => own.Any(o => o.SameAs(b) && (IsKey(b) || x.Player == player))))
+            .Select(x => x.Name).ToList();
+        button.Content = Describe(own) + (same.Count > 0 ? "  ⚠" : "");
+        button.ToolTip = same.Count > 0 ? Loc.F("BindingConflict", string.Join(", ", same)) : null;
+    }
 
     private static string Describe(IEnumerable<InputBinding> list)
     {
@@ -603,15 +620,16 @@ public partial class PlaySettingsWindow : Window
         Changed();
     }
 
-    private void StartCapture(Button button, bool keys, Action<InputBinding?> done)
+    private void StartCapture(Button button, bool keys, Action<InputBinding?> done, bool combo = false)
     {
         StopCapture(null);
+        captureCombo = combo;
         captureButton = button;
         captureKeys = keys;
         captureDone = done;
         captureIgnoreFrames = 8; // クリックした直後のマウス・キーを拾わない
-        capture = InputManager.Instance.StartCapture();
-        button.Content = keys ? Loc.T("PressKey") : Loc.T("PressPad");
+        capture = InputManager.Instance.StartCapture(captureCombo);
+        button.Content = Loc.T(keys ? "PressKey" : combo ? "PressPadCombo" : "PressPad");
         captureTimer.Start();
     }
 
@@ -634,7 +652,7 @@ public partial class PlaySettingsWindow : Window
         if (captureIgnoreFrames > 0)
         {
             captureIgnoreFrames--;
-            capture = InputManager.Instance.StartCapture();
+            capture = InputManager.Instance.StartCapture(captureCombo);
             return;
         }
         var b = capture.Poll();

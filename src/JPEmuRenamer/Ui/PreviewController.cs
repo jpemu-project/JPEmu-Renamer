@@ -325,9 +325,12 @@ public sealed class PreviewController
         }
 
         if (!s.TryGetFrame(ref frame, out var w, out var h, ref serial)) return;
-        if (bitmap == null || bitmap.PixelWidth != w || bitmap.PixelHeight != h)
-            bitmap = new WriteableBitmap(w, h, 96, 96, PixelFormats.Bgr32, null);
-        bitmap.WritePixels(new Int32Rect(0, 0, w, h), frame, w * 4, 0);
+        // 縦画面のゲームは起こし、遊ぶ画面と同じ縦横比で見せる
+        (var pixels, w, h) = Snapshots.Upright(frame, w, h, s.Rotation);
+        double dpi = Snapshots.DpiX(w, h, s.PictureAspect);
+        if (bitmap == null || bitmap.PixelWidth != w || bitmap.PixelHeight != h || Math.Abs(bitmap.DpiX - dpi) > 0.5)
+            bitmap = new WriteableBitmap(w, h, dpi, 96, PixelFormats.Bgr32, null);
+        bitmap.WritePixels(new Int32Rect(0, 0, w, h), pixels, w * 4, 0);
         if (image.Source != bitmap)
         {
             image.Source = bitmap;
@@ -340,10 +343,7 @@ public sealed class PreviewController
     public bool SaveCurrentFrame()
     {
         if (bitmap == null || snapshotPath == null || image.Source != bitmap) return false;
-        int w = bitmap.PixelWidth, h = bitmap.PixelHeight;
-        var pixels = new int[w * h];
-        bitmap.CopyPixels(pixels, w * 4, 0);
-        Snapshots.Save(snapshotPath, pixels, w, h);
+        Snapshots.Save(snapshotPath, bitmap);
         snapshot = Snapshots.Load(snapshotPath);
         return true;
     }

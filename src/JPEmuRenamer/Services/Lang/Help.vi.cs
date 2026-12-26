@@ -112,7 +112,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 | Chụp màn hình | `F12` | |
 | Bật/tắt toàn màn hình | `F11` hoặc `Alt+Enter` | |
 | Tạm dừng | `P` | |
-| Khởi động lại | `F10` | |
+| Khởi động lại | `F10` × 2 | |
 | Thoát | `Esc` | |
 
 > Mọi phím và nút đều đổi được trong "Cài đặt chơi". Khi đang toàn màn hình, `Esc` sẽ quay về cửa sổ trước.

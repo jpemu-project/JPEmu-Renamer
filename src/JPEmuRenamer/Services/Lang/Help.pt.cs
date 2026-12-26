@@ -112,7 +112,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 | Captura de tela | `F12` | |
 | Tela cheia sim/não | `F11` ou `Alt+Enter` | |
 | Pausa | `P` | |
-| Reiniciar | `F10` | |
+| Reiniciar | `F10` × 2 | |
 | Sair | `Esc` | |
 
 > Todas as teclas e botões podem ser alterados em "Configurações de jogo". Em tela cheia, `Esc` volta primeiro para a janela.

@@ -130,7 +130,7 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 | スクリーンショット | `F12` | |
 | 全画面の切り替え | `F11` または `Alt+Enter` | |
 | 一時停止 | `P` | |
-| リセット | `F10` | |
+| リセット | `F10` × 2 | |
 | 終了 | `Esc` | |
 
 > キーやパッドの割り当ては「プレイ設定」で自由に変えられます。全画面で `Esc` を押すと、まずウィンドウに戻ります。
@@ -428,7 +428,7 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 | Screenshot | `F12` | |
 | Toggle full screen | `F11` or `Alt+Enter` | |
 | Pause | `P` | |
-| Reset | `F10` | |
+| Reset | `F10` × 2 | |
 | Quit | `Esc` | |
 
 > All keys and buttons can be changed in "Play settings". In full screen, `Esc` first returns to a window.

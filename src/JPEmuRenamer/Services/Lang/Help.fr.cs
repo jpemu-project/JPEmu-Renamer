@@ -112,7 +112,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 | Capture d'écran | `F12` | |
 | Basculer en plein écran | `F11` ou `Alt+Entrée` | |
 | Pause | `P` | |
-| Réinitialiser | `F10` | |
+| Réinitialiser | `F10` × 2 | |
 | Quitter | `Échap` | |
 
 > Toutes les touches et tous les boutons se modifient dans « Paramètres de jeu ». En plein écran, `Échap` revient d'abord en fenêtre.

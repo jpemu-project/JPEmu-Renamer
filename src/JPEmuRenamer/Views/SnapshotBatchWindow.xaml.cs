@@ -60,7 +60,8 @@ public partial class SnapshotBatchWindow : Window
 
         bool skip = SkipExisting.IsChecked == true;
         var targets = items.Where(i => !skip || !Snapshots.Exists(system, i)).ToList();
-        int saved = 0, failed = 0;
+        int saved = 0;
+        var failures = new List<string>();
         var coreName = CoreCatalog.CoreNameFor(system);
 
         for (int n = 0; n < targets.Count && !cts.IsCancellationRequested; n++)
@@ -68,8 +69,9 @@ public partial class SnapshotBatchWindow : Window
             var item = targets[n];
             ProgressText.Text = Loc.F("SnapBatchProgress", n + 1, targets.Count, item.Title);
             Progress.Value = (double)n / Math.Max(1, targets.Count);
-            if (await CaptureAsync(coreName, item, cts.Token)) saved++;
-            else if (!cts.IsCancellationRequested) failed++;
+            var problem = await CaptureAsync(coreName, item, cts.Token);
+            if (problem == null) saved++;
+            else if (!cts.IsCancellationRequested) failures.Add(item.Title + "：" + problem);
         }
 
         bool cancelled = cts.IsCancellationRequested;
@@ -80,45 +82,55 @@ public partial class SnapshotBatchWindow : Window
         StartButton.Visibility = Visibility.Visible;
         SkipExisting.IsEnabled = true;
         ProgressText.Text = Loc.F("SnapBatchCount", items.Count(i => Snapshots.Exists(system, i)), items.Count);
-        ResultText.Text = cancelled ? Loc.F("SnapBatchCancelled", saved) : Loc.F("SnapBatchDone", saved, failed);
+        ResultText.Text = (cancelled ? Loc.F("SnapBatchCancelled", saved) : Loc.F("SnapBatchDone", saved, failures.Count))
+            + string.Concat(failures.Take(5).Select(f => "\n" + f)) + (failures.Count > 5 ? "\n…" : "");
     }
 
-    /// <summary>1本を起動し、指定秒数ぶん進めた画面を保存する</summary>
-    private async Task<bool> CaptureAsync(string coreName, GameItem item, CancellationToken ct)
+    /// <summary>1本を起動し、指定秒数ぶん進めた画面を保存する。できなければ理由を返す</summary>
+    private async Task<string?> CaptureAsync(string coreName, GameItem item, CancellationToken ct)
     {
         var path = Snapshots.PathFor(system, item);
-        if (path == null) return false;
+        if (path == null) return Loc.T("SnapBatchNoPicture");
         var key = item.Rom!.Crc.ToString("X8");
         var context = new PlayContext(app, system, key, item.Title, saveApp);
         var request = new SessionRequest(coreName, item.Rom.Path, item.Rom.InnerName, system, key, item.Title,
             context.Resolve(), context.BiosDir, new PreviewOptions(0, Math.Clamp(app.Preview.SnapshotSeconds, 1, 600), 0));
 
         var session = new EmulatorSession(request);
-        bool failed = false;
-        session.Failed += _ => failed = true;
+        string? failed = null;
+        session.Failed += msg => failed = msg;
         int[] frame = Array.Empty<int>();
         long serial = 0;
         int w = 0, h = 0;
         try
         {
             session.Start();
-            var deadline = DateTime.Now.AddSeconds(30);
+            // 重い機種は、指定の時点まで進めるのに実際の時間より長くかかることがある。
+            // 進んでいる間は待ち、30秒進まなくなるか、指定の秒数の4倍（少なくとも30秒）を超えたらあきらめる
+            var limit = DateTime.Now.AddSeconds(30 + 4 * Math.Clamp(app.Preview.SnapshotSeconds, 1, 600));
+            var stalled = DateTime.Now.AddSeconds(30);
+            long frames = 0;
             // 冒頭を飛ばし終えて最初の映像が届いたら、それを保存する
-            while (!ct.IsCancellationRequested && !failed && DateTime.Now < deadline)
+            while (!ct.IsCancellationRequested && failed == null && DateTime.Now < limit && DateTime.Now < stalled)
             {
+                if (session.FrameCount != frames && !session.Publishing)
+                {
+                    frames = session.FrameCount;
+                    stalled = DateTime.Now.AddSeconds(30);
+                }
                 if (session.Publishing && session.TryGetFrame(ref frame, out w, out h, ref serial)) break;
                 await Task.Delay(30, CancellationToken.None);
             }
-            if (serial == 0 || w == 0) return false;
-            Snapshots.Save(path, frame, w, h);
+            if (serial == 0 || w == 0) return failed ?? Loc.T("SnapBatchNoPicture");
+            Snapshots.Save(path, frame, w, h, session.Rotation, session.PictureAspect);
             ShotImage.Source = Snapshots.Load(path);
             ShotText.Text = "";
-            return true;
+            return null;
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine(ex);
-            return false;
+            return Loc.Error(ex);
         }
         finally
         {

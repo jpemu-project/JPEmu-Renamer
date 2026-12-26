@@ -1055,6 +1055,12 @@ public partial class MainViewModel : ObservableObject
             foreach (var (from, to) in moved)
                 if (!string.IsNullOrWhiteSpace(updated.OwnShotFolder) && !Directory.Exists(updated.OwnShotFolder) && Storage.IsInside(from, updated.OwnShotFolder))
                     updated.OwnShotFolder = System.IO.Path.GetFullPath(System.IO.Path.Combine(to, System.IO.Path.GetRelativePath(from, updated.OwnShotFolder)));
+            // 共通フォルダの「機種名」フォルダは、自分で集めた画像なので動かさず、この機種のフォルダとして覚えておく
+            var common = settings.Preview.OwnShotFolder;
+            if (string.IsNullOrWhiteSpace(updated.OwnShotFolder) && !string.IsNullOrWhiteSpace(common)
+                && !string.Equals(Matcher.SafeFileName(old.Name), Matcher.SafeFileName(updated.Name), StringComparison.OrdinalIgnoreCase)
+                && System.IO.Path.Combine(common, Matcher.SafeFileName(old.Name)) is var own && Directory.Exists(own))
+                updated.OwnShotFolder = own;
         }
         catch (Exception ex) { problems.Add(Loc.Error(ex)); }
         finally { SetWorking(false); }

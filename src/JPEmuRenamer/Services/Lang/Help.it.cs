@@ -112,7 +112,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 | Screenshot | `F12` | |
 | Attiva/disattiva schermo intero | `F11` o `Alt+Invio` | |
 | Pausa | `P` | |
-| Reset | `F10` | |
+| Reset | `F10` × 2 | |
 | Esci | `Esc` | |
 
 > Tutti i tasti e i pulsanti si cambiano in "Impostazioni di gioco". A schermo intero, `Esc` torna prima alla finestra.

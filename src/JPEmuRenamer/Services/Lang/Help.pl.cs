@@ -112,7 +112,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 | Zrzut ekranu | `F12` | |
 | Pełny ekran wł./wył. | `F11` lub `Alt+Enter` | |
 | Pauza | `P` | |
-| Reset | `F10` | |
+| Reset | `F10` × 2 | |
 | Wyjście | `Esc` | |
 
 > Wszystkie klawisze i przyciski zmienisz w „Ustawieniach gry”. W trybie pełnoekranowym `Esc` najpierw wraca do okna.

@@ -105,5 +105,7 @@ public partial class MainViewModel
         if (errors.Count > 0) msg += "\n\n" + string.Join("\n", errors.Take(10));
         Info?.Invoke(msg);
         await ReloadAsync();
+        // 途中でほかの機種に移っていたら、元の機種の本数と王冠も数え直す
+        await RecountAsync(sys.Id);
     }
 }

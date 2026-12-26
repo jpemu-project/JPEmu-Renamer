@@ -112,7 +112,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 | Captura de pantalla | `F12` | |
 | Pantalla completa sí/no | `F11` o `Alt+Intro` | |
 | Pausa | `P` | |
-| Reiniciar | `F10` | |
+| Reiniciar | `F10` × 2 | |
 | Salir | `Esc` | |
 
 > Todas las teclas y botones se cambian en "Ajustes de juego". En pantalla completa, `Esc` vuelve primero a la ventana.

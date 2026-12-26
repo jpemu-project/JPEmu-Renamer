@@ -112,7 +112,7 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 | Screenshot | `F12` | |
 | Vollbild ein/aus | `F11` oder `Alt+Enter` | |
 | Pause | `P` | |
-| Zurücksetzen | `F10` | |
+| Zurücksetzen | `F10` × 2 | |
 | Beenden | `Esc` | |
 
 > Alle Tasten lassen sich in den „Spieleinstellungen“ ändern. Im Vollbild kehrt `Esc` zuerst zum Fenster zurück.

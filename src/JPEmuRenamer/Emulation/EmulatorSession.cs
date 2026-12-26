@@ -235,6 +235,22 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public int BaseWidth { get; private set; } = 256;
     public int BaseHeight { get; private set; } = 240;
     public uint Rotation { get; private set; }
+
+    /// <summary>正しい向きにしたときの縦横比（設定と回転を反映）</summary>
+    public double PictureAspect
+    {
+        get
+        {
+            double a = settings.Aspect == "4:3" ? 4.0 / 3.0
+                : AspectRatio > 0 ? AspectRatio : (double)Math.Max(1, frontW) / Math.Max(1, frontH);
+            if (Rotation % 2 == 0) return a;
+            // 縦横比は回す前の向きで伝えるのが libretro の決まり。ただしワンダースワンと Lynx のコアは回したあとの値を伝えるので、
+            // そのまま使ったときだけ画素が正方形になるなら、逆にしない
+            double shape = (double)Math.Max(1, frontW) / Math.Max(1, frontH);
+            bool turned = Math.Abs(a * shape - 1) < 0.03 && Math.Abs(a / shape - 1) > 0.2;
+            return turned ? a : 1 / a;
+        }
+    }
     public string CoreDisplayName { get; private set; } = "";
 
     /// <summary>コアの読み込みが終わって動き始めた</summary>
@@ -1004,6 +1020,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     // ---------- ホットキー ----------
 
+    private long resetPressedAt = long.MinValue / 2;
+
     private void HandleHotkeys()
     {
         var hk = settings.Input?.Hotkeys;
@@ -1034,7 +1052,20 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 case "LoadState": LoadState(Slot); break;
                 case "SlotPrev": ChangeSlotNow(-1); break;
                 case "SlotNext": ChangeSlotNow(1); break;
-                case "Reset": core?.Reset(); Message?.Invoke(Loc.T("MsgReset")); break;
+                case "Reset":
+                    // 1つのキーで進み具合が消えないように、続けて2回押したときだけリセットする
+                    if (Environment.TickCount64 - resetPressedAt < 3000)
+                    {
+                        resetPressedAt = long.MinValue / 2;
+                        core?.Reset();
+                        Message?.Invoke(Loc.T("MsgReset"));
+                    }
+                    else
+                    {
+                        resetPressedAt = Environment.TickCount64;
+                        Message?.Invoke(Loc.T("MsgResetAgain"));
+                    }
+                    break;
                 case "Pause":
                     Paused = !Paused;
                     Message?.Invoke(Paused ? Loc.T("MsgPaused") : Loc.T("MsgResumed"));
@@ -1214,16 +1245,16 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             // パッドの同時押しのホットキー（メニューの Back＋Start など）を押している間は、そのパッドのボタンをゲームに送らない
             if (mask != 0 && PadComboHeld(p)) mask = 0;
             padMask[p] = mask;
-            analog[p, 0] = input.Stick(p, InputProfile.AxisLeftX);
-            analog[p, 1] = input.Stick(p, InputProfile.AxisLeftY);
-            analog[p, 2] = input.Stick(p, InputProfile.AxisRightX);
-            analog[p, 3] = input.Stick(p, InputProfile.AxisRightY);
+            analog[p, 0] = input.Stick(p, InputProfile.AxisLeftX, profile.Players.ElementAtOrDefault(p));
+            analog[p, 1] = input.Stick(p, InputProfile.AxisLeftY, profile.Players.ElementAtOrDefault(p));
+            analog[p, 2] = input.Stick(p, InputProfile.AxisRightX, profile.Players.ElementAtOrDefault(p));
+            analog[p, 3] = input.Stick(p, InputProfile.AxisRightY, profile.Players.ElementAtOrDefault(p));
         }
     }
 
     private bool PadComboHeld(int player) =>
         player == 0 && settings.Input?.Hotkeys is { } hk
-        && hk.Values.Any(list => list.Any(b => b.Kind == "Button" && b.With > 0 && input.IsActive(b, 0)));
+        && hk.Values.Any(list => list.Any(b => b.Kind is "Button" or "JoyButton" && b.With > 0 && input.IsActive(b, 0)));
 
     /// <summary>InputProfile.Controls の並び → libretro のボタン番号</summary>
     private static int ControlToRetro(int index) => index switch

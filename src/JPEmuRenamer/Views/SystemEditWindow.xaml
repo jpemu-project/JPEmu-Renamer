@@ -46,7 +46,7 @@
                 <TextBlock Style="{StaticResource Label}" Text="{Binding [CustomIcon], Source={x:Static s:Loc.Instance}}" />
                 <DockPanel>
                     <Button DockPanel.Dock="Right" Click="OnBrowseIcon" Content="{Binding [Browse], Source={x:Static s:Loc.Instance}}" Margin="8,0,0,0" />
-                    <TextBox x:Name="CustomIconBox" />
+                    <TextBox x:Name="CustomIconBox" TextChanged="OnNameChanged" />
                 </DockPanel>
 
                 <TextBlock Style="{StaticResource Label}" Text="{Binding [DatFile], Source={x:Static s:Loc.Instance}}" />

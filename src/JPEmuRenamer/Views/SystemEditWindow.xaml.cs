@@ -236,7 +236,9 @@ public partial class SystemEditWindow : Window
         NameBox.Text = p.DisplayName;
         ExtBox.Text = p.Extensions;
         fallbackKind = p.Icon;
+        choosingPreset = true;
         Select(IconBox, AutoIconTag);
+        choosingPreset = false;
         config.Color = p.Color;
         DisplayOnlyCheck.IsChecked = p.DisplayRenameOnly;
         // 内蔵コアで動かない機種は、外部のエミュレーターで起動する（exe は利用者が選ぶ）
@@ -245,13 +247,25 @@ public partial class SystemEditWindow : Window
         RefreshCores("");
     }
 
-    private void OnIconChanged(object sender, SelectionChangedEventArgs e) => UpdateIconPreview();
+    private void OnIconChanged(object sender, SelectionChangedEventArgs e)
+    {
+        // 自作アイコンがあるとそちらが使われるので、アイコンを選び直したら自作アイコンは外す
+        if (!loading && !choosingPreset && CustomIconBox != null) CustomIconBox.Text = "";
+        UpdateIconPreview();
+    }
+
+    private bool choosingPreset;
 
     private void OnNameChanged(object sender, TextChangedEventArgs e) => UpdateIconPreview();
 
     private void UpdateIconPreview()
     {
-        if (IconPreview == null || IconBox == null || NameBox == null) return;
+        if (IconPreview == null || IconBox == null || NameBox == null || CustomIconBox == null) return;
+        if (BrushUtil.LoadImage(CustomIconBox.Text.Trim().Trim('"')) is { } custom)
+        {
+            IconPreview.Source = custom;
+            return;
+        }
         var choice = Selected(IconBox, AutoIconTag);
         bool auto = choice == AutoIconTag;
         IconPreview.Source = OrbIcon.Get(NameBox.Text.Trim(), auto ? fallbackKind : choice, auto);
@@ -316,11 +330,23 @@ public partial class SystemEditWindow : Window
             return;
         }
 
+        // 前から入っていた画像が無くなっているだけなら、そのままにして止めない
+        var customIcon = CustomIconBox.Text.Trim().Trim('"');
+        bool keepIcon = customIcon == config.CustomIconPath;
+        if (customIcon.Length > 0 && !keepIcon && BrushUtil.LoadImage(customIcon) == null)
+        {
+            MessageBox.Show(this, Loc.F("IconUnreadable", customIcon), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
+            CustomIconBox.Focus();
+            return;
+        }
+        // 名前や拡張子を変えて、そのまま Enter で OK にすると、コアの候補が前の名前のままになっている
+        RefreshCores(null);
+
         config.Name = name;
         var icon = Selected(IconBox, AutoIconTag);
         config.AutoIcon = icon == AutoIconTag;
         config.IconKind = config.AutoIcon ? fallbackKind : icon;
-        config.CustomIconPath = CopyCustomIcon(CustomIconBox.Text.Trim());
+        if (!keepIcon) config.CustomIconPath = CopyCustomIcon(customIcon);
         config.DatPath = Storage.FromInput(DatBox.Text.Trim().Trim('"'));
         config.RomFolders = RomBox.Text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(f => Storage.FromInput(f.Trim('"'))).ToList();

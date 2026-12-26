@@ -12,7 +12,7 @@ namespace JPEmuRenamer.Emulation;
 /// キーボードとゲームパッドの状態を集める。
 /// 専用スレッドで約250回/秒読み取り、最新の状態を保持する。パッドの認識はSDL2
 /// （XInput・DirectInput・Switch Proコントローラー・DualSenseなど）。
-/// キーボードはこのアプリが前面にあるときだけ読む。
+/// キーボードもパッドも、このアプリが前面にあるときだけ使う（ほかのアプリをパッドで操作しているときに、ゲームが動かないように）。
 /// </summary>
 public sealed unsafe class InputManager : IDisposable
 {
@@ -49,7 +49,14 @@ public sealed unsafe class InputManager : IDisposable
 
     public double DeadzoneRatio { get; set; } = 0.25;
 
-    private InputManager() { }
+    /// <summary>このアプリのウィンドウが前面にあるか</summary>
+    private Func<bool> foreground;
+
+    private InputManager() => foreground = () =>
+    {
+        GetWindowThreadProcessId(GetForegroundWindow(), out var pid);
+        return pid == processId;
+    };
 
     /// <summary>使い始める（参照カウント）。プレイ画面や割り当て画面が開いている間だけ動かす</summary>
     public void Acquire()
@@ -110,6 +117,7 @@ public sealed unsafe class InputManager : IDisposable
         bool first = true;
         while (running)
         {
+            bool active = foreground();
             if (sdl != null)
             {
                 sdl.PumpEvents();
@@ -120,9 +128,9 @@ public sealed unsafe class InputManager : IDisposable
                     lastScan.Restart();
                     first = false;
                 }
-                ReadPads();
+                ReadPads(active);
             }
-            ReadKeyboard();
+            ReadKeyboard(active);
             Thread.Sleep(4);
         }
 
@@ -185,7 +193,7 @@ public sealed unsafe class InputManager : IDisposable
         p.Joystick = null;
     }
 
-    private void ReadPads()
+    private void ReadPads(bool active)
     {
         var s = sdl!;
         List<Pad> list;
@@ -194,7 +202,7 @@ public sealed unsafe class InputManager : IDisposable
         {
             bool[] b = new bool[MaxButtons];
             short[] a = new short[MaxAxes];
-            if (p.Controller != null)
+            if (active && p.Controller != null)
             {
                 for (int i = 0; i < MaxButtons; i++) b[i] = s.GameControllerGetButton(p.Controller, (GameControllerButton)i) != 0;
                 for (int i = 0; i < MaxAxes; i++) a[i] = s.GameControllerGetAxis(p.Controller, (GameControllerAxis)i);
@@ -202,7 +210,7 @@ public sealed unsafe class InputManager : IDisposable
             var jb = new bool[p.JoyButtons.Length];
             var ja = new short[p.JoyAxes.Length];
             var jh = new byte[p.JoyHats.Length];
-            if (p.Joystick != null)
+            if (active && p.Joystick != null)
             {
                 for (int i = 0; i < jb.Length; i++) jb[i] = s.JoystickGetButton(p.Joystick, i) != 0;
                 for (int i = 0; i < ja.Length; i++) ja[i] = s.JoystickGetAxis(p.Joystick, i);
@@ -223,11 +231,8 @@ public sealed unsafe class InputManager : IDisposable
     [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
 
-    private void ReadKeyboard()
+    private void ReadKeyboard(bool active)
     {
-        var fg = GetForegroundWindow();
-        GetWindowThreadProcessId(fg, out var pid);
-        bool active = pid == processId;
         var k = new bool[256];
         if (active)
             for (int i = 1; i < 256; i++) k[i] = (GetAsyncKeyState(i) & 0x8000) != 0;
@@ -273,7 +278,8 @@ public sealed unsafe class InputManager : IDisposable
                     if (!p.IsController || b.Code is < 0 or >= MaxAxes) return false;
                     return b.Dir >= 0 ? p.Axes[b.Code] > threshold : p.Axes[b.Code] < -threshold;
                 case "JoyButton":
-                    return b.Code >= 0 && b.Code < p.JoyButtons.Length && p.JoyButtons[b.Code];
+                    return b.Code >= 0 && b.Code < p.JoyButtons.Length && p.JoyButtons[b.Code]
+                        && (b.With == 0 || (b.With > 0 && b.With <= p.JoyButtons.Length && p.JoyButtons[b.With - 1]));
                 case "JoyAxis":
                     if (b.Code < 0 || b.Code >= p.JoyAxes.Length) return false;
                     return b.Dir >= 0 ? p.JoyAxes[b.Code] > threshold : p.JoyAxes[b.Code] < -threshold;
@@ -289,17 +295,33 @@ public sealed unsafe class InputManager : IDisposable
 
     public bool AnyActive(IEnumerable<InputBinding>? list, int player) => list != null && list.Any(b => IsActive(b, player));
 
-    /// <summary>スティックの値（-32768〜32767）。デッドゾーン内は0</summary>
-    public short Stick(int player, int axis)
+    /// <summary>
+    /// スティックの値（-32768〜32767）。デッドゾーン内は0。
+    /// SDL が配置を知らないパッドは、十字キーに割り当てた軸を左スティックにする（割り当てが無ければ1・2番目の軸）。
+    /// 右スティックは、どの軸か分からないので出さない
+    /// </summary>
+    public short Stick(int player, int axis, PlayerMap? map = null)
     {
         lock (gate)
         {
-            if (player < 0 || player >= pads.Count || !pads[player].IsController || axis is < 0 or >= MaxAxes) return 0;
-            var v = pads[player].Axes[axis];
+            if (player < 0 || player >= pads.Count || axis is < 0 or >= MaxAxes) return 0;
+            var v = pads[player].IsController ? pads[player].Axes[axis] : JoyStick(pads[player], axis, map);
             var dz = 32767 * Math.Clamp(DeadzoneRatio, 0, 0.95);
             if (Math.Abs((int)v) < dz) return 0;
             return v;
         }
+    }
+
+    private static short JoyStick(Pad p, int axis, PlayerMap? map)
+    {
+        if (axis > InputProfile.AxisLeftY) return 0;
+        short Read(int code, int sign) =>
+            code >= 0 && code < p.JoyAxes.Length ? (short)Math.Clamp(p.JoyAxes[code] * sign, short.MinValue, short.MaxValue) : (short)0;
+        InputBinding? Assigned(string control) => map?.Buttons.GetValueOrDefault(control)?.FirstOrDefault(b => b.Kind == "JoyAxis");
+        var (plus, minus) = axis == InputProfile.AxisLeftX ? ("Right", "Left") : ("Down", "Up");
+        if (Assigned(plus) is { } a) return Read(a.Code, a.Dir >= 0 ? 1 : -1);
+        if (Assigned(minus) is { } b) return Read(b.Code, b.Dir >= 0 ? -1 : 1);
+        return Read(axis, 1);
     }
 
     public void Rumble(int player, ushort low, ushort high, uint ms)
@@ -318,10 +340,14 @@ public sealed unsafe class InputManager : IDisposable
     {
         private readonly InputManager m;
         private readonly HashSet<string> baseline;
+        // パッドの2つ同時押しも取るとき（ホットキー）：1つめのボタンは、離すか2つめを押すまで待つ
+        private readonly bool combo;
+        private (string sig, InputBinding binding) first;
 
-        internal Capture(InputManager m)
+        internal Capture(InputManager m, bool combo)
         {
             this.m = m;
+            this.combo = combo;
             baseline = m.ActiveSignatures().Select(x => x.sig).ToHashSet();
         }
 
@@ -330,6 +356,20 @@ public sealed unsafe class InputManager : IDisposable
             var now = m.ActiveSignatures();
             // 離されたものは基準から外す（同じボタンを押し直しても取れるように）
             baseline.IntersectWith(now.Select(x => x.sig));
+            if (combo)
+            {
+                var buttons = now.Where(x => x.binding.Kind is "Button" or "JoyButton" && !baseline.Contains(x.sig)).ToList();
+                if (first.binding == null && buttons.Count > 0) first = buttons[0];
+                if (first.binding != null)
+                {
+                    // 2つめは同じパッドのボタンだけ（印の「:」より前がパッドの番号）
+                    var pad = first.sig[..(first.sig.IndexOf(':') + 1)];
+                    var second = buttons.FirstOrDefault(x => x.sig != first.sig && x.sig.StartsWith(pad, StringComparison.Ordinal));
+                    if (second.binding == null) return buttons.Any(x => x.sig == first.sig) ? null : first.binding;
+                    second.binding.With = first.binding.Code + 1;
+                    return second.binding;
+                }
+            }
             var fresh = now.FirstOrDefault(x => !baseline.Contains(x.sig));
             if (fresh.binding == null) return null;
             var b = fresh.binding;
@@ -346,7 +386,8 @@ public sealed unsafe class InputManager : IDisposable
         }
     }
 
-    public Capture StartCapture() => new(this);
+    /// <param name="combo">パッドの2つのボタンの同時押しも取るか</param>
+    public Capture StartCapture(bool combo = false) => new(this, combo);
 
     private List<(string sig, InputBinding binding)> ActiveSignatures()
     {
@@ -420,7 +461,7 @@ public sealed unsafe class InputManager : IDisposable
                 if (b.Code is 4 or 5) return "🎮 " + PadAxisName(b.Code);
                 return "🎮 " + PadAxisName(b.Code) + (b.Dir >= 0 ? "+" : "−");
             case "JoyButton":
-                return "🕹 " + (b.Code + 1);
+                return "🕹 " + (b.With > 0 ? b.With + "+" : "") + (b.Code + 1);
             case "JoyAxis":
                 return "🕹 " + Services.Loc.F("JoyAxis", b.Code + 1) + (b.Dir >= 0 ? "+" : "−");
             case "JoyHat":

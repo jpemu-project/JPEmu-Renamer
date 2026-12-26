@@ -112,7 +112,7 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 | Tangkapan layar | `F12` | |
 | Layar penuh hidup/mati | `F11` atau `Alt+Enter` | |
 | Jeda | `P` | |
-| Reset | `F10` | |
+| Reset | `F10` × 2 | |
 | Keluar | `Esc` | |
 
 > Semua tombol bisa diubah di "Pengaturan permainan". Saat layar penuh, `Esc` kembali ke jendela terlebih dahulu.

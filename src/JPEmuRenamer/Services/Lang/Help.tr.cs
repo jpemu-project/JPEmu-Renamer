@@ -112,7 +112,7 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 | Ekran görüntüsü | `F12` | |
 | Tam ekran aç/kapat | `F11` veya `Alt+Enter` | |
 | Duraklat | `P` | |
-| Sıfırla | `F10` | |
+| Sıfırla | `F10` × 2 | |
 | Çık | `Esc` | |
 
 > Tüm tuşlar "Oyun ayarları"ndan değiştirilebilir. Tam ekrandayken `Esc` önce pencereye döner.

@@ -75,6 +75,8 @@ public partial class PlayWindow : Window
         var msg = Loc.F("MsgStarted", session.CoreDisplayName);
         if (session.KeyboardMode) msg += "\n" + Loc.T("MsgKeyboardMode");
         if (session.MouseMode) msg += "\n" + Loc.T("MsgMouseHint");
+        // ワンダースワンの縦画面のゲームは、向きを自分で変える
+        if (session.Request.CoreName == "mednafen_wswan") msg += "\n" + Loc.T("MsgRotateHint");
         ShowOsd(msg);
     }
 
@@ -111,15 +113,7 @@ public partial class PlayWindow : Window
     }
 
     /// <summary>表示するときの縦横比（設定と回転を反映）</summary>
-    private double DisplayAspect()
-    {
-        double a = settings.Aspect switch
-        {
-            "4:3" => 4.0 / 3.0,
-            _ => session.AspectRatio > 0 ? session.AspectRatio : (double)Math.Max(1, frameW) / Math.Max(1, frameH)
-        };
-        return session.Rotation % 2 == 1 ? 1 / a : a;
-    }
+    private double DisplayAspect() => session.PictureAspect;
 
     private void UpdateLayoutSize()
     {
@@ -373,12 +367,10 @@ public partial class PlayWindow : Window
         if (bitmap == null) return;
         try
         {
-            Directory.CreateDirectory(session.ScreenshotDir);
-            var path = System.IO.Path.Combine(session.ScreenshotDir,
-                Matcher.SafeFileName(session.RomBaseName) + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png");
-            var enc = new PngBitmapEncoder();
-            enc.Frames.Add(BitmapFrame.Create(bitmap.Clone()));
-            using (var fs = File.Create(path)) enc.Save(fs);
+            int w = bitmap.PixelWidth, h = bitmap.PixelHeight;
+            var pixels = new int[w * h];
+            bitmap.CopyPixels(pixels, w * 4, 0);
+            Snapshots.Save(Snapshots.NewScreenshotPath(session.ScreenshotDir, session.RomBaseName), pixels, w, h, session.Rotation, session.PictureAspect);
             ShowOsd(Loc.T("MsgScreenshot"));
         }
         catch (Exception ex)
@@ -498,15 +490,14 @@ public partial class PlayWindow : Window
     private void OpenSettings()
     {
         navTimer.Stop();
-        bool wasFull = fullscreen;
-        if (wasFull) Topmost = false;
+        if (fullscreen) Topmost = false;
         var dlg = new PlaySettingsWindow(context, context.GameKey != null ? "Game" : "System", session.DeclaredOptions)
         {
             Owner = this
         };
         dlg.SettingsChanged += ApplyContextSettings;
         ShowOverMenu(dlg);
-        if (wasFull) Topmost = true;
+        if (fullscreen) Topmost = true; // 開いている間に全画面が解けることがある（画面モードを変えているとき）
         ApplyContextSettings();
         ResumeMenuInput();
     }
@@ -531,10 +522,9 @@ public partial class PlayWindow : Window
     private void OpenCheats()
     {
         navTimer.Stop();
-        bool wasFull = fullscreen;
-        if (wasFull) Topmost = false;
+        if (fullscreen) Topmost = false;
         ShowOverMenu(new CheatWindow(context, session.Request.CoreName) { Owner = this });
-        if (wasFull) Topmost = true;
+        if (fullscreen) Topmost = true; // 開いている間に全画面が解けることがある（画面モードを変えているとき）
         ResumeMenuInput();
     }
 
