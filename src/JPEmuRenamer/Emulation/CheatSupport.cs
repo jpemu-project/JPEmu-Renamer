@@ -92,6 +92,23 @@ public static class CheatSupport
     public static List<string> Lines(string text) =>
         (text ?? "").Replace("\r", "").Split('\n').Select(l => Regex.Replace(l.Trim(), @"\s+", " ")).Where(l => l.Length > 0).ToList();
 
+    /// <summary>ON のチートをすべて、コアに渡す順に並べる</summary>
+    public static List<string> AllForCore(string coreName, IEnumerable<CheatEntry> cheats)
+    {
+        var all = cheats.Where(c => c.Enabled).SelectMany(c => ForCore(coreName, c)).ToList();
+        // genesis_plus_gx は合計150個で落ちる（2026-12-26 に確認）。入る分だけ渡す
+        if (!string.Equals(coreName, "genesis_plus_gx", StringComparison.OrdinalIgnoreCase)) return all;
+        var kept = new List<string>();
+        int left = 149;
+        foreach (var codes in all.Select(s => s.Split('+')))
+        {
+            if (left <= 0) break;
+            kept.Add(string.Join("+", codes.Take(left)));
+            left -= codes.Length;
+        }
+        return kept;
+    }
+
     /// <summary>コアに渡す文字列。ふつうは1つのコードの行を "+" でつなぐ（libretro の決まり）。読めないコアには1つずつ渡す</summary>
     public static IEnumerable<string> ForCore(string coreName, CheatEntry entry)
     {
@@ -100,7 +117,55 @@ public static class CheatSupport
         if (Cores.TryGetValue(coreName, out var i) && i.SplitLines)
             foreach (var c in codes) yield return c;
         else
-            yield return string.Join("+", codes);
+            foreach (var part in Chunks(coreName.ToLowerInvariant(), codes)) yield return string.Join("+", part);
+    }
+
+    /// <summary>
+    /// 長さを確かめずに決まった大きさの入れ物へ写すコアがあり、行の多いチートで落ちる（または後ろの行が消える）ので、分けて渡す。
+    /// 2026-12-26 に確認：snes9x・nestopia・picodrive は256文字以上で落ち、genesis_plus_gx・mednafen_pce_fast は後ろの行が消えた
+    /// </summary>
+    private static IEnumerable<List<string>> Chunks(string core, List<string> codes)
+    {
+        (int maxChars, int maxLines) = core switch
+        {
+            "snes9x" or "nestopia" or "genesis_plus_gx" or "picodrive" or "mednafen_pce_fast" or "mednafen_supergrafx" => (250, int.MaxValue),
+            "mupen64plus_next" or "parallel_n64" => (int.MaxValue, 100),   // 数字256個まで（ソース）
+            "melonds" or "desmume" => (1000, 50),                          // 64行まで、1024文字まで（ソース）
+            _ => (int.MaxValue, int.MaxValue)
+        };
+        // 分けてはいけない行のまとまりを、先に作る
+        var units = new List<List<string>>();
+        bool open = false;
+        foreach (var c in codes)
+        {
+            if (!open) units.Add(new());
+            units[^1].Add(c);
+            open = core switch
+            {
+                // 条件の行（D）は、次の行とひと組
+                "mupen64plus_next" or "parallel_n64" => c[0] == 'D',
+                // 条件・繰り返し・番地の移動は「D2000000」で終わるまで続く。0〜2 はその行だけで済む書き込み
+                "melonds" or "desmume" => !c.StartsWith("D2") && (open || c[0] is not ('0' or '1' or '2')),
+                _ => false
+            };
+        }
+        var part = new List<string>();
+        int chars = 0;
+        foreach (var u in units)
+        {
+            int len = u.Sum(c => c.Length + 1);
+            // 分けられないのに入りきらないものは、落ちるよりは渡さないほうがよい
+            if (u.Count > maxLines || len > maxChars) continue;
+            if (part.Count > 0 && (part.Count + u.Count > maxLines || chars + len > maxChars))
+            {
+                yield return part;
+                part = new();
+                chars = 0;
+            }
+            part.AddRange(u);
+            chars += len;
+        }
+        if (part.Count > 0) yield return part;
     }
 
     /// <summary>そのコアでは読めない形の行（追加するときに知らせる）。形を確かめられないコアでは空</summary>

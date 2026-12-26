@@ -546,7 +546,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     private void ApplyCheatsNow(bool notify)
     {
         if (core == null || !CheatSupport.Supports(req.CoreName)) return;
-        var codes = cheats.Where(c => c.Enabled).SelectMany(c => CheatSupport.ForCore(req.CoreName, c)).ToList();
+        var codes = CheatSupport.AllForCore(req.CoreName, cheats);
         try { core.ApplyCheats(codes); }
         catch (Exception ex) { Message?.Invoke(Loc.F("CheatApplyFailed", ex.Message)); return; }
         if (notify || codes.Count > 0) Message?.Invoke(Loc.F("CheatApplied", cheats.Count(c => c.Enabled && CheatSupport.ForCore(req.CoreName, c).Any())));
