@@ -239,19 +239,19 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public uint Rotation { get; private set; }
 
     /// <summary>正しい向きにしたときの縦横比（設定と回転を反映）</summary>
-    public double PictureAspect
+    public double PictureAspect => PictureAspectFor(settings.Aspect);
+
+    /// <summary>縦横比の設定を渡して求める（遊ぶ画面は自分の設定を渡す。こちらの settings は、変えてもすぐには入れ替わらない）</summary>
+    public double PictureAspectFor(string? setting)
     {
-        get
-        {
-            double a = settings.Aspect == "4:3" ? 4.0 / 3.0
-                : AspectRatio > 0 ? AspectRatio : (double)Math.Max(1, frontW) / Math.Max(1, frontH);
-            if (Rotation % 2 == 0) return a;
-            // 縦横比は回す前の向きで伝えるのが libretro の決まり。ただしワンダースワンと Lynx のコアは回したあとの値を伝えるので、
-            // そのまま使ったときだけ画素が正方形になるなら、逆にしない
-            double shape = (double)Math.Max(1, frontW) / Math.Max(1, frontH);
-            bool turned = Math.Abs(a * shape - 1) < 0.03 && Math.Abs(a / shape - 1) > 0.2;
-            return turned ? a : 1 / a;
-        }
+        double a = setting == "4:3" ? 4.0 / 3.0
+            : AspectRatio > 0 ? AspectRatio : (double)Math.Max(1, frontW) / Math.Max(1, frontH);
+        if (Rotation % 2 == 0) return a;
+        // 縦横比は回す前の向きで伝えるのが libretro の決まり。ただしワンダースワンと Lynx のコアは回したあとの値を伝えるので、
+        // そのまま使ったときだけ画素が正方形になるなら、逆にしない
+        double shape = (double)Math.Max(1, frontW) / Math.Max(1, frontH);
+        bool turned = Math.Abs(a * shape - 1) < 0.03 && Math.Abs(a / shape - 1) > 0.2;
+        return turned ? a : 1 / a;
     }
     public string CoreDisplayName { get; private set; } = "";
 

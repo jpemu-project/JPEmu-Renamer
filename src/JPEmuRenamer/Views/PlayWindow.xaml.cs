@@ -111,7 +111,7 @@ public partial class PlayWindow : Window
     }
 
     /// <summary>表示するときの縦横比（設定と回転を反映）</summary>
-    private double DisplayAspect() => session.PictureAspect;
+    private double DisplayAspect() => session.PictureAspectFor(settings.Aspect);
 
     private void UpdateLayoutSize()
     {
