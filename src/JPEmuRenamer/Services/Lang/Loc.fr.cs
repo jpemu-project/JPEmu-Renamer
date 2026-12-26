@@ -106,6 +106,8 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(sans nom)",
         ["CheatRaw"] = "Raw (adresse et valeur)",
         ["CheatNeedCode"] = "Saisissez un code.",
+        ["SystemFilesKept"] = "Le système a été renommé. Les fichiers suivants n’ont pas pu être déplacés vers le dossier portant le nouveau nom et restent à leur emplacement d’origine.",
+        ["SnapBatchNotForCore"] = "La création groupée est impossible pour la PlayStation 3, car un arrêt en cours de route pourrait endommager ses données.",
         ["CheatUnreadable"] = "Ce cœur ne peut pas lire les lignes suivantes ; elles n’auront aucun effet.\nVérifiez qu’il ne reste pas de « XX » et qu’il ne manque pas de chiffres.\n\n{0}\n\nEnregistrer quand même ?",
         ["CheatNeedRom"] = "Disponible pour les jeux que vous possédez (ROM).",
         ["CheatNeedCore"] = "Disponible pour les systèmes joués avec un cœur intégré (pas avec un émulateur externe).",

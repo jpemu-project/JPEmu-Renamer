@@ -1001,7 +1001,7 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void EditSystem()
+    private async Task EditSystem()
     {
         var current = SelectedSystem;
         if (current == null) return;
@@ -1022,12 +1022,44 @@ public partial class MainViewModel : ObservableObject
 
         var updated = result.Value.config;
         var idx = settings.Systems.FindIndex(s => s.Id == updated.Id);
+        string? message = null;
+        if (updated.Name != current.Config.Name)
+        {
+            // 遊んでいるゲームは、終わるときに元の場所へセーブを書くので、その間は名前を変えない
+            if (EmulatorSession.AnyPlaying)
+            {
+                message = updated.Name + "：" + Loc.T("RenameWhilePlaying");
+                updated.Name = current.Config.Name;
+            }
+            else message = await RenameSystemFolders(current.Config, updated);
+        }
         // 遊ぶ画面が同じ設定を持っているので、入れ替えずに中身を替える（入れ替えると、遊びながら変えた設定が保存されない）
         if (idx >= 0) settings.Systems[idx].CopyFrom(updated);
         Save();
         current.Update(idx >= 0 ? settings.Systems[idx] : updated);
         OnPropertyChanged(nameof(LaunchButtonText));
+        if (message != null) Info?.Invoke(message);
         _ = LoadAsync(current);
+    }
+
+    /// <summary>機種の名前のフォルダ（セーブなど）を、新しい名前に合わせる。知らせることがあれば返す</summary>
+    private async Task<string?> RenameSystemFolders(SystemConfig old, SystemConfig updated)
+    {
+        var problems = new List<string>();
+        var keys = Items.Where(i => i.Rom != null).Select(i => i.Rom!.Crc.ToString("X8")).ToList();
+        SetWorking(true);
+        try
+        {
+            var moved = await Task.Run(() => SystemFolders.Rename(settings, old, updated.Name, keys, problems));
+            // 「自分で撮ったスクリーンショット」に、移したフォルダを選んでいたとき
+            foreach (var (from, to) in moved)
+                if (!string.IsNullOrWhiteSpace(updated.OwnShotFolder) && !Directory.Exists(updated.OwnShotFolder) && Storage.IsInside(from, updated.OwnShotFolder))
+                    updated.OwnShotFolder = System.IO.Path.GetFullPath(System.IO.Path.Combine(to, System.IO.Path.GetRelativePath(from, updated.OwnShotFolder)));
+        }
+        catch (Exception ex) { problems.Add(Loc.Error(ex)); }
+        finally { SetWorking(false); }
+        return problems.Count == 0 ? null
+            : Loc.T("SystemFilesKept") + "\n\n" + string.Join("\n", problems.Take(10)) + (problems.Count > 10 ? "\n…" : "");
     }
 
     [RelayCommand]

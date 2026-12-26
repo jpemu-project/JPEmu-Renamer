@@ -106,6 +106,8 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(이름 없음)",
         ["CheatRaw"] = "Raw (주소와 값)",
         ["CheatNeedCode"] = "코드를 입력하세요.",
+        ["SystemFilesKept"] = "기종 이름을 바꿨습니다. 다음 파일은 새 이름의 폴더로 옮길 수 없어 원래 위치에 남겨 두었습니다.",
+        ["SnapBatchNotForCore"] = "플레이스테이션 3은 도중에 멈추면 데이터가 손상될 수 있어 한꺼번에 만들 수 없습니다.",
         ["CheatUnreadable"] = "다음 줄은 이 코어가 읽을 수 없는 형식이라 적용되지 않습니다.\n\"XX\" 같은 문자가 남아 있지 않은지, 자릿수가 맞는지 확인하세요.\n\n{0}\n\n그래도 저장할까요?",
         ["CheatNeedRom"] = "가지고 있는 게임(ROM)에서 사용할 수 있습니다.",
         ["CheatNeedCore"] = "내장 코어로 플레이하는 기종에서 사용할 수 있습니다(외부 에뮬레이터는 불가).",

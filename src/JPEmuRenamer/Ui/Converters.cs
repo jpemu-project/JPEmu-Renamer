@@ -50,11 +50,13 @@ public static class BrushUtil
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return null;
         try
         {
+            // ストリームから読む（パスで読むと、同じ名前で別の画像に替えても、前の画像が使い回される）
+            using var fs = File.OpenRead(path);
             var bmp = new BitmapImage();
             bmp.BeginInit();
             bmp.CacheOption = BitmapCacheOption.OnLoad;
             bmp.DecodePixelWidth = 128;
-            bmp.UriSource = new Uri(path, UriKind.Absolute);
+            bmp.StreamSource = fs;
             bmp.EndInit();
             bmp.Freeze();
             return bmp;

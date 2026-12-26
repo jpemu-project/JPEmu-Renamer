@@ -106,6 +106,8 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "（未命名）",
         ["CheatRaw"] = "Raw（位址與數值）",
         ["CheatNeedCode"] = "請輸入代碼。",
+        ["SystemFilesKept"] = "已變更主機名稱。以下檔案無法移到新名稱的資料夾，因此保留在原處。",
+        ["SnapBatchNotForCore"] = "PlayStation 3 無法批次建立快照，因為中途停止可能損壞資料。",
         ["CheatUnreadable"] = "此核心無法讀取以下各行，因此不會生效。\n請確認是否還留有「XX」等字元，以及位數是否足夠。\n\n{0}\n\n仍要儲存嗎？",
         ["CheatNeedRom"] = "可用於您擁有的遊戲（ROM）。",
         ["CheatNeedCore"] = "可用於以內建核心遊玩的主機（外部模擬器不可用）。",

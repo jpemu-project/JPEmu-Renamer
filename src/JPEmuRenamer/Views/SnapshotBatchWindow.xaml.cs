@@ -42,6 +42,11 @@ public partial class SnapshotBatchWindow : Window
             StartButton.IsEnabled = false;
             ResultText.Text = Loc.T("SnapBatchNoCore");
         }
+        else if (!CoreCatalog.CanStopEarly(coreName))
+        {
+            StartButton.IsEnabled = false;
+            ResultText.Text = Loc.T("SnapBatchNotForCore");
+        }
     }
 
     private async void OnStart(object sender, RoutedEventArgs e)

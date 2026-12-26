@@ -385,6 +385,23 @@ public static class CoreCatalog
     /// <summary>この機種の候補の日本語名（分からなければ null）</summary>
     public static string? SystemKeyOf(SystemConfig sys) => SystemKey(sys);
 
+    /// <summary>
+    /// つなぐコントローラーの種類。PS1 は、ふつうのパッドのままだとスティックが届かないので、デュアルショックにする。
+    /// 番号はコアごとに違う（swanstation の 517 は、別のコントローラーのアナログジョイスティック）
+    /// </summary>
+    public static uint PadDevice(string coreName) => coreName switch
+    {
+        "pcsx_rearmed" => 517,   // RETRO_DEVICE_SUBCLASS(ANALOG, 1)
+        "swanstation" => 261,    // RETRO_DEVICE_SUBCLASS(ANALOG, 0)
+        _ => Retro.DeviceJoypad
+    };
+
+    /// <summary>
+    /// 自動プレビューやスナップショットのように、起動して途中で止めてよいコアか
+    /// （PS3 は、起動するだけで本体ソフトやゲームを入れ始め、途中で止めると壊れる）
+    /// </summary>
+    public static bool CanStopEarly(string coreName) => coreName != "rpcs3";
+
     private static string? SystemKey(SystemConfig sys)
     {
         if (BySystem.ContainsKey(sys.Name)) return sys.Name;

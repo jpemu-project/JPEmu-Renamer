@@ -280,6 +280,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// 前のゲームが終わりきる前に次を始めることがあるので、セッションごとに持つ
     /// </summary>
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<EmulatorSession, string> Playing = new();
+    public static bool AnyPlaying => !Playing.IsEmpty;
     public static bool IsPlaying(string romPath) => Playing.Values.Any(p => string.Equals(p, romPath, StringComparison.OrdinalIgnoreCase));
 
     private string SramPath => System.IO.Path.Combine(SaveDir, RomBaseName + ".srm");
@@ -488,7 +489,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             return false;
         }
 
-        for (uint p = 0; p < 4; p++) core.SetControllerPortDevice(p, Retro.DeviceJoypad);
+        for (uint p = 0; p < 4; p++) core.SetControllerPortDevice(p, CoreCatalog.PadDevice(req.CoreName));
         ApplyAvInfo(core.AvInfo);
 
         // パソコン系の機種：キーボードはそのままゲームに送る（メニューは F12、全画面は F11）

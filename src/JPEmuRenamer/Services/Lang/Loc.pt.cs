@@ -106,6 +106,8 @@ public sealed partial class Loc
         ["CheatUnnamed"] = "(sem nome)",
         ["CheatRaw"] = "Raw (endereço e valor)",
         ["CheatNeedCode"] = "Digite um código.",
+        ["SystemFilesKept"] = "O sistema foi renomeado. Os arquivos abaixo não puderam ser movidos para a pasta com o novo nome e continuam no local original.",
+        ["SnapBatchNotForCore"] = "Não é possível criar capturas em lote para o PlayStation 3, porque interrompê-lo no meio pode danificar os dados.",
         ["CheatUnreadable"] = "Este núcleo não consegue ler as linhas abaixo, por isso elas não terão efeito.\nVerifique se restaram marcadores como \"XX\" ou se faltam dígitos.\n\n{0}\n\nSalvar mesmo assim?",
         ["CheatNeedRom"] = "Disponível para jogos que você possui (ROM).",
         ["CheatNeedCore"] = "Disponível para sistemas jogados com um núcleo integrado (não com um emulador externo).",

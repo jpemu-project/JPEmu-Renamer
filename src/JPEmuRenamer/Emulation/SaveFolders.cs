@@ -28,4 +28,15 @@ public readonly record struct SaveFolders(string SaveDir, string StateDir, strin
             Apply(settings.StateDir, Storage.DefaultStateDir),
             Apply(settings.ScreenshotDir, Storage.DefaultScreenshotDir));
     }
+
+    /// <summary>機種の名前のフォルダ（セーブ・クイックセーブ・スクリーンショット）。機種で分けない設定なら空</summary>
+    public static IEnumerable<string> SystemDirs(PlaySettings settings, string systemName)
+    {
+        if (settings.FolderMode == "Shared") yield break;
+        var name = Matcher.SafeFileName(systemName);
+        string Root(string? configured, string fallback) => string.IsNullOrWhiteSpace(configured) ? fallback : configured!;
+        if (settings.SaveNextToRom != true) yield return Path.Combine(Root(settings.SaveDir, Storage.DefaultSaveDir), name);
+        yield return Path.Combine(Root(settings.StateDir, Storage.DefaultStateDir), name);
+        yield return Path.Combine(Root(settings.ScreenshotDir, Storage.DefaultScreenshotDir), name);
+    }
 }

@@ -195,15 +195,15 @@ public sealed class SaveCarrier
         }
     }
 
-    private static bool IsState(string file) => Regex.IsMatch(file, @"\.state\d*$", RegexOptions.IgnoreCase);
+    internal static bool IsState(string file) => Regex.IsMatch(file, @"\.state\d*$", RegexOptions.IgnoreCase);
 
-    private static bool SameContent(string a, string b)
+    internal static bool SameContent(string a, string b)
     {
         if (new FileInfo(a).Length != new FileInfo(b).Length) return false;
         return File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
     }
 
-    private static void DeleteEmpty(string dir)
+    internal static void DeleteEmpty(string dir)
     {
         try
         {
