@@ -178,6 +178,7 @@ public static class CheatSupport
         if (!LineRules.TryGetValue(coreName ?? "", out var rules)) return (new() { line }, true);
 
         var text = line.Normalize(NormalizationForm.FormKC).ToUpperInvariant();   // 全角の英数字・空白・コロンも読む
+        text = Regex.Replace(text, @"\s*([:=])\s*", "$1");   // 「7E3EA2 : 9F」のように、コロンの両側に空白がある書き方
         var codes = new List<string>();
         int pos = 0;
         while (true)

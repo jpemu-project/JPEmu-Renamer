@@ -45,6 +45,8 @@ public class CheatTests
     [Theory]
     [InlineData("snes9x", "7E3EA2 9F", "7E3EA29F")]
     [InlineData("snes9x", "7E3EA2:9F", "7E3EA29F")]
+    [InlineData("snes9x", "7E3EA2 : 9F", "7E3EA29F")]
+    [InlineData("fceumm", "0075 : 09", "0075:09")]
     [InlineData("snes9x", "７Ｅ３ＥＡ２　９Ｆ", "7E3EA29F")]
     [InlineData("snes9x", "7E3EA29F ※XOR26", "7E3EA29F")]
     [InlineData("snes9x", "7E3EA2 9F 所持金\n7E3EA3 86 (max)", "7E3EA29F+7E3EA386")]
