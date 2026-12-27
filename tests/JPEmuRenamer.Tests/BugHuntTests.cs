@@ -221,3 +221,57 @@ public class ScreenshotTests
         Assert.False(WonderSwan.IsPortrait(Path.Combine(t.Path, "none.ws")));
     }
 }
+
+/// <summary>機種の名前を変えても、どの機種かを忘れない</summary>
+public class RenamedSystemTests
+{
+    private static SystemConfig Make(SystemPreset p, string? name = null, bool remember = true) => new()
+    {
+        Name = name ?? p.Name, Preset = remember ? p.Name : "", IconKind = p.Icon, Extensions = SystemPresets.ParseExtensions(p.Extensions)
+    };
+
+    [Fact]
+    public void Renaming_keeps_machine_core_and_box_art_for_every_preset()
+    {
+        foreach (var p in SystemPresets.All)
+        {
+            SystemConfig before = Make(p), after = Make(p, "わたしの" + p.Name + "改");
+            Assert.Equal(p.Name, SystemPresets.KeyOf(after));
+            Assert.Equal(CoreCatalog.SystemKeyOf(before), CoreCatalog.SystemKeyOf(after));
+            Assert.Equal(CoreCatalog.CoreNameFor(before), CoreCatalog.CoreNameFor(after));
+            Assert.Equal(CoreCatalog.CandidatesFor(before).Select(c => c.Name), CoreCatalog.CandidatesFor(after).Select(c => c.Name));
+            Assert.Equal(CoreCatalog.OnlineCoreFor(before), CoreCatalog.OnlineCoreFor(after));
+            Assert.Equal(CoreCatalog.BiosHintFor(before), CoreCatalog.BiosHintFor(after));
+        }
+    }
+
+    [Fact]
+    public void Another_preset_name_or_unrelated_extensions_switch_the_machine()
+    {
+        var sys = Make(SystemPresets.All.First(p => p.Name == "ファミコン"), "スーパーファミコン");
+        Assert.Equal("スーパーファミコン", SystemPresets.KeyOf(sys));
+        sys.Name = "遊ぶ用";
+        Assert.Equal("ファミコン", SystemPresets.KeyOf(sys));
+        sys.Extensions = new() { ".sfc", ".zip" };
+        Assert.Null(SystemPresets.KeyOf(sys));
+        Assert.Equal("スーパーファミコン", CoreCatalog.SystemKeyOf(sys));
+    }
+
+    [Fact]
+    public void Old_settings_are_filled_only_when_the_extensions_leave_one_choice()
+    {
+        var sgx = new SystemConfig { Name = "PCエンジンSG", Extensions = new() { ".sgx", ".pce", ".zip" } };
+        SystemPresets.FillPreset(sgx);
+        Assert.Equal("PCエンジン スーパーグラフィックス", sgx.Preset);
+        Assert.Equal("mednafen_supergrafx", CoreCatalog.CoreNameFor(sgx));
+        foreach (var p in SystemPresets.All)
+        {
+            var old = Make(p, "わたしの" + p.Name + "改", remember: false);
+            SystemPresets.FillPreset(old);
+            Assert.True(old.Preset == "" || old.Preset == p.Name, p.Name + " → " + old.Preset);
+        }
+        var arcade = new SystemConfig { Name = "基板いろいろ", Extensions = new() { ".zip" } };
+        SystemPresets.FillPreset(arcade);
+        Assert.Equal("", arcade.Preset);
+    }
+}

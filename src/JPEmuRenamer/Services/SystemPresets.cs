@@ -197,6 +197,37 @@ public static class SystemPresets
                                        || p.NameEn.Split('/').Any(e => NormalizeName(e) == n))?.Name;
     }
 
+    /// <summary>
+    /// この機種が候補のどれか（日本語名。分からなければ null）。名前が候補と同じならそれ、違えば覚えておいた元の機種。
+    /// 拡張子を元の機種とまったく違うものに変えたときは、別の機種に作り替えたとみて、元の機種は使わない
+    /// </summary>
+    public static string? KeyOf(SystemConfig sys)
+    {
+        if (JapaneseNameOf(sys.Name) is string named) return named;
+        if (string.IsNullOrEmpty(sys.Preset) || All.FirstOrDefault(p => p.Name == sys.Preset) is not { } origin) return null;
+        var own = GameExtensions(sys.Extensions);
+        var known = GameExtensions(ParseExtensions(origin.Extensions));
+        return own.Count == 0 || known.Count == 0 || own.Overlaps(known) ? origin.Name : null;
+    }
+
+    /// <summary>
+    /// 元の機種を覚えていない古い設定に補う。名前が候補と違うときは、拡張子の組が1つの候補とだけ同じときに限る（決まらなければ空のまま）
+    /// </summary>
+    public static void FillPreset(SystemConfig sys)
+    {
+        if (JapaneseNameOf(sys.Name) is string named) { sys.Preset = named; return; }
+        if (!string.IsNullOrEmpty(sys.Preset)) return;
+        sys.Preset = "";
+        var own = GameExtensions(sys.Extensions);
+        if (own.Count == 0) return;
+        var same = All.Where(p => own.SetEquals(GameExtensions(ParseExtensions(p.Extensions)))).Take(2).ToList();
+        if (same.Count == 1) sys.Preset = same[0].Name;
+    }
+
+    /// <summary>圧縮ファイルの拡張子は、どの機種にもあるので、見分ける手がかりにしない</summary>
+    private static HashSet<string> GameExtensions(IEnumerable<string> extensions) =>
+        extensions.Select(e => e.ToLowerInvariant()).Where(e => e is not (".zip" or ".7z" or ".rar")).ToHashSet();
+
     private static string NormalizeName(string s) =>
         new string(s.Normalize(System.Text.NormalizationForm.FormKC).ToLowerInvariant()
                     .Where(c => !char.IsWhiteSpace(c) && c is not ('-' or '・' or '.' or '_')).ToArray());

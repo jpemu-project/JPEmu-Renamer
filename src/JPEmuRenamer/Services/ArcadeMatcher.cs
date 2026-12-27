@@ -27,7 +27,7 @@ public static class ArcadeMatcher
     /// <summary>この機種の基板のゲームだけにする（DATに基板の情報が無い、または1本も当てはまらないときは、そのまま）</summary>
     public static List<DatEntry> FilterBoard(List<DatEntry> dat, SystemConfig sys)
     {
-        var key = SystemPresets.JapaneseNameOf(sys.Name);
+        var key = SystemPresets.KeyOf(sys);
         if (key == null || !Boards.TryGetValue(key, out var board)) return dat;
         var picked = dat.Where(d => d.SourceFile.Length > 0 && board.IsMatch(d.SourceFile)).ToList();
         return picked.Count > 0 ? picked : dat;

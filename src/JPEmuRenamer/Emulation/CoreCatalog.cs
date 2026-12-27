@@ -405,8 +405,8 @@ public static class CoreCatalog
     private static string? SystemKey(SystemConfig sys)
     {
         if (BySystem.ContainsKey(sys.Name)) return sys.Name;
-        // 候補の英語名（Famicom / NES など）で作った機種も同じ扱いにする
-        if (SystemPresets.JapaneseNameOf(sys.Name) is string ja && BySystem.ContainsKey(ja)) return ja;
+        // 候補の英語名（Famicom / NES など）で作った機種や、候補から作って名前を変えた機種も同じ扱いにする
+        if (SystemPresets.KeyOf(sys) is string ja && BySystem.ContainsKey(ja)) return ja;
         foreach (var (ext, system) in ByExtension)
             if (sys.Extensions.Contains(ext, StringComparer.OrdinalIgnoreCase)) return system;
         return null;

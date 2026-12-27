@@ -19,12 +19,13 @@ public static class OrbIcon
 
     private static readonly Dictionary<(string art, Color from, Color to, string style), ImageSource> Cache = new();
 
-    public static ImageSource For(SystemConfig c) => Get(c.Name, c.IconKind, c.AutoIcon);
+    public static ImageSource For(SystemConfig c) => Get(SystemPresets.KeyOf(c), c.IconKind, c.AutoIcon);
 
-    /// <param name="auto">機種名に合う実機の絵があれば、それを使う</param>
-    public static ImageSource Get(string name, string? kind, bool auto)
+    /// <param name="preset">どの機種か（候補の日本語名。SystemPresets.KeyOf）</param>
+    /// <param name="auto">機種に合う実機の絵があれば、それを使う</param>
+    public static ImageSource Get(string? preset, string? kind, bool auto)
     {
-        var machine = auto ? SystemPresets.JapaneseNameOf(name) : null;
+        var machine = auto ? preset : null;
         var parts = MachineIcons.Get(machine);
         var (from, to) = ThemeManager.AccentColors;
         var style = ThemeManager.OrbStyle;

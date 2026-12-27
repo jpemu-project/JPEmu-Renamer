@@ -83,6 +83,8 @@ public class SystemConfig
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
     public string Name { get; set; } = "";
+    /// <summary>元の機種（候補の日本語名。分からなければ空）。名前を好きに変えても、実機の絵やコアが変わらないように覚えておく。使うときは SystemPresets.KeyOf</summary>
+    public string Preset { get; set; } = "";
     /// <summary>cart / diskcard / disc / handV / handH / dual / arcade / pc / pad</summary>
     public string IconKind { get; set; } = "cart";
     /// <summary>機種名に合う実機の絵があれば、IconKind の線画の代わりに使う（この項目が無い古い設定も自動）</summary>

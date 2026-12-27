@@ -419,7 +419,11 @@ public static class Storage
         // 機種は最初は空。利用者が好きな名前で作る
         var loaded = LoadJson<AppSettings>(SettingsPath, prepare: s =>
         {
-            foreach (var c in s.Systems) Require(c?.Id, c?.Name, c?.Extensions, c?.RomFolders);
+            foreach (var c in s.Systems)
+            {
+                Require(c?.Id, c?.Name, c?.Extensions, c?.RomFolders);
+                SystemPresets.FillPreset(c!);
+            }
             SetPortableRoot(s.PortableRoot);
             MapPaths(s, MapLoaded);
         });

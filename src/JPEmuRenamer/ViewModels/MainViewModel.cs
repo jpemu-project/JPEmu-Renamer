@@ -1030,6 +1030,7 @@ public partial class MainViewModel : ObservableObject
             {
                 message = updated.Name + "：" + Loc.T("RenameWhilePlaying");
                 updated.Name = current.Config.Name;
+                updated.Preset = current.Config.Preset;
             }
             else message = await RenameSystemFolders(current.Config, updated);
         }

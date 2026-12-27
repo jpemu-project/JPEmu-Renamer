@@ -34,6 +34,7 @@ public partial class SystemEditWindow : Window
         config = existing?.Clone() ?? new SystemConfig { Name = "", Extensions = new List<string> { ".zip" } };
         DeleteButton.Visibility = isNew ? Visibility.Collapsed : Visibility.Visible;
 
+        origin = SystemPresets.JapaneseNameOf(config.Name) ?? config.Preset;
         PresetBox.ItemsSource = SystemPresets.All;
         // アイコンの名前は Loc の Icon_cart などから
         AddItem(IconBox, AutoIconTag, Loc.T("IconAuto"));
@@ -52,12 +53,19 @@ public partial class SystemEditWindow : Window
         RefreshCores(config.CoreName);
     }
 
+    /// <summary>元の機種（候補の日本語名）。候補を選んだときに替わる。名前を打っている途中では替えない</summary>
+    private string origin = "";
+
+    /// <summary>いま入力している内容の機種（コアや実機の絵を決めるのに使う）</summary>
+    private SystemConfig Probe() =>
+        new() { Name = NameBox.Text.Trim(), Preset = origin, Extensions = SystemPresets.ParseExtensions(ExtBox.Text) };
+
     // ---------- 内蔵コア ----------
 
     /// <summary>入力中のハード名・拡張子から、選べるコアの一覧を作り直す</summary>
     private void RefreshCores(string? select)
     {
-        var probe = new SystemConfig { Name = NameBox.Text.Trim(), Extensions = SystemPresets.ParseExtensions(ExtBox.Text) };
+        var probe = Probe();
         var candidates = CoreCatalog.CandidatesFor(probe);
         var current = select ?? (CoreBox.SelectedItem as CoreInfo)?.Name;
         loading = true;
@@ -70,7 +78,7 @@ public partial class SystemEditWindow : Window
     private void UpdateCoreStatus()
     {
         // BIOSの説明は、選んでいるコアによって変わることがある
-        var probe = new SystemConfig { Name = NameBox.Text.Trim(), Extensions = SystemPresets.ParseExtensions(ExtBox.Text) };
+        var probe = Probe();
         UpdateBiosPanel(probe, (CoreBox.SelectedItem as CoreInfo)?.Name);
         UpdateOnline(probe);
         if (CoreBox.SelectedItem is not CoreInfo core)
@@ -152,7 +160,7 @@ public partial class SystemEditWindow : Window
     private void OnOnlineChanged(object sender, RoutedEventArgs e)
     {
         if (loading || OnlineCheck.IsChecked != true) return;
-        var probe = new SystemConfig { Name = NameBox.Text.Trim(), Extensions = SystemPresets.ParseExtensions(ExtBox.Text) };
+        var probe = Probe();
         if (CoreCatalog.OnlineCoreFor(probe) is string core && CoreBox.ItemsSource is IEnumerable<CoreInfo> list
             && list.FirstOrDefault(c => c.Name == core) is CoreInfo info)
             CoreBox.SelectedItem = info;
@@ -170,7 +178,11 @@ public partial class SystemEditWindow : Window
         if (!loading) UpdateCoreStatus();
     }
 
-    private void OnNameOrExtChanged(object sender, RoutedEventArgs e) => RefreshCores(null);
+    private void OnNameOrExtChanged(object sender, RoutedEventArgs e)
+    {
+        RefreshCores(null);
+        UpdateIconPreview();
+    }
 
     private async void OnDownloadCore(object sender, RoutedEventArgs e)
     {
@@ -233,6 +245,7 @@ public partial class SystemEditWindow : Window
     private void OnPresetChanged(object sender, SelectionChangedEventArgs e)
     {
         if (loading || PresetBox.SelectedItem is not SystemPreset p) return;
+        origin = p.Name;
         NameBox.Text = p.DisplayName;
         ExtBox.Text = p.Extensions;
         fallbackKind = p.Icon;
@@ -268,7 +281,7 @@ public partial class SystemEditWindow : Window
         }
         var choice = Selected(IconBox, AutoIconTag);
         bool auto = choice == AutoIconTag;
-        IconPreview.Source = OrbIcon.Get(NameBox.Text.Trim(), auto ? fallbackKind : choice, auto);
+        IconPreview.Source = OrbIcon.Get(SystemPresets.KeyOf(Probe()), auto ? fallbackKind : choice, auto);
     }
 
     private void OnBrowseIcon(object sender, RoutedEventArgs e)
@@ -343,6 +356,7 @@ public partial class SystemEditWindow : Window
         RefreshCores(null);
 
         config.Name = name;
+        config.Preset = SystemPresets.KeyOf(Probe()) ?? "";
         var icon = Selected(IconBox, AutoIconTag);
         config.AutoIcon = icon == AutoIconTag;
         config.IconKind = config.AutoIcon ? fallbackKind : icon;
@@ -359,7 +373,7 @@ public partial class SystemEditWindow : Window
         config.EmulatorPath = Storage.FromInput(ExeBox.Text.Trim().Trim('"'));
         config.EmulatorArgs = string.IsNullOrWhiteSpace(ArgsBox.Text) ? "\"{rom}\"" : ArgsBox.Text.Trim();
         // 候補の先頭（既定）を選んでいるときは空にして、候補の変更に追従させる
-        var probe = new SystemConfig { Name = config.Name, Extensions = config.Extensions, Online = config.Online };
+        var probe = new SystemConfig { Name = config.Name, Preset = config.Preset, Extensions = config.Extensions, Online = config.Online };
         var chosen = (CoreBox.SelectedItem as CoreInfo)?.Name ?? "";
         config.CoreName = chosen == CoreCatalog.CoreNameFor(probe) ? "" : chosen;
 
