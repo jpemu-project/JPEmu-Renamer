@@ -66,5 +66,5 @@ public sealed class PlayContext
     private bool warned;
     /// <summary>保存できないことを知らせる方法</summary>
     public Action<string> Warn { get; set; } = m =>
-        global::System.Windows.MessageBox.Show(m, "JPEmu Renamer", global::System.Windows.MessageBoxButton.OK, global::System.Windows.MessageBoxImage.Warning);
+        Views.MessageWindow.Show(m, "JPEmu Renamer", global::System.Windows.MessageBoxButton.OK, global::System.Windows.MessageBoxImage.Warning);
 }

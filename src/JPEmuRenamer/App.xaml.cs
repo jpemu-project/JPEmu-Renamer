@@ -28,10 +28,10 @@ public partial class App : Application
         }
 
         // どの画面も、開いたときにタスクバーを除いた画面の中に収める（表示倍率が大きい PC で下が隠れないように。#25）。
-        // 遊ぶ画面は自分で大きさと全画面を決めるので除く
+        // 遊ぶ画面は自分で大きさと全画面を決めるので除く。確認の画面は、親のある画面（2台目のモニターなど）の中央に出すので除く
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) =>
         {
-            if (s is Window w && s is not PlayWindow) FitToWorkArea(w);
+            if (s is Window w && s is not (PlayWindow or MessageWindow)) FitToWorkArea(w);
         }));
 
         // 設定をほかのソフト（同期ソフトなど）が使っていて読めないとき、空の設定で始めると、次の保存で元の設定が消える。

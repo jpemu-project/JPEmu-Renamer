@@ -176,6 +176,8 @@ public sealed partial class Loc
         ["Browse"] = "Gözat…",
         ["Ok"] = "Tamam",
         ["Cancel"] = "İptal",
+        ["Yes"] = "Evet",
+        ["No"] = "Hayır",
         ["Delete"] = "Bu sistemi sil",
         ["ConfirmDelete"] = "\"{0}\" listeden kaldırılsın mı? (ROM dosyaları silinmez.)",
         ["NameRequired"] = "Bir sistem adı girin.",

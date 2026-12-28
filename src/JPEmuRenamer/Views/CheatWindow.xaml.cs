@@ -126,7 +126,7 @@ public partial class CheatWindow : Window
         if (bad.Count > 0)
         {
             var shown = string.Join("\n", bad.Take(8)) + (bad.Count > 8 ? "\n…" : "");
-            if (MessageBox.Show(this, Loc.F("CheatUnreadable", shown), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+            if (MessageWindow.Show(this, Loc.F("CheatUnreadable", shown), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
             {
                 CodeBox.Focus();
                 return;
@@ -167,7 +167,7 @@ public partial class CheatWindow : Window
     private void OnDelete(object sender, RoutedEventArgs e)
     {
         if ((sender as FrameworkElement)?.DataContext is not Row row) return;
-        if (MessageBox.Show(this, Loc.F("CheatConfirmDelete", row.DisplayName), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        if (MessageWindow.Show(this, Loc.F("CheatConfirmDelete", row.DisplayName), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
         if (editing == row) ResetEditor();
         rows.Remove(row);

@@ -176,6 +176,8 @@ public sealed partial class Loc
         ["Browse"] = "เรียกดู…",
         ["Ok"] = "ตกลง",
         ["Cancel"] = "ยกเลิก",
+        ["Yes"] = "ใช่",
+        ["No"] = "ไม่ใช่",
         ["Delete"] = "ลบเครื่องนี้",
         ["ConfirmDelete"] = "นำ \"{0}\" ออกจากรายการหรือไม่? (ไฟล์ ROM จะไม่ถูกลบ)",
         ["NameRequired"] = "กรุณาใส่ชื่อเครื่อง",

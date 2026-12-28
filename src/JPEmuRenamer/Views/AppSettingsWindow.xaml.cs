@@ -152,7 +152,7 @@ public partial class AppSettingsWindow : Window
         var stored = Storage.PortableRootStoredForm(dlg.FolderName);
         if (stored == null)
         {
-            MessageBox.Show(this, Loc.F("PortableRootNotParent", Storage.AppDir), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageWindow.Show(this, Loc.F("PortableRootNotParent", Storage.AppDir), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         ApplyPortableRoot(stored);

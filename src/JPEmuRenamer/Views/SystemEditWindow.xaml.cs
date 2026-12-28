@@ -187,7 +187,7 @@ public partial class SystemEditWindow : Window
     private async void OnDownloadCore(object sender, RoutedEventArgs e)
     {
         if (CoreBox.SelectedItem is not CoreInfo core) return;
-        if (MessageBox.Show(this, Loc.F("ConfirmDownloadCoreManual", core.DisplayName, CoreCatalog.BuildbotBase), "JPEmu Renamer",
+        if (MessageWindow.Show(this, Loc.F("ConfirmDownloadCoreManual", core.DisplayName, CoreCatalog.BuildbotBase), "JPEmu Renamer",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
         CoreDownloadButton.IsEnabled = false;
@@ -319,7 +319,7 @@ public partial class SystemEditWindow : Window
         if (dlg.ShowDialog(this) != true) return;
         ExeBox.Text = dlg.FileName;
         if (Selected(LaunchModeBox, "Core") != "External" &&
-            MessageBox.Show(this, Loc.T("SetDefaultExe"), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            MessageWindow.Show(this, Loc.T("SetDefaultExe"), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
         {
             Select(LaunchModeBox, "External");
         }
@@ -327,7 +327,7 @@ public partial class SystemEditWindow : Window
 
     private void OnDelete(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(this, Loc.F("ConfirmDelete", config.Name), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+        if (MessageWindow.Show(this, Loc.F("ConfirmDelete", config.Name), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
         Deleted = true;
         DialogResult = false;
@@ -338,7 +338,7 @@ public partial class SystemEditWindow : Window
         var name = NameBox.Text.Trim();
         if (name.Length == 0)
         {
-            MessageBox.Show(this, Loc.T("NameRequired"), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageWindow.Show(this, Loc.T("NameRequired"), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
             NameBox.Focus();
             return;
         }
@@ -348,7 +348,7 @@ public partial class SystemEditWindow : Window
         bool keepIcon = customIcon == config.CustomIconPath;
         if (customIcon.Length > 0 && !keepIcon && BrushUtil.LoadImage(customIcon) == null)
         {
-            MessageBox.Show(this, Loc.F("IconUnreadable", customIcon), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageWindow.Show(this, Loc.F("IconUnreadable", customIcon), "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
             CustomIconBox.Focus();
             return;
         }

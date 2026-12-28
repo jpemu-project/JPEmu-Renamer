@@ -28,8 +28,8 @@ public partial class MainWindow : Window
         this.vm = vm;
         DataContext = vm;
 
-        vm.Confirm = msg => MessageBox.Show(this, msg, "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-        vm.Info = msg => MessageBox.Show(this, msg, "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
+        vm.Confirm = msg => MessageWindow.Show(this, msg, "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+        vm.Info = msg => MessageWindow.Show(this, msg, "JPEmu Renamer", MessageBoxButton.OK, MessageBoxImage.Information);
         vm.EditSystemDialog = config => WithoutPreview(() => EditSystem(config));
         vm.OpenAppSettingsDialog = () => WithoutPreview(() =>
         {

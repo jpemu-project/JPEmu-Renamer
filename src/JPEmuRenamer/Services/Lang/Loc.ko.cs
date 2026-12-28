@@ -176,6 +176,8 @@ public sealed partial class Loc
         ["Browse"] = "찾아보기…",
         ["Ok"] = "확인",
         ["Cancel"] = "취소",
+        ["Yes"] = "예",
+        ["No"] = "아니요",
         ["Delete"] = "이 기종 삭제",
         ["ConfirmDelete"] = "\"{0}\"을(를) 목록에서 삭제할까요?(ROM 파일은 삭제하지 않습니다)",
         ["NameRequired"] = "기종 이름을 입력하세요.",

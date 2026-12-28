@@ -175,6 +175,8 @@ public sealed partial class Loc
         ["EmulatorArgs"] = "Tham số ({rom}=đường dẫn đầy đủ của ROM, {romdir}, {romname})",
         ["Browse"] = "Duyệt…",
         ["Cancel"] = "Hủy",
+        ["Yes"] = "Có",
+        ["No"] = "Không",
         ["Delete"] = "Xóa hệ máy này",
         ["ConfirmDelete"] = "Gỡ \"{0}\" khỏi danh sách? (Tệp ROM không bị xóa.)",
         ["NameRequired"] = "Hãy nhập tên hệ máy.",

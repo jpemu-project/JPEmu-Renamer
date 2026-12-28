@@ -175,6 +175,8 @@ public sealed partial class Loc
         ["EmulatorArgs"] = "Argumen ({rom}=jalur lengkap ROM, {romdir}, {romname})",
         ["Browse"] = "Telusuri…",
         ["Cancel"] = "Batal",
+        ["Yes"] = "Ya",
+        ["No"] = "Tidak",
         ["Delete"] = "Hapus sistem ini",
         ["ConfirmDelete"] = "Hapus \"{0}\" dari daftar? (File ROM tidak dihapus.)",
         ["NameRequired"] = "Masukkan nama sistem.",

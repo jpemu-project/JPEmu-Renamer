@@ -176,6 +176,8 @@ public sealed partial class Loc
         ["Browse"] = "Examinar…",
         ["Ok"] = "Aceptar",
         ["Cancel"] = "Cancelar",
+        ["Yes"] = "Sí",
+        ["No"] = "No",
         ["Delete"] = "Eliminar este sistema",
         ["ConfirmDelete"] = "¿Quitar \"{0}\" de la lista? (No se borran los archivos ROM.)",
         ["NameRequired"] = "Escribe el nombre del sistema.",

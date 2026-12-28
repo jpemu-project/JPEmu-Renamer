@@ -276,11 +276,11 @@ public partial class CoreDownloadWindow : Window
     private void OnClosing(object? sender, CancelEventArgs e)
     {
         if (cts == null) return;
-        if (MessageBox.Show(this, Loc.T("BulkConfirmClose"), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        if (MessageWindow.Show(this, Loc.T("BulkConfirmClose"), "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
         {
             e.Cancel = true;
             return;
         }
-        cts.Cancel();
+        cts?.Cancel(); // 確認している間にダウンロードが終わっていることがある
     }
 }

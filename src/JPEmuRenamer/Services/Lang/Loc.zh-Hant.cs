@@ -176,6 +176,8 @@ public sealed partial class Loc
         ["Browse"] = "瀏覽…",
         ["Ok"] = "確定",
         ["Cancel"] = "取消",
+        ["Yes"] = "是",
+        ["No"] = "否",
         ["Delete"] = "刪除這台主機",
         ["ConfirmDelete"] = "要從清單移除「{0}」嗎？（ROM 檔案不會被刪除。）",
         ["NameRequired"] = "請輸入主機名稱。",

@@ -175,6 +175,8 @@ public sealed partial class Loc
         ["EmulatorArgs"] = "Argumenty ({rom}=pełna ścieżka ROM, {romdir}, {romname})",
         ["Browse"] = "Przeglądaj…",
         ["Cancel"] = "Anuluj",
+        ["Yes"] = "Tak",
+        ["No"] = "Nie",
         ["Delete"] = "Usuń ten system",
         ["ConfirmDelete"] = "Usunąć „{0}” z listy? (Pliki ROM nie zostaną usunięte.)",
         ["NameRequired"] = "Wpisz nazwę systemu.",

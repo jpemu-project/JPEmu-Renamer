@@ -45,7 +45,7 @@ public partial class HelpWindow : Window
     {
         if (SupportUrl.Length == 0) return;
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(SupportUrl) { UseShellExecute = true }); }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning); }
+        catch (Exception ex) { MessageWindow.Show(this, ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning); }
     }
 
     // ---------- 表示 ----------

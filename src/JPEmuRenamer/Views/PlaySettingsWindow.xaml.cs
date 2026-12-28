@@ -729,7 +729,7 @@ public partial class PlaySettingsWindow : Window
         bool basic = Tabs.SelectedItem == BasicTab;
         var tab = basic ? "Basic" : "Detail";
         var msg = Loc.F("ConfirmResetTab", basic ? Loc.T("TabBasic") : Loc.T("TabDetail"));
-        if (MessageBox.Show(this, msg, "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (MessageWindow.Show(this, msg, "JPEmu Renamer", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         foreach (var (t, prop) in tabProps)
             if (t == tab) Set(prop, null);
         Layer.Input = null;
