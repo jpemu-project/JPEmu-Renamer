@@ -98,6 +98,59 @@ public class CrownTests
         finally { Storage.SaveHistory(historyBefore); }
     });
 
+    /// <summary>DATを登録していない機種では、所有数を出さない。登録したら出て、外したら消える</summary>
+    [Fact]
+    public void Counts_are_shown_only_while_a_dat_is_registered() => OnUiThread(async () =>
+    {
+        using var t = new TempDir();
+        SystemConfig Sys(string id)
+        {
+            t.File($"{id}/Mario.nes", Roms.Data(1));
+            return new() { Id = id, Name = id, Extensions = new() { ".nes" }, RomFolders = new() { Path.Combine(t.Path, id) } };
+        }
+        var dat = t.File("x.dat", System.Text.Encoding.UTF8.GetBytes(
+            $"<?xml version=\"1.0\"?><datafile><game name=\"Mario\"><rom name=\"Mario.nes\" size=\"256\" crc=\"{Roms.Crc(Roms.Data(1)):X8}\"/></game></datafile>"));
+        var c = Sys("nodat-c");
+        c.DatPath = dat;
+        var settings = new AppSettings { Systems = new() { Sys("nodat-a"), Sys("nodat-b"), c }, LastSystemId = "nodat-a", BiosDir = Path.Combine(t.Path, "bios") };
+        var vm = new MainViewModel(settings) { Confirm = _ => true, Info = _ => { } };
+        var (open, back, withDat) = (vm.Systems[0], vm.Systems[1], vm.Systems[2]);
+        var shown = new List<string>();
+        open.PropertyChanged += (_, _) => shown.Add(open.CountText);
+        vm.Start();
+        await Until(() => open.Counted && back.Counted && withDat.Counted && !vm.IsBusy);
+
+        // 開いている機種も、裏で数えた機種も、DATが無ければ出さない。ROMは一覧に出る
+        Assert.Equal(("", ""), (open.CountText, back.CountText));
+        Assert.Equal(Loc.T("Ready"), vm.StatusText);
+        Assert.Equal(Loc.F("OwnedMissing", 1, 0), withDat.CountText);
+        Assert.False(open.IsComplete);
+        Assert.Single(vm.ItemsView.Cast<GameItem>());
+
+        async Task Edit(Action<SystemConfig> change)
+        {
+            vm.EditSystemDialog = cfg => { change(cfg); return (cfg, false); };
+            await vm.EditSystemCommand.ExecuteAsync(null);
+            await Until(() => !vm.IsBusy);
+        }
+        await Edit(cfg => cfg.DatPath = dat);
+        Assert.Equal(Loc.F("OwnedMissing", 1, 0), open.CountText);
+        Assert.Equal(Loc.F("Loaded", "nodat-a", 1, 0, 0), vm.StatusText);
+        Assert.True(open.IsComplete);
+        Assert.DoesNotContain(Loc.F("OwnedMissing", 0, 0), shown); // 登録した直後に、前の0本を出さない
+
+        await Edit(cfg => cfg.DatPath = "");
+        Assert.Equal("", open.CountText);
+        Assert.False(open.IsComplete);
+
+        // DATとROMフォルダをいっぺんに外しても、前の本数と王冠を残さない
+        await Edit(cfg => cfg.DatPath = dat);
+        Assert.True(open.IsComplete);
+        await Edit(cfg => { cfg.DatPath = ""; cfg.RomFolders.Clear(); });
+        Assert.Equal("", open.CountText);
+        Assert.False(open.IsComplete);
+    });
+
     private static async Task Until(Func<bool> done)
     {
         for (int i = 0; i < 500 && !done(); i++) await Task.Delay(20);

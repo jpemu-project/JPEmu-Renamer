@@ -78,7 +78,6 @@ public partial class MainViewModel : ObservableObject
         {
             if (e.PropertyName != nameof(Loc.Language)) return;
             foreach (var s in Systems) s.RefreshTexts();
-            OnPropertyChanged(nameof(CountText));
             OnPropertyChanged(nameof(SelectedCountText));
             OnPropertyChanged(nameof(LaunchButtonText));
             OnPropertyChanged(nameof(SortButtonText));
@@ -185,11 +184,9 @@ public partial class MainViewModel : ObservableObject
     private double fontSize;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CountText))]
     private int ownedCount;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CountText))]
     private int missingCount;
 
     [ObservableProperty]
@@ -197,7 +194,6 @@ public partial class MainViewModel : ObservableObject
     private int selectedCount;
 
     public bool HasSelection => SelectedItem != null;
-    public string CountText => Loc.F("OwnedMissing", OwnedCount, MissingCount);
     public string SelectedCountText => Loc.F("SelectedCount", SelectedCount);
     public string LaunchButtonText =>
         SelectedSystem != null && UsesExternal(SelectedSystem.Config) ? Loc.T("LaunchExternal") : Loc.T("LaunchCore");
@@ -268,7 +264,7 @@ public partial class MainViewModel : ObservableObject
             });
             // 数えている間にその機種を開いた場合は、そちらの結果を使う
             if (item.Counted) return;
-            item.SetCounts(list);
+            item.SetCounts(list, sys.DatPath);
         }
         catch { /* DATが読めないなどは、その機種を開いたときに表示する */ }
     }
@@ -312,6 +308,7 @@ public partial class MainViewModel : ObservableObject
             // 前の機種の読み込みは、切り替えたあとは戻さないので、ここで戻す
             SetLoading(false);
             SetItems(new List<GameItem>());
+            sysItem.Counted = false; // DATもROMフォルダも外したとき、前の本数を残さない
             StatusText = Loc.T("Ready");
             return;
         }
@@ -350,14 +347,15 @@ public partial class MainViewModel : ObservableObject
             if (ct.IsCancellationRequested)
             {
                 // 切り替え後に終わった分は、一覧には出さず本数だけ更新する
-                if (datError == null) sysItem.SetCounts(list);
+                if (datError == null) sysItem.SetCounts(list, sys.DatPath);
                 return;
             }
             SetItems(list, sys.Id);
-            sysItem.SetCounts(list);
+            sysItem.SetCounts(list, sys.DatPath);
 
             StatusText = datError != null
                 ? Loc.F("DatError", datError)
+                : !sysItem.HasDat ? Loc.T("Ready") // DATが無いと所有を決められないので、本数は出さない
                 : Loc.F("Loaded", sys.Name, OwnedCount, list.Count(i => i.CanRename), MissingCount);
             // 壊れた・パスワード付きなどで読めなかった圧縮ファイルは一覧に出ないので、数だけ知らせる
             if (datError == null && unreadable.Count > 0)
