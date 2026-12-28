@@ -859,11 +859,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 continue;
             }
 
-            bool vsync = settings.VSync == true && Math.Abs(refresh - Fps) / Fps < 0.01;
+            bool vsync = settings.VSync == true && !displayStalled && Math.Abs(refresh - Fps) / Fps < 0.01;
             if (vsync)
             {
                 // 画面の更新に合わせる（音のずれは音ずれ補正で吸収する）
-                if (DwmFlush() != 0) WaitFrame(sw, ref next);
+                if (!WaitDisplay()) WaitFrame(sw, ref next);
                 else next = sw.Elapsed.TotalSeconds;
             }
             else if (audio is { IsPlaying: true } && settings.RateControl == true)
@@ -921,6 +921,43 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
             if (p.Speed > 0) WaitFrame(sw, ref next, Fps * p.Speed);
         }
+    }
+
+    /// <summary>
+    /// 画面の更新待ちがとても遅いか。画面が消えている間などは1回に約0.25秒かかり、そのまま待つとゲームが止まりそうなほど遅くなる。
+    /// その間は時計や音に合わせて進め、裏で様子を見て、直ったら画面に合わせる進め方へ戻す
+    /// </summary>
+    private volatile bool displayStalled;
+    private int slowWaits;
+    private const double SlowDisplaySeconds = 0.05;
+    private Func<int> displayFlush = DwmFlush;
+
+    /// <summary>画面の更新を1回待つ。待てなければ false</summary>
+    private bool WaitDisplay()
+    {
+        var t = Stopwatch.StartNew();
+        if (displayFlush() != 0) return false;
+        // 1回だけの引っかかりでは切り替えない
+        slowWaits = t.Elapsed.TotalSeconds > SlowDisplaySeconds ? slowWaits + 1 : 0;
+        if (slowWaits >= 2)
+        {
+            slowWaits = 0;
+            displayStalled = true;
+            new Thread(WatchDisplay) { IsBackground = true, Name = "DisplayWatch" }.Start();
+        }
+        return true;
+    }
+
+    private void WatchDisplay()
+    {
+        int good = 0;
+        while (running && good < 5)
+        {
+            if (good == 0) Thread.Sleep(500);
+            var t = Stopwatch.StartNew();
+            good = displayFlush() == 0 && t.Elapsed.TotalSeconds <= SlowDisplaySeconds ? good + 1 : 0;
+        }
+        displayStalled = false;
     }
 
     private void WaitFrame(Stopwatch sw, ref double next) => WaitFrame(sw, ref next, Fps);
