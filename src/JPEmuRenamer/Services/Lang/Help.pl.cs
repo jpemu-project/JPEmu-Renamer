@@ -107,6 +107,7 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 | Menu | `F1` | Back+Start jednocześnie |
 | Przewijanie (przytrzymaj) | `Tab` | |
 | Przewijanie (wł./wył.) | `F8` | Back+R1 (RB) jednocześnie |
+| Zwolnione tempo (wł./wył.) | `F9` | Back+L1 (LB) jednocześnie |
 | Szybki zapis | `Alt+F2` | |
 | Szybkie wczytanie | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
@@ -119,6 +120,8 @@ Podłączone kontrolery są wykrywane automatycznie i dostają standardowy ukła
 > Wszystkie klawisze i przyciski zmienisz w „Ustawieniach gry”. W trybie pełnoekranowym `Esc` najpierw wraca do okna.
 
 > Szybkość przewijania (2x, 3x, 4x lub maksymalna; na początku 2x) wybierzesz w ustawieniach gry. Możesz też przypisać nieużywany przycisk, aby przyspieszać tylko podczas przytrzymania. W trakcie przewijania dźwięk jest wyłączony, a w prawym górnym rogu widać znacznik. Wymagające systemy mogą nie osiągnąć wybranej szybkości. Nie używaj podczas gry online.
+
+> Zwolnione tempo spowalnia grę. Szybkość (0.75x, 0.5x lub 0.25x; na początku 0.5x) wybierzesz w ustawieniach gry. Możesz też przypisać przycisk, aby spowalniać tylko podczas przytrzymania. W zwolnionym tempie dźwięk też jest wyłączony. Włączenie przewijania wyłącza zwolnione tempo i odwrotnie.
 
 ## Systemy komputerowe (klawiatura)
 W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawiatura trafia bezpośrednio do gry (do pisania w BASIC i gier sterowanych klawiaturą).
@@ -139,6 +142,7 @@ W systemach komputerowych, takich jak MSX, PC-8801, PC-9801, X68000 i X1, klawia
 | Szybki zapis / szybkie wczytanie | W bieżącym slocie |
 | Zmień slot | Przełącza sloty |
 | Przewijanie | Zmienia się przy każdym wyborze: wył. → 2x → 3x → 4x → maksymalna. Działa do zamknięcia gry |
+| Zwolnione tempo | Zmienia się przy każdym wyborze: wył. → 0.75x → 0.5x → 0.25x. Działa do zamknięcia gry |
 | Zrzut ekranu | Zapisuje obraz gry jako PNG |
 | Pełny ekran / okno | Przełącza tryb wyświetlania |
 | Ustawienia gry… | Zmiana ustawień podczas gry; działa od razu |

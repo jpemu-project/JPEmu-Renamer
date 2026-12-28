@@ -205,6 +205,20 @@ public class FastForwardTests
     }
 
     [Fact]
+    public void Slow_motion_is_half_speed_on_f9_and_back_plus_l1_and_added_to_old_profiles()
+    {
+        var p = InputProfile.CreateDefault();
+        p.Hotkeys.Remove("SlowMotion");
+        p.Hotkeys.Remove("SlowMotionToggle");
+        var s = PlaySettings.Resolve(new PlaySettings { Input = p });
+        Assert.Equal(50, s.SlowSpeed);
+        var t = s.Input!.Hotkeys["SlowMotionToggle"];
+        Assert.Equal(0x78, Assert.Single(t, b => b.Kind == "Key").Code);
+        Assert.Equal("🎮 Back+LB", InputManager.Describe(Assert.Single(t, b => b.Kind == "Button")));
+        Assert.Empty(InputProfile.CreateDefault().Hotkeys["SlowMotion"]);
+    }
+
+    [Fact]
     public void Speed_can_be_changed_per_system_and_game()
     {
         var s = PlaySettings.Resolve(new PlaySettings { FastSpeed = 3 }, new PlaySettings { FastSpeed = 0 }, new PlaySettings());

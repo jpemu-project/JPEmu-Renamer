@@ -125,6 +125,7 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 | メニュー | `F1` | Back＋Start の同時押し（Xbox のパッドでは ビュー＋メニュー） |
 | 倍速（押している間） | `Tab` | |
 | 倍速（押すたびに入・切） | `F8` | Back＋R1（RB）の同時押し |
+| スロー（押すたびに入・切） | `F9` | Back＋L1（LB）の同時押し |
 | クイックセーブ | `Alt+F2` | |
 | クイックロード | `Alt+F3` | |
 | スロット − / ＋ | `F6` / `F7` | |
@@ -137,6 +138,8 @@ A/B などの名前は、スーパーファミコンのボタン配置（右がA
 > キーやパッドの割り当ては「プレイ設定」で自由に変えられます。全画面で `Esc` を押すと、まずウィンドウに戻ります。
 
 > 倍速の速さは「プレイ設定」の「詳細」で、2倍・3倍・4倍・最速から選べます（最初は2倍）。使っていないボタンを割り当てて、押している間だけ倍速にすることもできます。倍速の間は音が消え、画面の右上に印が出ます。重い機種では、選んだ速さまで出ないことがあります。ネット対戦の間は使わないでください。
+
+> スローは、ゲームをゆっくり進めます。速さは「プレイ設定」の「詳細」で、0.75倍・0.5倍・0.25倍から選べます（最初は0.5倍）。ボタンを割り当てて、押している間だけスローにすることもできます。スローの間も音は消えます。倍速とスローは、あとから入れたほうに切り替わります。
 
 ## パソコン系の機種（キーボード）
 MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、キーボードがそのままゲームに送られます（BASIC の入力や、キーボードで操作するゲームのため）。
@@ -157,6 +160,7 @@ MSX・PC-8801・PC-9801・X68000・X1 などのパソコン系の機種では、
 | クイックセーブ / ロード | いまのスロットに保存・読み込みします |
 | スロットを変える | 保存先のスロットを順に切り替えます |
 | 倍速 | 選ぶたびに 切 → 2倍 → 3倍 → 4倍 → 最速 と変わります。このゲームを閉じるまで続きます |
+| スロー | 選ぶたびに 切 → 0.75倍 → 0.5倍 → 0.25倍 と変わります。このゲームを閉じるまで続きます |
 | スクリーンショット | ゲーム画面をPNGで保存します |
 | 全画面 / ウィンドウ | 表示を切り替えます |
 | プレイ設定… | 遊びながら設定を変えられます。変えた内容はその場で反映されます |
@@ -427,6 +431,7 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 | Menu | `F1` | Back+Start buttons together (View+Menu on an Xbox pad) |
 | Fast forward (hold) | `Tab` | |
 | Fast forward (on/off) | `F8` | Back+R1 (RB) together |
+| Slow motion (on/off) | `F9` | Back+L1 (LB) together |
 | Quick save | `Alt+F2` | |
 | Quick load | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
@@ -439,6 +444,8 @@ Connected pads are detected automatically and get a standard layout: Xbox (XInpu
 > All keys and buttons can be changed in "Play settings". In full screen, `Esc` first returns to a window.
 
 > Choose the fast-forward speed (2x, 3x, 4x or maximum; 2x by default) under Advanced in "Play settings". You can also assign an unused button to fast forward only while it is held. There is no sound while fast forwarding, and a mark appears at the top right. Demanding systems may not reach the chosen speed. Do not use it during online play.
+
+> Slow motion slows the game down. Choose the speed (0.75x, 0.5x or 0.25x; 0.5x by default) under Advanced in "Play settings". You can also assign a button to slow down only while it is held. There is no sound in slow motion either. Turning on fast forward turns slow motion off, and the other way round.
 
 ## Computer systems (keyboard)
 On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard goes straight to the game (for typing in BASIC and for keyboard-controlled games).
@@ -459,6 +466,7 @@ On computer systems such as MSX, PC-8801, PC-9801, X68000 and X1, the keyboard g
 | Quick save / load | Save to or load from the current slot |
 | Change slot | Cycle through slots |
 | Fast forward | Each press changes it: off → 2x → 3x → 4x → maximum. Lasts until you close the game |
+| Slow motion | Each press changes it: off → 0.75x → 0.5x → 0.25x. Lasts until you close the game |
 | Screenshot | Save the game screen as PNG |
 | Full screen / window | Switch the display |
 | Play settings… | Change settings while playing; changes apply immediately |

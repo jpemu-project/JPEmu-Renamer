@@ -107,6 +107,7 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 | Menú | `F1` | Back+Start a la vez |
 | Avance rápido (mantener) | `Tab` | |
 | Avance rápido (activar/desactivar) | `F8` | Back+R1 (RB) a la vez |
+| Cámara lenta (activar/desactivar) | `F9` | Back+L1 (LB) a la vez |
 | Guardado rápido | `Alt+F2` | |
 | Carga rápida | `Alt+F3` | |
 | Ranura − / + | `F6` / `F7` | |
@@ -119,6 +120,8 @@ Los mandos conectados se detectan automáticamente y reciben una distribución e
 > Todas las teclas y botones se cambian en "Ajustes de juego". En pantalla completa, `Esc` vuelve primero a la ventana.
 
 > La velocidad del avance rápido (2x, 3x, 4x o máxima; 2x al principio) se elige en los ajustes de juego. También puedes asignar un botón que no uses para acelerar solo mientras lo mantienes pulsado. Durante el avance rápido no hay sonido y aparece una marca arriba a la derecha. Los sistemas exigentes pueden no alcanzar la velocidad elegida. No lo uses durante el juego en línea.
+
+> La cámara lenta hace que el juego avance más despacio. La velocidad (0.75x, 0.5x o 0.25x; 0.5x al principio) se elige en «Ajustes de juego». También puedes asignar un botón para ralentizar solo mientras lo mantienes pulsado. Tampoco hay sonido durante la cámara lenta. Al activar el avance rápido se desactiva la cámara lenta, y al revés.
 
 ## Sistemas de ordenador (teclado)
 En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va directamente al juego (para escribir en BASIC y para juegos que se controlan con el teclado).
@@ -139,6 +142,7 @@ En sistemas de ordenador como MSX, PC-8801, PC-9801, X68000 y X1, el teclado va 
 | Guardado rápido / carga rápida | En la ranura actual |
 | Cambiar ranura | Pasa de una ranura a otra |
 | Avance rápido | Cambia con cada pulsación: no → 2x → 3x → 4x → máxima. Dura hasta que cierras el juego |
+| Cámara lenta | Cambia con cada pulsación: no → 0.75x → 0.5x → 0.25x. Dura hasta que cierras el juego |
 | Captura de pantalla | Guarda la pantalla del juego en PNG |
 | Pantalla completa / ventana | Cambia la visualización |
 | Ajustes de juego… | Cambia ajustes mientras juegas; se aplican al momento |

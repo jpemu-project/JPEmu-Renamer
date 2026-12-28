@@ -107,6 +107,7 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 | Menü | `F1` | Back+Start gleichzeitig drücken |
 | Vorspulen (halten) | `Tab` | |
 | Vorspulen (ein/aus) | `F8` | Back+R1 (RB) gleichzeitig drücken |
+| Zeitlupe (ein/aus) | `F9` | Back+L1 (LB) gleichzeitig drücken |
 | Schnellspeichern | `Alt+F2` | |
 | Schnellladen | `Alt+F3` | |
 | Platz − / + | `F6` / `F7` | |
@@ -119,6 +120,8 @@ Angeschlossene Controller werden automatisch erkannt und erhalten eine Standardb
 > Alle Tasten lassen sich in den „Spieleinstellungen“ ändern. Im Vollbild kehrt `Esc` zuerst zum Fenster zurück.
 
 > Das Vorspul-Tempo (2x, 3x, 4x oder Maximum; anfangs 2x) stellst du in den „Spieleinstellungen“ ein. Du kannst auch eine ungenutzte Taste zuweisen, um nur beim Halten vorzuspulen. Beim Vorspulen ist der Ton aus, und oben rechts erscheint eine Anzeige. Anspruchsvolle Systeme erreichen das gewählte Tempo eventuell nicht. Nicht beim Online-Spiel verwenden.
+
+> Die Zeitlupe verlangsamt das Spiel. Das Tempo (0.75x, 0.5x oder 0.25x; anfangs 0.5x) stellst du in den „Spieleinstellungen“ ein. Du kannst auch eine Taste zuweisen, um das Spiel nur beim Halten zu verlangsamen. Auch in der Zeitlupe ist der Ton aus. Vorspulen und Zeitlupe schalten sich gegenseitig aus.
 
 ## Computersysteme (Tastatur)
 Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur direkt an das Spiel (für Eingaben in BASIC und für Spiele mit Tastatursteuerung).
@@ -139,6 +142,7 @@ Bei Computersystemen wie MSX, PC-8801, PC-9801, X68000 und X1 geht die Tastatur 
 | Schnellspeichern / Schnellladen | Im aktuellen Platz |
 | Platz wechseln | Wechselt den Speicherplatz |
 | Vorspulen | Wechselt bei jeder Auswahl: aus → 2x → 3x → 4x → Maximum. Gilt, bis du das Spiel schließt |
+| Zeitlupe | Wechselt bei jeder Auswahl: aus → 0.75x → 0.5x → 0.25x. Gilt, bis du das Spiel schließt |
 | Screenshot | Speichert das Spielbild als PNG |
 | Vollbild / Fenster | Wechselt die Anzeige |
 | Spieleinstellungen… | Einstellungen während des Spiels ändern; wirken sofort |

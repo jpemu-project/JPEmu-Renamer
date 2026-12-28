@@ -107,6 +107,7 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 | Menu | `F1` | Tekan Back+Start bersamaan |
 | Percepat (tahan) | `Tab` | |
 | Percepat (nyala/mati) | `F8` | Back+R1 (RB) bersamaan |
+| Gerak lambat (nyala/mati) | `F9` | Back+L1 (LB) bersamaan |
 | Simpan cepat | `Alt+F2` | |
 | Muat cepat | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
@@ -119,6 +120,8 @@ Kontroler yang terhubung dikenali otomatis dan diberi tata letak standar: Xbox (
 > Semua tombol bisa diubah di "Pengaturan permainan". Saat layar penuh, `Esc` kembali ke jendela terlebih dahulu.
 
 > Kecepatan percepatan (2x, 3x, 4x, atau maksimum; awalnya 2x) dipilih di pengaturan permainan. Anda juga bisa menetapkan tombol yang tidak dipakai agar game dipercepat hanya selama tombol ditahan. Saat dipercepat, suara dimatikan dan tanda muncul di kanan atas. Sistem yang berat mungkin tidak mencapai kecepatan yang dipilih. Jangan digunakan saat bermain online.
+
+> Gerak lambat membuat game berjalan lebih pelan. Kecepatannya (0.75x, 0.5x, atau 0.25x; awalnya 0.5x) dipilih di pengaturan permainan. Anda juga bisa menetapkan tombol agar game melambat hanya selama tombol ditahan. Saat gerak lambat, suara juga dimatikan. Menyalakan percepatan akan mematikan gerak lambat, dan sebaliknya.
 
 ## Sistem komputer (keyboard)
 Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard langsung dikirim ke game (untuk mengetik di BASIC dan game yang dikendalikan dengan keyboard).
@@ -139,6 +142,7 @@ Pada sistem komputer seperti MSX, PC-8801, PC-9801, X68000, dan X1, keyboard lan
 | Simpan cepat / muat cepat | Di slot saat ini |
 | Ganti slot | Berpindah slot |
 | Percepat | Berubah setiap kali dipilih: mati → 2x → 3x → 4x → maksimum. Berlaku sampai game ditutup |
+| Gerak lambat | Berubah setiap kali dipilih: mati → 0.75x → 0.5x → 0.25x. Berlaku sampai game ditutup |
 | Tangkapan layar | Menyimpan layar game sebagai PNG |
 | Layar penuh / jendela | Mengganti tampilan |
 | Pengaturan permainan… | Mengubah pengaturan saat bermain; langsung berlaku |

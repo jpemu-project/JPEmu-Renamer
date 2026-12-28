@@ -22,19 +22,21 @@
             <TextBlock x:Name="OsdText" Foreground="White" FontSize="15" />
         </Border>
 
-        <!-- 倍速の印（倍速の間、出し続ける） -->
-        <Border x:Name="FastBorder" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14" Padding="12,6"
+        <!-- 倍速・スローの印（その間、出し続ける） -->
+        <Border x:Name="SpeedBorder" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14" Padding="12,6"
                 Background="#C0101318" CornerRadius="{DynamicResource Radius8}" Visibility="Collapsed" IsHitTestVisible="False">
-            <TextBlock x:Name="FastText" Foreground="White" FontSize="15" />
+            <TextBlock x:Name="SpeedText" Foreground="White" FontSize="15" />
         </Border>
 
         <!-- プレイ中のメニュー -->
         <Grid x:Name="MenuLayer" Background="#8C000000" Visibility="Collapsed">
             <Border HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="360" Padding="8,14"
                     Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="{DynamicResource Radius14}">
-                <StackPanel>
-                    <TextBlock x:Name="MenuTitle" FontSize="18" FontWeight="SemiBold" Margin="16,2,16,4" TextTrimming="CharacterEllipsis" MaxWidth="420" />
-                    <TextBlock x:Name="MenuSub" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="16,0,16,10" />
+                <!-- 窓が低いときは、項目の一覧だけをスクロールさせる -->
+                <DockPanel>
+                    <TextBlock x:Name="MenuTitle" DockPanel.Dock="Top" FontSize="18" FontWeight="SemiBold" Margin="16,2,16,4" TextTrimming="CharacterEllipsis" MaxWidth="420" />
+                    <TextBlock x:Name="MenuSub" DockPanel.Dock="Top" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="16,0,16,10" />
+                    <TextBlock x:Name="MenuHint" DockPanel.Dock="Bottom" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="16,10,16,0" TextWrapping="Wrap" />
                     <ListBox x:Name="MenuList" Background="Transparent" BorderThickness="0" FontSize="15"
                              MouseUp="OnMenuMouseUp" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemContainerStyle>
@@ -62,8 +64,7 @@
                             </Style>
                         </ListBox.ItemContainerStyle>
                     </ListBox>
-                    <TextBlock x:Name="MenuHint" Foreground="{DynamicResource MutedBrush}" FontSize="12" Margin="16,10,16,0" TextWrapping="Wrap" />
-                </StackPanel>
+                </DockPanel>
             </Border>
         </Grid>
     </Grid>

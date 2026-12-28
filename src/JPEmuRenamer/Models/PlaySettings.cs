@@ -50,6 +50,8 @@ public class PlaySettings
     public int? TurboRate { get; set; }
     /// <summary>倍速の速さ（2 / 3 / 4 倍。0 は最速）</summary>
     public int? FastSpeed { get; set; }
+    /// <summary>スローの速さ（75 / 50 / 25 パーセント）</summary>
+    public int? SlowSpeed { get; set; }
     public InputProfile? Input { get; set; }
 
     // ---------- コア固有 ----------
@@ -81,6 +83,7 @@ public class PlaySettings
         Deadzone = 25,
         TurboRate = 3,
         FastSpeed = 2,
+        SlowSpeed = 50,
         Input = InputProfile.CreateDefault(),
         CoreOptions = new Dictionary<string, string>()
     };
@@ -170,12 +173,12 @@ public class InputProfile
         { "Up", "Down", "Left", "Right", "A", "B", "X", "Y", "L", "R", "L2", "R2", "L3", "R3", "Select", "Start" };
 
     public static readonly string[] HotkeyNames =
-        { "Menu", "FastForward", "FastForwardToggle", "SaveState", "LoadState", "SlotPrev", "SlotNext", "Screenshot", "Fullscreen", "Pause", "Reset", "Exit" };
+        { "Menu", "FastForward", "FastForwardToggle", "SlowMotion", "SlowMotionToggle", "SaveState", "LoadState", "SlotPrev", "SlotNext", "Screenshot", "Fullscreen", "Pause", "Reset", "Exit" };
 
     // 仮想キーコード
     private const int VK_TAB = 0x09, VK_RETURN = 0x0D, VK_SHIFT = 0x10, VK_ESCAPE = 0x1B, VK_SPACE = 0x20,
         VK_LEFT = 0x25, VK_UP = 0x26, VK_RIGHT = 0x27, VK_DOWN = 0x28,
-        VK_F1 = 0x70, VK_F2 = 0x71, VK_F3 = 0x72, VK_F4 = 0x73, VK_F6 = 0x75, VK_F7 = 0x76, VK_F8 = 0x77, VK_F10 = 0x79, VK_F11 = 0x7A, VK_F12 = 0x7B,
+        VK_F1 = 0x70, VK_F2 = 0x71, VK_F3 = 0x72, VK_F4 = 0x73, VK_F6 = 0x75, VK_F7 = 0x76, VK_F8 = 0x77, VK_F9 = 0x78, VK_F10 = 0x79, VK_F11 = 0x7A, VK_F12 = 0x7B,
         VK_RSHIFT = 0xA1, VK_MENU = 0x12;
 
     // SDL GameController のボタン・軸の番号
@@ -191,6 +194,8 @@ public class InputProfile
         p.Hotkeys["Menu"] = new() { InputBinding.Key(VK_F1), InputBinding.Buttons(PadBack, PadStart) };
         p.Hotkeys["FastForward"] = new() { InputBinding.Key(VK_TAB) };
         p.Hotkeys["FastForwardToggle"] = DefaultFastToggle();
+        p.Hotkeys["SlowMotion"] = new();
+        p.Hotkeys["SlowMotionToggle"] = DefaultSlowToggle();
         // クイックセーブ・ロードは Alt と組み合わせる（F キーだけだと、パソコン系のゲームのキー操作とぶつかる）。
         // ロードを Alt+F4 にしないのは、Windows の「ウィンドウを閉じる」と同じだから
         p.Hotkeys["SaveState"] = new() { InputBinding.Key(VK_F2, VK_MENU) };
@@ -206,16 +211,23 @@ public class InputProfile
     }
 
     private static List<InputBinding> DefaultFastToggle() => new() { InputBinding.Key(VK_F8), InputBinding.Buttons(PadBack, PadRShoulder) };
+    private static List<InputBinding> DefaultSlowToggle() => new() { InputBinding.Key(VK_F9), InputBinding.Buttons(PadBack, PadLShoulder) };
 
     /// <summary>
-    /// 前の版で保存した割り当てに無い操作（倍速の入・切）を足す。もう使っているキーやボタンとぶつかるものは足さない。
+    /// 前の版で保存した割り当てに無い操作（倍速とスローの入・切）を足す。もう使っているキーやボタンとぶつかるものは足さない。
     /// 自分で空にしたものは、項目が残っているので空のまま
     /// </summary>
     public void AddMissingHotkeys()
     {
-        if (Hotkeys.ContainsKey("FastForwardToggle")) return;
-        var used = Hotkeys.Values.Concat(Players.SelectMany(p => p.Buttons.Values)).SelectMany(l => l).ToList();
-        Hotkeys["FastForwardToggle"] = DefaultFastToggle().Where(b => !used.Any(b.SameAs)).ToList();
+        AddMissing("FastForwardToggle", DefaultFastToggle());
+        AddMissing("SlowMotionToggle", DefaultSlowToggle());
+
+        void AddMissing(string name, List<InputBinding> defaults)
+        {
+            if (Hotkeys.ContainsKey(name)) return;
+            var used = Hotkeys.Values.Concat(Players.SelectMany(p => p.Buttons.Values)).SelectMany(l => l).ToList();
+            Hotkeys[name] = defaults.Where(b => !used.Any(b.SameAs)).ToList();
+        }
     }
 
     /// <summary>

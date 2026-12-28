@@ -231,7 +231,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         DiskIndex = core.DiskIndex;
         Message?.Invoke(ok ? Loc.F("MsgDisk", next + 1, count) : Loc.T("MsgDiskFailed"));
     });
-    // ---------- 倍速 ----------
+    // ---------- 倍速とスロー ----------
 
     /// <summary>いま倍速で進めているか（押している間だけ、または入・切の切り替え）</summary>
     public bool FastForwarding { get; private set; }
@@ -245,7 +245,25 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// </summary>
     bool IRetroHost.FastForwarding => FastForwarding && !req.CoreName.StartsWith("dosbox", StringComparison.OrdinalIgnoreCase);
 
-    private bool fastHeld;
+    /// <summary>いまスローで進めているか</summary>
+    public bool SlowMotion { get; private set; }
+    /// <summary>入・切の切り替えでスローにしているか（メニューの表示に使う）</summary>
+    public bool SlowToggled { get; private set; }
+    /// <summary>スローの速さ（75 / 50 / 25 パーセント）。はじめは設定の値で、メニューから変えるとこのゲームを閉じるまで続く</summary>
+    public int SlowSpeed { get; private set; }
+
+    private static int SlowSpeedOf(PlaySettings s) => s.SlowSpeed is 75 or 25 ? s.SlowSpeed.Value : 50;
+
+    /// <summary>メニューから：切 → 0.75倍 → 0.5倍 → 0.25倍 → 切</summary>
+    public void CycleSlow() => Post(() =>
+    {
+        if (!SlowToggled) { SlowToggled = true; FastToggled = false; SlowSpeed = 75; }
+        else if (SlowSpeed <= 25) { SlowToggled = false; SlowSpeed = SlowSpeedOf(settings); }
+        else SlowSpeed -= 25;
+        UpdateSpeed();
+    });
+
+    private bool fastHeld, slowHeld;
     /// <summary>絵が変わらないコマで空の絵を送ってくるコアか（変わった絵を省くと、次に変わるまで古い画面が残るので省かない）</summary>
     private bool sendsEmptyFrames;
     /// <summary>このコマは画面に出さない（倍速の間は、画面の更新より多いコマを写さずに軽くする）</summary>
@@ -256,18 +274,21 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// <summary>メニューから：切 → 2倍 → 3倍 → 4倍 → 最速 → 切</summary>
     public void CycleFast() => Post(() =>
     {
-        if (!FastToggled) { FastToggled = true; FastSpeed = 2; }
+        if (!FastToggled) { FastToggled = true; SlowToggled = false; FastSpeed = 2; }
         else if (FastSpeed == 0) { FastToggled = false; FastSpeed = FastSpeedOf(settings); }
         else FastSpeed = FastSpeed >= 4 ? 0 : FastSpeed + 1;
-        UpdateFast();
+        UpdateSpeed();
     });
 
-    private void UpdateFast()
+    /// <summary>押している間のものを、入・切より優先する。両方押している間は倍速</summary>
+    private void UpdateSpeed()
     {
-        bool now = FastToggled || fastHeld;
-        if (FastForwarding && !now) audio?.Clear();
-        FastForwarding = now;
-        FastChanged?.Invoke();
+        bool fast = fastHeld || FastToggled && !slowHeld;
+        bool slow = !fast && (slowHeld || SlowToggled);
+        if ((FastForwarding || SlowMotion) && !fast && !slow) audio?.Clear();
+        FastForwarding = fast;
+        SlowMotion = slow;
+        SpeedChanged?.Invoke();
     }
 
     public double Fps { get; private set; } = 60;
@@ -306,8 +327,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public event Action<string>? Hotkey;
     /// <summary>映像の大きさや縦横比が変わった</summary>
     public event Action? GeometryChanged;
-    /// <summary>倍速の入・切か速さが変わった</summary>
-    public event Action? FastChanged;
+    /// <summary>倍速・スローの入・切か速さが変わった</summary>
+    public event Action? SpeedChanged;
     /// <summary>エミュレーションスレッドが終わった</summary>
     public event Action? Stopped;
 
@@ -316,6 +337,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         this.req = req;
         settings = req.Settings.Clone();
         FastSpeed = FastSpeedOf(settings);
+        SlowSpeed = SlowSpeedOf(settings);
         RomBaseName = System.IO.Path.GetFileNameWithoutExtension(req.RomPath);
         if (req.Preview == null && req.Cheats != null) cheats = req.Cheats.Select(Copy).ToList();
         ResolveDirectories();
@@ -859,6 +881,12 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 continue;
             }
 
+            if (SlowMotion)
+            {
+                WaitSlow(sw, ref next);
+                continue;
+            }
+
             bool vsync = settings.VSync == true && !displayStalled && Math.Abs(refresh - Fps) / Fps < 0.01;
             if (vsync)
             {
@@ -960,6 +988,24 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         displayStalled = false;
     }
 
+    /// <summary>
+    /// スローの1コマ分を待つ。0.25倍では1コマが約67msあり、短く押したボタンを取りこぼすので、待つ間も割り当てを見る
+    /// </summary>
+    private void WaitSlow(Stopwatch sw, ref double next)
+    {
+        double now = sw.Elapsed.TotalSeconds;
+        next += 100.0 / SlowSpeed / Fps;
+        if (next < now - 0.1) next = now;
+        while (running && sw.Elapsed.TotalSeconds < next)
+        {
+            Thread.Sleep(1);
+            HandleHotkeys();
+            if (SlowMotion && !Paused) continue;
+            next = sw.Elapsed.TotalSeconds; // スローをやめた。残りは待たない
+            return;
+        }
+    }
+
     private void WaitFrame(Stopwatch sw, ref double next) => WaitFrame(sw, ref next, Fps);
 
     private void WaitFrame(Stopwatch sw, ref double next, double fps)
@@ -1001,10 +1047,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         {
             var old = settings;
             settings = copy;
-            if (old.FastSpeed != copy.FastSpeed)
+            if (old.FastSpeed != copy.FastSpeed || old.SlowSpeed != copy.SlowSpeed)
             {
-                FastSpeed = FastSpeedOf(copy);
-                UpdateFast();
+                if (old.FastSpeed != copy.FastSpeed) FastSpeed = FastSpeedOf(copy);
+                if (old.SlowSpeed != copy.SlowSpeed) SlowSpeed = SlowSpeedOf(copy);
+                UpdateSpeed();
             }
             bool optionsDiffer = !DictEquals(old.CoreOptions, copy.CoreOptions);
             if (optionsDiffer) optionsChanged = true;
@@ -1136,7 +1183,16 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 if (fastHeld != now && !MenuPaused)
                 {
                     fastHeld = now;
-                    UpdateFast();
+                    UpdateSpeed();
+                }
+                continue;
+            }
+            if (name == "SlowMotion")
+            {
+                if (slowHeld != now && !MenuPaused)
+                {
+                    slowHeld = now;
+                    UpdateSpeed();
                 }
                 continue;
             }
@@ -1147,7 +1203,13 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
             {
                 case "FastForwardToggle":
                     FastToggled = !FastToggled;
-                    UpdateFast();
+                    if (FastToggled) SlowToggled = false;
+                    UpdateSpeed();
+                    break;
+                case "SlowMotionToggle":
+                    SlowToggled = !SlowToggled;
+                    if (SlowToggled) FastToggled = false;
+                    UpdateSpeed();
                     break;
                 case "SaveState": SaveState(Slot); break;
                 case "LoadState": LoadState(Slot); break;
@@ -1319,7 +1381,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     public void OnAudio(IntPtr frames, int count)
     {
-        if (FastForwarding || audio == null) return;
+        if (FastForwarding || SlowMotion || audio == null) return;
         audio.Write((short*)frames, count);
     }
 

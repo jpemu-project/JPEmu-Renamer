@@ -168,6 +168,8 @@ public partial class PlaySettingsWindow : Window
         Slider(DetailPanel, "Detail", Loc.T("Deadzone"), nameof(PlaySettings.Deadzone), 0, 90, 5, "{0}%");
         Choice(DetailPanel, "Detail", Loc.T("FastSpeed"), nameof(PlaySettings.FastSpeed),
             (2, Loc.F("FastTimes", 2)), (3, Loc.F("FastTimes", 3)), (4, Loc.F("FastTimes", 4)), (0, Loc.T("FastMax")));
+        Choice(DetailPanel, "Detail", Loc.T("SlowSpeed"), nameof(PlaySettings.SlowSpeed),
+            (75, Loc.F("FastTimes", "0.75")), (50, Loc.F("FastTimes", "0.5")), (25, Loc.F("FastTimes", "0.25")));
         SubTitle(DetailPanel, Loc.T("Hotkeys"));
         Hotkeys(DetailPanel);
         Note(DetailPanel, Loc.T("KeyboardComboHint"));
