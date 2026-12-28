@@ -449,6 +449,7 @@ public partial class PlaySettingsWindow : Window
     private InputProfile EditableInput()
     {
         if (Layer.Input == null) Layer.Input = (Inherited.Input ?? InputProfile.CreateDefault()).Clone();
+        Layer.Input.AddMissingHotkeys(); // 前の版で保存した割り当て。先に足さないと、片方だけ変えたときにもう片方が消える
         while (Layer.Input.Players.Count < 4) Layer.Input.Players.Add(new PlayerMap());
         return Layer.Input;
     }

@@ -211,3 +211,49 @@ public class FastForwardTests
         Assert.Equal(0, s.FastSpeed);
     }
 }
+
+public unsafe class FastForwardVideoTests
+{
+    private static EmulatorSession Session(string core) => new(new SessionRequest(core, @"C:\none\t.bin", null,
+        new SystemConfig { Name = "t" }, "CAFE0001", "t", PlaySettings.Resolve(new PlaySettings()), @"C:\none", new PreviewOptions(1, 0, 0)));
+
+    private static void Set(EmulatorSession s, string name, object v)
+    {
+        const System.Reflection.BindingFlags f = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+        var p = typeof(EmulatorSession).GetProperty(name, f);
+        if (p != null) p.SetValue(s, v);
+        else typeof(EmulatorSession).GetField(name, f)!.SetValue(s, v);
+    }
+
+    /// <summary>省くコマで絵を1枚送り、画面に届いたか</summary>
+    private static bool Shown(bool emptyFirst)
+    {
+        var s = Session("x");
+        s.OnPixelFormat(1); // XRGB8888
+        Set(s, "publishFrames", true);
+        if (emptyFirst) s.OnVideo(IntPtr.Zero, 4, 4, 16);
+        Set(s, "skipVideo", true);
+        var px = stackalloc int[16];
+        s.OnVideo((IntPtr)px, 4, 4, 16);
+        int[] buf = new int[16];
+        var serial = 0L;
+        return s.TryGetFrame(ref buf, out _, out _, ref serial);
+    }
+
+    [Fact]
+    public void Skipped_frames_are_dropped_only_when_the_core_always_sends_a_picture()
+    {
+        Assert.False(Shown(emptyFirst: false));
+        Assert.True(Shown(emptyFirst: true));
+    }
+
+    [Theory]
+    [InlineData("dosbox_pure", false)]
+    [InlineData("nestopia", true)]
+    public void Dosbox_is_not_told_about_fast_forward(string core, bool told)
+    {
+        var s = Session(core);
+        Set(s, "FastForwarding", true);
+        Assert.Equal(told, ((IRetroHost)s).FastForwarding);
+    }
+}

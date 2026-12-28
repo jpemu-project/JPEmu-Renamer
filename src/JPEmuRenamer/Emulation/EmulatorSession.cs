@@ -240,7 +240,14 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     /// <summary>倍速の速さ（2 / 3 / 4 倍。0 は最速）。はじめは設定の値で、メニューから変えるとこのゲームを閉じるまで続く</summary>
     public int FastSpeed { get; private set; }
 
+    /// <summary>
+    /// コアに「早送り中」と伝えるか。DOSBox は伝えると自分でも時間を早めてしまい、選んだ速さと合わなくなるので伝えない
+    /// </summary>
+    bool IRetroHost.FastForwarding => FastForwarding && !req.CoreName.StartsWith("dosbox", StringComparison.OrdinalIgnoreCase);
+
     private bool fastHeld;
+    /// <summary>絵が変わらないコマで空の絵を送ってくるコアか（変わった絵を省くと、次に変わるまで古い画面が残るので省かない）</summary>
+    private bool sendsEmptyFrames;
     /// <summary>このコマは画面に出さない（倍速の間は、画面の更新より多いコマを写さずに軽くする）</summary>
     private bool skipVideo;
 
@@ -1160,9 +1167,13 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
     public void OnVideo(IntPtr data, uint width, uint height, nuint pitch)
     {
-        if (data == IntPtr.Zero || width == 0 || height == 0) return; // 前のフレームをそのまま使う
+        if (data == IntPtr.Zero || width == 0 || height == 0)
+        {
+            sendsEmptyFrames = true;
+            return; // 前のフレームをそのまま使う
+        }
         anyVideo = true;
-        if (skipVideo) return;
+        if (skipVideo && !sendsEmptyFrames) return;
         if (!publishFrames) return; // プレビューで冒頭を飛ばしている間は変換もしない
         int w = (int)width, h = (int)height;
         if (backBuffer.Length < w * h) backBuffer = new int[w * h];
