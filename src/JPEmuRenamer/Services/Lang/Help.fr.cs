@@ -106,6 +106,7 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 | Action | Touche | Manette |
 | Menu | `F1` | Back+Start en même temps |
 | Avance rapide (maintenir) | `Tab` | |
+| Avance rapide (activer/désactiver) | `F8` | Back+R1 (RB) en même temps |
 | Sauvegarde rapide | `Alt+F2` | |
 | Chargement rapide | `Alt+F3` | |
 | Emplacement − / + | `F6` / `F7` | |
@@ -116,6 +117,8 @@ Les manettes connectées sont détectées automatiquement et reçoivent une disp
 | Quitter | `Échap` | |
 
 > Toutes les touches et tous les boutons se modifient dans « Paramètres de jeu ». En plein écran, `Échap` revient d'abord en fenêtre.
+
+> La vitesse de l'avance rapide (2x, 3x, 4x ou maximum ; 2x au départ) se choisit dans « Paramètres de jeu ». Vous pouvez aussi attribuer un bouton inutilisé pour accélérer seulement tant qu'il est maintenu. Le son est coupé pendant l'avance rapide et un repère s'affiche en haut à droite. Les systèmes exigeants peuvent ne pas atteindre la vitesse choisie. Ne l'utilisez pas pendant le jeu en ligne.
 
 ## Systèmes informatiques (clavier)
 Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le clavier est envoyé directement au jeu (pour taper en BASIC et pour les jeux au clavier).
@@ -135,6 +138,7 @@ Sur les systèmes informatiques comme MSX, PC-8801, PC-9801, X68000 et X1, le cl
 | Reprendre | Ferme le menu |
 | Sauvegarde rapide / chargement rapide | Dans l'emplacement actuel |
 | Changer d'emplacement | Passe d'un emplacement à l'autre |
+| Avance rapide | Change à chaque appui : désactivée → 2x → 3x → 4x → maximum. Reste active jusqu'à la fermeture du jeu |
 | Capture d'écran | Enregistre l'écran du jeu en PNG |
 | Plein écran / fenêtre | Change l'affichage |
 | Paramètres de jeu… | Modifiez les paramètres en jouant ; ils s'appliquent tout de suite |

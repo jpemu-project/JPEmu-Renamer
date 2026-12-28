@@ -50,6 +50,7 @@ public partial class PlayWindow : Window
         session.Loading += msg => Dispatcher.BeginInvoke(() => StatusText.Text = msg);
         session.Hotkey += name => Dispatcher.BeginInvoke(() => OnHotkey(name));
         session.GeometryChanged += () => Dispatcher.BeginInvoke(UpdateLayoutSize);
+        session.FastChanged += () => Dispatcher.BeginInvoke(OnFastChanged);
         session.Stopped += () => Dispatcher.BeginInvoke(OnSessionStopped);
         CheatWindow.CheatsChanged += OnCheatsChanged;
 
@@ -332,6 +333,17 @@ public partial class PlayWindow : Window
         osdTimer.Start();
     }
 
+    // ---------- 倍速 ----------
+
+    private string FastSpeedText() => session.FastSpeed == 0 ? Loc.T("FastMax") : Loc.F("FastTimes", session.FastSpeed);
+
+    private void OnFastChanged()
+    {
+        FastText.Text = "▶▶ " + FastSpeedText();
+        FastBorder.Visibility = session.FastForwarding ? Visibility.Visible : Visibility.Collapsed;
+        if (MenuLayer.Visibility == Visibility.Visible) BuildMenu();
+    }
+
     // ---------- ホットキー ----------
 
     /// <summary>メニューから開いた設定や改造コードの画面（出ていなければ null）</summary>
@@ -410,6 +422,7 @@ public partial class PlayWindow : Window
         MenuList.Items.Add(new MenuItem("SaveState", Loc.F("MenuSaveState", session.Slot)));
         MenuList.Items.Add(new MenuItem("LoadState", Loc.F("MenuLoadState", session.Slot)));
         MenuList.Items.Add(new MenuItem("SlotNext", Loc.F("MenuSlot", session.Slot)));
+        MenuList.Items.Add(new MenuItem("Fast", Loc.F("MenuFast", session.FastToggled ? FastSpeedText() : Loc.T("FastOff"))));
         // ディスクが2枚以上のゲーム（パソコン系の .m3u など）：次のディスクに入れ替える
         if (session.DiskCount > 1)
             MenuList.Items.Add(new MenuItem("Disk", Loc.F("MenuDisk", session.DiskIndex + 1, session.DiskCount)));
@@ -455,6 +468,9 @@ public partial class PlayWindow : Window
             case "SlotNext":
                 session.ChangeSlot(1);
                 Dispatcher.BeginInvoke(BuildMenu, DispatcherPriority.Background);
+                break;
+            case "Fast":
+                session.CycleFast(); // 変わったら OnFastChanged がメニューを書き直す
                 break;
             case "Disk":
                 session.RequestNextDisk();

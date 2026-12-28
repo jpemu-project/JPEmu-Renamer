@@ -22,6 +22,12 @@
             <TextBlock x:Name="OsdText" Foreground="White" FontSize="15" />
         </Border>
 
+        <!-- 倍速の印（倍速の間、出し続ける） -->
+        <Border x:Name="FastBorder" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14" Padding="12,6"
+                Background="#C0101318" CornerRadius="{DynamicResource Radius8}" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock x:Name="FastText" Foreground="White" FontSize="15" />
+        </Border>
+
         <!-- プレイ中のメニュー -->
         <Grid x:Name="MenuLayer" Background="#8C000000" Visibility="Collapsed">
             <Border HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="360" Padding="8,14"

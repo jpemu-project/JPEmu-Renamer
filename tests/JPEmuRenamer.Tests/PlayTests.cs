@@ -157,3 +157,57 @@ public class MenuButtonTests
         Assert.Equal(InputProfile.PadRStick, Assert.Single(p.Hotkeys["Menu"]).Code);
     }
 }
+
+public class FastForwardTests
+{
+    private const int F8 = 0x77;
+
+    private static InputProfile Old()
+    {
+        var p = InputProfile.CreateDefault();
+        p.Hotkeys.Remove("FastForwardToggle"); // 2.1.3 までに保存した割り当て
+        return p;
+    }
+
+    [Fact]
+    public void Default_speed_is_double_and_the_toggle_is_f8_and_back_plus_r1()
+    {
+        var s = PlaySettings.Resolve(new PlaySettings());
+        Assert.Equal(2, s.FastSpeed);
+        var t = InputProfile.CreateDefault().Hotkeys["FastForwardToggle"];
+        Assert.Equal(F8, Assert.Single(t, b => b.Kind == "Key").Code);
+        Assert.Equal("🎮 Back+RB", InputManager.Describe(Assert.Single(t, b => b.Kind == "Button")));
+    }
+
+    [Fact]
+    public void Old_profile_gets_the_toggle_when_resolved()
+    {
+        var s = PlaySettings.Resolve(new PlaySettings { Input = Old() });
+        Assert.Equal(2, s.Input!.Hotkeys["FastForwardToggle"].Count);
+    }
+
+    [Fact]
+    public void Keys_already_in_use_are_not_taken()
+    {
+        var p = Old();
+        p.Hotkeys["Screenshot"] = new() { InputBinding.Key(F8) };
+        p.AddMissingHotkeys();
+        Assert.Equal("Button", Assert.Single(p.Hotkeys["FastForwardToggle"]).Kind);
+    }
+
+    [Fact]
+    public void Cleared_toggle_stays_empty()
+    {
+        var p = InputProfile.CreateDefault();
+        p.Hotkeys["FastForwardToggle"] = new();
+        p.AddMissingHotkeys();
+        Assert.Empty(p.Hotkeys["FastForwardToggle"]);
+    }
+
+    [Fact]
+    public void Speed_can_be_changed_per_system_and_game()
+    {
+        var s = PlaySettings.Resolve(new PlaySettings { FastSpeed = 3 }, new PlaySettings { FastSpeed = 0 }, new PlaySettings());
+        Assert.Equal(0, s.FastSpeed);
+    }
+}

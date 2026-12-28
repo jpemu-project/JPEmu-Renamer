@@ -231,7 +231,38 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         DiskIndex = core.DiskIndex;
         Message?.Invoke(ok ? Loc.F("MsgDisk", next + 1, count) : Loc.T("MsgDiskFailed"));
     });
+    // ---------- 倍速 ----------
+
+    /// <summary>いま倍速で進めているか（押している間だけ、または入・切の切り替え）</summary>
     public bool FastForwarding { get; private set; }
+    /// <summary>入・切の切り替えで倍速にしているか（メニューの表示に使う）</summary>
+    public bool FastToggled { get; private set; }
+    /// <summary>倍速の速さ（2 / 3 / 4 倍。0 は最速）。はじめは設定の値で、メニューから変えるとこのゲームを閉じるまで続く</summary>
+    public int FastSpeed { get; private set; }
+
+    private bool fastHeld;
+    /// <summary>このコマは画面に出さない（倍速の間は、画面の更新より多いコマを写さずに軽くする）</summary>
+    private bool skipVideo;
+
+    private static int FastSpeedOf(PlaySettings s) => s.FastSpeed is int n and >= 2 ? Math.Min(n, 4) : s.FastSpeed == null ? 2 : 0;
+
+    /// <summary>メニューから：切 → 2倍 → 3倍 → 4倍 → 最速 → 切</summary>
+    public void CycleFast() => Post(() =>
+    {
+        if (!FastToggled) { FastToggled = true; FastSpeed = 2; }
+        else if (FastSpeed == 0) { FastToggled = false; FastSpeed = FastSpeedOf(settings); }
+        else FastSpeed = FastSpeed >= 4 ? 0 : FastSpeed + 1;
+        UpdateFast();
+    });
+
+    private void UpdateFast()
+    {
+        bool now = FastToggled || fastHeld;
+        if (FastForwarding && !now) audio?.Clear();
+        FastForwarding = now;
+        FastChanged?.Invoke();
+    }
+
     public double Fps { get; private set; } = 60;
     public double AspectRatio { get; private set; } = 4.0 / 3.0;
     public int BaseWidth { get; private set; } = 256;
@@ -268,6 +299,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public event Action<string>? Hotkey;
     /// <summary>映像の大きさや縦横比が変わった</summary>
     public event Action? GeometryChanged;
+    /// <summary>倍速の入・切か速さが変わった</summary>
+    public event Action? FastChanged;
     /// <summary>エミュレーションスレッドが終わった</summary>
     public event Action? Stopped;
 
@@ -275,6 +308,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     {
         this.req = req;
         settings = req.Settings.Clone();
+        FastSpeed = FastSpeedOf(settings);
         RomBaseName = System.IO.Path.GetFileNameWithoutExtension(req.RomPath);
         if (req.Preview == null && req.Cheats != null) cheats = req.Cheats.Select(Copy).ToList();
         ResolveDirectories();
@@ -773,6 +807,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         double next = sw.Elapsed.TotalSeconds;
         sramTimer.Restart();
         double refresh = DisplayInfo.CurrentRefreshRate();
+        double shownAt = 0;
 
         while (running)
         {
@@ -792,6 +827,15 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
                 continue;
             }
 
+            if (FastForwarding)
+            {
+                // 画面の更新に間に合わないコマは写さない（計算は全部する）
+                double t = sw.Elapsed.TotalSeconds;
+                skipVideo = t - shownAt < 0.9 / Math.Max(30, refresh);
+                if (!skipVideo) shownAt = t;
+            }
+            else skipVideo = false;
+
             core!.Run();
             frameCount++;
 
@@ -803,7 +847,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
             if (FastForwarding)
             {
-                next = sw.Elapsed.TotalSeconds;
+                if (FastSpeed > 0) WaitFrame(sw, ref next, Fps * FastSpeed);
+                else next = sw.Elapsed.TotalSeconds;
                 continue;
             }
 
@@ -912,6 +957,11 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         {
             var old = settings;
             settings = copy;
+            if (old.FastSpeed != copy.FastSpeed)
+            {
+                FastSpeed = FastSpeedOf(copy);
+                UpdateFast();
+            }
             bool optionsDiffer = !DictEquals(old.CoreOptions, copy.CoreOptions);
             if (optionsDiffer) optionsChanged = true;
             if (old.AudioDevice != copy.AudioDevice || old.SampleRate != copy.SampleRate ||
@@ -1039,10 +1089,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
             if (name == "FastForward")
             {
-                if (FastForwarding != now && !MenuPaused)
+                if (fastHeld != now && !MenuPaused)
                 {
-                    FastForwarding = now;
-                    if (!now) audio?.Clear();
+                    fastHeld = now;
+                    UpdateFast();
                 }
                 continue;
             }
@@ -1051,6 +1101,10 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
 
             switch (name)
             {
+                case "FastForwardToggle":
+                    FastToggled = !FastToggled;
+                    UpdateFast();
+                    break;
                 case "SaveState": SaveState(Slot); break;
                 case "LoadState": LoadState(Slot); break;
                 case "SlotPrev": ChangeSlotNow(-1); break;
@@ -1108,6 +1162,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     {
         if (data == IntPtr.Zero || width == 0 || height == 0) return; // 前のフレームをそのまま使う
         anyVideo = true;
+        if (skipVideo) return;
         if (!publishFrames) return; // プレビューで冒頭を飛ばしている間は変換もしない
         int w = (int)width, h = (int)height;
         if (backBuffer.Length < w * h) backBuffer = new int[w * h];

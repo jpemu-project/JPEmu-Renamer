@@ -106,6 +106,7 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 | Thao tác | Phím | Tay cầm |
 | Menu | `F1` | Nhấn cùng lúc Back+Start |
 | Tua nhanh (giữ) | `Tab` | |
+| Tua nhanh (bật/tắt) | `F8` | Nhấn Back+R1 (RB) cùng lúc |
 | Lưu nhanh | `Alt+F2` | |
 | Tải nhanh | `Alt+F3` | |
 | Ô − / + | `F6` / `F7` | |
@@ -116,6 +117,8 @@ Tay cầm đã kết nối được nhận diện tự động và gán bố c�
 | Thoát | `Esc` | |
 
 > Mọi phím và nút đều đổi được trong "Cài đặt chơi". Khi đang toàn màn hình, `Esc` sẽ quay về cửa sổ trước.
+
+> Chọn tốc độ tua nhanh (2x, 3x, 4x hoặc tối đa; ban đầu là 2x) trong phần cài đặt chơi. Bạn cũng có thể gán một nút không dùng đến để chỉ tua nhanh khi giữ nút đó. Khi tua nhanh, âm thanh sẽ tắt và có dấu hiệu ở góc trên bên phải. Các hệ máy nặng có thể không đạt được tốc độ đã chọn. Không dùng khi chơi trực tuyến.
 
 ## Hệ máy tính (bàn phím)
 Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím được gửi thẳng vào game (để gõ trong BASIC và cho các game điều khiển bằng bàn phím).
@@ -135,6 +138,7 @@ Trên các hệ máy tính như MSX, PC-8801, PC-9801, X68000 và X1, bàn phím
 | Quay lại game | Đóng menu |
 | Lưu nhanh / tải nhanh | Ở ô hiện tại |
 | Đổi ô | Chuyển giữa các ô |
+| Tua nhanh | Mỗi lần chọn sẽ đổi: tắt → 2x → 3x → 4x → tối đa. Có hiệu lực đến khi đóng game |
 | Chụp màn hình | Lưu màn hình game thành PNG |
 | Toàn màn hình / cửa sổ | Đổi cách hiển thị |
 | Cài đặt chơi… | Đổi cài đặt khi đang chơi; áp dụng ngay |

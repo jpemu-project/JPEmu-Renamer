@@ -166,6 +166,8 @@ public partial class PlaySettingsWindow : Window
         Mapping(mappingHost, "Detail", detailPlayer, true);
         Slider(DetailPanel, "Detail", Loc.T("TurboRate"), nameof(PlaySettings.TurboRate), 1, 10, 1, Loc.T("TurboRateFmt"));
         Slider(DetailPanel, "Detail", Loc.T("Deadzone"), nameof(PlaySettings.Deadzone), 0, 90, 5, "{0}%");
+        Choice(DetailPanel, "Detail", Loc.T("FastSpeed"), nameof(PlaySettings.FastSpeed),
+            (2, Loc.F("FastTimes", 2)), (3, Loc.F("FastTimes", 3)), (4, Loc.F("FastTimes", 4)), (0, Loc.T("FastMax")));
         SubTitle(DetailPanel, Loc.T("Hotkeys"));
         Hotkeys(DetailPanel);
         Note(DetailPanel, Loc.T("KeyboardComboHint"));
@@ -548,7 +550,7 @@ public partial class PlaySettingsWindow : Window
         foreach (var hk in InputProfile.HotkeyNames)
         {
             grid.RowDefinitions.Add(new RowDefinition());
-            var name = new TextBlock { Text = Loc.T("Hk" + hk), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
+            var name = new TextBlock { Text = Loc.T("Hk" + hk), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
             Grid.SetRow(name, row);
             grid.Children.Add(name);
             var padBtn = BindingButton();

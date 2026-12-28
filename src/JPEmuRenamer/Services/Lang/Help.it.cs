@@ -106,6 +106,7 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 | Azione | Tasto | Controller |
 | Menu | `F1` | Back+Start insieme |
 | Avanti veloce (tenere premuto) | `Tab` | |
+| Avanti veloce (attiva/disattiva) | `F8` | Back+R1 (RB) insieme |
 | Salvataggio rapido | `Alt+F2` | |
 | Caricamento rapido | `Alt+F3` | |
 | Slot − / + | `F6` / `F7` | |
@@ -116,6 +117,8 @@ I controller collegati vengono rilevati automaticamente e ricevono una disposizi
 | Esci | `Esc` | |
 
 > Tutti i tasti e i pulsanti si cambiano in "Impostazioni di gioco". A schermo intero, `Esc` torna prima alla finestra.
+
+> La velocità dell'avanti veloce (2x, 3x, 4x o massima; all'inizio 2x) si sceglie nelle impostazioni di gioco. Puoi anche assegnare un pulsante inutilizzato per accelerare solo mentre lo tieni premuto. Durante l'avanti veloce l'audio è disattivato e in alto a destra appare un'indicazione. I sistemi più pesanti potrebbero non raggiungere la velocità scelta. Non usarlo durante il gioco online.
 
 ## Sistemi computer (tastiera)
 Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va direttamente al gioco (per scrivere in BASIC e per i giochi controllati da tastiera).
@@ -135,6 +138,7 @@ Sui sistemi computer come MSX, PC-8801, PC-9801, X68000 e X1, la tastiera va dir
 | Riprendi | Chiude il menu |
 | Salvataggio rapido / caricamento rapido | Nello slot attuale |
 | Cambia slot | Passa da uno slot all'altro |
+| Avanti veloce | Cambia a ogni pressione: no → 2x → 3x → 4x → massima. Resta attivo finché chiudi il gioco |
 | Screenshot | Salva la schermata del gioco in PNG |
 | Schermo intero / finestra | Cambia la visualizzazione |
 | Impostazioni di gioco… | Cambia le impostazioni mentre giochi; si applicano subito |

@@ -106,6 +106,7 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 | Ação | Tecla | Controle |
 | Menu | `F1` | Back+Start ao mesmo tempo |
 | Avanço rápido (segurar) | `Tab` | |
+| Avanço rápido (ligar/desligar) | `F8` | Back+R1 (RB) ao mesmo tempo |
 | Salvamento rápido | `Alt+F2` | |
 | Carregamento rápido | `Alt+F3` | |
 | Espaço − / + | `F6` / `F7` | |
@@ -116,6 +117,8 @@ Controles conectados são detectados automaticamente e recebem um layout padrão
 | Sair | `Esc` | |
 
 > Todas as teclas e botões podem ser alterados em "Configurações de jogo". Em tela cheia, `Esc` volta primeiro para a janela.
+
+> A velocidade do avanço rápido (2x, 3x, 4x ou máxima; no início, 2x) é escolhida nas configurações de jogo. Você também pode atribuir um botão sem uso para acelerar só enquanto ele estiver pressionado. Durante o avanço rápido não há som, e uma marca aparece no canto superior direito. Sistemas pesados podem não atingir a velocidade escolhida. Não use durante partidas on-line.
 
 ## Sistemas de computador (teclado)
 Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai direto para o jogo (para digitar em BASIC e para jogos controlados pelo teclado).
@@ -135,6 +138,7 @@ Em sistemas de computador como MSX, PC-8801, PC-9801, X68000 e X1, o teclado vai
 | Voltar ao jogo | Fecha o menu |
 | Salvamento rápido / carregamento rápido | No espaço atual |
 | Trocar espaço | Alterna entre os espaços |
+| Avanço rápido | Muda a cada toque: desligado → 2x → 3x → 4x → máxima. Vale até você fechar o jogo |
 | Captura de tela | Salva a tela do jogo em PNG |
 | Tela cheia / janela | Alterna a exibição |
 | Configurações de jogo… | Altera configurações durante o jogo; aplicadas na hora |

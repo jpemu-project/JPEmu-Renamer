@@ -106,6 +106,7 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 | İşlem | Tuş | Kumanda |
 | Menü | `F1` | Back+Start birlikte |
 | Hızlı ileri (basılı tut) | `Tab` | |
+| Hızlı ileri (aç/kapat) | `F8` | Back+R1 (RB) birlikte |
 | Hızlı kaydet | `Alt+F2` | |
 | Hızlı yükle | `Alt+F3` | |
 | Yuva − / + | `F6` / `F7` | |
@@ -116,6 +117,8 @@ Bağlı kumandalar otomatik algılanır ve standart düzen atanır: Xbox (XInput
 | Çık | `Esc` | |
 
 > Tüm tuşlar "Oyun ayarları"ndan değiştirilebilir. Tam ekrandayken `Esc` önce pencereye döner.
+
+> Hızlı ileri hızını (2x, 3x, 4x veya en hızlı; başlangıçta 2x) oyun ayarlarından seçebilirsiniz. Kullanmadığınız bir düğmeyi atayarak yalnızca basılı tutarken hızlandırabilirsiniz. Hızlı ileri sırasında ses kapanır ve sağ üstte bir işaret görünür. Ağır sistemler seçilen hıza ulaşamayabilir. Çevrimiçi oyun sırasında kullanmayın.
 
 ## Bilgisayar sistemleri (klavye)
 MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrudan oyuna gönderilir (BASIC'te yazmak ve klavyeyle oynanan oyunlar için).
@@ -135,6 +138,7 @@ MSX, PC-8801, PC-9801, X68000 ve X1 gibi bilgisayar sistemlerinde klavye doğrud
 | Oyuna dön | Menüyü kapatır |
 | Hızlı kaydet / hızlı yükle | Geçerli yuvada |
 | Yuvayı değiştir | Yuvalar arasında geçiş yapar |
+| Hızlı ileri | Her seçişte değişir: kapalı → 2x → 3x → 4x → en hızlı. Oyunu kapatana kadar sürer |
 | Ekran görüntüsü | Oyun ekranını PNG olarak kaydeder |
 | Tam ekran / pencere | Görünümü değiştirir |
 | Oyun ayarları… | Oynarken ayarları değiştirir; hemen uygulanır |
