@@ -74,11 +74,7 @@ public partial class MainViewModel : ObservableObject
         {
             foreach (var s in Systems) s.RefreshIcon();
         };
-        Ui.FontManager.Changed += () =>
-        {
-            OnPropertyChanged(nameof(StatusColumnWidth));
-            OnPropertyChanged(nameof(ListStatusColumnWidth));
-        };
+        Ui.FontManager.Changed += TextWidthChanged;
         Loc.Instance.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName != nameof(Loc.Language)) return;
@@ -87,8 +83,7 @@ public partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(LaunchButtonText));
             OnPropertyChanged(nameof(SortButtonText));
             OnPropertyChanged(nameof(SortTip));
-            OnPropertyChanged(nameof(StatusColumnWidth));
-            OnPropertyChanged(nameof(ListStatusColumnWidth));
+            TextWidthChanged();
             _ = ReloadAsync();
         };
     }
@@ -155,6 +150,18 @@ public partial class MainViewModel : ObservableObject
     private void ColumnsChanged()
     {
         Save();
+        NotifyColumns();
+    }
+
+    /// <summary>フォントや言語が変わった：文字の幅から決めている列の幅と、メーカーを出せるかを計算し直す</summary>
+    private void TextWidthChanged()
+    {
+        OnPropertyChanged(nameof(StatusColumnWidth));
+        NotifyColumns();
+    }
+
+    private void NotifyColumns()
+    {
         foreach (var name in new[] { nameof(ShowPublisherColumn), nameof(PublisherColumnWidth), nameof(PublisherColumnMinWidth),
                      nameof(ShowRatingColumn), nameof(RatingColumnWidth), nameof(ShowStatusColumn), nameof(ListStatusColumnWidth) })
             OnPropertyChanged(name);
@@ -553,7 +560,7 @@ public partial class MainViewModel : ObservableObject
     }
 
     /// <summary>この幅より狭い一覧では、並び替えのボタンに並び順を書かない（ToolTip で見せる）</summary>
-    public const double ShortSortWidth = 520;
+    public const double ShortSortWidth = 640;
     public string? SortTip
     {
         get

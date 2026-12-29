@@ -170,6 +170,15 @@ public class CrownTests
         vm.ListWidth = 500;
         Assert.True(vm.ShowPublisherColumn); // 自分で出したら、狭くても出す
         vm.ShowRatingColumn = vm.ShowStatusColumn = true;
+        // 言語を替えると状態の列の幅が変わるので、メーカーの列も計算し直す
+        var told = new List<string?>();
+        vm.PropertyChanged += (_, e) => told.Add(e.PropertyName);
+        var lang = Services.Loc.Instance.Language;
+        Services.Loc.Instance.Language = lang == "de" ? "en" : "de";
+        Services.Loc.Instance.Language = lang;
+        Assert.Contains(nameof(vm.ShowPublisherColumn), told);
+        Assert.Contains(nameof(vm.PublisherColumnWidth), told);
+        Assert.Contains(nameof(vm.PublisherColumnMinWidth), told);
         vm.ListWidth = 310;
         Assert.False(vm.ShowPublisherColumn); // タイトルが読めなくなるほど狭ければ出さない
         vm.ListWidth = 900;

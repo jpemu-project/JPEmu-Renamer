@@ -484,7 +484,7 @@ public partial class PlaySettingsWindow : Window
         foreach (var control in InputProfile.Controls)
         {
             grid.RowDefinitions.Add(new RowDefinition());
-            var name = new TextBlock { Text = Loc.T("Ctl" + control), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
+            var name = new TextBlock { Text = Loc.T("Ctl" + control), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
             Grid.SetRow(name, row);
             grid.Children.Add(name);
 
