@@ -81,7 +81,10 @@ Klik kanan sebuah game lalu pilih "Jalankan dengan core bawaan" atau "Jalankan d
 ## Memberi rating game
 Klik ☆ di kolom "Rating" untuk memberi game ★1 sampai ★3. Klik ★ yang sama sekali lagi untuk menghapusnya. Bisa juga klik kanan judul → "Rating". Dengan "Urutkan" → "Rating", game dengan ★ terbanyak tampil paling atas. Rating tetap ada meski file diganti nama.
 
+## Membuat daftar dan teks lebih mudah dibaca
 Jika judul panjang terpotong, gunakan "Kolom" di atas daftar untuk menyembunyikan "Penerbit", "Rating", dan "Status" agar judul mendapat ruang lebih.
+
+Pilih dari lima font di "Pengaturan" → "Font". Perubahan langsung berlaku. Karakter yang tidak ada di font ditampilkan dengan font lain.
 
 ## Argumen emulator
 | Penanda | Diganti dengan |

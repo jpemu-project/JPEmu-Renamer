@@ -81,7 +81,10 @@ Kliknij grę prawym przyciskiem i wybierz „Uruchom we wbudowanym rdzeniu” al
 ## Ocenianie gier
 Kliknij ☆ w kolumnie „Ocena”, aby dać grze od ★1 do ★3. Ponowne kliknięcie tej samej ★ usuwa ocenę. Możesz też kliknąć tytuł prawym przyciskiem → „Ocena”. Po wybraniu „Sortuj” → „Ocena” gry z największą liczbą ★ są na górze. Ocena zostaje także po zmianie nazwy.
 
+## Czytelniejsza lista i tekst
 Jeśli długie tytuły są ucinane, użyj przycisku „Kolumny” nad listą, aby ukryć „Wydawca”, „Ocena” i „Stan” i zostawić więcej miejsca na tytuły.
+
+W „Ustawienia” → „Czcionka” możesz wybrać jedną z pięciu czcionek. Zmiana działa od razu. Znaki, których brakuje w czcionce, są wyświetlane inną.
 
 ## Argumenty emulatora
 | Symbol | Zastępowany przez |

@@ -7,7 +7,7 @@
         Width="520" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True">
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True">
 
     <Window.Resources>
         <Style x:Key="Label" TargetType="TextBlock">
@@ -54,6 +54,10 @@
                              Content="{Binding [ThemeClassic], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
             </WrapPanel>
         </Border>
+
+        <!-- フォント（選択肢は、それぞれのフォントで見せる） -->
+        <TextBlock Style="{StaticResource Label}" Text="{Binding [FontLabel], Source={x:Static s:Loc.Instance}}" />
+        <ComboBox x:Name="FontBox" SelectionChanged="OnFontChanged" />
 
         <DockPanel>
             <Button DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="0,0,0,2" Padding="10,2" MinHeight="26" FontSize="12" Click="OnResetScale"

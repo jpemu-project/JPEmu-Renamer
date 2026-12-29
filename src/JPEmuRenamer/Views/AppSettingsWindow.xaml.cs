@@ -12,7 +12,7 @@ namespace JPEmuRenamer.Views;
 public partial class AppSettingsWindow : Window
 {
     private readonly MainViewModel vm;
-    private readonly bool loading;
+    private bool loading;
     private readonly Dictionary<RadioButton, string> themeRadios;
 
     public AppSettingsWindow(MainViewModel vm)
@@ -37,6 +37,11 @@ public partial class AppSettingsWindow : Window
             [ThemeClassicRadio] = ThemeManager.Classic
         };
         (themeRadios.FirstOrDefault(r => r.Value == vm.Settings.Theme).Key ?? ThemeLightRadio).IsChecked = true;
+
+        FillFonts();
+        // 言語を変えたら、フォントの呼び名もその言語にする
+        Loc.Instance.PropertyChanged += OnLocChanged;
+        Closed += (_, _) => Loc.Instance.PropertyChanged -= OnLocChanged;
 
         InsideZipCheck.IsChecked = vm.Settings.RenameInsideZip;
         SubfolderCheck.IsChecked = vm.Settings.ScanSubfolders;
@@ -93,6 +98,34 @@ public partial class AppSettingsWindow : Window
     private void OnResetScale(object sender, RoutedEventArgs e) => vm.UiScale = new AppSettings().UiScale;
 
     private void OnResetFontSize(object sender, RoutedEventArgs e) => vm.FontSize = new AppSettings().FontSize;
+
+    private void FillFonts()
+    {
+        bool was = loading;
+        loading = true;
+        FontBox.Items.Clear();
+        foreach (var (key, family, label) in FontManager.Fonts)
+            FontBox.Items.Add(new ComboBoxItem
+            {
+                Content = Loc.T(label) + (family.Length == 0 ? "" : "（" + (key == "MPlusRounded" ? "M PLUS Rounded 1c" : family) + "）"),
+                Tag = key, FontFamily = FontManager.Get(key)
+            });
+        FontBox.SelectedItem = FontBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == vm.Settings.UiFont) ?? FontBox.Items[0];
+        loading = was;
+    }
+
+    private void OnLocChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(Loc.Language)) FillFonts();
+    }
+
+    private void OnFontChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (loading || FontBox.SelectedItem is not ComboBoxItem item) return;
+        vm.Settings.UiFont = (string)item.Tag;
+        FontManager.Apply(vm.Settings.UiFont);
+        vm.Save();
+    }
 
     private void OnThemeChanged(object sender, RoutedEventArgs e)
     {

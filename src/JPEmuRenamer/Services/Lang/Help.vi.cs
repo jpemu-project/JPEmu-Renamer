@@ -81,7 +81,10 @@ Nhấp chuột phải vào game rồi chọn "Chạy bằng lõi tích hợp" ho
 ## Đánh giá game
 Bấm vào ☆ ở cột "Đánh giá" để cho game từ ★1 đến ★3. Bấm lại vào cùng ★ đó để xóa. Bạn cũng có thể nhấp chuột phải vào tên → "Đánh giá". Chọn "Sắp xếp" → "Theo đánh giá" thì game nhiều ★ nhất sẽ lên đầu. Đánh giá vẫn giữ nguyên dù đổi tên tệp.
 
+## Giúp danh sách và chữ dễ đọc hơn
 Nếu tên dài bị cắt, hãy dùng "Cột" phía trên danh sách để ẩn "Nhà phát hành", "Đánh giá" và "Trạng thái", nhường thêm chỗ cho tên game.
+
+Chọn một trong năm phông tại "Cài đặt" → "Phông chữ". Thay đổi có hiệu lực ngay. Ký tự không có trong phông sẽ hiển thị bằng phông khác.
 
 ## Tham số của trình giả lập
 | Ký hiệu | Được thay bằng |

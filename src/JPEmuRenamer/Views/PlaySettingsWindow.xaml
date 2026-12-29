@@ -6,7 +6,7 @@
         Width="760" Height="820" MinWidth="560" MinHeight="480"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True">
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True">
     <Window.Resources>
         <Style TargetType="TabItem">
             <Setter Property="Foreground" Value="{DynamicResource SubBrush}" />

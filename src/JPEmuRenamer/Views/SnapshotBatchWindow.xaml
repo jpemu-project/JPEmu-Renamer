@@ -6,7 +6,7 @@
         Width="640" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True"
         Closing="OnClosing">
     <StackPanel Margin="24,18,24,20">
         <TextBlock x:Name="IntroText" Foreground="{DynamicResource SubBrush}" TextWrapping="Wrap" />

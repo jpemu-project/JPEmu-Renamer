@@ -47,7 +47,7 @@ jobs:
         run: |
           Copy-Item LICENSE publish/LICENSE.txt
           Copy-Item README.md publish/README.md
-          Copy-Item src/JPEmuRenamer/Assets/Fonts/OFL-GreatVibes.txt publish/OFL-GreatVibes.txt
+          Copy-Item src/JPEmuRenamer/Assets/Fonts/OFL-*.txt publish/
           # ZIPの中は JPEmuRenamer フォルダ1つにする（設定は exe の横の data\ に作られるので、フォルダごと持ち運べる）
           Rename-Item publish JPEmuRenamer
           Compress-Archive -Path JPEmuRenamer -DestinationPath JPEmuRenamer-win-x64.zip

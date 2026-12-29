@@ -7,7 +7,7 @@
         Width="680" Height="760" MinWidth="520" MinHeight="420"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True">
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True">
 
     <Window.Resources>
         <Style x:Key="Label" TargetType="TextBlock">

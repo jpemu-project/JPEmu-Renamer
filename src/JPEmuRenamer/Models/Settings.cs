@@ -12,6 +12,8 @@ public class AppSettings
     public double UiScale { get; set; } = 1.0;
     /// <summary>文字サイズ（px）</summary>
     public double FontSize { get; set; } = 14;
+    /// <summary>画面のフォント（空なら標準。FontManager.Fonts のキー）</summary>
+    public string UiFont { get; set; } = "";
     /// <summary>All / Owned / Missing</summary>
     public string ListFilter { get; set; } = "All";
     /// <summary>一覧の並び順（空ならDATの順。DateOld / DateNew / Kana / Publisher / Genre / Price / Status）</summary>

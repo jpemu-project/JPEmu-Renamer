@@ -483,7 +483,7 @@
     <!-- 右クリックや「ツール」のメニュー（Windows標準の見た目ではなく、テーマの色と角丸に合わせる） -->
     <Style TargetType="ContextMenu">
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontSize" Value="13.5" />
         <Setter Property="HasDropShadow" Value="False" />
         <Setter Property="Template">
@@ -570,7 +570,7 @@
     <!-- 説明の吹き出し：テーマの色に合わせる（灰色のメニューの理由など） -->
     <Style TargetType="ToolTip">
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="HasDropShadow" Value="False" />
         <Setter Property="MaxWidth" Value="420" />

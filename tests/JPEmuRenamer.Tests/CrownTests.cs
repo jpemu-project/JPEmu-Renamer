@@ -177,6 +177,22 @@ public class CrownTests
         return Task.CompletedTask;
     });
 
+    /// <summary>選べるフォントは、どれも exe に入っていて本当に読める（名前の間違いだと、黙って標準で表示されてしまう）</summary>
+    [Fact]
+    public void Bundled_fonts_can_be_loaded() => OnUiThread(() =>
+    {
+        _ = System.Windows.Application.ResourceAssembly; // pack:// を使えるようにする
+        foreach (var (key, family, _) in Ui.FontManager.Fonts.Skip(1))
+        {
+            var face = new System.Windows.Media.Typeface(Ui.FontManager.Get(key), System.Windows.FontStyles.Normal,
+                System.Windows.FontWeights.Normal, System.Windows.FontStretches.Normal);
+            Assert.True(face.TryGetGlyphTypeface(out var glyphs), key);
+            Assert.Contains(family, glyphs.FamilyNames.Values.Concat(glyphs.Win32FamilyNames.Values));
+        }
+        Assert.Equal(Ui.FontManager.Get("").Source, Ui.FontManager.Get("知らないキー").Source);
+        return Task.CompletedTask;
+    });
+
     private static async Task Until(Func<bool> done)
     {
         for (int i = 0; i < 500 && !done(); i++) await Task.Delay(20);

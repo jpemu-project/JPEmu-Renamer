@@ -74,6 +74,11 @@ public partial class MainViewModel : ObservableObject
         {
             foreach (var s in Systems) s.RefreshIcon();
         };
+        Ui.FontManager.Changed += () =>
+        {
+            OnPropertyChanged(nameof(StatusColumnWidth));
+            OnPropertyChanged(nameof(ListStatusColumnWidth));
+        };
         Loc.Instance.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName != nameof(Loc.Language)) return;
@@ -171,7 +176,8 @@ public partial class MainViewModel : ObservableObject
             double widest = 0;
             try
             {
-                var face = new System.Windows.Media.Typeface("Yu Gothic UI");
+                var face = new System.Windows.Media.Typeface(Ui.FontManager.Current, System.Windows.FontStyles.Normal,
+                    System.Windows.FontWeights.Normal, System.Windows.FontStretches.Normal);
                 foreach (var key in new[] { "StMatch", "StNameDiff", "StDuplicate", "StNotInDat", "StMissing" })
                 {
                     var ft = new System.Windows.Media.FormattedText(Loc.T(key), System.Globalization.CultureInfo.CurrentUICulture,

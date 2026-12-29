@@ -6,7 +6,7 @@
         Width="820" Height="760" MinWidth="600" MinHeight="420"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{DynamicResource DialogBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True"
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True"
         Closing="OnClosing">
     <DockPanel>
         <Border DockPanel.Dock="Top" Padding="24,16,24,12" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">

@@ -81,7 +81,10 @@ Klicke mit der rechten Maustaste auf ein Spiel und wähle „Mit integriertem Co
 ## Spiele bewerten
 Klicke in der Liste unter „Bewertung“ auf die ☆, um einem Spiel ★1 bis ★3 zu geben. Ein erneuter Klick auf denselben ★ entfernt die Bewertung. Du kannst auch einen Titel rechtsklicken → „Bewertung“. Mit „Sortieren“ → „Bewertung“ stehen die Spiele mit den meisten ★ oben. Die Bewertung bleibt auch nach dem Umbenennen erhalten.
 
+## Liste und Text besser lesbar machen
 Werden lange Titel abgeschnitten, kannst du über „Spalten“ oberhalb der Liste „Hersteller“, „Bewertung“ und „Status“ ausblenden, damit die Titel mehr Platz haben.
+
+Unter „Einstellungen“ → „Schriftart“ stehen fünf Schriften zur Wahl. Die Änderung gilt sofort. Fehlende Zeichen werden in einer anderen Schrift angezeigt.
 
 ## Argumente für den Emulator
 | Platzhalter | Wird ersetzt durch |

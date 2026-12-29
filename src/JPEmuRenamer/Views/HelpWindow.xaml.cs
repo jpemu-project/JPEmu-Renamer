@@ -56,7 +56,6 @@ public partial class HelpWindow : Window
     {
         var doc = new FlowDocument
         {
-            FontFamily = (FontFamily)FindResource("UiFont"),
             FontSize = 14.5,
             Foreground = B("TextBrush"),
             Background = B("BgBrush"),
@@ -66,6 +65,7 @@ public partial class HelpWindow : Window
             MaxPageWidth = 900,
             ColumnWidth = double.PositiveInfinity
         };
+        doc.SetResourceReference(FlowDocument.FontFamilyProperty, "UiFont");
         TocPanel.Children.Clear();
 
         var lines = source.Replace("\r\n", "\n").Split('\n');

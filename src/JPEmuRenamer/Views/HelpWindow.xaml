@@ -6,7 +6,7 @@
         Width="1040" Height="800" MinWidth="680" MinHeight="420"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="{StaticResource UiFont}" FontSize="14" UseLayoutRounding="True">
+        FontFamily="{DynamicResource UiFont}" FontSize="14" UseLayoutRounding="True">
     <DockPanel>
         <!-- 遊び方／リネームの切り替え -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="20,12">
