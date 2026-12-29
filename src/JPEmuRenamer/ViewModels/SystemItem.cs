@@ -23,15 +23,15 @@ public partial class SystemItem : ObservableObject
     public bool HasCustomIcon => CustomIcon != null;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CountText), nameof(IsComplete))]
+    [NotifyPropertyChangedFor(nameof(CountText), nameof(CountOwned), nameof(CountMissing), nameof(IsComplete))]
     private int ownedCount;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CountText), nameof(IsComplete))]
+    [NotifyPropertyChangedFor(nameof(CountText), nameof(CountOwned), nameof(CountMissing), nameof(IsComplete))]
     private int missingCount;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CountText), nameof(IsComplete))]
+    [NotifyPropertyChangedFor(nameof(CountText), nameof(CountOwned), nameof(CountMissing), nameof(IsComplete))]
     private bool counted;
 
     /// <summary>まだDATの名前に直していない（リネームできる）本数</summary>
@@ -82,5 +82,15 @@ public partial class SystemItem : ObservableObject
     /// <summary>テーマが変わったので、水玉の色を替える</summary>
     public void RefreshIcon() => OnPropertyChanged(nameof(Icon));
 
-    public void RefreshTexts() => OnPropertyChanged(nameof(CountText));
+    public void RefreshTexts()
+    {
+        OnPropertyChanged(nameof(CountText));
+        OnPropertyChanged(nameof(CountOwned));
+        OnPropertyChanged(nameof(CountMissing));
+    }
+
+    /// <summary>本数を「所有 ○本 ／」と「未所有 ○本」に分けたもの。幅が足りないとき、言葉の途中ではなくこの間で折り返す</summary>
+    public string CountOwned => CountText[..CountSplit].TrimEnd();
+    public string CountMissing => CountText[CountSplit..].TrimStart();
+    private int CountSplit => CountText.IndexOfAny(new[] { '／', '/' }) + 1;
 }

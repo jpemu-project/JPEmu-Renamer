@@ -186,6 +186,67 @@ public class CrownTests
         return Task.CompletedTask;
     });
 
+    /// <summary>入りきらない文字だけ縮める。下限より小さくはしない</summary>
+    [Fact]
+    public void Text_shrinks_only_when_it_does_not_fit() => OnUiThread(() =>
+    {
+        (double width, double scale) Fit(double need, double room)
+        {
+            var child = new System.Windows.Controls.Border { Width = need, Height = 20 };
+            var box = new Ui.ShrinkToFit { Child = child };
+            box.Measure(new System.Windows.Size(room, 100));
+            box.Arrange(new System.Windows.Rect(0, 0, room, 100));
+            return (box.DesiredSize.Width, child.RenderTransform.Value.M11);
+        }
+        Assert.Equal((80, 1), Fit(80, 100));
+        var (w, k) = Fit(123, 100);
+        Assert.Equal(0.8, k, 6);
+        Assert.InRange(w, 90, 100);
+        Assert.Equal((100, 0.7), Fit(400, 100));
+
+        // 文字サイズをあとから替えても、縮めるかを決め直す
+        var text = new System.Windows.Controls.TextBlock { Text = "ゲームボーイアドバンス", TextTrimming = System.Windows.TextTrimming.CharacterEllipsis };
+        var shrink = new Ui.ShrinkToFit { Child = text };
+        var host = new System.Windows.Controls.StackPanel { Width = 160, Children = { shrink } };
+        void Layout() { host.Measure(new System.Windows.Size(160, 100)); host.Arrange(new System.Windows.Rect(0, 0, 160, 100)); host.UpdateLayout(); }
+        double Scale() => text.RenderTransform.Value.M11;
+        System.Windows.Documents.TextElement.SetFontSize(host, 10); Layout();
+        Assert.Equal(1, Scale());
+        System.Windows.Documents.TextElement.SetFontSize(host, 24); Layout();
+        Assert.InRange(Scale(), 0.7, 0.99);
+        text.Text = "ファミコン"; Layout();
+        Assert.Equal(1, Scale());
+        text.Text = "ゲームボーイアドバンス"; Layout();
+        Assert.InRange(Scale(), 0.7, 0.99);
+        System.Windows.Documents.TextElement.SetFontSize(host, 10); Layout();
+        Assert.Equal(1, Scale());
+        return Task.CompletedTask;
+    });
+
+    /// <summary>機種の欄は、広い窓でだけ広げる</summary>
+    [Theory]
+    [InlineData(984, 250)]
+    [InlineData(1270, 280)]
+    [InlineData(1900, 330)]
+    public void System_column_grows_with_the_window(double body, double width) => Assert.Equal(width, Views.MainWindow.SystemColumnWidth(body));
+
+    /// <summary>本数は、どの言語でも「所有」と「未所有」の間で分ける</summary>
+    [Fact]
+    public void Count_text_splits_between_owned_and_missing()
+    {
+        var before = Services.Loc.Instance.Language;
+        try
+        {
+            foreach (var (code, _) in Services.Loc.Languages)
+            {
+                Services.Loc.Instance.Language = code;
+                var text = Services.Loc.F("OwnedMissing", 1234, 5);
+                Assert.Equal(1, text.Count(c => c is '／' or '/'));
+            }
+        }
+        finally { Services.Loc.Instance.Language = before; }
+    }
+
     /// <summary>選べるフォントは、どれも exe に入っていて本当に読める（名前の間違いだと、黙って標準で表示されてしまう）</summary>
     [Fact]
     public void Bundled_fonts_can_be_loaded() => OnUiThread(() =>

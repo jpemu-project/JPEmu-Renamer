@@ -72,6 +72,14 @@ public partial class MainWindow : Window
     private void UpdateDetailWidth() =>
         DetailColumn.Width = new GridLength(vm.IsManageMode ? 360 : 456);
 
+    /// <summary>機種の欄の幅。窓が狭いときは 250 のまま、広い窓では機種名が入りやすいように 330 まで広げる（真ん中の一覧は 510 以上残す）</summary>
+    public static double SystemColumnWidth(double body) => Math.Clamp(body - 456 - 534, 250, 330);
+
+    private void OnBodySizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged) SystemColumn.Width = new GridLength(SystemColumnWidth(e.NewSize.Width));
+    }
+
     private PlayWindow? playWindow;
     private HelpWindow? helpWindow;
     private readonly PreviewController preview;
