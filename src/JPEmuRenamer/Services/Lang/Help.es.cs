@@ -300,7 +300,7 @@ Con "Ajustes" → "Renombrar también la ROM dentro de los ZIP" activado, la ROM
 # Funciones útiles
 | Función | Cómo se usa |
 | Los que tengo / Todos / Los que faltan | Filtra la lista. "Los que faltan" muestra los juegos que aún no tienes |
-| Buscar | Escribe en el cuadro de búsqueda para filtrar por título o nombre de archivo |
+| Buscar | Escribe en el cuadro de búsqueda para filtrar por título o nombre de archivo. No distingue entre hiragana y katakana, y los títulos japoneses en kanji también se encuentran por su lectura en kana |
 | Volver a comparar | Úsalo tras añadir o quitar ROM |
 | Ocultar extensiones | "Ajustes" → "Ocultar las extensiones (.zip, etc.) en la lista" |
 | Leer subcarpetas | "Ajustes" → "Leer también las subcarpetas" |

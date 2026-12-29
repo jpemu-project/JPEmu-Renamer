@@ -300,7 +300,7 @@ Jika "Pengaturan" → "Ganti juga nama ROM di dalam file ZIP" aktif, ROM di dala
 # Fitur praktis
 | Fitur | Cara pakai |
 | Dimiliki / Semua / Belum punya | Menyaring daftar. "Belum punya" menampilkan game yang belum Anda miliki |
-| Cari | Ketik di kotak pencarian untuk menyaring berdasarkan judul atau nama file |
+| Cari | Ketik di kotak pencarian untuk menyaring berdasarkan judul atau nama file. Hiragana dan katakana dianggap sama, dan judul Jepang dalam kanji juga bisa dicari dengan cara bacanya dalam kana |
 | Bandingkan ulang | Gunakan setelah menambah atau menghapus ROM |
 | Sembunyikan ekstensi | "Pengaturan" → "Sembunyikan ekstensi file (.zip dll.) di daftar judul" |
 | Baca subfolder | "Pengaturan" → "Baca juga subfolder" |

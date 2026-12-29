@@ -300,7 +300,7 @@ Avec « Paramètres » → « Renommer aussi la ROM dans les fichiers ZIP » act
 # Fonctions pratiques
 | Fonction | Utilisation |
 | Possédés / Tous / Manquants | Filtre la liste. « Manquants » montre les jeux que vous n'avez pas encore |
-| Recherche | Tapez dans le champ de recherche pour filtrer par titre ou nom de fichier |
+| Recherche | Tapez dans le champ de recherche pour filtrer par titre ou nom de fichier. Hiragana et katakana sont traités de la même façon, et les titres japonais en kanji se trouvent aussi par leur lecture en kana |
 | Réanalyser | À utiliser après avoir ajouté ou retiré des ROM |
 | Masquer les extensions | « Paramètres » → « Masquer les extensions dans la liste » |
 | Lire les sous-dossiers | « Paramètres » → « Lire aussi les sous-dossiers » |

@@ -300,7 +300,7 @@ Con "Impostazioni" → "Rinomina anche la ROM nei file ZIP" attivo, la ROM dentr
 # Funzioni utili
 | Funzione | Come si usa |
 | Posseduti / Tutti / Mancanti | Filtra l'elenco. "Mancanti" mostra i giochi che non hai ancora |
-| Cerca | Scrivi nella casella di ricerca per filtrare per titolo o nome file |
+| Cerca | Scrivi nella casella di ricerca per filtrare per titolo o nome file. Hiragana e katakana sono equivalenti e i titoli giapponesi in kanji si trovano anche con la lettura in kana |
 | Ripeti scansione | Da usare dopo aver aggiunto o rimosso ROM |
 | Nascondi estensioni | "Impostazioni" → "Nascondi le estensioni nell'elenco" |
 | Leggi sottocartelle | "Impostazioni" → "Leggi anche le sottocartelle" |

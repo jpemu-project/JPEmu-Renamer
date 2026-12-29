@@ -300,7 +300,7 @@ Khi bật "Cài đặt" → "Đổi tên cả ROM bên trong tệp ZIP", ROM tro
 # Tính năng tiện ích
 | Tính năng | Cách dùng |
 | Đã có / Tất cả / Còn thiếu | Lọc danh sách. "Còn thiếu" hiển thị game bạn chưa có |
-| Tìm kiếm | Gõ vào ô tìm kiếm để lọc theo tên game hoặc tên tệp |
+| Tìm kiếm | Gõ vào ô tìm kiếm để lọc theo tên game hoặc tên tệp. Không phân biệt hiragana và katakana; tên tiếng Nhật viết bằng kanji cũng có thể tìm bằng cách đọc kana |
 | So khớp lại | Dùng sau khi thêm hoặc xóa ROM |
 | Ẩn phần mở rộng | "Cài đặt" → "Ẩn phần mở rộng tệp (.zip…) trong danh sách game" |
 | Đọc thư mục con | "Cài đặt" → "Đọc cả thư mục con" |

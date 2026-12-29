@@ -300,7 +300,7 @@ Com "Configurações" → "Renomear também a ROM dentro dos arquivos ZIP" ativa
 # Recursos úteis
 | Recurso | Como usar |
 | Que tenho / Todos / Que faltam | Filtra a lista. "Que faltam" mostra os jogos que você ainda não tem |
-| Pesquisar | Digite na caixa de pesquisa para filtrar por título ou nome de arquivo |
+| Pesquisar | Digite na caixa de pesquisa para filtrar por título ou nome de arquivo. Hiragana e katakana são tratados da mesma forma, e títulos japoneses em kanji também são encontrados pela leitura em kana |
 | Comparar de novo | Use depois de adicionar ou remover ROMs |
 | Ocultar extensões | "Configurações" → "Ocultar as extensões (.zip etc.) na lista" |
 | Ler subpastas | "Configurações" → "Ler também as subpastas" |

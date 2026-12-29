@@ -318,7 +318,7 @@ DATファイルは、OfflineList形式（XML）と、No-Intro などの clrmamep
 # 便利な機能
 | 機能 | 使い方 |
 | すべて / 所有のみ / 未所有のみ | 一覧の上で、表示するタイトルを絞り込みます。未所有のみで、まだ持っていないタイトルが分かります |
-| 検索 | 上の検索欄に入力すると、タイトルとファイル名で絞り込みます |
+| 検索 | 上の検索欄に入力すると、タイトルとファイル名で絞り込みます。ひらがなとカタカナは区別しません。漢字のタイトルは、読みがなでも探せます（例：「でんせつ」で「桃太郎伝説」） |
 | 再照合 | ROMを追加・削除したあとに押すと、読み込み直します |
 | 拡張子を表示しない | 「設定」→「タイトル一覧でファイル名の拡張子を表示しない」 |
 | サブフォルダも読み込む | 「設定」→「サブフォルダの中のROMも読み込む」 |
@@ -629,7 +629,7 @@ With "Settings" → "Also rename the ROM inside ZIP files" on, the ROM inside ea
 # Handy features
 | Feature | How to use |
 | All / Owned / Missing | Filters the list. "Missing" shows titles you do not have yet |
-| Search | Type in the search box to filter by title or file name |
+| Search | Type in the search box to filter by title or file name. Hiragana and katakana are treated the same, and Japanese titles in kanji can also be found by their reading in kana |
 | Rescan | Press after adding or removing ROMs |
 | Hide extensions | "Settings" → "Hide file extensions in the title list" |
 | Scan subfolders | "Settings" → "Scan subfolders" |

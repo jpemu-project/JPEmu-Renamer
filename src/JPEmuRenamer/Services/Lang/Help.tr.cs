@@ -300,7 +300,7 @@ Tabloyu görmek için üstteki "Yeniden adlandır" sekmesine geçin.
 # Kullanışlı özellikler
 | Özellik | Nasıl kullanılır |
 | Sahip olunan / Tümü / Eksik | Listeyi filtreler. "Eksik", henüz sahip olmadığınız oyunları gösterir |
-| Arama | Başlığa veya dosya adına göre filtrelemek için arama kutusuna yazın |
+| Arama | Başlığa veya dosya adına göre filtrelemek için arama kutusuna yazın. Hiragana ve katakana ayırt edilmez; kanji ile yazılmış Japonca adlar kana okunuşlarıyla da bulunabilir |
 | Yeniden karşılaştır | ROM ekledikten veya kaldırdıktan sonra kullanın |
 | Uzantıları gizle | "Ayarlar" → "Oyun listesinde dosya uzantılarını (.zip vb.) gizle" |
 | Alt klasörleri oku | "Ayarlar" → "Alt klasörleri de oku" |

@@ -300,7 +300,7 @@ Ist „Einstellungen“ → „Auch das ROM in ZIP-Dateien umbenennen“ eingesc
 # Nützliche Funktionen
 | Funktion | So geht's |
 | Vorhanden / Alle / Fehlend | Filtert die Liste. „Fehlend“ zeigt Spiele, die du noch nicht hast |
-| Suche | In das Suchfeld tippen, um nach Titel oder Dateiname zu filtern |
+| Suche | In das Suchfeld tippen, um nach Titel oder Dateiname zu filtern. Hiragana und Katakana werden gleich behandelt; japanische Titel in Kanji lassen sich auch über ihre Lesung in Kana finden |
 | Neu abgleichen | Nach dem Hinzufügen oder Entfernen von ROMs verwenden |
 | Dateiendungen ausblenden | „Einstellungen“ → „Dateiendungen (.zip usw.) in der Titelliste ausblenden“ |
 | Unterordner lesen | „Einstellungen“ → „Auch Unterordner lesen“ |

@@ -530,9 +530,7 @@ public partial class MainViewModel : ObservableObject
         if (Filter == "Owned" && !g.IsOwned) return false;
         if (Filter == "Missing" && g.IsOwned) return false;
         if (string.IsNullOrWhiteSpace(SearchText)) return true;
-        var q = SearchText.Trim();
-        return g.Title.Contains(q, StringComparison.OrdinalIgnoreCase)
-            || g.CurrentFileName.Contains(q, StringComparison.OrdinalIgnoreCase);
+        return JapaneseReading.Matches(SearchText, g.Title, g.CurrentFileName);
     }
 
     // ---------- 並び替え ----------

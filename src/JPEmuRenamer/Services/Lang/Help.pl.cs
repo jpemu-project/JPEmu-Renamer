@@ -300,7 +300,7 @@ Gdy włączone jest „Ustawienia” → „Zmieniaj też nazwę ROM-u wewnątrz
 # Przydatne funkcje
 | Funkcja | Jak użyć |
 | Posiadane / Wszystkie / Brakujące | Filtruje listę. „Brakujące” pokazuje gry, których jeszcze nie masz |
-| Wyszukiwanie | Wpisz tekst w polu wyszukiwania, aby filtrować po tytule lub nazwie pliku |
+| Wyszukiwanie | Wpisz tekst w polu wyszukiwania, aby filtrować po tytule lub nazwie pliku. Hiragana i katakana są traktowane tak samo, a japońskie tytuły w kanji można też znaleźć po ich czytaniu w kanie |
 | Porównaj ponownie | Użyj po dodaniu lub usunięciu ROM-ów |
 | Ukrywanie rozszerzeń | „Ustawienia” → „Ukryj rozszerzenia plików (.zip itp.) na liście tytułów” |
 | Odczyt podfolderów | „Ustawienia” → „Odczytuj też podfoldery” |

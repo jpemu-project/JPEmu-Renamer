@@ -62,6 +62,40 @@ public static class JapaneseReading
         return key;
     }
 
+    /// <summary>すでに分かっている読みだけを返す（無ければ null）。IME には聞かないので、画面のスレッドで待たされない</summary>
+    public static string? KnownKey(string title)
+    {
+        if (string.IsNullOrEmpty(title)) return "";
+        if (!NeedsReading(title)) return Fold(title);
+        lock (cache)
+        {
+            if (cache.TryGetValue(title, out var k)) return k;
+            EnsureLoaded();
+            return readings.TryGetValue(title, out var saved) ? cache[title] = Normalize(saved) : null;
+        }
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> folded = new(StringComparer.Ordinal);
+
+    /// <summary>検索で比べるための形（ひらがな・カタカナ、全角・半角、大文字・小文字をそろえる）。1文字打つたびに全件を比べるので、結果を覚えておく</summary>
+    private static string Fold(string s) => folded.GetOrAdd(s, Normalize);
+
+    /// <summary>
+    /// 検索の言葉に合うか。そのままの文字のほか、かなの種類などをそろえた形と、タイトルの読みがなでも比べる
+    /// （「かえる」で「カエルの為に鐘は鳴る」、「でんせつ」で「桃太郎伝説」が出る）
+    /// </summary>
+    public static bool Matches(string query, string title, string fileName)
+    {
+        query = query.Trim();
+        if (title.Contains(query, StringComparison.OrdinalIgnoreCase) || fileName.Contains(query, StringComparison.OrdinalIgnoreCase)) return true;
+        var q = Normalize(query).Trim();
+        // そろえたら空になる入力（濁点だけなど）で、全部が出ないようにする
+        if (q.Length == 0) return false;
+        return Fold(title).Contains(q, StringComparison.Ordinal)
+            || Fold(fileName).Contains(q, StringComparison.Ordinal)
+            || KnownKey(title)?.Contains(q, StringComparison.Ordinal) == true;
+    }
+
     /// <summary>
     /// 一覧を出す前に、裏のスレッドで読みを求めておく（初めて開く機種でも、画面が止まらないように）。
     /// 新しく求めた読みは保存する。
@@ -164,7 +198,9 @@ public static class JapaneseReading
     /// <summary>全角英数を半角に、カタカナをひらがなに、英字を小文字にそろえる</summary>
     private static string Normalize(string s)
     {
-        s = s.Normalize(NormalizationForm.FormKC).ToLowerInvariant();
+        // 壊れた文字（片方だけのサロゲート）を含むファイル名では、そろえずに使う
+        try { s = s.Normalize(NormalizationForm.FormKC); } catch (ArgumentException) { }
+        s = s.ToLowerInvariant();
         var sb = new StringBuilder(s.Length);
         foreach (var c in s) sb.Append(c >= 'ァ' && c <= 'ヶ' ? (char)(c - 0x60) : c);
         return sb.ToString();
