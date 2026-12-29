@@ -99,6 +99,8 @@ RTP（ランタイムパッケージ）を使うゲームは、BIOSフォルダ�
 ## ゲームに評価を付ける
 一覧の「評価」にある☆を押すと、そのゲームに★1〜★3の評価を付けられます。同じ★をもう一度押すと消えます。タイトルの右クリック →「評価」からも付けられます。「並び替え」→「評価順」を選ぶと、★の多いゲームから順に並びます。評価はリネームしても消えません。
 
+長いタイトルが途中で切れるときは、一覧の上の「表示」で「メーカー」「評価」「状態」の列を消すと、タイトルを広く見せられます。
+
 ## 外部exeの引数
 | 書き方 | 置き換わる内容 |
 | `{rom}` | ROMのフルパス |
@@ -404,6 +406,8 @@ Right-click a title to choose "Launch with built-in core" or "Launch with emulat
 
 ## Rating games
 Click the ☆ in the "Rating" column to give a game ★1 to ★3. Click the same ★ again to clear it. You can also right-click a title → "Rating". Choose "Sort" → "Rating" to list the games with the most ★ first. Ratings stay even after renaming.
+
+If long titles are cut off, use "Columns" above the list to hide the "Publisher", "Rating" and "Status" columns and give titles more room.
 
 ## Emulator arguments
 | Placeholder | Replaced with |

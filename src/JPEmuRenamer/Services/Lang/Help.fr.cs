@@ -81,6 +81,8 @@ Faites un clic droit sur un jeu pour choisir « Lancer avec le cœur intégré �
 ## Noter les jeux
 Cliquez sur les ☆ de la colonne « Note » pour donner de ★1 à ★3 à un jeu. Cliquez à nouveau sur la même ★ pour l'effacer. Vous pouvez aussi faire un clic droit sur un titre → « Note ». Avec « Trier » → « Note », les jeux ayant le plus de ★ s'affichent en premier. La note est conservée même après un renommage.
 
+Si les titres longs sont coupés, utilisez « Colonnes » au-dessus de la liste pour masquer « Éditeur », « Note » et « État » et laisser plus de place aux titres.
+
 ## Arguments de l'émulateur
 | Code | Remplacé par |
 | `{rom}` | Chemin complet de la ROM |

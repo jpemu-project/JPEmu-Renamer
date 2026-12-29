@@ -496,6 +496,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Hãy mở từ một hệ máy để xem tùy chọn lõi của nó.",
         ["SelectAllTip"] = "Chọn hoặc bỏ chọn tất cả tệp cần đổi tên đang hiển thị",
         ["Sort"] = "Sắp xếp",
+        ["Columns"] = "Cột",
         ["SortDateOld"] = "Ngày phát hành (cũ nhất)",
         ["SortDateNew"] = "Ngày phát hành (mới nhất)",
         ["SortKana"] = "Tên (A-Z)",

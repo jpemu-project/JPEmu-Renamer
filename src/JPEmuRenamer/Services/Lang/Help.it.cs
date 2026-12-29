@@ -81,6 +81,8 @@ Fai clic destro su un gioco per scegliere "Avvia con il core integrato" o "Avvia
 ## Votare i giochi
 Fai clic sulle ☆ della colonna «Voto» per dare a un gioco da ★1 a ★3. Fai di nuovo clic sulla stessa ★ per toglierlo. Puoi anche fare clic destro su un titolo → «Voto». Con «Ordina» → «Voto», i giochi con più ★ vengono mostrati per primi. Il voto resta anche dopo la rinomina.
 
+Se i titoli lunghi vengono tagliati, usa «Colonne» sopra l'elenco per nascondere «Editore», «Voto» e «Stato» e dare più spazio ai titoli.
+
 ## Argomenti dell'emulatore
 | Segnaposto | Sostituito con |
 | `{rom}` | Percorso completo della ROM |

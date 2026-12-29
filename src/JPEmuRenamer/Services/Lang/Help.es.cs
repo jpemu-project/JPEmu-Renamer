@@ -81,6 +81,8 @@ Haz clic derecho en un juego para elegir "Iniciar con el núcleo integrado" o "I
 ## Valorar juegos
 Pulsa las ☆ de la columna «Valoración» para dar a un juego de ★1 a ★3. Pulsa la misma ★ otra vez para quitarla. También puedes hacer clic derecho en un título → «Valoración». Con «Ordenar» → «Valoración», los juegos con más ★ aparecen primero. La valoración se conserva aunque renombres el archivo.
 
+Si los títulos largos se cortan, usa «Columnas» encima de la lista para ocultar «Editora», «Valoración» y «Estado» y dejar más espacio a los títulos.
+
 ## Argumentos del emulador
 | Marcador | Se sustituye por |
 | `{rom}` | Ruta completa de la ROM |

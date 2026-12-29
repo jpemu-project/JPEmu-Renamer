@@ -496,6 +496,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Buka dari sebuah sistem untuk melihat opsi core-nya.",
         ["SelectAllTip"] = "Pilih atau batalkan pilihan semua kandidat ganti nama yang ditampilkan",
         ["Sort"] = "Urutkan",
+        ["Columns"] = "Kolom",
         ["SortDateOld"] = "Tanggal rilis (terlama)",
         ["SortDateNew"] = "Tanggal rilis (terbaru)",
         ["SortKana"] = "Judul (A-Z)",

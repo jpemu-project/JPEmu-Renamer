@@ -151,6 +151,32 @@ public class CrownTests
         Assert.False(open.IsComplete);
     });
 
+    /// <summary>「表示」：メーカーは、選ぶまでは一覧の幅で決め、選んだあとはそのとおりにする。隠した列の幅は 0</summary>
+    [Fact]
+    public void List_columns_can_be_turned_off() => OnUiThread(() =>
+    {
+        var settings = new AppSettings();
+        var vm = new MainViewModel(settings) { ListWidth = 500 };
+        Assert.False(vm.ShowPublisherColumn);
+        vm.ListWidth = 900;
+        Assert.True(vm.ShowPublisherColumn && vm.ShowRatingColumn && vm.ShowStatusColumn);
+
+        vm.ShowPublisherColumn = vm.ShowRatingColumn = vm.ShowStatusColumn = false;
+        Assert.Equal((0, 0, 0), (vm.PublisherColumnWidth.Value, vm.RatingColumnWidth.Value, vm.ListStatusColumnWidth.Value));
+        Assert.True(vm.StatusColumnWidth.Value >= 88); // 「リネーム」の表の幅は変えない
+        Assert.Equal((false, false, false), (settings.ShowPublisher, settings.ShowRating, settings.ShowStatus));
+
+        vm.ShowPublisherColumn = true;
+        vm.ListWidth = 500;
+        Assert.True(vm.ShowPublisherColumn); // 自分で出したら、狭くても出す
+        vm.ShowRatingColumn = vm.ShowStatusColumn = true;
+        vm.ListWidth = 310;
+        Assert.False(vm.ShowPublisherColumn); // タイトルが読めなくなるほど狭ければ出さない
+        vm.ListWidth = 900;
+        Assert.True(vm.ShowPublisherColumn);
+        return Task.CompletedTask;
+    });
+
     private static async Task Until(Func<bool> done)
     {
         for (int i = 0; i < 500 && !done(); i++) await Task.Delay(20);

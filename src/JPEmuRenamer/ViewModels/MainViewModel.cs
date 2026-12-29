@@ -83,6 +83,7 @@ public partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(SortButtonText));
             OnPropertyChanged(nameof(SortTip));
             OnPropertyChanged(nameof(StatusColumnWidth));
+            OnPropertyChanged(nameof(ListStatusColumnWidth));
             _ = ReloadAsync();
         };
     }
@@ -125,7 +126,38 @@ public partial class MainViewModel : ObservableObject
 
     /// <summary>この幅より狭い一覧では、メーカーの列を隠す</summary>
     public const double NarrowListWidth = 720;
-    public bool ShowPublisherColumn => ListWidth <= 0 || ListWidth >= NarrowListWidth;
+    /// <summary>メーカーの列を出すか。「表示」で選んでいればそのとおり、選んでいなければ一覧の幅で決める</summary>
+    public bool ShowPublisherColumn
+    {
+        get => HasRoomForPublisher && (settings.ShowPublisher ?? (ListWidth <= 0 || ListWidth >= NarrowListWidth));
+        set { settings.ShowPublisher = value; ColumnsChanged(); }
+    }
+    /// <summary>メーカーの列（最低 96）を出しても、タイトルに 160 以上残るか。残らないときは、選んでいても出さない（タイトルが消えてしまう）</summary>
+    public bool HasRoomForPublisher =>
+        ListWidth <= 0 || ListWidth - 70 - RatingColumnWidth.Value - ListStatusColumnWidth.Value - 96 >= 160;
+
+    public bool ShowRatingColumn
+    {
+        get => settings.ShowRating;
+        set { settings.ShowRating = value; ColumnsChanged(); }
+    }
+    public bool ShowStatusColumn
+    {
+        get => settings.ShowStatus;
+        set { settings.ShowStatus = value; ColumnsChanged(); }
+    }
+
+    private void ColumnsChanged()
+    {
+        Save();
+        foreach (var name in new[] { nameof(ShowPublisherColumn), nameof(PublisherColumnWidth), nameof(PublisherColumnMinWidth),
+                     nameof(ShowRatingColumn), nameof(RatingColumnWidth), nameof(ShowStatusColumn), nameof(ListStatusColumnWidth) })
+            OnPropertyChanged(name);
+    }
+
+    public System.Windows.GridLength RatingColumnWidth => new(ShowRatingColumn ? 84 : 0);
+    /// <summary>「プレイ」の一覧の状態の列（隠しているときは 0。「リネーム」の表は StatusColumnWidth のまま）</summary>
+    public System.Windows.GridLength ListStatusColumnWidth => ShowStatusColumn ? StatusColumnWidth : new(0);
     public System.Windows.GridLength PublisherColumnWidth => ShowPublisherColumn ? new(0.3, System.Windows.GridUnitType.Star) : new(0);
     public double PublisherColumnMinWidth => ShowPublisherColumn ? 96 : 0;
 

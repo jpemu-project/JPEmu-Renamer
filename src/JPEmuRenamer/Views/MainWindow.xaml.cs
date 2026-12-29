@@ -143,6 +143,37 @@ public partial class MainWindow : Window
         menu.IsOpen = true;
     }
 
+    /// <summary>「表示」：一覧に出す列のオン・オフ。続けて選べるように、押しても閉じない</summary>
+    private void OnColumnsClick(object sender, RoutedEventArgs e)
+    {
+        var menu = new System.Windows.Controls.ContextMenu
+        {
+            PlacementTarget = (System.Windows.Controls.Button)sender,
+            Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom
+        };
+        System.Windows.Controls.MenuItem? publisher = null, rating = null, status = null;
+        System.Windows.Controls.MenuItem Add(string label, Action<bool> set)
+        {
+            var item = new System.Windows.Controls.MenuItem { Header = Loc.T(label), IsCheckable = true, StaysOpenOnClick = true };
+            item.Click += (_, _) => { set(item.IsChecked); Refresh(); };
+            menu.Items.Add(item);
+            return item;
+        }
+        publisher = Add("ColPublisher", on => vm.ShowPublisherColumn = on);
+        rating = Add("ColRating", on => vm.ShowRatingColumn = on);
+        status = Add("ColStatus", on => vm.ShowStatusColumn = on);
+        // 評価や状態を消すと、メーカーを出せる幅ができることがある
+        void Refresh()
+        {
+            publisher!.IsEnabled = vm.HasRoomForPublisher;
+            publisher.IsChecked = vm.ShowPublisherColumn;
+            rating!.IsChecked = vm.ShowRatingColumn;
+            status!.IsChecked = vm.ShowStatusColumn;
+        }
+        Refresh();
+        menu.IsOpen = true;
+    }
+
     /// <summary>テレビの画面をクリック：自分のスクショと自動プレビューを切り替える</summary>
     private void OnPreviewClick(object sender, MouseButtonEventArgs e) => preview.ToggleOwnShot();
 

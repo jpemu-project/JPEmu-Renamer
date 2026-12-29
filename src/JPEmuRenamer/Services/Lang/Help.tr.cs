@@ -81,6 +81,8 @@ Bir oyuna sağ tıklayıp "Yerleşik çekirdekle başlat" veya "Emülatörle (ex
 ## Oyunlara puan verme
 Bir oyuna ★1 ile ★3 arası puan vermek için listedeki "Puan" sütunundaki ☆ simgelerine tıklayın. Aynı ★ simgesine yeniden tıklarsanız puan silinir. Başlığa sağ tıklayıp → "Puan" ile de verebilirsiniz. "Sırala" → "Puan" ile en çok ★ alan oyunlar üstte görünür. Puan, dosya yeniden adlandırılsa da kalır.
 
+Uzun adlar kesiliyorsa listenin üstündeki "Sütunlar" düğmesiyle "Yayıncı", "Puan" ve "Durum" sütunlarını gizleyerek adlara daha çok yer açabilirsiniz.
+
 ## Emülatör argümanları
 | Yer tutucu | Şununla değiştirilir |
 | `{rom}` | ROM'un tam yolu |

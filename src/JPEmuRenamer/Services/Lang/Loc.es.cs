@@ -497,6 +497,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Ábrelo desde un sistema para ver las opciones de su núcleo.",
         ["SelectAllTip"] = "Seleccionar o quitar todos los candidatos a renombrar mostrados",
         ["Sort"] = "Ordenar",
+        ["Columns"] = "Columnas",
         ["SortDateOld"] = "Fecha de lanzamiento (antiguos)",
         ["SortDateNew"] = "Fecha de lanzamiento (recientes)",
         ["SortKana"] = "Título (A-Z)",

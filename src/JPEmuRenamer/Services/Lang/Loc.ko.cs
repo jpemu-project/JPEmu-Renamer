@@ -503,6 +503,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "기종에서 열면 그 기종 코어의 설정 항목이 표시됩니다.",
         ["SelectAllTip"] = "표시 중인 이름 변경 후보를 모두 선택/해제",
         ["Sort"] = "정렬",
+        ["Columns"] = "표시",
         ["SortDateOld"] = "발매일순 (오래된 순)",
         ["SortDateNew"] = "발매일순 (최신순)",
         ["SortKana"] = "가나다순",

@@ -520,12 +520,15 @@
                         <Border x:Name="Bd" Background="Transparent" CornerRadius="{DynamicResource Radius10}" Padding="{TemplateBinding Padding}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+                                <!-- 選べる項目（並び替え・表示など）は、選んでいるものに ✓ を出す。選んでいなくても場所は空けて、文字の頭をそろえる -->
+                                <TextBlock x:Name="Check" Text="✓" FontFamily="Segoe UI Symbol" Width="20" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
                                 <!-- 中にメニューを持つ項目（評価など）は、右に › を出す -->
-                                <TextBlock x:Name="Arrow" Grid.Column="1" Text="›" Margin="14,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <TextBlock x:Name="Arrow" Grid.Column="2" Text="›" Margin="14,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
                             </Grid>
                         </Border>
                         <!-- 中のメニュー（右に開く） -->
@@ -542,6 +545,12 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Role" Value="SubmenuHeader">
                             <Setter TargetName="Arrow" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsCheckable" Value="True">
+                            <Setter TargetName="Check" Property="Visibility" Value="Hidden" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Check" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Panel3Brush}" />

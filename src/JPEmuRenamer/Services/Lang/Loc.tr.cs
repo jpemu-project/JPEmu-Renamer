@@ -497,6 +497,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Çekirdeğin seçeneklerini görmek için bunu bir sistemden açın.",
         ["SelectAllTip"] = "Gösterilen tüm yeniden adlandırma adaylarını seç veya kaldır",
         ["Sort"] = "Sırala",
+        ["Columns"] = "Sütunlar",
         ["SortDateOld"] = "Çıkış tarihi (en eski)",
         ["SortDateNew"] = "Çıkış tarihi (en yeni)",
         ["SortKana"] = "Başlık (A-Z)",

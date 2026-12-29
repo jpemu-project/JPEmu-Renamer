@@ -498,6 +498,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "請從主機開啟，才能看到該主機核心的選項。",
         ["SelectAllTip"] = "選取或取消顯示中的所有待重新命名項目",
         ["Sort"] = "排序",
+        ["Columns"] = "顯示",
         ["SortDateOld"] = "發售日（由舊到新）",
         ["SortDateNew"] = "發售日（由新到舊）",
         ["SortKana"] = "依名稱",

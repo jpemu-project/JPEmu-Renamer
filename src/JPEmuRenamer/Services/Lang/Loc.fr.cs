@@ -499,6 +499,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Ouvrez ceci depuis un système pour voir les options de son cœur.",
         ["SelectAllTip"] = "Sélectionner ou désélectionner tous les candidats au renommage affichés",
         ["Sort"] = "Trier",
+        ["Columns"] = "Colonnes",
         ["SortDateOld"] = "Date de sortie (plus anciens)",
         ["SortDateNew"] = "Date de sortie (plus récents)",
         ["SortKana"] = "Titre (A-Z)",

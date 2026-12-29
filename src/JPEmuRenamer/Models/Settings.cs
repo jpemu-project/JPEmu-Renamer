@@ -16,6 +16,12 @@ public class AppSettings
     public string ListFilter { get; set; } = "All";
     /// <summary>一覧の並び順（空ならDATの順。DateOld / DateNew / Kana / Publisher / Genre / Price / Status）</summary>
     public string ListSort { get; set; } = "";
+    /// <summary>一覧にメーカーの列を出すか（null なら自動：一覧が狭いときだけ隠す）</summary>
+    public bool? ShowPublisher { get; set; }
+    /// <summary>一覧に評価の列を出すか</summary>
+    public bool ShowRating { get; set; } = true;
+    /// <summary>一覧に状態の列を出すか</summary>
+    public bool ShowStatus { get; set; } = true;
     /// <summary>ZIP内のROM名もリネームする</summary>
     public bool RenameInsideZip { get; set; } = true;
     /// <summary>サブフォルダも走査する</summary>

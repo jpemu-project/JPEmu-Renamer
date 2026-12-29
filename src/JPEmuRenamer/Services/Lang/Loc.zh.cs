@@ -503,6 +503,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "从机种打开时，会显示该机种核心的设置项目。",
         ["SelectAllTip"] = "选择或取消显示中的所有待重命名项目",
         ["Sort"] = "排序",
+        ["Columns"] = "显示",
         ["SortDateOld"] = "发售日（从旧到新）",
         ["SortDateNew"] = "发售日（从新到旧）",
         ["SortKana"] = "按名称",

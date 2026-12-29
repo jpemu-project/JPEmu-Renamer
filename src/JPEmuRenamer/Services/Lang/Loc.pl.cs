@@ -496,6 +496,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Otwórz to z poziomu systemu, aby zobaczyć opcje jego rdzenia.",
         ["SelectAllTip"] = "Zaznacz lub odznacz wszystkie widoczne pliki do zmiany nazwy",
         ["Sort"] = "Sortuj",
+        ["Columns"] = "Kolumny",
         ["SortDateOld"] = "Data wydania (najstarsze)",
         ["SortDateNew"] = "Data wydania (najnowsze)",
         ["SortKana"] = "Tytuł (A–Z)",

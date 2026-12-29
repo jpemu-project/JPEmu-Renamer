@@ -496,6 +496,7 @@ public sealed partial class Loc
         ["CoreOptionsNoSystem"] = "Apri questa finestra da un sistema per vedere le opzioni del suo core.",
         ["SelectAllTip"] = "Seleziona o deseleziona tutti i candidati alla rinomina mostrati",
         ["Sort"] = "Ordina",
+        ["Columns"] = "Colonne",
         ["SortDateOld"] = "Data di uscita (meno recenti)",
         ["SortDateNew"] = "Data di uscita (più recenti)",
         ["SortKana"] = "Titolo (A-Z)",

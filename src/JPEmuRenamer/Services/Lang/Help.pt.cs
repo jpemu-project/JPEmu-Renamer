@@ -81,6 +81,8 @@ Clique com o botão direito em um jogo para escolher "Iniciar com o núcleo inte
 ## Avaliar jogos
 Clique nas ☆ da coluna "Avaliação" para dar a um jogo de ★1 a ★3. Clique na mesma ★ de novo para apagar. Você também pode clicar com o botão direito em um título → "Avaliação". Com "Ordenar" → "Avaliação", os jogos com mais ★ aparecem primeiro. A avaliação continua mesmo depois de renomear.
 
+Se títulos longos ficarem cortados, use "Colunas" acima da lista para ocultar "Editora", "Avaliação" e "Status" e dar mais espaço aos títulos.
+
 ## Argumentos do emulador
 | Marcador | Substituído por |
 | `{rom}` | Caminho completo da ROM |
