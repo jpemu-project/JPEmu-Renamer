@@ -42,6 +42,8 @@
     <TrimmerRootAssembly Include="System.ComponentModel.TypeConverter" />
     <TrimmerRootAssembly Include="System.ComponentModel.Primitives" />
     <TrimmerRootAssembly Include="System.ObjectModel" />
+    <!-- ドラッグ＆ドロップとクリップボードの COM の窓口を、丸ごと残す -->
+    <TrimmerRootDescriptor Include="TrimmerRoots.xml" />
   </ItemGroup>
 
   <ItemGroup>

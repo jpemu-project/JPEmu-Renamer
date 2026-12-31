@@ -1,0 +1,11 @@
+<!-- 配布用の exe を小さくするとき、削らずに残すもの（JPEmuRenamer.csproj の TrimmerRootDescriptor）。
+     COM の窓口は、関数を「並び順」で呼ばれる。使っていない関数を1つでも削ると並びがずれ、
+     機種の並べ替え（ドラッグ＆ドロップ）でアプリが落ち、コピー・貼り付けも正しく動かなくなる -->
+<linker>
+  <assembly fullname="System.Runtime.InteropServices">
+    <type fullname="System.Runtime.InteropServices.ComTypes.*" preserve="all" />
+  </assembly>
+  <assembly fullname="System.Private.CoreLib">
+    <type fullname="System.Runtime.InteropServices.ComTypes.*" preserve="all" />
+  </assembly>
+</linker>
