@@ -22,6 +22,9 @@ public sealed class PortableMark : TextBlock
     /// <summary>「;」で区切って複数のフォルダを書ける欄か</summary>
     public bool IsList { get; set; }
 
+    /// <summary>くぼんだ面（情報の欄）の上に置くか。文字の色が変わる</summary>
+    public bool OnWell { get; set; }
+
     public PortableMark()
     {
         FontSize = 12;
@@ -53,7 +56,11 @@ public sealed class PortableMark : TextBlock
         Text = outside == 0 ? Loc.T("PortableOk")
              : paths.Count == 1 ? Loc.T("PortableNg")
              : Loc.F("PortableSome", paths.Count, outside);
-        SetResourceReference(ForegroundProperty, outside == 0 ? "OkFgBrush" : "WarnFgBrush");
+        SetResourceReference(ForegroundProperty, (OnWell, outside == 0) switch
+        {
+            (true, true) => "WellOkBrush", (true, false) => "WellWarnBrush",
+            (false, true) => "OkFgBrush", _ => "WarnFgBrush"
+        });
         Visibility = Visibility.Visible;
     }
 }

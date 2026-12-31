@@ -35,25 +35,18 @@
         <ComboBox x:Name="LanguageBox" SelectionChanged="OnLanguageChanged" />
 
         <TextBlock Style="{StaticResource Label}" Text="{Binding [ThemeLabel], Source={x:Static s:Loc.Instance}}" />
-        <Border Style="{StaticResource SegGroup}" HorizontalAlignment="Left">
-            <!-- テーマが増えても収まるよう、幅が足りなければ折り返す -->
-            <WrapPanel>
-                <RadioButton x:Name="ThemeLightRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeLight], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemeDarkRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeDark], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemeAquaRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeAqua], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemeMetalRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeMetal], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemePinkRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemePink], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemeChicRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeChic], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
-                <RadioButton x:Name="ThemeClassicRadio" GroupName="Theme" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
-                             Content="{Binding [ThemeClassic], Source={x:Static s:Loc.Instance}}" Checked="OnThemeChanged" />
+        <ui:SkinBorder Style="{StaticResource SegGroup}" HorizontalAlignment="Left">
+            <!-- テーマが増えても収まるよう、幅が足りなければ折り返す。名前は、どの言語でも同じ -->
+            <WrapPanel ui:SkinBorder.Tight="True">
+                <RadioButton x:Name="ThemeLightRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Light Mode" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeDarkRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Dark Mode" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeAquaRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Aqua Blue" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeMetalRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Solid Metal" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeBitterRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Bitter Choco" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeStrawberryRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="Strawberry Choco" Checked="OnThemeChanged" />
+                <RadioButton x:Name="ThemeChinaRadio" GroupName="Theme" Style="{StaticResource SegButton}" Content="China Red" Checked="OnThemeChanged" />
             </WrapPanel>
-        </Border>
+        </ui:SkinBorder>
 
         <!-- フォント（選択肢は、それぞれのフォントで見せる） -->
         <TextBlock Style="{StaticResource Label}" Text="{Binding [FontLabel], Source={x:Static s:Loc.Instance}}" />

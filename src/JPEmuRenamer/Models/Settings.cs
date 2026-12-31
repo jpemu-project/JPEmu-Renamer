@@ -6,7 +6,7 @@ public class AppSettings
 {
     /// <summary>"" = OSの言語に合わせる / "ja" / "en"</summary>
     public string Language { get; set; } = "";
-    /// <summary>テーマ："Light" / "Dark" / "Aqua" / "Metal" / "Pink" / "Chic" / "Classic"</summary>
+    /// <summary>テーマ："Light" / "Dark" / "Aqua" / "Metal" / "BitterChoco" / "StrawberryChoco" / "ChinaRed"（前の版の名前は ThemeManager.Normalize で直す）</summary>
     public string Theme { get; set; } = "Light";
     /// <summary>UI全体の表示倍率（0.75〜2.0）</summary>
     public double UiScale { get; set; } = 1.0;

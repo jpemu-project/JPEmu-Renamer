@@ -18,8 +18,8 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <Grid>
-                            <Border x:Name="ShD" CornerRadius="{DynamicResource Radius12}" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowDarkSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
-                            <Border x:Name="ShL" CornerRadius="{DynamicResource Radius12}" Background="{DynamicResource GameRowSelBrush}" Effect="{DynamicResource SoftShadowLightSmall}" Opacity="{DynamicResource ButtonShadowOpacity}" Visibility="Hidden" />
+                            <!-- 選んだ行の板：文字の位置を変えないよう、別の枠として後ろに敷く -->
+                            <ui:SkinBorder x:Name="Sel" Margin="6,0" Skin="{DynamicResource SkinRowOn}" Visibility="Collapsed" IsHitTestVisible="False" />
                             <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource ListLineBrush}"
                                     BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
                                 <ContentPresenter />
@@ -30,15 +30,9 @@
                                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ListHoverBrush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ShD" Property="Visibility" Value="Visible" />
-                                <Setter TargetName="ShL" Property="Visibility" Value="Visible" />
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource GameRowSelBrush}" />
-                                <!-- ふちの線の1px ぶん、内側の余白を減らす（文字の位置を変えない） -->
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource GameRowSelEdgeBrush}" />
-                                <Setter TargetName="Bd" Property="BorderThickness" Value="1" />
-                                <Setter TargetName="Bd" Property="CornerRadius" Value="{DynamicResource Radius12}" />
-                                <Setter TargetName="Bd" Property="Margin" Value="0" />
-                                <Setter TargetName="Bd" Property="Padding" Value="19,5" />
+                                <Setter TargetName="Sel" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="Bd" Property="Background" Value="Transparent" />
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="0" />
                                 <Setter Property="FontWeight" Value="Bold" />
                                 <Setter Property="Foreground" Value="{DynamicResource GameRowSelTextBrush}" />
                             </Trigger>
@@ -48,30 +42,25 @@
             </Setter>
         </Style>
 
-        <!-- 機種一覧：選んでいる機種はへこませ、左にアクセント色の印を付ける -->
+        <!-- 機種一覧：1つずつ立体のボタンにする -->
         <Style x:Key="SystemRow" TargetType="ListBoxItem">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SideTextBrush}" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Margin" Value="18,3" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Grid>
-                            <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource Radius16}" Padding="10,8">
-                                <ContentPresenter />
-                            </Border>
-                            <Border x:Name="Mark" Width="4" Margin="2,14" HorizontalAlignment="Left" CornerRadius="{DynamicResource Radius2}"
-                                    Background="{DynamicResource AccentBrush}" Visibility="Collapsed" />
-                        </Grid>
+                        <ui:SkinBorder x:Name="Bd" Skin="{DynamicResource SkinSide}" BorderBrush="Transparent" BorderThickness="1" Padding="10,8">
+                            <ContentPresenter />
+                        </ui:SkinBorder>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Panel3Brush}" />
+                                <Setter TargetName="Bd" Property="Shade" Value="{DynamicResource HoverBrush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemSelBrush}" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SystemSelEdgeBrush}" />
-                                <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
-                                <Setter Property="Foreground" Value="{DynamicResource SystemSelTextBrush}" />
+                                <Setter TargetName="Bd" Property="Skin" Value="{DynamicResource SkinSideOn}" />
+                                <Setter TargetName="Bd" Property="Shade" Value="{x:Null}" />
+                                <Setter Property="Foreground" Value="{DynamicResource SideSelTextBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -79,25 +68,10 @@
             </Setter>
         </Style>
 
-        <!-- 機種アイコン：小さく浮き上がる。選んでいる機種はアクセント色に白い線画 -->
+        <!-- 自作アイコンの台 -->
         <Style x:Key="SystemIconBox" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource SystemIconBgBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource SoftRaisedEdgeBrush}" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
-                    <Setter Property="BorderBrush" Value="Transparent" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <!-- 選んでいる機種：水玉のまわりに光る輪 -->
-        <Style x:Key="SystemIconRing" TargetType="Ellipse">
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
+            <Setter Property="BorderBrush" Value="{DynamicResource KnobEdgeBrush}" />
         </Style>
 
         <Style x:Key="GameTitle" TargetType="TextBlock">
@@ -109,13 +83,16 @@
                     <Setter Property="Foreground" Value="{DynamicResource ListDimBrush}" />
                     <Setter Property="FontWeight" Value="Normal" />
                 </DataTrigger>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource GameRowSelTextBrush}" />
+                </DataTrigger>
             </Style.Triggers>
         </Style>
 
         <Style x:Key="StatusDot" TargetType="Border">
             <Setter Property="Width" Value="8" />
             <Setter Property="Height" Value="8" />
-            <Setter Property="CornerRadius" Value="{DynamicResource Radius2}" />
+            <Setter Property="CornerRadius" Value="2" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Background" Value="#6B7280" />
             <Style.Triggers>
@@ -131,6 +108,13 @@
                 <DataTrigger Binding="{Binding StatusKey}" Value="Missing">
                     <Setter Property="Background" Value="Transparent" />
                 </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding StatusKey}" Value="Match" />
+                        <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="{DynamicResource GameRowSelDotBrush}" />
+                </MultiDataTrigger>
             </Style.Triggers>
         </Style>
 
@@ -139,19 +123,40 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
-        <!-- 一覧（シックでは紙の上）の薄い文字 -->
+        <!-- 一覧の薄い文字 -->
         <Style x:Key="ListMuted" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
             <Setter Property="Foreground" Value="{DynamicResource ListMutedBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource GameRowSelMutedBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- くぼんだ面の見出し -->
+        <Style x:Key="WellMuted" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+            <Setter Property="Foreground" Value="{DynamicResource WellMutedBrush}" />
+        </Style>
+        <!-- 機種の本数 -->
+        <Style x:Key="SideMuted" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+            <Setter Property="Foreground" Value="{DynamicResource SideMutedBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource SideSelMutedBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- 下の欄の文字 -->
+        <Style x:Key="FooterText" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+            <Setter Property="Foreground" Value="{DynamicResource FooterTextBrush}" />
         </Style>
 
-        <!-- 評価の星（1つ分）。Tag が "on" なら塗った星。付けていない星は薄く、行にマウスを乗せると少し濃くする -->
+        <!-- 評価の星（1つ分）。Tag が "on" なら塗った星。付けていない星は薄くする -->
         <Style x:Key="RatingStar" TargetType="Button">
             <Setter Property="Focusable" Value="False" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Width" Value="19" />
             <Setter Property="Height" Value="18" />
-            <Setter Property="Foreground" Value="{DynamicResource ListDimBrush}" />
-            <Setter Property="Opacity" Value="0.35" />
+            <Setter Property="Foreground" Value="{DynamicResource RatingOffBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -163,14 +168,20 @@
                 </Setter.Value>
             </Setter>
             <Style.Triggers>
-                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                    <Setter Property="Opacity" Value="0.7" />
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource GameRowSelOffBrush}" />
                 </DataTrigger>
                 <!-- 押そうとしている星に色を付けない（消した直後もマウスが乗ったままなので、付いているように見えてしまう） -->
                 <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="on">
                     <Setter Property="Foreground" Value="{DynamicResource RatingStarBrush}" />
-                    <Setter Property="Opacity" Value="1" />
                 </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="on" />
+                        <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Foreground" Value="{DynamicResource GameRowSelStarBrush}" />
+                </MultiDataTrigger>
             </Style.Triggers>
         </Style>
 
@@ -197,12 +208,11 @@
         </ContextMenu>
     </Window.Resources>
 
-    <!-- 地：窓の背景（BgBrush）の上に、テーマの模様（水面・ヘアライン・木目）・飾り（泡）・光を重ねる。
-         模様は画面の拡大率に合わせて大きくしない（細かさを保つ）ので、拡大する Grid の外に置く。ライト・ダークでは透明 -->
+    <!-- 地：窓の背景（BgBrush）の上に、テーマの模様（磨き目・波・七宝）を重ねる。
+         模様は画面の拡大率に合わせて大きくしない（細かさを保つ）ので、拡大する Grid の外に置く -->
     <Grid>
-    <Rectangle Fill="{DynamicResource WindowTextureBrush}" IsHitTestVisible="False" />
+    <Rectangle Fill="{DynamicResource WindowGroundBrush}" IsHitTestVisible="False" />
     <Rectangle Fill="{DynamicResource WindowSheenBrush}" IsHitTestVisible="False" />
-    <Rectangle Fill="{DynamicResource WindowDecorBrush}" IsHitTestVisible="False" />
     <Grid>
         <Grid.LayoutTransform>
             <ScaleTransform ScaleX="{Binding UiScale}" ScaleY="{Binding UiScale}" />
@@ -213,8 +223,6 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- ヘッダーの帯（素材のテーマだけ色が付く。中身の大きさを変えないよう、別の枠として後ろに敷く） -->
-        <Border Grid.Row="0" Background="{DynamicResource HeaderBarBrush}" BorderBrush="{DynamicResource HeaderBarEdgeBrush}" BorderThickness="0,0,0,1" IsHitTestVisible="False" />
         <!-- ヘッダー -->
         <Border Grid.Row="0" Background="Transparent" Padding="20,12,20,6">
             <Border.Resources>
@@ -238,25 +246,27 @@
                     <!-- 公式サイトの見出しと同じ筆記体（Assets/Fonts に同梱、OFL）。
                          ロゴと同じく、タイトルの真ん中の下に赤・黒・赤の丸を置く（黒は文字色にしてダーク系テーマでも見えるようにする） -->
                     <Grid Margin="4,0,20,0" VerticalAlignment="Center">
-                        <TextBlock Text="JPEmu Renamer" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="26" Effect="{DynamicResource EngraveEffect}" />
+                        <!-- ロゴの札（場所を取らない） -->
+                        <ui:SkinBorder Skin="{DynamicResource SkinLogo}" Margin="-14,-5,-14,-8" IsHitTestVisible="False" />
+                        <TextBlock Text="JPEmu Renamer" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="26" Foreground="{DynamicResource LogoBrush}" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-3">
                             <Ellipse Width="5" Height="5" Fill="#E5484D" />
-                            <Ellipse Width="5" Height="5" Fill="{DynamicResource TextBrush}" Margin="3,0" />
+                            <Ellipse Width="5" Height="5" Fill="{DynamicResource LogoDotBrush}" Margin="3,0" />
                             <Ellipse Width="5" Height="5" Fill="#E5484D" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>
 
-                <Border Grid.Column="1" Style="{StaticResource SegGroup}" VerticalAlignment="Center">
+                <ui:SkinBorder Grid.Column="1" Style="{StaticResource SegGroup}" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <RadioButton GroupName="Mode" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
+                        <RadioButton GroupName="Mode" Style="{StaticResource SegButton}"
                                      IsChecked="{Binding IsPlayMode, Mode=TwoWay}"
                                      Content="{Binding [Play], Source={x:Static s:Loc.Instance}}" />
-                        <RadioButton GroupName="Mode" Style="{StaticResource SegButton}" Tag="{DynamicResource AccentBrush}"
+                        <RadioButton GroupName="Mode" Style="{StaticResource SegButton}"
                                      IsChecked="{Binding IsManageMode, Mode=TwoWay}"
                                      Content="{Binding [Manage], Source={x:Static s:Loc.Instance}}" />
                     </StackPanel>
-                </Border>
+                </ui:SkinBorder>
 
                 <!-- 検索欄は長くなりすぎないよう幅に上限をつけ、左に寄せる -->
                 <Grid Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
@@ -266,9 +276,9 @@
                         <ColumnDefinition Width="1*" />
                     </Grid.ColumnDefinitions>
                     <TextBox x:Name="SearchBox" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" Padding="40,7,10,7" />
-                    <Path Data="M6,1 A5,5 0 1 1 5.99,1 M10,10 L14,14" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.6"
+                    <Path Data="M6,1 A5,5 0 1 1 5.99,1 M10,10 L14,14" Stroke="{DynamicResource RatingStarBrush}" StrokeThickness="1.6"
                           Width="16" Height="16" HorizontalAlignment="Left" Margin="16,0,0,0" IsHitTestVisible="False" />
-                    <TextBlock Text="{Binding [Search], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource MutedBrush}"
+                    <TextBlock Text="{Binding [Search], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource InputMutedBrush}"
                                Margin="42,0,10,0" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
@@ -287,7 +297,7 @@
                 <Button x:Name="ToolsButton" Grid.Column="3" Click="OnTools" Margin="0,0,10,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding [Tools], Source={x:Static s:Loc.Instance}}" />
-                        <TextBlock Text="▾" Margin="6,0,0,0" Foreground="{DynamicResource MutedBrush}" />
+                        <TextBlock Text="▾" Margin="6,0,0,0" />
                     </StackPanel>
                     <Button.ContextMenu>
                         <ContextMenu>
@@ -317,74 +327,85 @@
             <!-- 機種一覧：浮き上がったカード -->
             <ContentControl Grid.Column="0" Style="{StaticResource SoftCard}" Margin="18,8,8,10" Padding="10,14">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Systems], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" Margin="10,0,0,8" Effect="{DynamicResource EngraveEffect}" />
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding [Systems], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" Foreground="{DynamicResource SideHeadBrush}" FontSize="12" Margin="10,0,0,8" />
                     <Button DockPanel.Dock="Bottom" Command="{Binding AddSystemCommand}" Content="{Binding [AddSystem], Source={x:Static s:Loc.Instance}}" Margin="0,8,0,0" />
                     <!-- ドラッグ＆ドロップで並べ替えられる -->
-                    <ListBox x:Name="SystemList" ItemsSource="{Binding Systems}" SelectedItem="{Binding SelectedSystem}" ItemContainerStyle="{StaticResource SystemRow}"
-                             AllowDrop="True" PreviewMouseLeftButtonDown="OnSystemMouseDown" PreviewMouseMove="OnSystemMouseMove"
-                             DragOver="OnSystemDragOver" Drop="OnSystemDrop"
-                             Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Grid Width="44" Height="44">
-                                        <!-- テーマの色の水玉に入った実機の絵 -->
-                                        <Grid Visibility="{Binding HasCustomIcon, Converter={StaticResource InvBoolToVis}}">
-                                            <Ellipse Margin="-4.5" Stroke="{DynamicResource AccentBrush}" StrokeThickness="5" Opacity="0.3" IsHitTestVisible="False"
-                                                     Style="{StaticResource SystemIconRing}" />
-                                            <Ellipse Margin="-3.5" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.4" IsHitTestVisible="False"
-                                                     Style="{StaticResource SystemIconRing}" />
-                                            <!-- 影は別に描く（絵に直接付けるとぼやける） -->
-                                            <Ellipse Margin="1.5" Fill="{DynamicResource AccentBrush}">
-                                                <Ellipse.Effect>
-                                                    <DropShadowEffect Color="#10233F" Direction="270" BlurRadius="7" ShadowDepth="2.4" Opacity="0.45" />
-                                                </Ellipse.Effect>
-                                            </Ellipse>
-                                            <Image Source="{Binding Icon}" />
+                    <Grid>
+                        <!-- 機種が少ないときに、一覧の下の空いた所を埋める大きな粒（チョコのテーマだけ） -->
+                        <ui:SkinBorder x:Name="SideFiller" Skin="{DynamicResource SkinFiller}" VerticalAlignment="Bottom" Margin="1,0,1,4" IsHitTestVisible="False" />
+                        <ListBox x:Name="SystemList" ItemsSource="{Binding Systems}" SelectedItem="{Binding SelectedSystem}" ItemContainerStyle="{StaticResource SystemRow}"
+                                 AllowDrop="True" PreviewMouseLeftButtonDown="OnSystemMouseDown" PreviewMouseMove="OnSystemMouseMove"
+                                 DragOver="OnSystemDragOver" Drop="OnSystemDrop"
+                                 Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.Resources>
+                                <Style TargetType="ScrollViewer" BasedOn="{StaticResource ShadowScroll}" />
+                            </ListBox.Resources>
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel Margin="0,0,0,12" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid Width="44" Height="44">
+                                            <!-- テーマの色の水玉に入った実機の絵 -->
+                                            <Grid Visibility="{Binding HasCustomIcon, Converter={StaticResource InvBoolToVis}}">
+                                                <!-- 影は別に描く（絵に直接付けるとぼやける） -->
+                                                <Ellipse Margin="1.5" Fill="{DynamicResource OrbBackBrush}">
+                                                    <Ellipse.Effect>
+                                                        <DropShadowEffect Color="#10233F" Direction="270" BlurRadius="7" ShadowDepth="2.4" Opacity="0.45" />
+                                                    </Ellipse.Effect>
+                                                </Ellipse>
+                                                <Image Source="{Binding Icon}" />
+                                            </Grid>
+                                            <!-- 自作アイコンは、今までどおり角丸の台に載せる -->
+                                            <Border CornerRadius="10" Style="{StaticResource SystemIconBox}" BorderThickness="1"
+                                                    Visibility="{Binding HasCustomIcon, Converter={StaticResource BoolToVis}}">
+                                                <Image Source="{Binding CustomIcon}" Width="34" Height="34" />
+                                            </Border>
                                         </Grid>
-                                        <!-- 自作アイコンは、今までどおり角丸の台に載せる -->
-                                        <Border CornerRadius="{DynamicResource SystemIconRadius}" Style="{StaticResource SystemIconBox}" BorderThickness="1"
-                                                Visibility="{Binding HasCustomIcon, Converter={StaticResource BoolToVis}}">
-                                            <Image Source="{Binding CustomIcon}" Width="34" Height="34" />
-                                        </Border>
-                                    </Grid>
-                                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                                        <!-- 入りきらない名前は、入る大きさまで縮める -->
-                                        <ui:ShrinkToFit>
-                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
-                                        </ui:ShrinkToFit>
-                                        <WrapPanel Visibility="{Binding HasDat, Converter={StaticResource BoolToVis}}">
-                                            <ui:ShrinkToFit Margin="0,0,4,0">
-                                                <TextBlock Text="{Binding CountOwned}" Style="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" />
-                                            </ui:ShrinkToFit>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <!-- 入りきらない名前は、入る大きさまで縮める -->
                                             <ui:ShrinkToFit>
-                                                <TextBlock Text="{Binding CountMissing}" Style="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
                                             </ui:ShrinkToFit>
-                                        </WrapPanel>
-                                    </StackPanel>
-                                    <!-- 未所有も未リネームも0本の機種（コンプリート）は、アイコンの右上に小さな王冠 -->
-                                    <Viewbox Grid.Column="0" Width="16" Height="13" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-6,0"
-                                             IsHitTestVisible="False" Visibility="{Binding IsComplete, Converter={StaticResource BoolToVis}}">
-                                        <Path Data="M1,4 L5,7.5 L8,1 L11,7.5 L15,4 L13.6,11 L2.4,11 Z" StrokeThickness="1" StrokeLineJoin="Round">
-                                            <Path.Fill>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#FFE27A" Offset="0" />
-                                                    <GradientStop Color="#F2B51E" Offset="1" />
-                                                </LinearGradientBrush>
-                                            </Path.Fill>
-                                            <Path.Stroke>
-                                                <SolidColorBrush Color="#B07D0A" />
-                                            </Path.Stroke>
-                                        </Path>
-                                    </Viewbox>
-                                </Grid>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                                            <WrapPanel Visibility="{Binding HasDat, Converter={StaticResource BoolToVis}}">
+                                                <ui:ShrinkToFit Margin="0,0,4,0">
+                                                    <TextBlock Text="{Binding CountOwned}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                </ui:ShrinkToFit>
+                                                <ui:ShrinkToFit>
+                                                    <TextBlock Text="{Binding CountMissing}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                </ui:ShrinkToFit>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                        <!-- 未所有も未リネームも0本の機種（コンプリート）は、アイコンの右上に小さな王冠 -->
+                                        <Viewbox Grid.Column="0" Width="16" Height="13" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-6,0"
+                                                 IsHitTestVisible="False" Visibility="{Binding IsComplete, Converter={StaticResource BoolToVis}}">
+                                            <Path Data="M1,4 L5,7.5 L8,1 L11,7.5 L15,4 L13.6,11 L2.4,11 Z" StrokeThickness="1" StrokeLineJoin="Round">
+                                                <Path.Style>
+                                                    <Style TargetType="Path">
+                                                        <Setter Property="Fill" Value="{DynamicResource CrownBrush}" />
+                                                        <Setter Property="Stroke" Value="{DynamicResource CrownEdgeBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource CrownSelBrush}" />
+                                                                <Setter Property="Stroke" Value="{DynamicResource CrownSelEdgeBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                        </Viewbox>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
                 </DockPanel>
             </ContentControl>
 
@@ -418,7 +439,7 @@
                     </TextBlock>
                     <!-- 1行に入らない幅や言語では、切らずに次の行へ折り返す -->
                     <WrapPanel Grid.Column="1" MaxWidth="{Binding ActualWidth, ElementName=ListBarRuler}">
-                    <Border Style="{StaticResource SegGroup}" Margin="8,0,8,6">
+                    <ui:SkinBorder Style="{StaticResource SegGroup}" Margin="8,0,8,6">
                         <StackPanel Orientation="Horizontal">
                             <RadioButton GroupName="Filter" Style="{StaticResource SegButton}" Padding="12,4"
                                          IsChecked="{Binding Filter, Converter={StaticResource Equals}, ConverterParameter=All}"
@@ -430,7 +451,7 @@
                                          IsChecked="{Binding Filter, Converter={StaticResource Equals}, ConverterParameter=Missing}"
                                          Content="{Binding [FilterMissing], Source={x:Static s:Loc.Instance}}" />
                         </StackPanel>
-                    </Border>
+                    </ui:SkinBorder>
                     <!-- 並び替え：押すと並び順の一覧が開く -->
                     <Button Content="{Binding SortButtonText}" ToolTip="{Binding SortTip}" Click="OnSortClick" Padding="14,4" MinHeight="34" Margin="0,0,10,6" />
                     <!-- 表示：一覧に出す列を選ぶ（「リネーム」の表には関係ないので出さない） -->
@@ -441,34 +462,34 @@
                 </Grid>
 
                 <!-- 未設定のとき -->
-                <ui:SoftInsetBorder Grid.Row="1" Visibility="{Binding NeedsSetup, Converter={StaticResource BoolToVis}}"
+                <ui:SkinBorder Grid.Row="1" Visibility="{Binding NeedsSetup, Converter={StaticResource BoolToVis}}"
                         Style="{StaticResource SoftWell}" Padding="32">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="{Binding [NoSystemSetup], Source={x:Static s:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap"
-                                   Foreground="{DynamicResource SubBrush}" LineHeight="26" />
+                                   Foreground="{DynamicResource WellSubBrush}" LineHeight="26" />
                         <Button Style="{StaticResource AccentButton}" Command="{Binding EditSystemCommand}" HorizontalAlignment="Center" Margin="0,20,0,0"
                                 Content="{Binding [EditSystem], Source={x:Static s:Loc.Instance}}" />
                     </StackPanel>
-                </ui:SoftInsetBorder>
+                </ui:SkinBorder>
 
                 <!-- 機種が1つも無いとき（最初の起動時）：見出しと一覧の上にかぶせる -->
                 <Border Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="10" Background="{DynamicResource BgBrush}"
                         Visibility="{Binding HasNoSystems, Converter={StaticResource BoolToVis}}">
-                    <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Padding="32">
+                    <ui:SkinBorder Style="{StaticResource SoftWell}" Padding="32">
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="520">
-                            <TextBlock Text="{Binding [NoSystems], Source={x:Static s:Loc.Instance}}" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" />
+                            <TextBlock Text="{Binding [NoSystems], Source={x:Static s:Loc.Instance}}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource WellTextBrush}" TextAlignment="Center" />
                             <TextBlock Text="{Binding [NoSystemsHint], Source={x:Static s:Loc.Instance}}" TextAlignment="Center" TextWrapping="Wrap"
-                                       Foreground="{DynamicResource SubBrush}" LineHeight="26" Margin="0,12,0,0" />
+                                       Foreground="{DynamicResource WellSubBrush}" LineHeight="26" Margin="0,12,0,0" />
                             <Button Style="{StaticResource AccentButton}" Command="{Binding AddSystemCommand}" HorizontalAlignment="Center" Margin="0,22,0,0"
                                     Content="{Binding [AddSystem], Source={x:Static s:Loc.Instance}}" />
                         </StackPanel>
-                    </ui:SoftInsetBorder>
+                    </ui:SkinBorder>
                 </Border>
 
                 <Grid Grid.Row="1" Visibility="{Binding NeedsSetup, Converter={StaticResource InvBoolToVis}}">
                     <!-- 遊ぶ（リスト） -->
-                    <ui:SoftInsetBorder Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}"
-                            Style="{StaticResource SoftWell}" Background="{DynamicResource ListWellBrush}" Padding="6,4,6,8">
+                    <ui:SkinBorder Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}"
+                            Style="{StaticResource SoftWell}" Skin="{DynamicResource SkinListWell}" Padding="6,4,6,8">
                         <DockPanel>
                             <Border DockPanel.Dock="Top" Background="Transparent" BorderBrush="{DynamicResource ListHeaderLineBrush}" BorderThickness="0,0,0,1" Padding="14,6" Margin="6,0">
                                 <Grid TextElement.Foreground="{DynamicResource ListMutedBrush}" TextElement.FontSize="12">
@@ -522,18 +543,18 @@
                                                         Tag="{Binding Rating, Converter={StaticResource StarOn}, ConverterParameter=3}" />
                                             </StackPanel>
                                             </Grid>
-                                            <Border Grid.Column="4" Style="{StaticResource StatusBadge}" Visibility="{Binding DataContext.ShowStatusColumn, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}">
+                                            <ui:SkinBorder Grid.Column="4" Style="{StaticResource StatusBadge}" Visibility="{Binding DataContext.ShowStatusColumn, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource StatusText}" FontWeight="Normal" />
-                                            </Border>
+                                            </ui:SkinBorder>
                                         </Grid>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
                         </DockPanel>
-                    </ui:SoftInsetBorder>
+                    </ui:SkinBorder>
 
                     <!-- 整理（管理表）：へこんだ枠の中に置く -->
-                    <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource ListWellBrush}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
+                    <ui:SkinBorder Style="{StaticResource SoftWell}" Skin="{DynamicResource SkinListWell}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
                     <DataGrid Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
                               ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}" IsReadOnly="True"
                               EnableRowVirtualization="True" ContextMenu="{StaticResource GameMenu}">
@@ -555,9 +576,9 @@
                             <DataGridTemplateColumn x:Name="RenameStatusColumn" Width="100" Header="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource StatusBadge}">
+                                        <ui:SkinBorder Style="{StaticResource StatusBadge}">
                                             <TextBlock Text="{Binding StatusText}" Style="{StaticResource StatusText}" />
-                                        </Border>
+                                        </ui:SkinBorder>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -592,8 +613,8 @@
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="26" />
                                 </Grid.RowDefinitions>
-                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Background="{DynamicResource TvWellBrush}" CornerRadius="{DynamicResource Radius14}" Padding="7">
-                                <Border Background="Black" CornerRadius="{DynamicResource Radius9}">
+                                <ui:SkinBorder Style="{StaticResource SoftWell}" Skin="{DynamicResource SkinTvWell}" Padding="7">
+                                <Border Background="Black" CornerRadius="9">
                                     <Grid ClipToBounds="True">
                                         <!-- 待機中：左が黒に溶ける4色の横縞 -->
                                         <UniformGrid Rows="4" Margin="0,4">
@@ -659,9 +680,9 @@
                                         </Border>
                                     </Grid>
                                 </Border>
-                                </ui:SoftInsetBorder>
+                                </ui:SkinBorder>
                                 <!-- 下の帯：ランプ・ロゴ・保存ボタン -->
-                                <Border Grid.Row="1" Background="{DynamicResource TvBandBrush}">
+                                <Border Grid.Row="1">
                                     <Grid>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0">
                                             <Ellipse Width="5" Height="5" Margin="0,0,6,0">
@@ -680,18 +701,18 @@
                                             <Ellipse Width="5" Height="5" Fill="{DynamicResource TvLedOffBrush}" />
                                         </StackPanel>
                                         <!-- ヘッダーのタイトルと同じ筆記体（Great Vibes） -->
+                                        <ui:SkinBorder Skin="{DynamicResource SkinTvLogo}" Width="88" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
                                         <TextBlock Text="JPEmu" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="15" Foreground="{DynamicResource TvLogoBrush}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,1,0,0" />
                                         <Button x:Name="PreviewSaveButton" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
                                                 Padding="6,0" MinHeight="0" Height="17" MaxWidth="96" FontSize="10" Visibility="Collapsed"
-                                                Background="{DynamicResource TvSaveBgBrush}" Foreground="{DynamicResource TvLogoBrush}" BorderBrush="{DynamicResource TvSaveBorderBrush}"
                                                 Content="{Binding [PreviewSave], Source={x:Static s:Loc.Instance}}" Click="OnPreviewSave" />
                                     </Grid>
                                 </Border>
                             </Grid>
                         </ContentControl>
                         <!-- TV に出すものの切り替え：プレビュー・パッケージ・タイトル画面・ゲーム画面（選んだものは覚えておく） -->
-                        <Border DockPanel.Dock="Top" Style="{StaticResource SegGroup}" Margin="0,12,0,0">
+                        <ui:SkinBorder DockPanel.Dock="Top" Style="{StaticResource SegGroup}" Margin="0,12,0,0">
                             <UniformGrid Rows="1">
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Preview}"
@@ -706,7 +727,7 @@
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Snap}"
                                              Content="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" />
                             </UniformGrid>
-                        </Border>
+                        </ui:SkinBorder>
                         <StackPanel DockPanel.Dock="Bottom">
                             <Button Style="{StaticResource AccentButton}" Command="{Binding LaunchCommand}" Content="{Binding LaunchButtonText}"
                                     MinHeight="50" FontSize="16" IsEnabled="{Binding HasSelection}" />
@@ -723,13 +744,13 @@
                             </Grid>
                         </StackPanel>
                         <!-- ROM情報：へこんだカード -->
-                        <ScrollViewer Margin="0,16,0,16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                        <ScrollViewer Style="{StaticResource ShadowScroll}" Margin="0,16,0,16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                       Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
-                            <Grid DataContext="{Binding SelectedItem}">
+                            <Grid DataContext="{Binding SelectedItem}" Margin="18,0,18,12">
                                 <Grid.Resources>
                                     <!-- 罫線つきの1行。値が空の行は隠す -->
                                     <Style x:Key="InfoRow" TargetType="Border">
-                                        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+                                        <Setter Property="BorderBrush" Value="{DynamicResource WellLineBrush}" />
                                         <Setter Property="BorderThickness" Value="0,0,0,1" />
                                         <Setter Property="MinHeight" Value="24" />
                                         <Setter Property="Padding" Value="0,3,0,2" />
@@ -740,14 +761,14 @@
                                         </Style.Triggers>
                                     </Style>
                                     <Style x:Key="InfoKey" TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource WellMutedBrush}" />
                                         <Setter Property="Width" Value="100" />
                                         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
                                     </Style>
                                 </Grid.Resources>
-                                <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Padding="18,12,16,10">
-                                    <StackPanel TextElement.FontSize="13" TextElement.Foreground="{DynamicResource SubBrush}">
-                                        <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                <ui:SkinBorder Style="{StaticResource SoftWell}" Padding="18,12,16,10">
+                                    <StackPanel TextElement.FontSize="13" TextElement.Foreground="{DynamicResource WellSubBrush}">
+                                        <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource WellTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4" />
                                         <Border Style="{StaticResource InfoRow}" Tag="{Binding StatusText}">
                                             <DockPanel>
                                                 <TextBlock Style="{StaticResource InfoKey}" Text="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}" />
@@ -797,49 +818,51 @@
                                             </DockPanel>
                                         </Border>
                                     </StackPanel>
-                                </ui:SoftInsetBorder>
+                                </ui:SkinBorder>
                             </Grid>
                         </ScrollViewer>
                     </DockPanel>
 
                     <!-- 整理：リネーム前後の比較 -->
                     <StackPanel Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}">
-                        <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Padding="16"
+                        <ui:SkinBorder Style="{StaticResource SoftWell}" Padding="16"
                                 DataContext="{Binding SelectedItem}">
                             <StackPanel>
-                                <TextBlock Text="{Binding [Before], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" />
-                                <TextBlock Text="{Binding CurrentFileName}" Foreground="{DynamicResource SubBrush}" TextWrapping="Wrap" Margin="0,4,0,12" />
-                                <TextBlock Text="{Binding [After], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" />
-                                <TextBlock Text="{Binding TargetText}" Foreground="{DynamicResource WarnFgBrush}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <TextBlock Text="{Binding [Before], Source={x:Static s:Loc.Instance}}" Style="{StaticResource WellMuted}" FontSize="12" />
+                                <TextBlock Text="{Binding CurrentFileName}" Foreground="{DynamicResource WellSubBrush}" TextWrapping="Wrap" Margin="0,4,0,12" />
+                                <TextBlock Text="{Binding [After], Source={x:Static s:Loc.Instance}}" Style="{StaticResource WellMuted}" FontSize="12" />
+                                <TextBlock Text="{Binding TargetText}" Foreground="{DynamicResource WellWarnBrush}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,4,0,0" />
                             </StackPanel>
-                        </ui:SoftInsetBorder>
+                        </ui:SkinBorder>
                         <TextBlock Text="{Binding [RenameNote], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource SubBrush}"
                                    TextWrapping="Wrap" LineHeight="24" Margin="0,14,0,0" FontSize="13" />
 
                         <!-- DATに無いファイルの移動（機種ごと）。「リネーム」と同時に行い、「取り消し」で元に戻る -->
-                        <ui:SoftInsetBorder Style="{StaticResource SoftWell}" Padding="16" Margin="0,16,0,0">
+                        <ui:SkinBorder Style="{StaticResource SoftWell}" Padding="16" Margin="0,16,0,0">
                             <StackPanel>
-                                <TextBlock Text="{Binding [UnknownSection], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12" Margin="0,0,0,8" />
-                                <CheckBox IsChecked="{Binding MoveUnknown}" FontSize="13"
+                                <TextBlock Text="{Binding [UnknownSection], Source={x:Static s:Loc.Instance}}" Style="{StaticResource WellMuted}" FontSize="12" Margin="0,0,0,8" />
+                                <CheckBox IsChecked="{Binding MoveUnknown}" Foreground="{DynamicResource WellTextBrush}" FontSize="13"
                                           Content="{Binding [MoveUnknown], Source={x:Static s:Loc.Instance}}" />
                                 <DockPanel Margin="0,10,0,0">
                                     <Button DockPanel.Dock="Right" Click="OnBrowseUnknown" Margin="8,0,0,0" Padding="12,4" MinHeight="34"
                                             Content="{Binding [Browse], Source={x:Static s:Loc.Instance}}" />
                                     <TextBox Text="{Binding UnknownFolder, UpdateSourceTrigger=LostFocus}" />
                                 </DockPanel>
-                                <ui:PortableMark Path="{Binding UnknownFolder, Mode=OneWay}" />
-                                <TextBlock Text="{Binding [UnknownHint], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource MutedBrush}"
+                                <ui:PortableMark OnWell="True" Path="{Binding UnknownFolder, Mode=OneWay}" />
+                                <TextBlock Text="{Binding [UnknownHint], Source={x:Static s:Loc.Instance}}" Foreground="{DynamicResource WellMutedBrush}"
                                            FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
                             </StackPanel>
-                        </ui:SoftInsetBorder>
+                        </ui:SkinBorder>
                     </StackPanel>
                 </Grid>
             </Border>
         </Grid>
 
+        <!-- 下の欄の飾り（溶けたチョコ・中華模様）：左右の文字の間の、空いている所にだけ描く -->
+        <ui:FooterDecor x:Name="FooterArt" Grid.Row="2" Skin="{DynamicResource FooterSkin}" />
         <!-- フッター -->
         <Border Grid.Row="2" Background="{DynamicResource FooterBrush}" Padding="24,4,24,10">
-            <Grid>
+            <Grid x:Name="FooterGrid" LayoutUpdated="OnFooterLayout">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -847,19 +870,19 @@
                 </Grid.ColumnDefinitions>
                 <!-- 公式サイトの案内（GitHub から直接ダウンロードして、サイトを見ない人が多いので、いつも見える下の欄に置く） -->
                 <TextBlock Grid.Column="2" VerticalAlignment="Center" FontSize="12" Margin="18,0,0,0">
-                    <Hyperlink Click="OnOfficialSite" Foreground="{DynamicResource AccentTextBrush}" ToolTip="https://jpemu-project.github.io/">
+                    <Hyperlink Click="OnOfficialSite" Foreground="{DynamicResource FooterLinkBrush}" ToolTip="https://jpemu-project.github.io/">
                         <Run Text="{Binding [OfficialSite], Source={x:Static s:Loc.Instance}, Mode=OneWay}" />
                     </Hyperlink>
                 </TextBlock>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource Muted}" FontSize="12" />
+                <StackPanel x:Name="FooterLeft" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource FooterText}" FontSize="12" />
                     <ProgressBar IsIndeterminate="True" Margin="0,6,0,0" MaxWidth="300" HorizontalAlignment="Left" Width="300"
                                  Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
-                <TextBlock Grid.Column="1" Text="{Binding [Footer], Source={x:Static s:Loc.Instance}}" Style="{StaticResource Muted}" FontSize="12"
+                <TextBlock Grid.Column="1" Text="{Binding [Footer], Source={x:Static s:Loc.Instance}}" Style="{StaticResource FooterText}" FontSize="12"
                            Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}">
-                    <TextBlock Text="{Binding SelectedCountText}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <TextBlock Text="{Binding SelectedCountText}" Foreground="{DynamicResource FooterTextBrush}" VerticalAlignment="Center" Margin="0,0,14,0" />
                     <Button Command="{Binding RescanCommand}" Content="{Binding [Rescan], Source={x:Static s:Loc.Instance}}" Margin="0,0,8,0" />
                     <Button Command="{Binding UndoCommand}" Content="{Binding [Undo], Source={x:Static s:Loc.Instance}}" Margin="0,0,8,0" />
                     <Button Style="{StaticResource AccentButton}" Command="{Binding RunRenameCommand}" Content="{Binding [RunRename], Source={x:Static s:Loc.Instance}}" />

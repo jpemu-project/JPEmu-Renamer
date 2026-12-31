@@ -1,0 +1,159 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:ui="clr-namespace:JPEmuRenamer.Ui">
+
+    <!-- China Red：赤い漆の地に、金の縁のちょうちん形のボタン。「福」の字は自作の絵
+         キーは7つのテーマで揃える（Ui/Theme.xaml と Views/*.xaml が DynamicResource で参照する）。
+         部品の絵は tools/make-theme-skins.py で描く。大きさや位置は、テーマでは変えない -->
+
+    <!-- 地 -->
+    <LinearGradientBrush x:Key="BgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#A30D14" Offset="0" /><GradientStop Color="#8C0A11" Offset="0.5" /><GradientStop Color="#74070D" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DialogBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#7E0A10" Offset="0" /><GradientStop Color="#64070C" Offset="1" />
+    </LinearGradientBrush>
+    <ImageBrush x:Key="WindowGroundBrush" ImageSource="pack://application:,,,/JPEmuRenamer;component/Assets/Themes/ChinaRed/ground.png" TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,22,22" />
+    <SolidColorBrush x:Key="WindowSheenBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#5A080D" />
+    <SolidColorBrush x:Key="Panel2Brush" Color="#4C070B" />
+    <SolidColorBrush x:Key="Panel3Brush" Color="#8E1218" />
+    <SolidColorBrush x:Key="FooterBrush" Color="Transparent" />
+
+    <!-- 地の上の文字と線 -->
+    <SolidColorBrush x:Key="TextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="SubBrush" Color="#FFE6B0" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#FFE2A6" />
+    <SolidColorBrush x:Key="DimBrush" Color="#EFC78C" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFE08A" />
+    <SolidColorBrush x:Key="LineBrush" Color="#A8542C" />
+    <SolidColorBrush x:Key="Line2Brush" Color="#D9A13C" />
+    <SolidColorBrush x:Key="FooterTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="FooterLinkBrush" Color="#FFEDBB" />
+    <LinearGradientBrush x:Key="LogoBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF3C4" Offset="0" /><GradientStop Color="#F0C65A" Offset="0.42" /><GradientStop Color="#D9A13C" Offset="0.56" /><GradientStop Color="#F6D98E" Offset="0.82" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="TvLogoBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF3C4" Offset="0" /><GradientStop Color="#F0C65A" Offset="0.42" /><GradientStop Color="#D9A13C" Offset="0.56" /><GradientStop Color="#F6D98E" Offset="0.82" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="OkFgBrush" Color="#B8F0B0" />
+    <SolidColorBrush x:Key="WarnFgBrush" Color="#FFD070" />
+    <SolidColorBrush x:Key="ErrFgBrush" Color="#FFC4B4" />
+    <SolidColorBrush x:Key="WarnBgBrush" Color="#7A5010" />
+    <SolidColorBrush x:Key="ErrBgBrush" Color="#2F2F36" />
+
+    <!-- 部品の上の文字 -->
+    <SolidColorBrush x:Key="ButtonTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="SegOnTextBrush" Color="#6D060C" />
+    <SolidColorBrush x:Key="SideTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="SideMutedBrush" Color="#FFE2A6" />
+    <SolidColorBrush x:Key="SideSelTextBrush" Color="#6D060C" />
+    <SolidColorBrush x:Key="SideSelMutedBrush" Color="#6D060C" />
+    <SolidColorBrush x:Key="SideHeadBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="InputTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="InputMutedBrush" Color="#F0CF95" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFEDBB" />
+
+    <!-- くぼんだ面（一覧・情報）の文字と線 -->
+    <SolidColorBrush x:Key="WellTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="WellSubBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="WellMutedBrush" Color="#F0CF95" />
+    <SolidColorBrush x:Key="WellLineBrush" Color="#33FFCD78" />
+    <SolidColorBrush x:Key="WellOkBrush" Color="#B8F0B0" />
+    <SolidColorBrush x:Key="WellWarnBrush" Color="#FFD070" />
+    <SolidColorBrush x:Key="ListTextBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="ListSubBrush" Color="#FFEDBB" />
+    <SolidColorBrush x:Key="ListMutedBrush" Color="#F0CF95" />
+    <SolidColorBrush x:Key="ListDimBrush" Color="#D9B07A" />
+    <SolidColorBrush x:Key="ListLineBrush" Color="#33FFCD78" />
+    <SolidColorBrush x:Key="ListHeaderLineBrush" Color="#BFF0C65A" />
+    <SolidColorBrush x:Key="ListHoverBrush" Color="#1FFFCD78" />
+    <!-- 一覧の星・印・状態 -->
+    <SolidColorBrush x:Key="RatingStarBrush" Color="#F3C95E" />
+    <SolidColorBrush x:Key="RatingOffBrush" Color="#2BFFD68C" />
+    <SolidColorBrush x:Key="ListOkFgBrush" Color="#F0C060" />
+    <SolidColorBrush x:Key="ListWarnFgBrush" Color="#FFF2B0" />
+    <SolidColorBrush x:Key="ListErrFgBrush" Color="#B4B4C0" />
+    <SolidColorBrush x:Key="BadgeOkTextBrush" Color="#FFF3CF" />
+    <SolidColorBrush x:Key="BadgeOkOnTextBrush" Color="#FFF3CF" />
+    <SolidColorBrush x:Key="BadgeWarnTextBrush" Color="#4A1500" />
+    <SolidColorBrush x:Key="BadgeErrTextBrush" Color="#F6F2EA" />
+    <SolidColorBrush x:Key="BadgeOtherTextBrush" Color="#FFE2B8" />
+    <!-- 選んだ行 -->
+    <SolidColorBrush x:Key="GameRowSelTextBrush" Color="#6D060C" />
+    <SolidColorBrush x:Key="GameRowSelMutedBrush" Color="#6D060C" />
+    <SolidColorBrush x:Key="GameRowSelStarBrush" Color="#8A0A10" />
+    <SolidColorBrush x:Key="GameRowSelOffBrush" Color="#40781E00" />
+    <SolidColorBrush x:Key="GameRowSelDotBrush" Color="#A30D14" />
+    <LinearGradientBrush x:Key="SelectedRowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF3C6" Offset="0" /><GradientStop Color="#F6D781" Offset="0.3" /><GradientStop Color="#E4B550" Offset="0.56" /><GradientStop Color="#E9C062" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SelectedRowTextBrush" Color="#6D060C" />
+
+    <!-- 選んだもの・チェック・つまみの色 -->
+    <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF0B8" Offset="0" /><GradientStop Color="#F0C65A" Offset="0.4" /><GradientStop Color="#D9A744" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="BoxBrush" Color="#33050A" />
+    <SolidColorBrush x:Key="BoxEdgeBrush" Color="#D9A13C" />
+    <SolidColorBrush x:Key="ScrollTrackBrush" Color="#80000000" />
+    <LinearGradientBrush x:Key="ScrollThumbBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FFF0B8" Offset="0" /><GradientStop Color="#C98A26" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KnobBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF0B8" Offset="0.0" /><GradientStop Color="#C98A26" Offset="1.0" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="KnobEdgeBrush" Color="#5A080D" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#1AFFD9A0" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#12FFD9A0" />
+    <SolidColorBrush x:Key="PressBrush" Color="#33280003" />
+
+    <!-- 機種アイコンの水玉・王冠・テレビのランプ -->
+    <Color x:Key="OrbFromColor">#EBC984</Color>
+    <Color x:Key="OrbToColor">#A8773A</Color>
+    <LinearGradientBrush x:Key="OrbBackBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EBC984" Offset="0" /><GradientStop Color="#A8773A" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="CrownBrush" Color="#FFD768" />
+    <SolidColorBrush x:Key="CrownEdgeBrush" Color="#4A0508" />
+    <SolidColorBrush x:Key="CrownSelBrush" Color="#C4141A" />
+    <SolidColorBrush x:Key="CrownSelEdgeBrush" Color="#FFF3C6" />
+    <SolidColorBrush x:Key="TvLedOffBrush" Color="#4A1014" />
+    <SolidColorBrush x:Key="LogoDotBrush" Color="#FFF3CF" />
+    <LinearGradientBrush x:Key="SystemIconBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF0B8" Offset="0.0" /><GradientStop Color="#C98A26" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- 文字の影（刻印）：ふつうの部品・選んだ部品 -->
+    <DropShadowEffect x:Key="EngraveEffect" Color="#320003" Direction="270" ShadowDepth="1" BlurRadius="2" Opacity="0.9" />
+    <DropShadowEffect x:Key="AccentTextEffect" Color="#320003" Direction="270" ShadowDepth="1" BlurRadius="0" Opacity="0.0" />
+
+    <!-- 部品の絵 -->
+    <ui:SkinSlice x:Key="SkinButton" Source="ChinaRed/button.png" CapX="24" Pad="16" Radius="18" Inset="2.6" />
+    <ui:SkinSlice x:Key="SkinSeg" Source="ChinaRed/seg.png" CapX="24" Pad="16" Radius="18" Inset="2.6" Grow="-1,5,-1,5" />
+    <ui:SkinSlice x:Key="SkinSegOn" Source="ChinaRed/seg-on.png" CapX="24" Pad="16" Radius="18" Grow="-1,5,-1,5" />
+    <ui:SkinSlice x:Key="SkinAccent" Source="ChinaRed/accent.png" CapX="34" Pad="18" Radius="18" Inset="3" Grow="2" />
+    <ui:SkinSlice x:Key="SkinInput" Source="ChinaRed/input.png" CapX="26" Pad="16" Radius="16" />
+    <ui:SkinSlice x:Key="SkinWell" Source="ChinaRed/well.png" CapX="44" CapY="44" Pad="16" Radius="18" />
+    <ui:SkinSlice x:Key="SkinListWell" Source="ChinaRed/well.png" CapX="44" CapY="44" Pad="16" Radius="18">
+        <ui:SkinSlice.Emblem><BitmapImage UriSource="pack://application:,,,/JPEmuRenamer;component/Assets/Themes/ChinaRed/fuku.png" /></ui:SkinSlice.Emblem>
+    </ui:SkinSlice>
+    <ui:SkinSlice x:Key="SkinLogo" Source="ChinaRed/logo.png" CapX="30" Pad="16" Radius="18" />
+    <ui:SkinSlice x:Key="SkinSide" Source="ChinaRed/side.png" CapX="40" Pad="16" Radius="18" Inset="2.6" />
+    <ui:SkinSlice x:Key="SkinSideOn" Source="ChinaRed/side-on.png" CapX="40" Pad="16" Radius="18" />
+    <ui:SkinSlice x:Key="SkinRowOn" Source="ChinaRed/row-on.png" CapX="24" Pad="14" Radius="12" />
+    <ui:SkinSlice x:Key="SkinTv" Source="ChinaRed/tv.png" CapX="50" CapY="50" Pad="18" Radius="18" />
+    <ui:SkinSlice x:Key="SkinTvWell" Source="ChinaRed/tv-well.png" CapX="40" CapY="40" Pad="14" Radius="18" />
+    <ui:SkinSlice x:Key="SkinBadgeOk" Source="ChinaRed/badge-ok.png" CapX="14" Pad="6" Radius="10" />
+    <ui:SkinSlice x:Key="SkinBadgeOkOn" Source="ChinaRed/badge-ok-on.png" CapX="14" Pad="6" Radius="18" />
+    <ui:SkinSlice x:Key="SkinBadgeWarn" Source="ChinaRed/badge-warn.png" CapX="14" Pad="6" Radius="18" />
+    <ui:SkinSlice x:Key="SkinBadgeErr" Source="ChinaRed/badge-err.png" CapX="14" Pad="6" Radius="18" />
+    <ui:SkinSlice x:Key="SkinBadgeOther" Source="ChinaRed/badge-other.png" CapX="14" Pad="6" Radius="18" />
+    <ui:SkinSlice x:Key="SkinTray" />
+    <ui:SkinSlice x:Key="SkinSideCard" />
+    <ui:SkinSlice x:Key="SkinFiller" />
+    <ui:SkinSlice x:Key="SkinTvLogo" />
+    <ui:FooterSkin x:Key="FooterSkin" Kind="Meander" Folder="ChinaRed" />
+
+</ResourceDictionary>

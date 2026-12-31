@@ -75,6 +75,28 @@ public partial class MainWindow : Window
     /// <summary>機種の欄の幅。窓が狭いときは 250 のまま、広い窓では機種名が入りやすいように 330 まで広げる（真ん中の一覧は 510 以上残す）</summary>
     public static double SystemColumnWidth(double body) => Math.Clamp(body - 456 - 534, 250, 330);
 
+    /// <summary>下の欄の飾りに、左右の文字の間の空いている所を伝える（同じ値なら描き直さない）</summary>
+    private void OnFooterLayout(object? sender, EventArgs e)
+    {
+        double left = 0, right = 0;
+        foreach (UIElement child in FooterGrid.Children)
+        {
+            if (child.Visibility != Visibility.Visible) continue;
+            if (child == FooterLeft) left = child.DesiredSize.Width;
+            else right += child.DesiredSize.Width;
+        }
+        FooterArt.FreeFrom = Math.Round(24 + left);
+        FooterArt.FreeTo = Math.Round(FooterArt.ActualWidth - 24 - right);
+
+        // 機種の一覧の下が大きく空いていれば、その高さを粒に渡す
+        double used = 0;
+        if (SystemList.Items.Count > 0 && SystemList.ItemContainerGenerator.ContainerFromIndex(SystemList.Items.Count - 1) is FrameworkElement last && last.IsVisible)
+            used = last.TranslatePoint(new Point(0, last.ActualHeight), SystemList).Y;
+        double rest = SystemList.ActualHeight - used - 6;
+        rest = used > 0 && rest >= 56 ? Math.Round(rest) : 0;
+        if (SideFiller.Height != rest) SideFiller.Height = rest;
+    }
+
     private void OnBodySizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (e.WidthChanged) SystemColumn.Width = new GridLength(SystemColumnWidth(e.NewSize.Width));

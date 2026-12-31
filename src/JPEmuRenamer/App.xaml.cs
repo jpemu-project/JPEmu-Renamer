@@ -48,6 +48,7 @@ public partial class App : Application
                 return;
             }
         }
+        settings.Theme = Ui.ThemeManager.Normalize(settings.Theme);
         Ui.ThemeManager.Apply(settings.Theme);
         Ui.FontManager.Apply(settings.UiFont);
         var vm = new MainViewModel(settings);

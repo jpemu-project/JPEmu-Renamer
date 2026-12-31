@@ -90,7 +90,6 @@ public partial class PlaySettingsWindow : Window
                 Style = (Style)FindResource("SegButton"),
                 IsChecked = scope == key,
                 IsEnabled = enabled,
-                Tag = FindResource("AccentBrush"),
                 Padding = new Thickness(14, 6, 14, 6)
             };
             rb.Checked += (_, _) =>
@@ -241,7 +240,7 @@ public partial class PlaySettingsWindow : Window
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
         var head = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        var mark = new TextBlock { Text = "●", Foreground = (Brush)FindResource("AccentBrush"), Margin = new Thickness(0, 0, 6, 0), FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+        var mark = new TextBlock { Text = "●", Foreground = (Brush)FindResource("AccentTextBrush"), Margin = new Thickness(0, 0, 6, 0), FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
         var text = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, MaxWidth = 210, VerticalAlignment = VerticalAlignment.Center };
         head.Children.Add(mark);
         head.Children.Add(text);
@@ -526,7 +525,7 @@ public partial class PlaySettingsWindow : Window
         }
 
         var head = new DockPanel { Margin = new Thickness(0, 6, 0, 0) };
-        var mark = new TextBlock { Text = "● " + Loc.T("InputOverridden"), Foreground = (Brush)FindResource("AccentBrush"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center };
+        var mark = new TextBlock { Text = "● " + Loc.T("InputOverridden"), Foreground = (Brush)FindResource("AccentTextBrush"), FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center };
         var reset = new Button { Content = scope == "Global" ? Loc.T("InputResetDefault") : Loc.T("InputResetInherit"), Padding = new Thickness(10, 3, 10, 3), MinHeight = 28 };
         DockPanel.SetDock(reset, Dock.Right);
         reset.Click += (_, _) => { Layer.Input = null; Changed(); };

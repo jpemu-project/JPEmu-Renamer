@@ -1,0 +1,159 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:ui="clr-namespace:JPEmuRenamer.Ui">
+
+    <!-- Strawberry Choco：いちごチョコの粒の形のボタンに、こげ茶の飾り。下の端は溶けて、こげ茶の下地が見える
+         キーは7つのテーマで揃える（Ui/Theme.xaml と Views/*.xaml が DynamicResource で参照する）。
+         部品の絵は tools/make-theme-skins.py で描く。大きさや位置は、テーマでは変えない -->
+
+    <!-- 地 -->
+    <SolidColorBrush x:Key="BgBrush" Color="#E9A9BD" />
+    <SolidColorBrush x:Key="DialogBrush" Color="#F6C9D6" />
+    <SolidColorBrush x:Key="WindowGroundBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="WindowSheenBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#FDE3EA" />
+    <SolidColorBrush x:Key="Panel2Brush" Color="#FAD6E0" />
+    <SolidColorBrush x:Key="Panel3Brush" Color="#F0B3C6" />
+    <SolidColorBrush x:Key="FooterBrush" Color="Transparent" />
+
+    <!-- 地の上の文字と線 -->
+    <SolidColorBrush x:Key="TextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="SubBrush" Color="#3F2823" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#4A2E29" />
+    <SolidColorBrush x:Key="DimBrush" Color="#5E3F3A" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#7A1238" />
+    <SolidColorBrush x:Key="LineBrush" Color="#D98FA8" />
+    <SolidColorBrush x:Key="Line2Brush" Color="#A8607A" />
+    <SolidColorBrush x:Key="FooterTextBrush" Color="#FFE0E9" />
+    <SolidColorBrush x:Key="FooterLinkBrush" Color="#FFE9EF" />
+    <LinearGradientBrush x:Key="LogoBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5A3A33" Offset="0.0" /><GradientStop Color="#38221D" Offset="0.5" /><GradientStop Color="#5A3A33" Offset="1.0" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="TvLogoBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFE9F0" Offset="0.0" /><GradientStop Color="#FFD0DD" Offset="1.0" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="OkFgBrush" Color="#1B5A33" />
+    <SolidColorBrush x:Key="WarnFgBrush" Color="#6B3F00" />
+    <SolidColorBrush x:Key="ErrFgBrush" Color="#98122F" />
+    <SolidColorBrush x:Key="WarnBgBrush" Color="#FFE6AE" />
+    <SolidColorBrush x:Key="ErrBgBrush" Color="#F7B4C4" />
+
+    <!-- 部品の上の文字 -->
+    <SolidColorBrush x:Key="ButtonTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="SegOnTextBrush" Color="#FBE8EB" />
+    <SolidColorBrush x:Key="SideTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="SideMutedBrush" Color="#573A35" />
+    <SolidColorBrush x:Key="SideSelTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="SideSelMutedBrush" Color="#573A35" />
+    <SolidColorBrush x:Key="SideHeadBrush" Color="#33201C" />
+    <SolidColorBrush x:Key="InputTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="InputMutedBrush" Color="#573A35" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FBE8EB" />
+
+    <!-- くぼんだ面（一覧・情報）の文字と線 -->
+    <SolidColorBrush x:Key="WellTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="WellSubBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="WellMutedBrush" Color="#573A35" />
+    <SolidColorBrush x:Key="WellLineBrush" Color="#3DAA3C64" />
+    <SolidColorBrush x:Key="WellOkBrush" Color="#1B5A33" />
+    <SolidColorBrush x:Key="WellWarnBrush" Color="#6B3F00" />
+    <SolidColorBrush x:Key="ListTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="ListSubBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="ListMutedBrush" Color="#573A35" />
+    <SolidColorBrush x:Key="ListDimBrush" Color="#6B4A45" />
+    <SolidColorBrush x:Key="ListLineBrush" Color="#3DAA3C64" />
+    <SolidColorBrush x:Key="ListHeaderLineBrush" Color="#A650302E" />
+    <SolidColorBrush x:Key="ListHoverBrush" Color="#66FFF6F8" />
+    <!-- 一覧の星・印・状態 -->
+    <SolidColorBrush x:Key="RatingStarBrush" Color="#4A2C26" />
+    <SolidColorBrush x:Key="RatingOffBrush" Color="#42BE4673" />
+    <SolidColorBrush x:Key="ListOkFgBrush" Color="#4A2C26" />
+    <SolidColorBrush x:Key="ListWarnFgBrush" Color="#C77700" />
+    <SolidColorBrush x:Key="ListErrFgBrush" Color="#D01F4E" />
+    <SolidColorBrush x:Key="BadgeOkTextBrush" Color="#F8E2E6" />
+    <SolidColorBrush x:Key="BadgeOkOnTextBrush" Color="#3A2420" />
+    <SolidColorBrush x:Key="BadgeWarnTextBrush" Color="#4A2E00" />
+    <SolidColorBrush x:Key="BadgeErrTextBrush" Color="#FFF0F4" />
+    <SolidColorBrush x:Key="BadgeOtherTextBrush" Color="#4A3634" />
+    <!-- 選んだ行 -->
+    <SolidColorBrush x:Key="GameRowSelTextBrush" Color="#FBE8EB" />
+    <SolidColorBrush x:Key="GameRowSelMutedBrush" Color="#FFE0E9" />
+    <SolidColorBrush x:Key="GameRowSelStarBrush" Color="#FFDDE7" />
+    <SolidColorBrush x:Key="GameRowSelOffBrush" Color="#40FFE6EB" />
+    <SolidColorBrush x:Key="GameRowSelDotBrush" Color="#FFDDE7" />
+    <LinearGradientBrush x:Key="SelectedRowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5D433C" Offset="0" /><GradientStop Color="#48322C" Offset="0.48" /><GradientStop Color="#3B2722" Offset="0.52" /><GradientStop Color="#4A342E" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SelectedRowTextBrush" Color="#FBE8EB" />
+
+    <!-- 選んだもの・チェック・つまみの色 -->
+    <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5D433C" Offset="0" /><GradientStop Color="#48322C" Offset="0.48" /><GradientStop Color="#3B2722" Offset="0.52" /><GradientStop Color="#4A342E" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="BoxBrush" Color="#FFF3F6" />
+    <SolidColorBrush x:Key="BoxEdgeBrush" Color="#A8607A" />
+    <SolidColorBrush x:Key="ScrollTrackBrush" Color="#29AA466E" />
+    <LinearGradientBrush x:Key="ScrollThumbBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#6A4C45" Offset="0" /><GradientStop Color="#46302B" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KnobBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#6A4C45" Offset="0.0" /><GradientStop Color="#3B2722" Offset="1.0" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="KnobEdgeBrush" Color="#FFE0E9" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#47FFFFFF" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="PressBrush" Color="#26A0405F" />
+
+    <!-- 機種アイコンの水玉・王冠・テレビのランプ -->
+    <Color x:Key="OrbFromColor">#FFE3EC</Color>
+    <Color x:Key="OrbToColor">#EFB0C6</Color>
+    <LinearGradientBrush x:Key="OrbBackBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFE3EC" Offset="0" /><GradientStop Color="#EFB0C6" Offset="1" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="CrownBrush" Color="#F0C878" />
+    <SolidColorBrush x:Key="CrownEdgeBrush" Color="#3A2008" />
+    <SolidColorBrush x:Key="CrownSelBrush" Color="#F0C878" />
+    <SolidColorBrush x:Key="CrownSelEdgeBrush" Color="#3A2008" />
+    <SolidColorBrush x:Key="TvLedOffBrush" Color="#66504A" />
+    <SolidColorBrush x:Key="LogoDotBrush" Color="#573A35" />
+    <LinearGradientBrush x:Key="SystemIconBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF6F8" Offset="0.0" /><GradientStop Color="#F7C6D4" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- 文字の影（刻印）：ふつうの部品・選んだ部品 -->
+    <DropShadowEffect x:Key="EngraveEffect" Color="#FFFAFB" Direction="270" ShadowDepth="1" BlurRadius="0" Opacity="0.6" />
+    <DropShadowEffect x:Key="AccentTextEffect" Color="#1E0A06" Direction="270" ShadowDepth="1" BlurRadius="2" Opacity="0.6" />
+
+    <!-- 部品の絵 -->
+    <ui:SkinSlice x:Key="SkinButton" Source="StrawberryChoco/button.png" CapX="24" Pad="4" Radius="4" Inset="6" />
+    <ui:SkinSlice x:Key="SkinSeg" Source="StrawberryChoco/seg.png" CapX="24" Pad="4" Radius="4" Inset="8" Grow="-1,5,-1,5" />
+    <ui:SkinSlice x:Key="SkinSegOn" Source="StrawberryChoco/seg-on.png" CapX="24" Pad="4" Radius="4" Inset="8" Grow="-1,5,-1,5" />
+    <ui:SkinSlice x:Key="SkinAccent" Source="StrawberryChoco/accent.png" CapX="34" Pad="4" Radius="4" Inset="9" Grow="2" />
+    <ui:SkinSlice x:Key="SkinInput" Source="StrawberryChoco/input.png" CapX="26" Pad="4" Radius="4" Inset="8" />
+    <ui:SkinSlice x:Key="SkinWell" Source="StrawberryChoco/well.png" CapX="44" CapY="44" Pad="4" Radius="4" />
+    <ui:SkinSlice x:Key="SkinListWell" Source="StrawberryChoco/well.png" CapX="44" CapY="44" Pad="4" Radius="4" />
+    <ui:SkinSlice x:Key="SkinLogo" Source="StrawberryChoco/logo.png" CapX="30" Pad="4" Radius="4" />
+    <ui:SkinSlice x:Key="SkinSide" Source="StrawberryChoco/side.png" CapX="40" Pad="4" Radius="4" Inset="9" />
+    <ui:SkinSlice x:Key="SkinSideOn" Source="StrawberryChoco/side-on.png" CapX="40" Pad="4" Radius="4" Inset="9" />
+    <ui:SkinSlice x:Key="SkinRowOn" Source="StrawberryChoco/row-on.png" CapX="24" Pad="8" Radius="7" />
+    <ui:SkinSlice x:Key="SkinTv" Source="StrawberryChoco/tv.png" CapX="50" CapY="50" Pad="18" Radius="18" />
+    <ui:SkinSlice x:Key="SkinTvWell" Source="StrawberryChoco/tv-well.png" CapX="40" CapY="40" Pad="4" Radius="14" />
+    <ui:SkinSlice x:Key="SkinBadgeOk" Source="StrawberryChoco/badge-ok.png" CapX="14" Pad="2" Radius="7" />
+    <ui:SkinSlice x:Key="SkinBadgeOkOn" Source="StrawberryChoco/badge-ok-on.png" CapX="14" Pad="2" Radius="4" />
+    <ui:SkinSlice x:Key="SkinBadgeWarn" Source="StrawberryChoco/badge-warn.png" CapX="14" Pad="2" Radius="4" />
+    <ui:SkinSlice x:Key="SkinBadgeErr" Source="StrawberryChoco/badge-err.png" CapX="14" Pad="2" Radius="4" />
+    <ui:SkinSlice x:Key="SkinBadgeOther" Source="StrawberryChoco/badge-other.png" CapX="14" Pad="2" Radius="4" />
+    <ui:SkinSlice x:Key="SkinTray" />
+    <ui:SkinSlice x:Key="SkinSideCard" />
+    <ui:SkinSlice x:Key="SkinFiller" Source="StrawberryChoco/filler.png" CapX="40" CapY="30" Pad="4" Radius="4" />
+    <ui:SkinSlice x:Key="SkinTvLogo" />
+    <ui:FooterSkin x:Key="FooterSkin" Kind="Melt" Folder="StrawberryChoco">
+        <ui:FooterSkin.Ground>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#33261F" Offset="0" /><GradientStop Color="#2E221D" Offset="0.2" /><GradientStop Color="#43322B" Offset="0.34" /><GradientStop Color="#2F231E" Offset="0.52" /><GradientStop Color="#281D19" Offset="0.68" /><GradientStop Color="#33261F" Offset="1" />
+            </LinearGradientBrush>
+        </ui:FooterSkin.Ground>
+    </ui:FooterSkin>
+
+</ResourceDictionary>
