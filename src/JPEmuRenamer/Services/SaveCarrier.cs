@@ -80,6 +80,9 @@ public sealed class SaveCarrier
             CountNames(s);
     }
 
+    /// <summary>この名前（拡張子なし）の ROM が2本以上あって、セーブを分け合っているか</summary>
+    public bool IsShared(string rom) => names.GetValueOrDefault(Path.GetFileNameWithoutExtension(rom)) > 1;
+
     private void CountNames(SystemConfig s)
     {
         var exts = new HashSet<string>(s.Extensions, StringComparer.OrdinalIgnoreCase);

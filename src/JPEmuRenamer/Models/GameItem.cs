@@ -83,7 +83,8 @@ public partial class GameItem : ObservableObject
     public System.Windows.Media.ImageSource? FlagImage => ShowFlags ? Ui.FlagFactory.Get(Dat?.Location) : null;
     public string CurrentFileName => Rom != null ? System.IO.Path.GetFileName(Rom.Path) : "";
     public string CrcText => Rom != null ? Rom.Crc.ToString("X8") : (Dat?.Crc?.ToString("X8") ?? "");
-    public string SizeText => Rom != null ? FormatSize(Rom.RomSize > 0 ? Rom.RomSize : Rom.Size) : "";
+    public long SizeBytes => Rom == null ? 0 : Rom.RomSize > 0 ? Rom.RomSize : Rom.Size;
+    public string SizeText => Rom != null ? FormatSize(SizeBytes) : "";
     public string FormatText => Rom != null ? System.IO.Path.GetExtension(Rom.Path).TrimStart('.').ToUpperInvariant() : "";
     public string TargetText => Status switch
     {

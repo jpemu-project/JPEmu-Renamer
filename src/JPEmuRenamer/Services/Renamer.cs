@@ -22,53 +22,165 @@ public static class Renamer
         var errors = new List<string>();
         int skipped = 0;
 
-        foreach (var item in items.Where(i => i.IsChecked && i.CanRename && i.Rom != null && i.Dat != null))
+        static string TargetOf(GameItem i) => System.IO.Path.Combine(System.IO.Path.GetDirectoryName(i.Rom!.Path) ?? "", i.TargetFileName);
+        static string NameOf(GameItem i) => System.IO.Path.GetFileName(i.Rom!.Path);
+        void Skip(GameItem i, string reason)
+        {
+            skipped++;
+            errors.Add(NameOf(i) + "：" + reason);
+        }
+
+        var waiting = items.Where(i => i.IsChecked && i.CanRename && i.Rom != null && i.Dat != null).ToList();
+        // セーブを引き継げなかった名前。そこへ別の ROM を入れると、残ったセーブを使って上書きしてしまう
+        var leftSaves = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        void RenameOne(GameItem item)
         {
             var from = item.Rom!.Path;
-            var dir = System.IO.Path.GetDirectoryName(from) ?? "";
-            var to = System.IO.Path.Combine(dir, item.TargetFileName);
+            var to = TargetOf(item);
             try
             {
                 if (Emulation.EmulatorSession.IsPlaying(from))
                 {
-                    skipped++;
-                    errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.T("RenameWhilePlaying"));
-                    continue;
+                    Skip(item, Loc.T("RenameWhilePlaying"));
+                    return;
                 }
                 bool caseOnly = string.Equals(from, to, StringComparison.OrdinalIgnoreCase);
-                if (!File.Exists(from) || (!caseOnly && File.Exists(to)))
+                if (!File.Exists(from) || (!caseOnly && File.Exists(to)) || leftSaves.Contains(to))
                 {
-                    skipped++;
-                    errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.T("AlreadyExists"));
-                    continue;
+                    Skip(item, Loc.T("AlreadyExists"));
+                    return;
                 }
 
                 var record = new RenameRecord { From = from, To = to, GameKey = item.Rom.Crc.ToString("X8") };
                 File.Move(from, to);
                 // ファイルの名前は変わったので、このあとで何かに失敗しても、元に戻せるように記録する
                 run.Records.Add(record);
+                int before = errors.Count;
                 DiscKeys.Carry(from, to, errors);
                 saves.Carry(from, to, record.GameKey, errors);
+                if (errors.Count > before) leftSaves.Add(from);
+                RenameInner(item, record);
+            }
+            catch (Exception ex) { Skip(item, Loc.Error(ex)); }
+        }
 
-                if (renameInsideZip && item.Rom.InnerName != null &&
-                    System.IO.Path.GetExtension(to).Equals(".zip", StringComparison.OrdinalIgnoreCase))
-                {
-                    var newInner = Matcher.SafeFileName(item.Dat!.Title) + System.IO.Path.GetExtension(item.Rom.InnerName);
-                    if (!string.Equals(newInner, item.Rom.InnerName, StringComparison.Ordinal) &&
-                        RenameZipEntry(to, item.Rom.InnerName, newInner))
-                    {
-                        record.InnerFrom = item.Rom.InnerName;
-                        record.InnerTo = newInner;
-                    }
-                }
+        void RenameInner(GameItem item, RenameRecord record)
+        {
+            if (!renameInsideZip || item.Rom!.InnerName == null ||
+                !System.IO.Path.GetExtension(record.To).Equals(".zip", StringComparison.OrdinalIgnoreCase)) return;
+            var newInner = Matcher.SafeFileName(item.Dat!.Title) + System.IO.Path.GetExtension(item.Rom.InnerName);
+            if (!string.Equals(newInner, item.Rom.InnerName, StringComparison.Ordinal) &&
+                RenameZipEntry(record.To, item.Rom.InnerName, newInner))
+            {
+                record.InnerFrom = item.Rom.InnerName;
+                record.InnerTo = newInner;
+            }
+        }
+
+        // 名前が輪になって入れ替わっているもの：最初の1本を一時の名前にして場所を空け、残りを順に動かす。
+        // 1つでもうまくいかなければ、その輪は全部元に戻す（ROM とセーブの組み合わせが食い違わないように）
+        void RenameRing(List<GameItem> ring)
+        {
+            if (ring.FirstOrDefault(i => Emulation.EmulatorSession.IsPlaying(i.Rom!.Path)) != null)
+            {
+                foreach (var i in ring) Skip(i, Loc.T("RenameWhilePlaying"));
+                return;
+            }
+            // 同じ名前の ROM がほかにもあると、セーブを分け合っていて入れ替えられない。1本ずつ、できるものだけ変える
+            if (ring.Any(i => !File.Exists(i.Rom!.Path) || saves.IsShared(i.Rom.Path)))
+            {
+                foreach (var i in ring) RenameOne(i);
+                return;
+            }
+            var part = new RenameRun { SystemId = sys.Id };
+            var problems = new List<string>();
+            var finals = new List<(GameItem item, RenameRecord record)>();
+            RenameRecord Step(GameItem item, string from, string to, bool isStep)
+            {
+                var r = new RenameRecord { From = from, To = to, GameKey = item.Rom!.Crc.ToString("X8"), IsStep = isStep };
+                File.Move(from, to);
+                part.Records.Add(r);
+                DiscKeys.Carry(from, to, problems);
+                saves.Carry(from, to, r.GameKey, problems);
+                if (problems.Count > 0) throw new IOException(problems[0]);
+                return r;
+            }
+            try
+            {
+                var first = ring[0];
+                var start = first.Rom!.Path;
+                var temp = TempName(start);
+                Step(first, start, temp, true);
+                // ring[i] は ring[i + 1] の名前になりたいので、最後（最初の1本の名前になりたいもの）から動かす
+                for (int i = ring.Count - 1; i > 0; i--)
+                    finals.Add((ring[i], Step(ring[i], ring[i].Rom!.Path, TargetOf(ring[i]), false)));
+                finals.Add((first, Step(first, temp, TargetOf(first), false)));
             }
             catch (Exception ex)
             {
-                skipped++;
-                errors.Add(System.IO.Path.GetFileName(from) + "：" + Loc.Error(ex));
+                var kept = new List<string>();
+                Undo(part, kept, saves);
+                foreach (var i in ring) Skip(i, Loc.Error(ex));
+                // 戻せなかったものがあれば、あとで「取り消し」で戻せるように記録に残す
+                if (part.Records.Count > 0)
+                {
+                    errors.AddRange(kept);
+                    run.Records.AddRange(part.Records);
+                }
+                return;
             }
+            run.Records.AddRange(part.Records);
+            foreach (var (item, record) in finals) RenameInner(item, record);
+        }
+
+        // 付けたい名前を、まだ名前を変えていない ROM が使っているときは、そちらを先に変える
+        while (waiting.Count > 0)
+        {
+            var byPath = new Dictionary<string, GameItem>(StringComparer.OrdinalIgnoreCase);
+            foreach (var i in waiting) byPath.TryAdd(i.Rom!.Path, i);
+            // 拡張子だけが違うときも、セーブの名前は同じなので、先に空けてもらう
+            var byName = new Dictionary<string, GameItem>(StringComparer.OrdinalIgnoreCase);
+            foreach (var i in waiting) byName.TryAdd(System.IO.Path.GetFileNameWithoutExtension(i.Rom!.Path), i);
+            GameItem? Occupant(GameItem i)
+            {
+                var to = TargetOf(i);
+                if (!byPath.TryGetValue(to, out var o)) byName.TryGetValue(System.IO.Path.GetFileNameWithoutExtension(to), out o);
+                return o != i ? o : null;
+            }
+
+            var free = waiting.Where(i => Occupant(i) == null).ToList();
+            if (free.Count > 0)
+            {
+                foreach (var i in free) RenameOne(i);
+                waiting.RemoveAll(free.Contains);
+                continue;
+            }
+            // 残りは全部、別の ROM の名前を待っている：たどっていくと必ず輪に入る
+            var path = new List<GameItem>();
+            var next = waiting[0];
+            while (!path.Contains(next))
+            {
+                path.Add(next);
+                next = Occupant(next)!;
+            }
+            var ring = path.Skip(path.IndexOf(next)).ToList();
+            RenameRing(ring);
+            waiting.RemoveAll(ring.Contains);
         }
         return new Result(run, skipped, errors);
+    }
+
+    /// <summary>入れ替えるときの一時の名前。何のファイルか分かるように、元の名前を残す</summary>
+    private static string TempName(string path)
+    {
+        var dir = System.IO.Path.GetDirectoryName(path) ?? "";
+        var stem = System.IO.Path.GetFileNameWithoutExtension(path);
+        for (int n = 1; ; n++)
+        {
+            var p = System.IO.Path.Combine(dir, $"{stem}~jpemu{n}{System.IO.Path.GetExtension(path)}");
+            if (!File.Exists(p)) return p;
+        }
     }
 
     /// <summary>
@@ -161,7 +273,7 @@ public static class Renamer
             }
         }
         run.Records.RemoveAll(done.Contains);
-        return done.Count;
+        return done.Count(r => !r.IsStep);
     }
 
     private static bool RestoreZipEntry(string zipPath, string oldName, string newName)

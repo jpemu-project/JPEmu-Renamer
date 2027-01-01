@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "就绪",
         ["Loaded"] = "{0}：已拥有 {1} 个 ／ 待重命名 {2} 个 ／ 未拥有 {3} 个",
         ["DatError"] = "无法读取 DAT 文件：{0}",
+        ["DatNotDat"] = "这似乎不是 DAT 文件",
         ["ConfirmRename"] = "将重命名 {0} 个文件。确定吗？\n（之后可用“撤销”恢复）",
         ["RenameDone"] = "已重命名 {0} 个，跳过 {1} 个。",
         ["NothingToUndo"] = "没有可撤销的记录。",

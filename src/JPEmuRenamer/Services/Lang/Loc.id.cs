@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Siap",
         ["Loaded"] = "{0}: {1} dimiliki / {2} perlu diganti nama / {3} belum dimiliki",
         ["DatError"] = "File DAT tidak dapat dibaca: {0}",
+        ["DatNotDat"] = "Sepertinya ini bukan file DAT",
         ["ConfirmRename"] = "Ganti nama {0} file?\n(Bisa dikembalikan dengan \"Urungkan\".)",
         ["RenameDone"] = "{0} file diganti namanya. {1} dilewati.",
         ["NothingToUndo"] = "Tidak ada yang bisa dibatalkan.",

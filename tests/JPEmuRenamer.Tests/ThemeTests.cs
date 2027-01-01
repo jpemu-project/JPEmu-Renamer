@@ -45,6 +45,26 @@ public class ThemeTests
     }
 
     [Theory]
+    [InlineData(1900, 330, 456)]
+    [InlineData(1280, 290, 456)]   // 今までの既定の幅では変わらない
+    [InlineData(1080, 250, 390)]
+    [InlineData(960, 200, 320)]
+    [InlineData(880, 200, 320)]
+    public void 狭い窓では左右の欄を縮めて右の欄を窓の中に残す(double body, double system, double detail)
+    {
+        Assert.Equal((system, detail), JPEmuRenamer.Views.MainWindow.ColumnWidths(body, 456));
+        Assert.True(body - system - detail >= 360);
+    }
+
+    [Theory]
+    [InlineData(1.0, 1280, 760, 1.0)]
+    [InlineData(2.0, 1900, 1000, 1900 / 880.0)]
+    [InlineData(1.0, 760, 480, 760 / 880.0)]
+    [InlineData(1.5, 1900, 460, 1.0)]
+    public void 表示倍率は窓に入りきる大きさまで下げる(double wanted, double w, double h, double expected) =>
+        Assert.Equal(Math.Min(wanted, expected), JPEmuRenamer.Views.MainWindow.EffectiveScale(wanted, w, h, 800), 6);
+
+    [Theory]
     [InlineData(330, 900, 300)]   // 広い窓：機種の欄の真ん中（20 + 300 / 2 = 18 + (330 - 26) / 2）
     [InlineData(250, 470, 220)]
     [InlineData(250, 440, 200)]   // 少しせまい：検索欄の 240 を残して左へ

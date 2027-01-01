@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Bereit",
         ["Loaded"] = "{0}: {1} vorhanden / {2} umzubenennen / {3} fehlend",
         ["DatError"] = "Die DAT-Datei konnte nicht gelesen werden: {0}",
+        ["DatNotDat"] = "Dies ist anscheinend keine DAT-Datei",
         ["ConfirmRename"] = "{0} Dateien umbenennen?\n(Mit „Rückgängig“ wiederherstellbar.)",
         ["RenameDone"] = "{0} Dateien umbenannt. {1} übersprungen.",
         ["NothingToUndo"] = "Es gibt nichts rückgängig zu machen.",

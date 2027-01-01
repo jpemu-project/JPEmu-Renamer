@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Pronto",
         ["Loaded"] = "{0}: {1} posseduti / {2} da rinominare / {3} mancanti",
         ["DatError"] = "Impossibile leggere il file DAT: {0}",
+        ["DatNotDat"] = "Non sembra essere un file DAT",
         ["ConfirmRename"] = "Rinominare {0} file?\n(Potrai annullare in seguito.)",
         ["RenameDone"] = "{0} file rinominati. {1} saltati.",
         ["NothingToUndo"] = "Niente da annullare.",

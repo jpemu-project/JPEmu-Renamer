@@ -329,6 +329,8 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public event Action? GeometryChanged;
     /// <summary>倍速・スローの入・切か速さが変わった</summary>
     public event Action? SpeedChanged;
+    /// <summary>保存スロットの番号が変わった（エミュレーションのスレッドから呼ぶ）</summary>
+    public event Action? SlotChanged;
     /// <summary>エミュレーションスレッドが終わった</summary>
     public event Action? Stopped;
 
@@ -1030,12 +1032,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
     public void RequestLoadState() => Post(() => LoadState(Slot));
     public void RequestReset() => Post(() => { core?.Reset(); Message?.Invoke(Loc.T("MsgReset")); });
 
-    public void ChangeSlot(int delta) => Post(() =>
-    {
-        int slots = Math.Max(1, settings.StateSlots ?? 10);
-        Slot = ((Slot + delta) % slots + slots) % slots;
-        Message?.Invoke(Loc.F("MsgSlot", Slot));
-    });
+    public void ChangeSlot(int delta) => Post(() => ChangeSlotNow(delta));
 
     public void SetPaused(bool paused) => Post(() => Paused = paused);
 
@@ -1047,6 +1044,13 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         {
             var old = settings;
             settings = copy;
+            // 保存スロットの数を減らしたとき、無くなった番号のままにしない（残っている最後の番号にする）
+            int lastSlot = Math.Max(1, copy.StateSlots ?? 10) - 1;
+            if (Slot > lastSlot)
+            {
+                Slot = lastSlot;
+                SlotChanged?.Invoke();
+            }
             if (old.FastSpeed != copy.FastSpeed || old.SlowSpeed != copy.SlowSpeed)
             {
                 if (old.FastSpeed != copy.FastSpeed) FastSpeed = FastSpeedOf(copy);
@@ -1243,6 +1247,7 @@ public sealed unsafe class EmulatorSession : IRetroHost, IDisposable
         int slots = Math.Max(1, settings.StateSlots ?? 10);
         Slot = ((Slot + delta) % slots + slots) % slots;
         Message?.Invoke(Loc.F("MsgSlot", Slot));
+        SlotChanged?.Invoke();
     }
 
     // ---------- 映像 ----------

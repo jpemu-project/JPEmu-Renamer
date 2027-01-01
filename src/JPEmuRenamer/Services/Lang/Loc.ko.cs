@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "준비 완료",
         ["Loaded"] = "{0}: 보유 {1}개 / 이름 변경 필요 {2}개 / 미보유 {3}개",
         ["DatError"] = "DAT 파일을 읽을 수 없습니다: {0}",
+        ["DatNotDat"] = "DAT 파일이 아닌 것 같습니다",
         ["ConfirmRename"] = "파일 {0}개의 이름을 변경합니다. 계속할까요?\n(나중에 \"되돌리기\"로 되돌릴 수 있습니다)",
         ["RenameDone"] = "{0}개의 이름을 변경했습니다. 건너뜀 {1}개.",
         ["NothingToUndo"] = "되돌릴 기록이 없습니다.",

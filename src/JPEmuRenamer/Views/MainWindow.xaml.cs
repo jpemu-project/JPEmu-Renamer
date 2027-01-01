@@ -53,11 +53,13 @@ public partial class MainWindow : Window
         {
             if (e.PropertyName is nameof(MainViewModel.SelectedItem) or nameof(MainViewModel.SelectedSystem) or nameof(MainViewModel.IsManageMode))
                 preview.Select(vm.SelectedSystem?.Config, vm.SelectedItem, !vm.IsManageMode);
-            if (e.PropertyName == nameof(MainViewModel.IsManageMode)) UpdateDetailWidth();
+            if (e.PropertyName == nameof(MainViewModel.IsManageMode)) UpdateColumns();
+            if (e.PropertyName == nameof(MainViewModel.UiScale)) UpdateScale();
+            if (e.PropertyName is nameof(MainViewModel.ItemsView) or nameof(MainViewModel.ColumnSort)) ShowSortArrow();
             if (e.PropertyName == nameof(MainViewModel.PreviewDisplay)) preview.SetDisplay(vm.PreviewDisplay);
             if (e.PropertyName == nameof(MainViewModel.StatusColumnWidth)) UpdateRenameStatusWidth();
         };
-        UpdateDetailWidth();
+        RootScale.ScaleX = RootScale.ScaleY = vm.UiScale;
         UpdateRenameStatusWidth();
         Activated += (_, _) => preview.SetActive(true);
         Deactivated += (_, _) => preview.SetActive(false);
@@ -65,12 +67,74 @@ public partial class MainWindow : Window
         RestoreWindowPlacement(vm.Settings);
     }
 
+    /// <summary>これより狭い・低い大きさ（表示倍率を掛ける前）では並べきれないので、表示倍率のほうを下げる</summary>
+    public const double MinLayoutWidth = 880, MinLayoutHeight = 460;
+
+    /// <summary>実際に使う表示倍率。選んだ倍率では窓に入りきらないとき、全部が入る大きさまで下げる（右の欄や起動ボタンが窓の外に出ないように）</summary>
+    public static double EffectiveScale(double wanted, double width, double height, double needWidth) =>
+        Math.Max(0.5, Math.Min(wanted, Math.Min(width / Math.Max(MinLayoutWidth, needWidth), height / MinLayoutHeight)));
+
+    /// <summary>いちばん上の段（ロゴ・ボタン・検索欄）を並べるのに要る幅。言語とフォントで変わる</summary>
+    private double headerNeed;
+
+    private void OnRootSizeChanged(object sender, SizeChangedEventArgs e) => UpdateScale();
+
+    private void UpdateScale()
+    {
+        if (RootArea.ActualWidth < 1 || RootArea.ActualHeight < 1) return;
+        double scale = EffectiveScale(vm.UiScale, RootArea.ActualWidth, RootArea.ActualHeight, headerNeed);
+        if (Math.Abs(RootScale.ScaleX - scale) < 0.0005) return;
+        RootScale.ScaleX = RootScale.ScaleY = scale;
+    }
+
     /// <summary>
-    /// 右の詳細欄の幅：プレイ画面ではテレビ風のプレビューを大きく見せるため広く、
-    /// リネーム画面では一覧のファイル名が読めるよう従来の幅にする
+    /// 本体の左（機種）と右（詳細）の列の幅。真ん中の一覧に 440 残すように、狭いときは右の欄（320 まで）、次に機種の欄（200 まで）を縮める
     /// </summary>
-    private void UpdateDetailWidth() =>
-        DetailColumn.Width = new GridLength(vm.IsManageMode ? 360 : 456);
+    public static (double system, double detail) ColumnWidths(double body, double wantedDetail)
+    {
+        double system = SystemColumnWidth(body);
+        double detail = Math.Clamp(body - system - 440, Math.Min(320, wantedDetail), wantedDetail);
+        return (Math.Clamp(body - 440 - detail, 200, system), detail);
+    }
+
+    /// <summary>
+    /// 右の欄のテレビの高さ。欄が狭いときは形を保って小さくし、窓が低いときは、下の起動ボタンなど（210）が隠れないように低くする
+    /// </summary>
+    public static double TvHeight(double detail, double body) =>
+        Math.Round(Math.Clamp(Math.Min((detail - 30) * 320 / 426, body - 18 - 210), 120, 320));
+
+    private void UpdateColumns()
+    {
+        // 本体の大きさは窓から求める（本体の ActualWidth は、入りきらないとき、中身に押し広げられた値になる）
+        if (RootArea.ActualWidth < 1 || BodyRow.ActualHeight < 1) return;
+        double body = RootArea.ActualWidth / RootScale.ScaleX;
+        // プレイ画面ではテレビ風のプレビューを大きく見せるため広く、リネーム画面では一覧のファイル名が読めるよう狭くする
+        var (system, detail) = ColumnWidths(body, vm.IsManageMode ? 360 : 456);
+        SystemColumn.Width = new GridLength(system);
+        DetailColumn.Width = new GridLength(detail);
+        TvBox.Height = TvHeight(detail, BodyRow.ActualHeight);
+
+        // リネームの表が狭いときは、ファイル名が読めるように、CRC・形式・サイズの順に列を隠す（CRC は「プレイ」の右の欄でも見られる）
+        double table = body - system - detail - 38 - RenameStatusColumn.Width.Value - 44;
+        int shown = table >= 90 + 80 + 64 + 200 ? 3 : table >= 80 + 64 + 200 ? 2 : table >= 80 + 200 ? 1 : 0;
+        if (shown == renameColumns) return;
+        renameColumns = shown;
+        static Visibility When(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
+        RenameCrcColumn.Visibility = When(shown >= 3);
+        RenameFormatColumn.Visibility = When(shown >= 2);
+        RenameSizeColumn.Visibility = When(shown >= 1);
+        // 表は、列を出し入れすると、残りの列まで最小の幅に縮めたままにすることがある。新しい幅で並べたあとで、決め直す
+        Dispatcher.BeginInvoke(ResetRenameColumns, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>リネームの表に出している、大事でない列の数（サイズ・形式・CRC の順に増える。-1 はまだ決めていない）</summary>
+    private int renameColumns = -1;
+
+    private void ResetRenameColumns()
+    {
+        foreach (var c in RenameGrid.Columns)
+            c.Width = new System.Windows.Controls.DataGridLength(c.Width.Value, c.Width.UnitType);
+    }
 
     /// <summary>機種の欄の幅。窓が狭いときは 250 のまま、広い窓では機種名が入りやすいように 330 まで広げる（真ん中の一覧は 510 以上残す）</summary>
     public static double SystemColumnWidth(double body) => Math.Clamp(body - 456 - 534, 250, 330);
@@ -97,11 +161,6 @@ public partial class MainWindow : Window
         if (SideFiller.Height != rest) SideFiller.Height = rest;
     }
 
-    private void OnBodySizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (e.WidthChanged) SystemColumn.Width = new GridLength(SystemColumnWidth(e.NewSize.Width));
-    }
-
     /// <summary>
     /// ロゴを置く枠の幅。機種の欄の面は左に 18、右に 8 空けてあるので、ヘッダーの左の余白 20 から測って
     /// 「欄の幅 - 30」にすると、その真ん中にロゴが来る。検索欄に 240 残せないときは、ロゴの幅まで左へ詰める
@@ -112,9 +171,17 @@ public partial class MainWindow : Window
     private void OnHeaderLayout(object? sender, EventArgs e)
     {
         if (HeaderGrid.ActualWidth < 1) return;
+        UpdateColumns();
         double room = HeaderGrid.ActualWidth - LogoBox.Margin.Right - SearchArea.Margin.Left - SearchArea.Margin.Right;
         foreach (UIElement child in HeaderGrid.Children)
             if (child != LogoBox && child != SearchArea) room -= child.DesiredSize.Width;
+        // この段を並べるのに要る幅：ロゴは詰めた幅、検索欄は 130 まで縮めてよいとして数える（40 は左右の余白）
+        double need = Math.Ceiling(HeaderGrid.ActualWidth - room + Logo.DesiredSize.Width + 4 + 130 + 40);
+        if (need != headerNeed)
+        {
+            headerNeed = need;
+            Dispatcher.BeginInvoke(UpdateScale);
+        }
         double width = LogoBoxWidth(SystemColumn.Width.Value, Logo.DesiredSize.Width, room);
         if (LogoBox.Width != width) LogoBox.Width = width;
     }
@@ -183,12 +250,30 @@ public partial class MainWindow : Window
         };
         foreach (var (key, label) in MainViewModel.SortOptions)
         {
-            var item = new System.Windows.Controls.MenuItem { Header = Loc.T(label), IsCheckable = true, IsChecked = vm.Sort == key };
-            item.Click += (_, _) => vm.Sort = key;
+            var item = new System.Windows.Controls.MenuItem { Header = Loc.T(label), IsCheckable = true, IsChecked = vm.ColumnSort == null && vm.Sort == key };
+            item.Click += (_, _) => vm.ChooseSort(key);
             menu.Items.Add(item);
         }
         menu.IsOpen = true;
     }
+
+    /// <summary>リネームの表の見出しを押した：その列で並べ替える（もう一度押すと逆の順）。「並び替え」を選ぶと元に戻る</summary>
+    private void OnRenameGridSorting(object sender, System.Windows.Controls.DataGridSortingEventArgs e)
+    {
+        // 表に任せると、サイズが文字の順になり、「並び替え」の表示ともずれ、読み直すと戻ってしまう
+        e.Handled = true;
+        var key = e.Column.SortMemberPath;
+        if (string.IsNullOrEmpty(key)) return;
+        vm.SortByColumn(key);
+    }
+
+    /// <summary>並べ替えている列の見出しに矢印を出す。表は中身が入れ替わると矢印を消すので、そのあとで付ける</summary>
+    private void ShowSortArrow() => Dispatcher.BeginInvoke(() =>
+    {
+        foreach (var c in RenameGrid.Columns)
+            c.SortDirection = vm.ColumnSort is { } s && c.SortMemberPath == s.Key
+                ? s.Descending ? ListSortDirection.Descending : ListSortDirection.Ascending : null;
+    });
 
     /// <summary>「表示」：一覧に出す列のオン・オフ。続けて選べるように、押しても閉じない</summary>
     private void OnColumnsClick(object sender, RoutedEventArgs e)
@@ -364,10 +449,14 @@ public partial class MainWindow : Window
 
     private void OnGameDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        // 評価の星を続けて押したときは、ゲームを起動しない
+        // 行の上で押したときだけ起動する（スクロールの棒や、行の無い所では起動しない）。評価の星を続けて押したときも起動しない
         for (var o = e.OriginalSource as DependencyObject; o != null && o != sender; o = o is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D ? System.Windows.Media.VisualTreeHelper.GetParent(o) : LogicalTreeHelper.GetParent(o))
+        {
             if (o is System.Windows.Controls.Button) return;
-        if (vm.SelectedItem != null) vm.LaunchCommand.Execute(null);
+            if (o is not System.Windows.Controls.ListBoxItem) continue;
+            if (vm.SelectedItem != null) vm.LaunchCommand.Execute(null);
+            return;
+        }
     }
 
     private void OnOfficialSite(object sender, RoutedEventArgs e) => Launcher.OpenUrl(Launcher.OfficialSite);

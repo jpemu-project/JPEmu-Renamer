@@ -17,7 +17,35 @@ public sealed class PlayContext
         GameKey = gameKey;
         GameTitle = gameTitle;
         SaveApp = saveApp;
-        Game = gameKey != null ? Storage.LoadGame(gameKey) : null;
+        Game = gameKey != null ? SharedGame(gameKey) : null;
+    }
+
+    private static readonly Dictionary<string, WeakReference<GameOverrides>> OpenGames = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 同じゲームの設定を、遊ぶ画面とメイン画面で同時に開いても、同じものを使う。
+    /// 別々に読んで持つと、あとで保存したほうが、先に変えた内容を古い内容で上書きしてしまう
+    /// </summary>
+    private static GameOverrides SharedGame(string gameKey)
+    {
+        var loaded = Storage.LoadGame(gameKey);
+        var id = Storage.DataDir + "|" + gameKey;
+        lock (OpenGames)
+        {
+            foreach (var dead in OpenGames.Where(x => !x.Value.TryGetTarget(out _)).Select(x => x.Key).ToList()) OpenGames.Remove(dead);
+            if (OpenGames.TryGetValue(id, out var known) && known.TryGetTarget(out var open))
+            {
+                // ファイルが新しくなっていれば（同期ソフトなど）、その内容に合わせる。読めなかったときは、いま持っている内容を使う
+                if (!loaded.LoadFailed)
+                {
+                    open.Play = loaded.Play;
+                    open.Cheats = loaded.Cheats;
+                }
+                return open;
+            }
+            if (!loaded.LoadFailed) OpenGames[id] = new(loaded);
+            return loaded;
+        }
     }
 
     public AppSettings App { get; }

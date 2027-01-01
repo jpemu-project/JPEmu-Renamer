@@ -76,6 +76,9 @@ public static class Matcher
             .ThenBy(x => x.rom.Path, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+        // 付けたい名前を、一覧のほかの ROM が使っているもの（行の番号と、その名前のパス）
+        var blocked = new Dictionary<int, string>();
+
         foreach (var (rom, d) in ordered)
         {
             // .m3u の中のディスクや、一覧に出ない .cue が使っているファイルは、名前を変えない。
@@ -104,9 +107,14 @@ public static class Matcher
                 takenTargets.Add(targetFull);
                 items.Add(new GameItem(firstForTitle ? MatchStatus.Match : MatchStatus.Duplicate, d.Title, d, rom, target, usedBy, keep));
             }
-            else if (!firstForTitle || takenTargets.Contains(targetFull) ||
-                     (File.Exists(targetFull) && !SamePath(targetFull, rom.Path)))
+            else if (!firstForTitle || takenTargets.Contains(targetFull))
             {
+                items.Add(new GameItem(MatchStatus.Duplicate, d.Title, d, rom, target, usedBy, keep));
+            }
+            else if (File.Exists(targetFull) && !SamePath(targetFull, rom.Path))
+            {
+                takenTargets.Add(targetFull);
+                blocked[items.Count] = targetFull;
                 items.Add(new GameItem(MatchStatus.Duplicate, d.Title, d, rom, target, usedBy, keep));
             }
             else
@@ -115,6 +123,8 @@ public static class Matcher
                 items.Add(new GameItem(MatchStatus.NameDiff, d.Title, d, rom, target, usedBy, keep));
             }
         }
+
+        AllowWhenVacated(items, blocked);
 
         // DATにあるが手元に無いタイトル（タイトル単位で1行）
         foreach (var d in dat.GroupBy(d => d.Title).Select(g => g.First()))
@@ -131,6 +141,36 @@ public static class Matcher
             .ThenBy(i => i.Dat != null && order.TryGetValue(i.Dat.Title, out var o) ? o : int.MaxValue)
             .ThenBy(i => i.Title, StringComparer.CurrentCulture)
             .ToList();
+    }
+
+    /// <summary>
+    /// 付けたい名前をほかの ROM が使っていても、その ROM も別の名前に変わるなら、リネームできる。
+    /// 2本の名前が互いに入れ替わっているとき（輪になっているとき）も同じ。動かす順番は Renamer が決める
+    /// </summary>
+    private static void AllowWhenVacated(List<GameItem> items, Dictionary<int, string> blocked)
+    {
+        if (blocked.Count == 0) return;
+        var byPath = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].Rom != null) byPath.TryAdd(System.IO.Path.GetFullPath(items[i].Rom!.Path), i);
+
+        bool WillMove(int start)
+        {
+            var seen = new HashSet<int>();
+            for (int i = start; ;)
+            {
+                // 輪になって戻ってきたら、全部が入れ替わる
+                if (!seen.Add(i)) return true;
+                if (items[i].UsedBy != null) return false;
+                if (!blocked.TryGetValue(i, out var target)) return items[i].CanRename;
+                if (!byPath.TryGetValue(System.IO.Path.GetFullPath(target), out i)) return false;
+            }
+        }
+        foreach (var i in blocked.Keys.Where(WillMove).ToList())
+        {
+            var x = items[i];
+            items[i] = new GameItem(MatchStatus.NameDiff, x.Title, x.Dat, x.Rom, x.TargetFileName, x.UsedBy, x.KeepInPlace);
+        }
     }
 
     /// <summary>

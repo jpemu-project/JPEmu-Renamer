@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Listo",
         ["Loaded"] = "{0}: {1} que tengo / {2} por renombrar / {3} que me faltan",
         ["DatError"] = "No se pudo leer el archivo DAT: {0}",
+        ["DatNotDat"] = "No parece ser un archivo DAT",
         ["ConfirmRename"] = "¿Renombrar {0} archivos?\n(Podrás deshacerlo después.)",
         ["RenameDone"] = "{0} archivos renombrados. {1} omitidos.",
         ["NothingToUndo"] = "No hay nada que deshacer.",

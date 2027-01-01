@@ -29,6 +29,7 @@ public partial class PlayWindow : Window
     private string effectKind = "None";
     private bool fullscreen, modeChanged, started, closingRequested;
     private Rect windowedBounds;
+    private bool windowedMaximized;
     private readonly DispatcherTimer osdTimer = new() { Interval = TimeSpan.FromSeconds(2.5) };
     private readonly DispatcherTimer navTimer = new() { Interval = TimeSpan.FromMilliseconds(16) };
     private readonly Dictionary<string, (bool down, DateTime next)> navState = new();
@@ -51,6 +52,8 @@ public partial class PlayWindow : Window
         session.Hotkey += name => Dispatcher.BeginInvoke(() => OnHotkey(name));
         session.GeometryChanged += () => Dispatcher.BeginInvoke(UpdateLayoutSize);
         session.SpeedChanged += () => Dispatcher.BeginInvoke(OnSpeedChanged);
+        // 番号はエミュレーションのスレッドで後から変わるので、変わったと知らせが来てからメニューを書き直す
+        session.SlotChanged += () => Dispatcher.BeginInvoke(() => { if (MenuLayer.Visibility == Visibility.Visible) BuildMenu(); });
         session.Stopped += () => Dispatcher.BeginInvoke(OnSessionStopped);
         CheatWindow.CheatsChanged += OnCheatsChanged;
 
@@ -158,7 +161,7 @@ public partial class PlayWindow : Window
         bool rotated = session.Rotation % 2 == 1;
         double baseH = (rotated ? frameW : frameH) * n;
         double contentW = baseH * DisplayAspect(), contentH = baseH;
-        var work = SystemParameters.WorkArea;
+        var work = App.WorkAreaOf(this);
         double chromeW = ActualWidth - Root.ActualWidth, chromeH = ActualHeight - Root.ActualHeight;
         double winW = Math.Min(contentW + chromeW, work.Width), winH = Math.Min(contentH + chromeH, work.Height);
         Width = winW;
@@ -276,7 +279,9 @@ public partial class PlayWindow : Window
         StopMouseCapture();
         if (on)
         {
-            windowedBounds = new Rect(Left, Top, Width, Height);
+            // 最大化しているときの Width・Height は画面いっぱいの値なので、元の大きさと、最大化していたことを覚える
+            windowedMaximized = WindowState == WindowState.Maximized;
+            windowedBounds = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
             if (!string.IsNullOrEmpty(settings.FullscreenMode))
                 modeChanged = DisplayInfo.ChangeMode(settings.FullscreenMode);
             WindowStyle = WindowStyle.None;
@@ -305,6 +310,7 @@ public partial class PlayWindow : Window
                 Width = windowedBounds.Width;
                 Height = windowedBounds.Height;
             }
+            if (windowedMaximized) WindowState = WindowState.Maximized;
         }
         fullscreen = on;
         if (MenuLayer.Visibility == Visibility.Visible) Cursor = null;
@@ -471,8 +477,7 @@ public partial class PlayWindow : Window
                 CloseMenu();
                 break;
             case "SlotNext":
-                session.ChangeSlot(1);
-                Dispatcher.BeginInvoke(BuildMenu, DispatcherPriority.Background);
+                session.ChangeSlot(1); // 変わったら SlotChanged でメニューを書き直す
                 break;
             case "Fast":
                 session.CycleFast(); // 変わったら OnSpeedChanged がメニューを書き直す

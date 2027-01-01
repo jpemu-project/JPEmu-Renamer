@@ -203,6 +203,10 @@ public class RenameRun
     public DateTime At { get; set; } = DateTime.Now;
     public string SystemId { get; set; } = "";
     public List<RenameRecord> Records { get; set; } = new();
+
+    /// <summary>名前を変えたファイルの数（名前を入れ替えるときの、途中の一時の名前は数えない）</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int FileCount => Records.Count == 0 ? 0 : Math.Max(1, Records.Count(r => !r.IsStep));
 }
 
 public class RenameRecord
@@ -214,4 +218,7 @@ public class RenameRecord
     public string? InnerTo { get; set; }
     /// <summary>ゲームごとの設定のキー（CRC）。元に戻すときに、セーブの置き場所を決めるのに使う（2.0.1 までの記録には無い）</summary>
     public string? GameKey { get; set; }
+    /// <summary>名前を入れ替える途中の、一時の名前への変更か</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool IsStep { get; set; }
 }

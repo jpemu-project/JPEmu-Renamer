@@ -550,23 +550,12 @@ public partial class MainViewModel : ObservableObject
     /// <summary>ボタンの文言（並べ替えていれば、いまの並び順も出す）</summary>
     public string SortButtonText
     {
-        get
-        {
-            var opt = SortOptions.FirstOrDefault(o => o.key == Sort);
-            return opt.key == null || ListWidth is > 0 and < ShortSortWidth ? Loc.T("Sort") : Loc.T("Sort") + "：" + Loc.T(opt.label);
-        }
+        get => SortLabel is not { } label || ListWidth is > 0 and < ShortSortWidth ? Loc.T("Sort") : Loc.T("Sort") + "：" + label;
     }
 
     /// <summary>この幅より狭い一覧では、並び替えのボタンに並び順を書かない（ToolTip で見せる）</summary>
     public const double ShortSortWidth = 640;
-    public string? SortTip
-    {
-        get
-        {
-            var opt = SortOptions.FirstOrDefault(o => o.key == Sort);
-            return opt.key == null ? null : Loc.T(opt.label);
-        }
-    }
+    public string? SortTip => SortLabel;
 
     partial void OnSortChanged(string value)
     {
@@ -575,11 +564,69 @@ public partial class MainViewModel : ObservableObject
         ApplySort();
     }
 
+    /// <summary>リネームの表の見出しで選んだ並び順（列の名前と、逆の順か）。「並び替え」を選ぶと null に戻る。起動し直しても戻る</summary>
+    public sealed record ColumnOrder(string Key, bool Descending);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SortButtonText))]
+    [NotifyPropertyChangedFor(nameof(SortTip))]
+    private ColumnOrder? columnSort;
+
+    partial void OnColumnSortChanged(ColumnOrder? value) => ApplySort();
+
+    /// <summary>見出しを押した：その列の小さい順。同じ列をもう一度押すと逆の順</summary>
+    public void SortByColumn(string key) => ColumnSort = new(key, ColumnSort?.Key == key && !ColumnSort.Descending);
+
+    /// <summary>「並び替え」の一覧から選んだ</summary>
+    public void ChooseSort(string key)
+    {
+        ColumnSort = null;
+        Sort = key;
+    }
+
+    /// <summary>いまの並び順の名前（選んでいなければ null）</summary>
+    private string? SortLabel => ColumnSort != null
+        ? Loc.T(ColumnSort.Key switch { nameof(GameItem.SizeText) => "ColSize", nameof(GameItem.CrcText) => "ColCrc", nameof(GameItem.FormatText) => "ColFormat", _ => "ColCurrent" })
+        : SortOptions.FirstOrDefault(o => o.key == Sort) is { key: not null } opt ? Loc.T(opt.label) : null;
+
     private void ApplySort()
     {
         if (ItemsView is not ListCollectionView view) return;
-        view.CustomSort = string.IsNullOrEmpty(Sort) ? null : new ItemSorter(Sort);
+        view.CustomSort = ColumnSort != null ? new ColumnSorter(ColumnSort) : string.IsNullOrEmpty(Sort) ? null : new ItemSorter(Sort);
         JapaneseReading.Save();
+    }
+
+    /// <summary>リネームの表の見出しでの並び順。サイズは本当の大きさで比べる。手元に無いもの（値が空）は、逆の順でも最後</summary>
+    public sealed class ColumnSorter(ColumnOrder order) : System.Collections.IComparer
+    {
+        public int Compare(object? x, object? y)
+        {
+            if (x is not GameItem a || y is not GameItem b) return 0;
+            string ta = Text(a), tb = Text(b);
+            if (ta.Length == 0 || tb.Length == 0)
+            {
+                if (ta.Length != tb.Length) return ta.Length == 0 ? 1 : -1;
+            }
+            else
+            {
+                int c = order.Key switch
+                {
+                    nameof(GameItem.SizeText) => a.SizeBytes.CompareTo(b.SizeBytes),
+                    nameof(GameItem.CurrentFileName) => JapaneseReading.Compare.Compare(ta, tb, JapaneseReading.Options),
+                    _ => string.CompareOrdinal(ta, tb)
+                };
+                if (c != 0) return order.Descending ? -c : c;
+            }
+            return string.CompareOrdinal(JapaneseReading.Key(a.Title), JapaneseReading.Key(b.Title));
+        }
+
+        private string Text(GameItem g) => order.Key switch
+        {
+            nameof(GameItem.SizeText) => g.SizeText,
+            nameof(GameItem.CrcText) => g.CrcText,
+            nameof(GameItem.FormatText) => g.FormatText,
+            _ => g.CurrentFileName
+        };
     }
 
     /// <summary>
@@ -916,7 +963,7 @@ public partial class MainViewModel : ObservableObject
         }
         finally { SetWorking(false); }
 
-        var msg = Loc.F("RenameDone", result.Run.Records.Count - result.Moved.Count, result.Skipped);
+        var msg = Loc.F("RenameDone", result.Run.FileCount - result.Moved.Count, result.Skipped);
         if (result.Moved.Count > 0) msg += "\n" + Loc.F("UnknownMoved", result.Moved.Count);
         if (!recorded) msg += "\n" + Loc.T("HistoryNotSaved");
         if (result.Errors.Count > 0) msg += "\n\n" + string.Join("\n", result.Errors.Take(10));
@@ -973,7 +1020,7 @@ public partial class MainViewModel : ObservableObject
         RenameRun last;
         try { last = await Task.Run(() => history.LastOrDefault(Renamer.CanUndoAny)) ?? history[^1]; }
         finally { SetWorking(false); }
-        if (Confirm?.Invoke(Loc.F("ConfirmUndo", last.At.ToString("yyyy/MM/dd HH:mm"), last.Records.Count)) != true) return;
+        if (Confirm?.Invoke(Loc.F("ConfirmUndo", last.At.ToString("yyyy/MM/dd HH:mm"), last.FileCount)) != true) return;
 
         var errors = new List<string>();
         int count = 0;
@@ -990,7 +1037,7 @@ public partial class MainViewModel : ObservableObject
         finally { SetWorking(false); }
 
         var msg = Loc.F("UndoDone", count);
-        if (last.Records.Count > 0) msg += "\n" + Loc.F("UndoKept", last.Records.Count);
+        if (last.Records.Count > 0) msg += "\n" + Loc.F("UndoKept", last.FileCount);
         if (errors.Count > 0) msg += "\n\n" + string.Join("\n", errors.Take(10));
         Info?.Invoke(msg);
         await ReloadAsync();

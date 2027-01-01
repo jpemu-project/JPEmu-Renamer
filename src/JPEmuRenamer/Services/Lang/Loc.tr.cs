@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Hazır",
         ["Loaded"] = "{0}: {1} sahip olunan / {2} yeniden adlandırılacak / {3} eksik",
         ["DatError"] = "DAT dosyası okunamadı: {0}",
+        ["DatNotDat"] = "Bu bir DAT dosyası değil gibi görünüyor",
         ["ConfirmRename"] = "{0} dosya yeniden adlandırılsın mı?\n(\"Geri al\" ile geri alabilirsiniz.)",
         ["RenameDone"] = "{0} dosya yeniden adlandırıldı. {1} atlandı.",
         ["NothingToUndo"] = "Geri alınacak bir şey yok.",

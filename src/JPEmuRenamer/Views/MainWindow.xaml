@@ -212,16 +212,17 @@
 
     <!-- 地：窓の背景（BgBrush）の上に、テーマの模様（磨き目・波・七宝）を重ねる。
          模様は画面の拡大率に合わせて大きくしない（細かさを保つ）ので、拡大する Grid の外に置く -->
-    <Grid>
+    <Grid SizeChanged="OnRootSizeChanged" x:Name="RootArea">
     <Rectangle Fill="{DynamicResource WindowGroundBrush}" IsHitTestVisible="False" />
     <Rectangle Fill="{DynamicResource WindowSheenBrush}" IsHitTestVisible="False" />
     <Grid>
         <Grid.LayoutTransform>
-            <ScaleTransform ScaleX="{Binding UiScale}" ScaleY="{Binding UiScale}" />
+            <!-- 表示倍率。窓に入りきらないときは、入る大きさまで下げる（UpdateScale） -->
+            <ScaleTransform x:Name="RootScale" />
         </Grid.LayoutTransform>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition x:Name="BodyRow" Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
@@ -320,7 +321,7 @@
         </Border>
 
         <!-- 本体 -->
-        <Grid Grid.Row="1" SizeChanged="OnBodySizeChanged">
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="SystemColumn" Width="250" MinWidth="200" />
                 <ColumnDefinition Width="*" MinWidth="360" />
@@ -558,7 +559,7 @@
 
                     <!-- 整理（管理表）：へこんだ枠の中に置く -->
                     <ui:SkinBorder Style="{StaticResource SoftWell}" Skin="{DynamicResource SkinListWell}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
-                    <DataGrid Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
+                    <DataGrid x:Name="RenameGrid" Sorting="OnRenameGridSorting" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
                               ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}" IsReadOnly="True"
                               EnableRowVirtualization="True" ContextMenu="{StaticResource GameMenu}">
                         <DataGrid.Columns>
@@ -596,9 +597,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Width="90" Binding="{Binding CrcText}" Header="{Binding [ColCrc], Source={x:Static s:Loc.Instance}}" FontFamily="Consolas" />
-                            <DataGridTextColumn Width="80" Binding="{Binding SizeText}" Header="{Binding [ColSize], Source={x:Static s:Loc.Instance}}" />
-                            <DataGridTextColumn Width="64" Binding="{Binding FormatText}" Header="{Binding [ColFormat], Source={x:Static s:Loc.Instance}}" />
+                            <DataGridTextColumn x:Name="RenameCrcColumn" Width="90" Binding="{Binding CrcText}" Header="{Binding [ColCrc], Source={x:Static s:Loc.Instance}}" FontFamily="Consolas" />
+                            <DataGridTextColumn x:Name="RenameSizeColumn" Width="80" Binding="{Binding SizeText}" Header="{Binding [ColSize], Source={x:Static s:Loc.Instance}}" />
+                            <DataGridTextColumn x:Name="RenameFormatColumn" Width="64" Binding="{Binding FormatText}" Header="{Binding [ColFormat], Source={x:Static s:Loc.Instance}}" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
@@ -610,7 +611,7 @@
                     <!-- 遊ぶ：プレビューと起動 -->
                     <DockPanel Visibility="{Binding IsManageMode, Converter={StaticResource InvBoolToVis}}">
                         <!-- テレビ風の枠：浮き上がったカードに、へこんだ画面を埋め込む -->
-                        <ContentControl DockPanel.Dock="Top" Height="320" Style="{StaticResource TvCard}" Padding="12,12,12,4">
+                        <ContentControl x:Name="TvBox" DockPanel.Dock="Top" Height="320" Style="{StaticResource TvCard}" Padding="12,12,12,4">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*" />
@@ -827,7 +828,9 @@
                     </DockPanel>
 
                     <!-- 整理：リネーム前後の比較 -->
-                    <StackPanel Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}">
+                    <ScrollViewer Style="{StaticResource ShadowScroll}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Margin="18,0,18,12">
                         <ui:SkinBorder Style="{StaticResource SoftWell}" Padding="16"
                                 DataContext="{Binding SelectedItem}">
                             <StackPanel>
@@ -857,6 +860,7 @@
                             </StackPanel>
                         </ui:SkinBorder>
                     </StackPanel>
+                    </ScrollViewer>
                 </Grid>
             </Border>
         </Grid>

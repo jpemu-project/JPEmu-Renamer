@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Sẵn sàng",
         ["Loaded"] = "{0}: đã có {1} / cần đổi tên {2} / chưa có {3}",
         ["DatError"] = "Không đọc được tệp DAT: {0}",
+        ["DatNotDat"] = "Có vẻ đây không phải là tệp DAT",
         ["ConfirmRename"] = "Đổi tên {0} tệp?\n(Có thể khôi phục bằng \"Hoàn tác\".)",
         ["RenameDone"] = "Đã đổi tên {0} tệp. Bỏ qua {1}.",
         ["NothingToUndo"] = "Không có gì để hoàn tác.",

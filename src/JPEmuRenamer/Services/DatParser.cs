@@ -23,7 +23,9 @@ public static class DatParser
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         using var stream = OpenDat(path);
         using var buffered = new BufferedStream(stream);
-        return LooksLikeXml(buffered) ? ParseXml(buffered) : ParseClrMamePro(buffered);
+        var list = LooksLikeXml(buffered) ? ParseXml(buffered, out bool isDat) : ParseClrMamePro(buffered, out isDat);
+        // DAT ではないファイルを選んだとき、0件の DAT として黙って受け取らない
+        return list.Count > 0 || isDat ? list : throw new InvalidDataException(Loc.T("DatNotDat"));
     }
 
     /// <summary>DATのファイルを開く。ZIP なら中の最初の .dat / .xml を開く</summary>
@@ -33,7 +35,7 @@ public static class DatParser
             return File.OpenRead(path);
         var zip = ZipFile.OpenRead(path);
         var entry = zip.Entries.FirstOrDefault(e => e.Name.EndsWith(".dat", StringComparison.OrdinalIgnoreCase) || e.Name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
-                    ?? throw new InvalidDataException("ZIP の中に .dat / .xml がありません");
+                    ?? throw new InvalidDataException(Loc.T("DatNotDat"));
         // ZIP を閉じるとエントリーも読めなくなるので、メモリに写してから閉じる
         var ms = new MemoryStream();
         using (var s = entry.Open()) s.CopyTo(ms);
@@ -57,13 +59,15 @@ public static class DatParser
 
     // ---------- XML（OfflineList / Logiqx） ----------
 
-    private static List<DatEntry> ParseXml(Stream stream)
+    private static List<DatEntry> ParseXml(Stream stream, out bool isDat)
     {
         var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null };
         XDocument doc;
         using (var reader = XmlReader.Create(stream, settings))
             doc = XDocument.Load(reader);
 
+        // ゲームが1本も無くても、根の名前が DAT のものなら DAT とみなす
+        isDat = doc.Root != null && new[] { "dat", "datafile", "mame", "softwarelist" }.Any(n => Is(doc.Root, n));
         var list = new List<DatEntry>();
         foreach (var game in doc.Descendants().Where(e => Is(e, "game") || Is(e, "machine")))
         {
@@ -159,7 +163,7 @@ public static class DatParser
 
     // ---------- clrmamepro のテキスト形式 ----------
 
-    private static List<DatEntry> ParseClrMamePro(Stream stream)
+    private static List<DatEntry> ParseClrMamePro(Stream stream, out bool isDat)
     {
         string text;
         using (var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true))
@@ -167,6 +171,7 @@ public static class DatParser
 
         var list = new List<DatEntry>();
         var tokens = Tokenize(text).ToList();
+        isDat = tokens.Count > 1 && tokens[1] == "(" && tokens[0].ToLowerInvariant() is "clrmamepro" or "emulator";
         int i = 0;
         while (i < tokens.Count)
         {

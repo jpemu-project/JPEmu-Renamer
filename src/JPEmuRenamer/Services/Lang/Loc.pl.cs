@@ -143,6 +143,7 @@ public sealed partial class Loc
         ["Ready"] = "Gotowe",
         ["Loaded"] = "{0}: posiadane: {1} / do zmiany nazwy: {2} / brakujące: {3}",
         ["DatError"] = "Nie udało się odczytać pliku DAT: {0}",
+        ["DatNotDat"] = "To chyba nie jest plik DAT",
         ["ConfirmRename"] = "Zmienić nazwy plików (liczba: {0})?\n(Można to cofnąć przyciskiem „Cofnij”.)",
         ["RenameDone"] = "Zmieniono nazwy plików: {0}. Pominięto: {1}.",
         ["NothingToUndo"] = "Nie ma czego cofać.",
