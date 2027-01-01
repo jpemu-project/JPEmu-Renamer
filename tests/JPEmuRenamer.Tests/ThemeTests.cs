@@ -53,13 +53,15 @@ public class ThemeTests
     public void 状態の列は_題名の分を残して狭める(double list, double rating, double wanted, double width) =>
         Assert.Equal(width, JPEmuRenamer.ViewModels.MainViewModel.StatusWidthFor(list, rating, wanted));
 
-    [Fact]
-    public void リネームの表の名前の列は残りを半分ずつ_せまくても消えない()
-    {
-        Assert.Equal(100, JPEmuRenamer.Views.MainWindow.NameColumnWidth(578, 378));
-        Assert.Equal(99, JPEmuRenamer.Views.MainWindow.NameColumnWidth(577, 378));
-        Assert.Equal(45, JPEmuRenamer.Views.MainWindow.NameColumnWidth(200, 180));
-    }
+    [Theory]
+    [InlineData(578, 378, 0.5, 100, 100)]
+    [InlineData(577, 378, 0.5, 99, 100)]
+    [InlineData(200, 180, 0.5, 45, 45)]    // せまくても消えない
+    [InlineData(578, 378, 0.7, 140, 60)]   // 境目を動かした割合で分ける
+    [InlineData(578, 378, 1, 155, 45)]
+    [InlineData(578, 378, 0, 45, 155)]
+    public void リネームの表の名前の列は_残りを割合で分ける(double room, double others, double share, double current, double target) =>
+        Assert.Equal((current, target), JPEmuRenamer.Views.MainWindow.NameColumnWidths(room, others, share));
 
     [Fact]
     public void 切り替えボタンは全部入るなら同じ幅_入らなければ文字の長さで分ける()

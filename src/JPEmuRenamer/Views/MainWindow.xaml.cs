@@ -129,19 +129,36 @@ public partial class MainWindow : Window
     /// <summary>リネームの表に出している、大事でない列の数（サイズ・形式・CRC の順に増える。-1 はまだ決めていない）</summary>
     private int renameColumns = -1;
 
-    /// <summary>リネームの表の、名前の2列の幅。残りを半分ずつ分ける</summary>
-    public static double NameColumnWidth(double room, double others) => Math.Max(45, Math.Floor((room - others) / 2));
+    /// <summary>リネームの表の、名前の2列の幅。残りを share（現在のファイル名の割合）で分ける。どちらも 45 より狭くしない</summary>
+    public static (double current, double target) NameColumnWidths(double room, double others, double share)
+    {
+        double rest = Math.Max(90, Math.Floor(room - others));
+        double current = Math.Clamp(Math.Floor(rest * share), 45, rest - 45);
+        return (current, rest - current);
+    }
 
     /// <summary>リネームの表の、行を並べられる幅と、最後に使ったほかの列の幅の合計</summary>
     private double renameRoom, renameOthers;
+    /// <summary>名前の2列のうち「現在のファイル名」の割合（見出しの境目を動かすと変わる）と、最後に決めた2列の幅</summary>
+    private double renameShare = 0.5;
+    private (double current, double target) renameNames;
 
     private double OtherRenameColumns() => RenameGrid.Columns
         .Where(c => c != RenameCurrentColumn && c != RenameTargetColumn && c.Visibility == Visibility.Visible).Sum(c => c.Width.Value);
 
     private void OnRenameGridScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
     {
-        // 幅が変わったときと、見出しの境目を動かしてほかの列の幅が変わったときに、分け直す（名前の列を動かしたときは、その幅のまま）
-        if (e.ViewportWidth < 1 || (e.ViewportWidth == renameRoom && OtherRenameColumns() == renameOthers)) return;
+        if (e.ViewportWidth < 1) return;
+        bool moved = renameNames.current > 0
+            && (RenameCurrentColumn.Width.Value != renameNames.current || RenameTargetColumn.Width.Value != renameNames.target);
+        if (!moved && e.ViewportWidth == renameRoom && OtherRenameColumns() == renameOthers) return;
+        if (moved)
+        {
+            // 見出しの境目で名前の列を動かした：もう片方がその分を受け持つ。割合を覚えて、絞り込みや窓の幅で分け直すときにも使う
+            double rest = Math.Max(90, renameRoom - renameOthers);
+            renameShare = Math.Clamp((RenameCurrentColumn.Width.Value != renameNames.current
+                ? RenameCurrentColumn.Width.Value : rest - RenameTargetColumn.Width.Value) / rest, 0, 1);
+        }
         renameRoom = e.ViewportWidth;
         FitRenameNames();
     }
@@ -154,7 +171,9 @@ public partial class MainWindow : Window
     {
         if (renameRoom < 1) return;
         renameOthers = OtherRenameColumns();
-        RenameCurrentColumn.Width = RenameTargetColumn.Width = new System.Windows.Controls.DataGridLength(NameColumnWidth(renameRoom, renameOthers));
+        renameNames = NameColumnWidths(renameRoom, renameOthers, renameShare);
+        RenameCurrentColumn.Width = new System.Windows.Controls.DataGridLength(renameNames.current);
+        RenameTargetColumn.Width = new System.Windows.Controls.DataGridLength(renameNames.target);
     }
 
     /// <summary>機種の欄の幅。窓が狭いときは 250 のまま、広い窓では機種名が入りやすいように 330 まで広げる（真ん中の一覧は 510 以上残す）</summary>
