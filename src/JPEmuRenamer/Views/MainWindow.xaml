@@ -562,7 +562,7 @@
 
                     <!-- 整理（管理表）：へこんだ枠の中に置く -->
                     <ui:SkinBorder Style="{StaticResource SoftWell}" Skin="{DynamicResource SkinListWell}" Padding="6,4" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" />
-                    <DataGrid x:Name="RenameGrid" Sorting="OnRenameGridSorting" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
+                    <DataGrid x:Name="RenameGrid" Sorting="OnRenameGridSorting" ScrollViewer.ScrollChanged="OnRenameGridScrollChanged" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
                               ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}" IsReadOnly="True"
                               EnableRowVirtualization="True" ContextMenu="{StaticResource GameMenu}">
                         <DataGrid.Resources>
@@ -595,8 +595,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Width="2*" Binding="{Binding CurrentFileName}" Header="{Binding [ColCurrent], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" />
-                            <DataGridTemplateColumn Width="2*" Header="{Binding [ColTarget], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}">
+                            <DataGridTextColumn x:Name="RenameCurrentColumn" Width="200" Binding="{Binding CurrentFileName}" Header="{Binding [ColCurrent], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" />
+                            <DataGridTemplateColumn x:Name="RenameTargetColumn" Width="200" Header="{Binding [ColTarget], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <DockPanel>

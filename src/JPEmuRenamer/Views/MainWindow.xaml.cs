@@ -123,17 +123,38 @@ public partial class MainWindow : Window
         RenameCrcColumn.Visibility = When(shown >= 3);
         RenameFormatColumn.Visibility = When(shown >= 2);
         RenameSizeColumn.Visibility = When(shown >= 1);
-        // 表は、列を出し入れすると、残りの列まで最小の幅に縮めたままにすることがある。新しい幅で並べたあとで、決め直す
-        Dispatcher.BeginInvoke(ResetRenameColumns, System.Windows.Threading.DispatcherPriority.Loaded);
+        FitRenameNames();
     }
 
     /// <summary>リネームの表に出している、大事でない列の数（サイズ・形式・CRC の順に増える。-1 はまだ決めていない）</summary>
     private int renameColumns = -1;
 
-    private void ResetRenameColumns()
+    /// <summary>リネームの表の、名前の2列の幅。残りを半分ずつ分ける</summary>
+    public static double NameColumnWidth(double room, double others) => Math.Max(45, Math.Floor((room - others) / 2));
+
+    /// <summary>リネームの表の、行を並べられる幅と、最後に使ったほかの列の幅の合計</summary>
+    private double renameRoom, renameOthers;
+
+    private double OtherRenameColumns() => RenameGrid.Columns
+        .Where(c => c != RenameCurrentColumn && c != RenameTargetColumn && c.Visibility == Visibility.Visible).Sum(c => c.Width.Value);
+
+    private void OnRenameGridScrollChanged(object sender, System.Windows.Controls.ScrollChangedEventArgs e)
     {
-        foreach (var c in RenameGrid.Columns)
-            c.Width = new System.Windows.Controls.DataGridLength(c.Width.Value, c.Width.UnitType);
+        // 幅が変わったときと、見出しの境目を動かしてほかの列の幅が変わったときに、分け直す（名前の列を動かしたときは、その幅のまま）
+        if (e.ViewportWidth < 1 || (e.ViewportWidth == renameRoom && OtherRenameColumns() == renameOthers)) return;
+        renameRoom = e.ViewportWidth;
+        FitRenameNames();
+    }
+
+    /// <summary>
+    /// 名前の2列を、表の残りの幅に合わせる。列の幅に「*」を使うと、窓を狭めてすぐ「リネーム」に切り替えたときなどに、
+    /// 表が全部の列を最小の幅に縮めたまま戻さないことがあるので、こちらで計算する
+    /// </summary>
+    private void FitRenameNames()
+    {
+        if (renameRoom < 1) return;
+        renameOthers = OtherRenameColumns();
+        RenameCurrentColumn.Width = RenameTargetColumn.Width = new System.Windows.Controls.DataGridLength(NameColumnWidth(renameRoom, renameOthers));
     }
 
     /// <summary>機種の欄の幅。窓が狭いときは 250 のまま、広い窓では機種名が入りやすいように 330 まで広げる（真ん中の一覧は 510 以上残す）</summary>
@@ -194,8 +215,11 @@ public partial class MainWindow : Window
     /// リネーム画面の表の「状態」の列も、遊ぶ画面と同じく、いちばん長い状態の言葉が収まる幅にする（最低 100）。
     /// 表の列は画面の木の外にあってバインドが効かないので、ここで直接変える
     /// </summary>
-    private void UpdateRenameStatusWidth() =>
+    private void UpdateRenameStatusWidth()
+    {
         RenameStatusColumn.Width = new System.Windows.Controls.DataGridLength(Math.Max(100, vm.StatusColumnWidth.Value + 12));
+        FitRenameNames();
+    }
 
     /// <summary>
     /// 自動プレビューを止めてから処理する（同時に動かせるコアは1つで、コアの更新中はファイルも使えないため）

@@ -45,6 +45,14 @@ public class ThemeTests
     }
 
     [Fact]
+    public void リネームの表の名前の列は残りを半分ずつ_せまくても消えない()
+    {
+        Assert.Equal(100, JPEmuRenamer.Views.MainWindow.NameColumnWidth(578, 378));
+        Assert.Equal(99, JPEmuRenamer.Views.MainWindow.NameColumnWidth(577, 378));
+        Assert.Equal(45, JPEmuRenamer.Views.MainWindow.NameColumnWidth(200, 180));
+    }
+
+    [Fact]
     public void 切り替えボタンは全部入るなら同じ幅_入らなければ文字の長さで分ける()
     {
         Assert.Equal(new double[] { 100, 100, 100 }, JPEmuRenamer.Ui.FitRow.Split(300, new double[] { 98, 40, 60 }));
