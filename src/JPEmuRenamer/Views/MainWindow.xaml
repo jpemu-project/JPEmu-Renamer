@@ -226,7 +226,7 @@
         </Grid.RowDefinitions>
 
         <!-- ヘッダー -->
-        <Border Grid.Row="0" Background="Transparent" Padding="20,12,20,6">
+        <Border Grid.Row="0" Background="Transparent" Padding="20,12,20,6" LayoutUpdated="OnHeaderLayout">
             <Border.Resources>
                 <!-- ヘッダーのボタンは低めにして、一覧に場所をゆずる -->
                 <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -234,7 +234,7 @@
                     <Setter Property="Padding" Value="16,4" />
                 </Style>
             </Border.Resources>
-            <Grid>
+            <Grid x:Name="HeaderGrid">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
@@ -244,10 +244,11 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- 下の機種の欄の真ん中にロゴを置く（幅は機種の欄に合わせて変える。OnHeaderLayout） -->
+                <Grid x:Name="LogoBox" Width="220" Margin="0,0,24,0" VerticalAlignment="Center">
                     <!-- 公式サイトの見出しと同じ筆記体（Assets/Fonts に同梱、OFL）。
                          ロゴと同じく、タイトルの真ん中の下に赤・黒・赤の丸を置く（黒は文字色にしてダーク系テーマでも見えるようにする） -->
-                    <Grid Margin="4,0,20,0" VerticalAlignment="Center">
+                    <Grid x:Name="Logo" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <!-- ロゴの札（場所を取らない） -->
                         <ui:SkinBorder Skin="{DynamicResource SkinLogo}" Margin="-14,-5,-14,-8" IsHitTestVisible="False" />
                         <TextBlock Text="JPEmu Renamer" FontFamily="pack://application:,,,/Assets/Fonts/#Great Vibes" FontSize="26" Foreground="{DynamicResource LogoBrush}" />
@@ -257,7 +258,7 @@
                             <Ellipse Width="5" Height="5" Fill="#E5484D" />
                         </StackPanel>
                     </Grid>
-                </StackPanel>
+                </Grid>
 
                 <ui:SkinBorder Grid.Column="1" Style="{StaticResource SegGroup}" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
@@ -271,7 +272,7 @@
                 </ui:SkinBorder>
 
                 <!-- 検索欄は長くなりすぎないよう幅に上限をつけ、左に寄せる -->
-                <Grid Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
+                <Grid x:Name="SearchArea" Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
                     <!-- 左の列だけに置き、最大 420 まで。ウィンドウが狭いときは縮む -->
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="100*" MaxWidth="420" />

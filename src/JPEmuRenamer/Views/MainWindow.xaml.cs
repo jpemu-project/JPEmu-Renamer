@@ -102,6 +102,23 @@ public partial class MainWindow : Window
         if (e.WidthChanged) SystemColumn.Width = new GridLength(SystemColumnWidth(e.NewSize.Width));
     }
 
+    /// <summary>
+    /// ロゴを置く枠の幅。機種の欄の面は左に 18、右に 8 空けてあるので、ヘッダーの左の余白 20 から測って
+    /// 「欄の幅 - 30」にすると、その真ん中にロゴが来る。検索欄に 240 残せないときは、ロゴの幅まで左へ詰める
+    /// </summary>
+    public static double LogoBoxWidth(double systemColumn, double logo, double room) =>
+        Math.Round(Math.Max(logo + 4, Math.Min(systemColumn - 30, room - 240)));
+
+    private void OnHeaderLayout(object? sender, EventArgs e)
+    {
+        if (HeaderGrid.ActualWidth < 1) return;
+        double room = HeaderGrid.ActualWidth - LogoBox.Margin.Right - SearchArea.Margin.Left - SearchArea.Margin.Right;
+        foreach (UIElement child in HeaderGrid.Children)
+            if (child != LogoBox && child != SearchArea) room -= child.DesiredSize.Width;
+        double width = LogoBoxWidth(SystemColumn.Width.Value, Logo.DesiredSize.Width, room);
+        if (LogoBox.Width != width) LogoBox.Width = width;
+    }
+
     private PlayWindow? playWindow;
     private HelpWindow? helpWindow;
     private readonly PreviewController preview;

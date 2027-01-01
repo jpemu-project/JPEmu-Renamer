@@ -45,6 +45,14 @@ public class ThemeTests
     }
 
     [Theory]
+    [InlineData(330, 900, 300)]   // 広い窓：機種の欄の真ん中（20 + 300 / 2 = 18 + (330 - 26) / 2）
+    [InlineData(250, 470, 220)]
+    [InlineData(250, 440, 200)]   // 少しせまい：検索欄の 240 を残して左へ
+    [InlineData(250, 100, 181)]   // とてもせまい：ロゴの幅まで
+    public void ロゴは機種の欄の真ん中に置き_せまいときは左へ詰める(double column, double room, double expected) =>
+        Assert.Equal(expected, JPEmuRenamer.Views.MainWindow.LogoBoxWidth(column, 177, room));
+
+    [Theory]
     [InlineData(300, 1250)]
     [InlineData(300, 900)]
     [InlineData(300, 640)]
