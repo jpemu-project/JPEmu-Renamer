@@ -44,6 +44,15 @@ public class ThemeTests
         }
     }
 
+    [Theory]
+    [InlineData(0, 84, 150, 150)]     // まだ幅が分からない
+    [InlineData(700, 84, 150, 150)]   // 広ければ、いちばん長い言葉の幅
+    [InlineData(350, 84, 150, 104)]   // 題名に 92 残す
+    [InlineData(300, 84, 150, 88)]    // 88 より狭くはしない
+    [InlineData(300, 84, 88, 88)]
+    public void 状態の列は_題名の分を残して狭める(double list, double rating, double wanted, double width) =>
+        Assert.Equal(width, JPEmuRenamer.ViewModels.MainViewModel.StatusWidthFor(list, rating, wanted));
+
     [Fact]
     public void リネームの表の名前の列は残りを半分ずつ_せまくても消えない()
     {

@@ -121,6 +121,7 @@ public partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowPublisherColumn))]
     [NotifyPropertyChangedFor(nameof(PublisherColumnWidth))]
     [NotifyPropertyChangedFor(nameof(PublisherColumnMinWidth))]
+    [NotifyPropertyChangedFor(nameof(ListStatusColumnWidth))]
     [NotifyPropertyChangedFor(nameof(SortButtonText))]
     private double listWidth;
 
@@ -169,7 +170,14 @@ public partial class MainViewModel : ObservableObject
 
     public System.Windows.GridLength RatingColumnWidth => new(ShowRatingColumn ? 84 : 0);
     /// <summary>「プレイ」の一覧の状態の列（隠しているときは 0。「リネーム」の表は StatusColumnWidth のまま）</summary>
-    public System.Windows.GridLength ListStatusColumnWidth => ShowStatusColumn ? StatusColumnWidth : new(0);
+    public System.Windows.GridLength ListStatusColumnWidth =>
+        new(ShowStatusColumn ? StatusWidthFor(ListWidth, RatingColumnWidth.Value, StatusColumnWidth.Value) : 0);
+    /// <summary>
+    /// 状態の列の幅。一覧が狭くて題名に 92（文字の分は 80）残らないときは、88 まで狭める（入らない言葉は札の中で縮める）。
+    /// 70 は、行の余白と左端の印の分
+    /// </summary>
+    public static double StatusWidthFor(double list, double rating, double wanted) =>
+        list <= 0 ? wanted : Math.Min(wanted, Math.Max(88, Math.Floor(list - 70 - rating - 92)));
     public System.Windows.GridLength PublisherColumnWidth => ShowPublisherColumn ? new(0.3, System.Windows.GridUnitType.Star) : new(0);
     public double PublisherColumnMinWidth => ShowPublisherColumn ? 96 : 0;
 
