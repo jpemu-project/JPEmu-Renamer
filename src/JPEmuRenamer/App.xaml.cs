@@ -16,6 +16,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
+        Ui.TextClipboard.Install();
 
         // 同じexeがすでに起動しているときは、新しく開かずにそのウィンドウを前に出す
         // （別の場所に置いたexe＝ポータブルのコピーなどは、それぞれ別に起動できる）

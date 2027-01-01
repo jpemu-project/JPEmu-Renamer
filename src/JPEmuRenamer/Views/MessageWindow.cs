@@ -161,7 +161,7 @@ public sealed class MessageWindow : Window
             // 標準のものと同じく、Ctrl+C で文を写せる
             else if (e.Key == Key.C && Keyboard.Modifiers == ModifierKeys.Control)
             {
-                try { Clipboard.SetText(message); } catch (System.Runtime.InteropServices.ExternalException) { /* ほかのソフトがクリップボードを使っている */ }
+                Ui.TextClipboard.SetText(this, message);
                 e.Handled = true;
             }
         };
