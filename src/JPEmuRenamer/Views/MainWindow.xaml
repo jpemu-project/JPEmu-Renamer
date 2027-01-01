@@ -376,14 +376,14 @@
                                         <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                             <!-- 入りきらない名前は、入る大きさまで縮める -->
                                             <ui:ShrinkToFit>
-                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                                <ui:FitText Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
                                             </ui:ShrinkToFit>
                                             <WrapPanel Visibility="{Binding HasDat, Converter={StaticResource BoolToVis}}">
                                                 <ui:ShrinkToFit Margin="0,0,4,0">
-                                                    <TextBlock Text="{Binding CountOwned}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                    <ui:FitText Text="{Binding CountOwned}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
                                                 </ui:ShrinkToFit>
                                                 <ui:ShrinkToFit>
-                                                    <TextBlock Text="{Binding CountMissing}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                    <ui:FitText Text="{Binding CountMissing}" Style="{StaticResource SideMuted}" FontSize="12" TextTrimming="CharacterEllipsis" />
                                                 </ui:ShrinkToFit>
                                             </WrapPanel>
                                         </StackPanel>
@@ -568,7 +568,7 @@
                         <DataGrid.Resources>
                             <!-- 列がせまいとき、見出しの文字を入る大きさまで縮める -->
                             <DataTemplate x:Key="FitHeader">
-                                <ui:ShrinkToFit MinScale="0.55"><TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" /></ui:ShrinkToFit>
+                                <ui:ShrinkToFit MinScale="0.55"><ui:FitText Text="{Binding}" TextTrimming="CharacterEllipsis" /></ui:ShrinkToFit>
                             </DataTemplate>
                         </DataGrid.Resources>
                         <DataGrid.Columns>
@@ -729,19 +729,19 @@
                             <ui:FitRow>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Preview}">
-                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvPreview], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                    <ui:ShrinkToFit MinScale="0.5"><ui:FitText Text="{Binding [TvPreview], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
                                 </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Boxart}">
-                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvBoxart], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                    <ui:ShrinkToFit MinScale="0.5"><ui:FitText Text="{Binding [TvBoxart], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
                                 </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Title}">
-                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvTitle], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                    <ui:ShrinkToFit MinScale="0.5"><ui:FitText Text="{Binding [TvTitle], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
                                 </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
                                              IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Snap}">
-                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                    <ui:ShrinkToFit MinScale="0.5"><ui:FitText Text="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
                                 </RadioButton>
                             </ui:FitRow>
                         </ui:SkinBorder>

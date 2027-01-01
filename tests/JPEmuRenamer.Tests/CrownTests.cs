@@ -223,6 +223,41 @@ public class CrownTests
         return Task.CompletedTask;
     });
 
+    /// <summary>縮めた文字が、もっと長い文字や太い文字に替わっても、幅の分け方と縮み方を決め直す</summary>
+    [Fact]
+    public void Row_is_divided_again_when_shrunk_text_changes() => OnUiThread(() =>
+    {
+        var texts = new[] { "プレビュー", "パッケージ", "タイトル", "ゲーム画面" }.Select(t => new Ui.FitText { Text = t, FontSize = 30 }).ToArray();
+        var row = new Ui.FitRow();
+        foreach (var t in texts) row.Children.Add(new System.Windows.Controls.Border { Child = new Ui.ShrinkToFit { MinScale = 0.1, Child = t } });
+        var host = new System.Windows.Controls.StackPanel { Width = 300, UseLayoutRounding = true, Children = { row } };
+        void Layout() { host.Measure(new System.Windows.Size(300, 100)); host.Arrange(new System.Windows.Rect(0, 0, 300, 100)); host.UpdateLayout(); }
+        double[] Look() => texts.SelectMany(t => new[] { ((System.Windows.FrameworkElement)row.Children[Array.IndexOf(texts, t)]).ActualWidth, t.RenderTransform.Value.M11 }).ToArray();
+        void Same()
+        {
+            Layout();
+            var now = Look();
+            row.InvalidateMeasure();
+            foreach (System.Windows.Controls.Border b in row.Children) { b.InvalidateMeasure(); b.Child.InvalidateMeasure(); }
+            Layout();
+            Assert.Equal(Look(), now);
+        }
+        Layout();
+        var before = Look();
+        texts[2].Text = "タイトル画面のとても長い名前"; Same();
+        Assert.True(Look()[4] > before[4] + 20);
+        texts[0].FontWeight = System.Windows.FontWeights.Bold; Same();
+        texts[2].Text = "タイトル"; Same();
+        texts[3].FontSize = 50; Same();
+        // 縮めたあとの幅が、丸めて前と同じになる長さのときだけ残りやすいので、いろいろな長さで見る
+        for (int n = 6; n < 60; n++)
+        {
+            texts[n % 4].Text = new string('あ', n * 7 % 23 + 6); Same();
+            texts[(n + 1) % 4].FontWeight = n % 2 == 0 ? System.Windows.FontWeights.Bold : System.Windows.FontWeights.Normal; Same();
+        }
+        return Task.CompletedTask;
+    });
+
     /// <summary>機種の欄は、広い窓でだけ広げる</summary>
     [Theory]
     [InlineData(984, 250)]

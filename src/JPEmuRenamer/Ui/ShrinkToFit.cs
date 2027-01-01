@@ -50,6 +50,31 @@ public sealed class FitRow : Panel
 }
 
 /// <summary>
+/// ShrinkToFit の中に置く文字。縮めた文字は、もらった幅いっぱいの大きさを返すので、文字や太さが変わっても大きさが同じに見え、
+/// 親は測り直さない（前の文字に合わせた縮み方と幅が残る）。変わったことを、ShrinkToFit と FitRow に知らせる
+/// </summary>
+public sealed class FitText : TextBlock
+{
+    static FitText()
+    {
+        // 元の値と動きはそのまま引き継がれ、知らせる処理だけが足される
+        foreach (var p in new[] { TextProperty, FontFamilyProperty, FontSizeProperty, FontWeightProperty })
+            p.OverrideMetadata(typeof(FitText), new FrameworkPropertyMetadata((d, _) => Tell(d)));
+    }
+
+    private static void Tell(DependencyObject text)
+    {
+        // 親をたどるのは、ボタン1つの中から FitRow まで
+        var p = VisualTreeHelper.GetParent(text);
+        for (int i = 0; p != null && i < 8; i++, p = VisualTreeHelper.GetParent(p))
+        {
+            if (p is ShrinkToFit s) s.InvalidateMeasure();
+            if (p is FitRow r) { r.InvalidateMeasure(); return; }
+        }
+    }
+}
+
+/// <summary>
 /// 中身（文字）が幅に入りきらないときだけ、入る大きさまで縮める。MinScale より小さくはしない
 /// （それでも入らなければ、中身の「…」や折り返しに任せる）。フォントや文字サイズが変わっても、その場で決め直す
 /// </summary>
