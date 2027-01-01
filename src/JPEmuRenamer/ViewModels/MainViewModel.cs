@@ -920,6 +920,12 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(HasRenameCandidates));
     }
 
+    private static void ForgetScans(string systemId, IEnumerable<string> paths)
+    {
+        try { lock (ScanLock(systemId)) Storage.ForgetCache(systemId, paths); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
     [RelayCommand]
     private async Task RunRename()
     {
@@ -953,6 +959,7 @@ public partial class MainViewModel : ObservableObject
                 var saves = new SaveCarrier(settings, sys);
                 var r = Renamer.Execute(targets, sys, insideZip, saves);
                 if (unknown.Count > 0) Renamer.MoveFiles(unknown, sys.UnknownFolder, r, saves);
+                ForgetScans(sys.Id, r.Run.Records.SelectMany(x => new[] { x.From, x.To }));
                 return (r, r.Run.Records.Count == 0 || Storage.AddHistory(r.Run));
             });
         }
@@ -1028,7 +1035,14 @@ public partial class MainViewModel : ObservableObject
         SetWorking(true);
         try
         {
-            count = await Task.Run(() => Renamer.Undo(last, errors, system != null ? new SaveCarrier(settings, system) : null));
+            count = await Task.Run(() =>
+            {
+                // 戻せた記録は Undo が外すので、先に場所を控えておく
+                var paths = last.Records.Select(Storage.ResolveRecord).SelectMany(x => new[] { x.from, x.to }).ToList();
+                var n = Renamer.Undo(last, errors, system != null ? new SaveCarrier(settings, system) : null);
+                ForgetScans(last.SystemId, paths);
+                return n;
+            });
             if (last.Records.Count == 0) history.Remove(last);
             await Task.Run(() => Storage.SaveHistory(history));
         }

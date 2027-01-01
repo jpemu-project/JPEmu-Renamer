@@ -478,6 +478,18 @@ public static class Storage
         WriteAtomic(System.IO.Path.Combine(CacheDir, systemId + ".json"), JsonSerializer.Serialize(stored, Json));
     }
 
+    /// <summary>
+    /// 名前を変えたファイルの、読み込みの記録を消す。記録は大きさと日時で同じファイルか決めるので、
+    /// 大きさも日時も同じ2本を入れ替えると、前の CRC がそのまま使われてしまう
+    /// </summary>
+    public static void ForgetCache(string systemId, IEnumerable<string> paths)
+    {
+        var gone = paths.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var cache = LoadCache(systemId);
+        var keep = cache.Where(kv => !gone.Contains(kv.Key)).Select(kv => kv.Value).ToList();
+        if (keep.Count != cache.Count) SaveCache(systemId, keep);
+    }
+
     public static void DeleteCache(string systemId)
     {
         try { File.Delete(System.IO.Path.Combine(CacheDir, systemId + ".json")); } catch { }

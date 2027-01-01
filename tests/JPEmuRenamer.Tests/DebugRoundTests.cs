@@ -117,6 +117,37 @@ public class DebugRoundTests
         Assert.Equal(MatchStatus.Duplicate, items.Single(i => i.Dat != null).Status);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void 大きさも日時も同じ二本を入れ替えたあと_前の_CRC_を使わない(bool undo)
+    {
+        using var t = new TempDir();
+        byte[] a = Roms.Data(1), b = Roms.Data(2);
+        Assert.Equal(a.Length, b.Length);
+        var time = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        foreach (var (n, d) in new[] { ("A.nes", b), ("B.nes", a) }) File.SetLastWriteTimeUtc(t.File(n, d), time);
+        var sys = Roms.Sys(t.Path);
+        sys.Id = "swap-cache-test";
+        sys.DatPath = t.File("d.dat", System.Text.Encoding.UTF8.GetBytes(
+            $"clrmamepro ( name x ) game ( name A rom ( name A.nes crc {System.IO.Hashing.Crc32.HashToUInt32(a):X8} ) ) game ( name B rom ( name B.nes crc {System.IO.Hashing.Crc32.HashToUInt32(b):X8} ) )"));
+        var vm = new MainViewModel(new AppSettings { Systems = { sys } }) { Confirm = _ => true, Info = _ => { } };
+        try
+        {
+            vm.SelectedSystem = vm.Systems[0];
+            vm.ReloadAsync().GetAwaiter().GetResult();
+            Assert.Equal(2, vm.Items.Count(i => i.Status == MatchStatus.NameDiff));
+            vm.RunRenameCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+            Assert.Equal(a, File.ReadAllBytes(Name(t, "A.nes")));
+            Assert.Equal(2, vm.Items.Count(i => i.Status == MatchStatus.Match));
+            if (!undo) return;
+            vm.UndoCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+            Assert.Equal(b, File.ReadAllBytes(Name(t, "A.nes")));
+            Assert.Equal(2, vm.Items.Count(i => i.Status == MatchStatus.NameDiff));
+        }
+        finally { Storage.DeleteCache(sys.Id); }
+    }
+
     [Fact]
     public void 壊れた_ZIP_は解凍せず元も残す()
     {
