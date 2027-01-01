@@ -519,6 +519,8 @@
                                      ContextMenu="{StaticResource GameMenu}">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
+                                        <!-- 窓を狭めたあとも前の広い幅のまま並び、右端の「状態」が切れることがあるので、いつも一覧の幅に合わせる -->
+                                        <ui:FollowWidth>
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="22" />
@@ -551,6 +553,7 @@
                                                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource StatusText}" FontWeight="Normal" />
                                             </ui:SkinBorder>
                                         </Grid>
+                                        </ui:FollowWidth>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
@@ -562,6 +565,12 @@
                     <DataGrid x:Name="RenameGrid" Sorting="OnRenameGridSorting" Visibility="{Binding IsManageMode, Converter={StaticResource BoolToVis}}" Margin="7,5"
                               ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem}" IsReadOnly="True"
                               EnableRowVirtualization="True" ContextMenu="{StaticResource GameMenu}">
+                        <DataGrid.Resources>
+                            <!-- 列がせまいとき、見出しの文字を入る大きさまで縮める -->
+                            <DataTemplate x:Key="FitHeader">
+                                <ui:ShrinkToFit MinScale="0.55"><TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" /></ui:ShrinkToFit>
+                            </DataTemplate>
+                        </DataGrid.Resources>
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Width="44">
                                 <DataGridTemplateColumn.Header>
@@ -577,7 +586,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn x:Name="RenameStatusColumn" Width="100" Header="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}">
+                            <DataGridTemplateColumn x:Name="RenameStatusColumn" Width="100" Header="{Binding [ColStatus], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <ui:SkinBorder Style="{StaticResource StatusBadge}">
@@ -586,8 +595,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Width="2*" Binding="{Binding CurrentFileName}" Header="{Binding [ColCurrent], Source={x:Static s:Loc.Instance}}" />
-                            <DataGridTemplateColumn Width="2*" Header="{Binding [ColTarget], Source={x:Static s:Loc.Instance}}">
+                            <DataGridTextColumn Width="2*" Binding="{Binding CurrentFileName}" Header="{Binding [ColCurrent], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" />
+                            <DataGridTemplateColumn Width="2*" Header="{Binding [ColTarget], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <DockPanel>
@@ -597,9 +606,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn x:Name="RenameCrcColumn" Width="90" Binding="{Binding CrcText}" Header="{Binding [ColCrc], Source={x:Static s:Loc.Instance}}" FontFamily="Consolas" />
-                            <DataGridTextColumn x:Name="RenameSizeColumn" Width="80" Binding="{Binding SizeText}" Header="{Binding [ColSize], Source={x:Static s:Loc.Instance}}" />
-                            <DataGridTextColumn x:Name="RenameFormatColumn" Width="64" Binding="{Binding FormatText}" Header="{Binding [ColFormat], Source={x:Static s:Loc.Instance}}" />
+                            <DataGridTextColumn x:Name="RenameCrcColumn" Width="90" Binding="{Binding CrcText}" Header="{Binding [ColCrc], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" FontFamily="Consolas" />
+                            <DataGridTextColumn x:Name="RenameSizeColumn" Width="80" Binding="{Binding SizeText}" Header="{Binding [ColSize], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" />
+                            <DataGridTextColumn x:Name="RenameFormatColumn" Width="64" Binding="{Binding FormatText}" Header="{Binding [ColFormat], Source={x:Static s:Loc.Instance}}" HeaderTemplate="{StaticResource FitHeader}" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
@@ -717,20 +726,24 @@
                         </ContentControl>
                         <!-- TV に出すものの切り替え：プレビュー・パッケージ・タイトル画面・ゲーム画面（選んだものは覚えておく） -->
                         <ui:SkinBorder DockPanel.Dock="Top" Style="{StaticResource SegGroup}" Margin="0,12,0,0">
-                            <UniformGrid Rows="1">
+                            <ui:FitRow>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
-                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Preview}"
-                                             Content="{Binding [TvPreview], Source={x:Static s:Loc.Instance}}" />
+                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Preview}">
+                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvPreview], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
-                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Boxart}"
-                                             Content="{Binding [TvBoxart], Source={x:Static s:Loc.Instance}}" />
+                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Boxart}">
+                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvBoxart], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
-                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Title}"
-                                             Content="{Binding [TvTitle], Source={x:Static s:Loc.Instance}}" />
+                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Title}">
+                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvTitle], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                </RadioButton>
                                 <RadioButton GroupName="TvDisplay" Style="{StaticResource SegButton}" Padding="4,5"
-                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Snap}"
-                                             Content="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" />
-                            </UniformGrid>
+                                             IsChecked="{Binding PreviewDisplay, Converter={StaticResource Equals}, ConverterParameter=Snap}">
+                                    <ui:ShrinkToFit MinScale="0.5"><TextBlock Text="{Binding [TvSnap], Source={x:Static s:Loc.Instance}}" /></ui:ShrinkToFit>
+                                </RadioButton>
+                            </ui:FitRow>
                         </ui:SkinBorder>
                         <StackPanel DockPanel.Dock="Bottom">
                             <Button Style="{StaticResource AccentButton}" Command="{Binding LaunchCommand}" Content="{Binding LaunchButtonText}"

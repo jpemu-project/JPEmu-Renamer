@@ -15,6 +15,41 @@ public sealed class FollowWidth : Decorator
 }
 
 /// <summary>
+/// ボタンを横に並べ、幅いっぱいに分ける。全部が入るなら同じ幅、入らないボタンがあれば、文字の長さに合わせて分ける
+/// （それでも足りない分は、中身の ShrinkToFit が文字を縮める）
+/// </summary>
+public sealed class FitRow : Panel
+{
+    private double[] needs = [];
+
+    /// <summary>それぞれの幅。needs は、縮めないときに要る幅</summary>
+    public static double[] Split(double width, double[] needs)
+    {
+        double same = width / Math.Max(1, needs.Length), sum = needs.Sum();
+        return needs.All(n => n + 2 <= same) || sum <= 0 ? needs.Select(_ => same).ToArray() : needs.Select(n => width * n / sum).ToArray();
+    }
+
+    protected override Size MeasureOverride(Size available)
+    {
+        var all = InternalChildren.Cast<UIElement>().ToList();
+        foreach (var c in all) c.Measure(new Size(double.PositiveInfinity, available.Height));
+        needs = all.Select(c => c.DesiredSize.Width).ToArray();
+        if (double.IsInfinity(available.Width)) return new Size(needs.Sum(), all.Select(c => c.DesiredSize.Height).DefaultIfEmpty().Max());
+        var widths = Split(available.Width, needs);
+        for (int i = 0; i < all.Count; i++) all[i].Measure(new Size(widths[i], available.Height));
+        return new Size(Math.Min(available.Width, needs.Sum()), all.Select(c => c.DesiredSize.Height).DefaultIfEmpty().Max());
+    }
+
+    protected override Size ArrangeOverride(Size size)
+    {
+        var widths = Split(size.Width, needs);
+        double x = 0;
+        for (int i = 0; i < widths.Length; x += widths[i++]) InternalChildren[i].Arrange(new Rect(x, 0, widths[i], size.Height));
+        return size;
+    }
+}
+
+/// <summary>
 /// 中身（文字）が幅に入りきらないときだけ、入る大きさまで縮める。MinScale より小さくはしない
 /// （それでも入らなければ、中身の「…」や折り返しに任せる）。フォントや文字サイズが変わっても、その場で決め直す
 /// </summary>
@@ -41,7 +76,8 @@ public sealed class ShrinkToFit : Decorator
     {
         if (Child == null) return arrangeSize;
         Child.RenderTransform = scale < 1 ? new ScaleTransform(scale, scale) : Transform.Identity;
-        Child.Arrange(new Rect(0, 0, arrangeSize.Width / scale, arrangeSize.Height / scale));
+        // 幅の丸めで1ピクセル足りず、最後の文字の端が切れることがあるので、中身が求めた幅は必ず渡す
+        Child.Arrange(new Rect(0, 0, Math.Max(arrangeSize.Width / scale, Child.DesiredSize.Width), arrangeSize.Height / scale));
         return arrangeSize;
     }
 }

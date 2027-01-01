@@ -44,6 +44,14 @@ public class ThemeTests
         }
     }
 
+    [Fact]
+    public void 切り替えボタンは全部入るなら同じ幅_入らなければ文字の長さで分ける()
+    {
+        Assert.Equal(new double[] { 100, 100, 100 }, JPEmuRenamer.Ui.FitRow.Split(300, new double[] { 98, 40, 60 }));
+        Assert.Equal(new double[] { 150, 100, 50 }, JPEmuRenamer.Ui.FitRow.Split(300, new double[] { 120, 80, 40 }));
+        Assert.Equal(new double[] { 180, 60, 60 }, JPEmuRenamer.Ui.FitRow.Split(300, new double[] { 360, 120, 120 }));
+    }
+
     [Theory]
     [InlineData(1900, 330, 456)]
     [InlineData(1280, 290, 456)]   // 今までの既定の幅では変わらない
