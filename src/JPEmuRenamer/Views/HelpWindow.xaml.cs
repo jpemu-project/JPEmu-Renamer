@@ -50,21 +50,29 @@ public partial class HelpWindow : Window
 
     // ---------- 表示 ----------
 
-    private Brush B(string key) => (Brush)FindResource(key);
+    /// <summary>色はテーマのキーで結ぶ（開いたままテーマを変えても、その場で変わる）</summary>
+    private static T Paint<T>(T e, params (DependencyProperty property, string key)[] colors) where T : DependencyObject
+    {
+        foreach (var (property, key) in colors)
+        {
+            if (e is FrameworkElement f) f.SetResourceReference(property, key);
+            else if (e is FrameworkContentElement c) c.SetResourceReference(property, key);
+        }
+        return e;
+    }
 
     private void Render(string source)
     {
         var doc = new FlowDocument
         {
             FontSize = 14.5,
-            Foreground = B("TextBrush"),
-            Background = B("BgBrush"),
             PagePadding = new Thickness(36, 24, 36, 40),
             LineHeight = 25,
             TextAlignment = TextAlignment.Left,
             MaxPageWidth = 900,
             ColumnWidth = double.PositiveInfinity
         };
+        Paint(doc, (FlowDocument.ForegroundProperty, "TextBrush"), (FlowDocument.BackgroundProperty, "BgBrush"));
         doc.SetResourceReference(FlowDocument.FontFamilyProperty, "UiFont");
         TocPanel.Children.Clear();
 
@@ -97,10 +105,10 @@ public partial class HelpWindow : Window
                     FontSize = 23,
                     FontWeight = FontWeights.Bold,
                     Margin = new Thickness(0, doc.Blocks.Count == 0 ? 0 : 30, 0, 8),
-                    BorderBrush = B("LineBrush"),
                     BorderThickness = new Thickness(0, 0, 0, 1),
                     Padding = new Thickness(0, 0, 0, 6)
                 };
+                Paint(p, (Block.BorderBrushProperty, "LineBrush"));
                 doc.Blocks.Add(p);
                 AddToc(line[2..], p, false);
             }
@@ -140,9 +148,9 @@ public partial class HelpWindow : Window
                     {
                         CellSpacing = 0,
                         Margin = new Thickness(0, 8, 0, 12),
-                        BorderBrush = B("LineBrush"),
                         BorderThickness = new Thickness(1)
                     };
+                    Paint(table, (Block.BorderBrushProperty, "LineBrush"));
                     // 最後の列（説明）を広く、最初の列（項目名）は狭めにする
                     for (int i = 0; i < cells.Count; i++)
                     {
@@ -153,17 +161,16 @@ public partial class HelpWindow : Window
                     table.RowGroups.Add(rows);
                     doc.Blocks.Add(table);
                 }
-                var row = new TableRow { Background = header ? B("Panel3Brush") : (rows!.Rows.Count % 2 == 0 ? B("Panel2Brush") : B("PanelBrush")) };
+                var row = Paint(new TableRow(), (TextElement.BackgroundProperty, header ? "Panel3Brush" : rows!.Rows.Count % 2 == 0 ? "Panel2Brush" : "PanelBrush"));
                 foreach (var c in cells)
                 {
                     var p = new Paragraph { Margin = new Thickness(0), FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
                     AddInlines(p.Inlines, c);
-                    row.Cells.Add(new TableCell(p)
+                    row.Cells.Add(Paint(new TableCell(p)
                     {
                         Padding = new Thickness(10, 6, 10, 6),
-                        BorderBrush = B("LineBrush"),
                         BorderThickness = new Thickness(0, 0, 1, 1)
-                    });
+                    }, (TableCell.BorderBrushProperty, "LineBrush")));
                 }
                 rows!.Rows.Add(row);
             }
@@ -172,13 +179,11 @@ public partial class HelpWindow : Window
                 EndBlocks();
                 var p = new Paragraph
                 {
-                    Background = B("Panel2Brush"),
-                    BorderBrush = B("AccentBrush"),
                     BorderThickness = new Thickness(3, 0, 0, 0),
                     Padding = new Thickness(14, 8, 14, 8),
-                    Margin = new Thickness(0, 8, 0, 10),
-                    Foreground = B("SubBrush")
+                    Margin = new Thickness(0, 8, 0, 10)
                 };
+                Paint(p, (TextElement.BackgroundProperty, "Panel2Brush"), (Block.BorderBrushProperty, "AccentBrush"), (TextElement.ForegroundProperty, "SubBrush"));
                 AddInlines(p.Inlines, line[2..]);
                 doc.Blocks.Add(p);
             }
@@ -210,19 +215,18 @@ public partial class HelpWindow : Window
                 var tb = new TextBlock(new Run(part[1..^1]))
                 {
                     FontFamily = new FontFamily("Consolas, Yu Gothic UI"),
-                    FontSize = 13,
-                    Foreground = B("TextBrush")
+                    FontSize = 13
                 };
+                Paint(tb, (TextBlock.ForegroundProperty, "TextBrush"));
                 var box = new Border
                 {
                     Child = tb,
-                    Background = B("Panel3Brush"),
-                    BorderBrush = B("Line2Brush"),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(4),
                     Padding = new Thickness(5, 0, 5, 1),
                     Margin = new Thickness(1, 0, 1, 0)
                 };
+                Paint(box, (Border.BackgroundProperty, "Panel3Brush"), (Border.BorderBrushProperty, "Line2Brush"));
                 target.Add(new InlineUIContainer(box) { BaselineAlignment = BaselineAlignment.Center });
             }
             else
@@ -237,21 +241,20 @@ public partial class HelpWindow : Window
         // 目次は左寄せで並べる（ボタンの見た目は中央寄せなので、文字と枠で作る）
         var item = new Border
         {
-            Child = new TextBlock
+            Child = Paint(new TextBlock
             {
                 Text = text,
                 TextWrapping = TextWrapping.Wrap,
                 FontSize = sub ? 13 : 14,
-                FontWeight = sub ? FontWeights.Normal : FontWeights.SemiBold,
-                Foreground = sub ? B("SubBrush") : B("TextBrush")
-            },
+                FontWeight = sub ? FontWeights.Normal : FontWeights.SemiBold
+            }, (TextBlock.ForegroundProperty, sub ? "SubBrush" : "TextBrush")),
             Background = Brushes.Transparent,
             CornerRadius = new CornerRadius(6),
             Padding = new Thickness(sub ? 22 : 10, 5, 8, 5),
             Margin = new Thickness(0, sub ? 0 : 8, 0, 0),
             Cursor = System.Windows.Input.Cursors.Hand
         };
-        item.MouseEnter += (_, _) => item.Background = B("Panel3Brush");
+        item.MouseEnter += (_, _) => Paint(item, (Border.BackgroundProperty, "Panel3Brush"));
         item.MouseLeave += (_, _) => item.Background = Brushes.Transparent;
         item.MouseLeftButtonUp += (_, _) => target.BringIntoView();
         TocPanel.Children.Add(item);

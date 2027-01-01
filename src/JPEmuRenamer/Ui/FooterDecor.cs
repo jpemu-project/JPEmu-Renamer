@@ -96,6 +96,12 @@ public class FooterDecor : FrameworkElement
             {
                 double gap = until - x;
                 if (gap < 0.5) return;
+                // せまいすき間に縁の絵を縮めて入れると、波が詰まって傷のように見える。端の平らな所だけを伸ばしてつなぐ
+                if (gap < 75)
+                {
+                    dc.DrawImage(new CroppedBitmap(edge, new Int32Rect(0, 0, 4, edge.PixelHeight)), new Rect(x, top, gap, edge.PixelHeight / 2.0));
+                    return;
+                }
                 int n = Math.Max(1, (int)Math.Round(gap / (edge.PixelWidth / 2.0)));
                 double start = x;
                 for (int i = 1; i <= n; i++)

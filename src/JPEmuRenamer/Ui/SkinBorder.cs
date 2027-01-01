@@ -51,7 +51,7 @@ public class SkinBorder : Border
         }
         if (skin.Lamp.Length > 0)
         {
-            var lamp = skin.Lamp == "Bar" ? new Rect(w / 2 - 8, 3, 16, 2) : new Rect(w - 18, 11.5, 6, 6);
+            var lamp = skin.Lamp == "Bar" ? new Rect(w / 2 - 8, 3, 16, 2) : new Rect(w - 12.5, 5.5, 6, 6);
             for (int g = 3; g >= 1; g--)
             {
                 var glow = Rect.Inflate(lamp, g, g);

@@ -252,18 +252,18 @@ def choco(T):
         c = lit(h, D['base'], D['gloss'], D['sss'])
         if not K: k = D['base'][None, None, :]; top = C('#fffafc')[None, None, :]; c = np.where(c > k, k + (top - k + 1e-3) * (1 - np.exp(-(c - k) / (top - k + 1e-3) * .75)), c)
         return c
-    def tile(n, w, h, b, r, face=0, extra=None):
+    def tile(n, w, h, b, r, face=0, extra=None, m=None):   # m：へこみの線の、枠からの距離。文字に重ならないよう、低い部品では外へ寄せる
         p = 4; X, Y = grid(w, h, p); d = sd((0, 0, w, h), r, X, Y); z = np.clip(-d / b, 0, 1); H = np.sin(z * np.pi / 2) * b * .9
-        if face: m = b + (1 if face == 2 else 4); H = H - ss(0, 3, -sd((m, m - 1, w - m, h - m + 1), 4, X, Y)) * (2.2 if face == 2 else .9)
+        if face: m = m or b + (1 if face == 2 else 4); H = H - ss(0, 3, -sd((m, m - 1, w - m, h - m + 1), 4, X, Y)) * (2.2 if face == 2 else .9)
         c = np.clip(light(blur(H - 6, 1.0 * S)), 0, 1); a = 1 - ss(-1.6, 1.0, d); c = Paint(w, h, p, 0.); c.O = np.clip(light(blur(H - 6, 1.0 * S)), 0, 1)
         if extra: extra(c)
         save(T, n, c.O, a)
     def plate(l, t, rad=4):
         def f(c): r = (l, t, c.w - l, c.h - t); c.put((D['sh'][1] * .7 * (1 - ss(-1, 3, sd((l, t + 1, c.w - l, c.h - t + 1), rad, c.X, c.Y))))[..., None], C(D['sh'][0])); c.put(cov(sd(r, rad, c.X, c.Y)), ramp(np.clip((c.Y - t) / (c.h - 2 * t), 0, 1), D['plate']))
         return f
-    def ring(c): d = sd((6, 8, c.w - 6, c.h - 8), 8, c.X, c.Y); c.put(cov(d + 1) * D['sel'][1], C(D['sel'][0])); c.put(cov1(abs(d + 1) - 1)[..., None], C(D['ring']))
+    def ring(c): d = sd((5, 5, c.w - 5, c.h - 5), 7, c.X, c.Y); c.put(cov(d + 1) * D['sel'][1], C(D['sel'][0])); c.put(cov1(abs(d + 1) - 1)[..., None], C(D['ring']))
     def floor(c): d = sd((9, 9, c.w - 9, c.h - 9), 5, c.X, c.Y); c.put(cov(d) * D['pf'][1], C(D['pf'][0])); s = 1 - ss(-6, 3, sd((9, 11, c.w - 9, c.h - 9), 5, c.X, c.Y)); c.put(cov(d) * ((1 - s) * D['pfs'][1])[..., None], C(D['pfs'][0]))
-    tile('logo', 202, 47, 8, 4, 1); tile('input', 200, 41, 8, 4, 1); tile('well', 240, 160, 8, 7, 2, floor); tile('button', 140, 41, 7, 4); tile('seg', 110, 41, 8, 4, 1); tile('seg-on', 110, 41, 8, 4, 0, plate(8, 8)); tile('accent', 426, 54, 8, 5, 0, plate(10, 9)); tile('side', 282, 69, 10, 5, 1); tile('side-on', 282, 69, 10, 5, 1, ring); tile('filler', 282, 120, 10, 5, 1)
+    tile('logo', 202, 47, 8, 4, 1); tile('input', 200, 41, 8, 4, 1, m=8); tile('well', 240, 160, 8, 7, 2, floor); tile('button', 140, 41, 7, 4); tile('seg', 110, 41, 8, 4, 1, m=8); tile('seg-on', 110, 41, 8, 4, 0, plate(8, 8)); tile('accent', 426, 54, 8, 5, 0, plate(10, 9)); tile('side', 282, 69, 10, 5, 1, m=8); tile('side-on', 282, 69, 10, 5, 1, ring, m=8); tile('filler', 282, 120, 10, 5, 1, m=8)
     def bar(rad, st, sh=1.):
         def f(c): c.put((D['sh'][1] * sh * (1 - ss(-2, 5, sd((0, 2, c.w, c.h + 2), rad, c.X, c.Y))))[..., None], C(D['sh'][0])); c.put(cov(sd((0, 0, c.w, c.h), rad, c.X, c.Y)), ramp(np.clip(c.Y / c.h, 0, 1), st))
         return f
