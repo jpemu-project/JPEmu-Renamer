@@ -51,7 +51,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
                         <ui:SkinBorder x:Name="Bd" Skin="{DynamicResource SkinSide}" BorderBrush="Transparent" BorderThickness="1" Padding="10,8">
-                            <ContentPresenter />
+                            <ui:FollowWidth>
+                                <ContentPresenter />
+                            </ui:FollowWidth>
                         </ui:SkinBorder>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">

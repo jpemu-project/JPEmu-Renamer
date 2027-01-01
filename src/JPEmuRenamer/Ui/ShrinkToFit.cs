@@ -6,6 +6,15 @@ using System.Windows.Media;
 namespace JPEmuRenamer.Ui;
 
 /// <summary>
+/// 中身の幅を親に求めない枠。一覧（VirtualizingStackPanel）は、行が一度でも広い幅を求めると、
+/// 窓を狭めたあともその幅で並べ続け、行が右へはみ出す。行の中身をこれで包み、いつも一覧の幅に合わせる
+/// </summary>
+public sealed class FollowWidth : Decorator
+{
+    protected override Size MeasureOverride(Size constraint) => new(0, base.MeasureOverride(constraint).Height);
+}
+
+/// <summary>
 /// 中身（文字）が幅に入りきらないときだけ、入る大きさまで縮める。MinScale より小さくはしない
 /// （それでも入らなければ、中身の「…」や折り返しに任せる）。フォントや文字サイズが変わっても、その場で決め直す
 /// </summary>
