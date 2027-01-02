@@ -282,6 +282,23 @@ public class CrownTests
         finally { Services.Loc.Instance.Language = before; }
     }
 
+    /// <summary>ヘルプに出す版の番号は、どの言語でも csproj の Version と同じになる</summary>
+    [Fact]
+    public void Help_shows_the_version()
+    {
+        Assert.Matches(@"^[1-9]\d*\.\d\.\d$", Views.HelpWindow.AppVersion);
+        var before = Services.Loc.Instance.Language;
+        try
+        {
+            foreach (var (code, _) in Services.Loc.Languages)
+            {
+                Services.Loc.Instance.Language = code;
+                Assert.EndsWith(" " + Views.HelpWindow.AppVersion, Services.Loc.F("HelpVersion", Views.HelpWindow.AppVersion));
+            }
+        }
+        finally { Services.Loc.Instance.Language = before; }
+    }
+
     /// <summary>選べるフォントは、どれも exe に入っていて本当に読める（名前の間違いだと、黙って標準で表示されてしまう）</summary>
     [Fact]
     public void Bundled_fonts_can_be_loaded() => OnUiThread(() =>

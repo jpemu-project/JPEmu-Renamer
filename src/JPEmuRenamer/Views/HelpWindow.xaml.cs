@@ -18,6 +18,9 @@ public partial class HelpWindow : Window
     /// </summary>
     private const string SupportUrl = "https://ko-fi.com/jpemu";
 
+    /// <summary>今の版（例：2.2.3）。csproj の Version から入る</summary>
+    public static string AppVersion { get; } = typeof(HelpWindow).Assembly.GetName().Version?.ToString(3) ?? "";
+
     public HelpWindow(string tab = "Play")
     {
         InitializeComponent();
@@ -36,6 +39,7 @@ public partial class HelpWindow : Window
     private void OnTabChecked(object sender, RoutedEventArgs e)
     {
         var lang = Loc.Instance.Language;
+        VersionText.Text = Loc.F("HelpVersion", AppVersion);
         Render(RenameTab.IsChecked == true ? HelpContent.Rename(lang) : HelpContent.Play(lang));
     }
 

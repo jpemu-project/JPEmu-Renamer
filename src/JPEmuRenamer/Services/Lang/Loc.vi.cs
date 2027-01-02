@@ -211,6 +211,7 @@ public sealed partial class Loc
         ["Help"] = "Trợ giúp",
         ["HelpTip"] = "Mở hướng dẫn (F1)",
         ["HelpTitle"] = "Hướng dẫn JPEmu Renamer",
+        ["HelpVersion"] = "Phiên bản {0}",
         ["HelpPlay"] = "Cách chơi",
         ["HelpRename"] = "Đổi tên",
         ["SupportDev"] = "Ủng hộ phát triển",
