@@ -14,9 +14,15 @@
             <DockPanel>
                 <Button DockPanel.Dock="Right" IsCancel="True" Click="OnClose" MinWidth="100"
                         Content="{Binding [Close], Source={x:Static s:Loc.Instance}}" />
-                <!-- 今の版（どこまで読み進めても、いつも見える） -->
-                <TextBlock x:Name="VersionText" DockPanel.Dock="Right" Margin="16,0,16,0" VerticalAlignment="Center"
-                           Foreground="{DynamicResource TextBrush}" />
+                <!-- 今の版（どこまで読み進めても、いつも見える）。押すと公式サイトを開く -->
+                <TextBlock x:Name="VersionText" DockPanel.Dock="Right" Margin="16,0,16,0" VerticalAlignment="Center">
+                    <Hyperlink Click="OnOfficialSite" Foreground="{DynamicResource AccentTextBrush}">
+                        <Hyperlink.ToolTip>
+                            <TextBlock><Run Text="{Binding [OfficialSite], Source={x:Static s:Loc.Instance}, Mode=OneWay}" /><Run Text="：" /><Run Text="{x:Static s:Launcher.OfficialSite}" /></TextBlock>
+                        </Hyperlink.ToolTip>
+                        <Run x:Name="VersionRun" />
+                    </Hyperlink>
+                </TextBlock>
                 <ui:SkinBorder Style="{StaticResource SegGroup}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal">
                         <RadioButton x:Name="PlayTab" GroupName="HelpTab" Style="{StaticResource SegButton}"

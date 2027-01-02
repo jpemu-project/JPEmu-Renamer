@@ -30,7 +30,6 @@
     <SolidColorBrush x:Key="LineBrush" Color="#B4BFCD" />
     <SolidColorBrush x:Key="Line2Brush" Color="#93A0B3" />
     <SolidColorBrush x:Key="FooterTextBrush" Color="#334056" />
-    <SolidColorBrush x:Key="FooterLinkBrush" Color="#0B6573" />
     <LinearGradientBrush x:Key="LogoBrush" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Color="#0A5F70" Offset="0" /><GradientStop Color="#0A6549" Offset="1" />
     </LinearGradientBrush>

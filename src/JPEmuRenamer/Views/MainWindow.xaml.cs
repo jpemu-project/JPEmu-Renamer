@@ -502,8 +502,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnOfficialSite(object sender, RoutedEventArgs e) => Launcher.OpenUrl(Launcher.OfficialSite);
-
     private void OnGameKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter && vm.SelectedItem != null)

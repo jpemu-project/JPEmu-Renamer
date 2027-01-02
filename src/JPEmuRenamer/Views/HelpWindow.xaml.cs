@@ -39,11 +39,13 @@ public partial class HelpWindow : Window
     private void OnTabChecked(object sender, RoutedEventArgs e)
     {
         var lang = Loc.Instance.Language;
-        VersionText.Text = Loc.F("HelpVersion", AppVersion);
+        VersionRun.Text = Loc.F("HelpVersion", AppVersion);
         Render(RenameTab.IsChecked == true ? HelpContent.Rename(lang) : HelpContent.Play(lang));
     }
 
     private void OnClose(object sender, RoutedEventArgs e) => Close();
+
+    private void OnOfficialSite(object sender, RoutedEventArgs e) => Launcher.OpenUrl(Launcher.OfficialSite);
 
     private void OnSupport(object sender, RoutedEventArgs e)
     {
